@@ -202,9 +202,20 @@ impl qobject::SecretsController {
                     Err(error) if error.is::<NoUnlockKey>() => controller.as_mut().fail(
                         crate::i18n::tr_noop("This computer has no private key for this vault. Import your key to unlock it."),
                     ),
-                    Err(_) => controller
-                        .as_mut()
-                        .fail(crate::i18n::tr_noop("Your key could not be verified. The vault is still locked.")),
+                    // Dismissing the passphrase/approval prompt is not a failure:
+                    // stay locked and quietly return to the locked status.
+                    Err(error) if error.is::<crate::infrastructure::PromptDismissed>() => {
+                        controller.as_mut().clear_error();
+                        controller.as_mut().set_status(QString::from(
+                            crate::i18n::tr_noop("Vault locked"),
+                        ));
+                    }
+                    Err(error) => {
+                        tracing::warn!(error = %format!("{error:#}"), "vault unlock verification failed");
+                        controller
+                            .as_mut()
+                            .fail(crate::i18n::tr_noop("Your key could not be verified. The vault is still locked."));
+                    }
                 }
             },
         );
@@ -407,7 +418,7 @@ pub(super) fn verify_vault_access(primary: Option<&KeyFingerprint>) -> anyhow::R
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     let ciphertext = crypto.encrypt(&challenge, &recipients)?;
-    let plaintext = crypto.decrypt(&ciphertext)?;
+    let plaintext = crypto.decrypt_unlock(&ciphertext, recipients.as_slice())?;
     // What arrived through Sync while locked becomes listable with the key open.
     let indexed = crate::vault_access::open_background()
         .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
