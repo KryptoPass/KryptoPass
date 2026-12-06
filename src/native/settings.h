@@ -6,6 +6,11 @@
 // with the shortcuts that KActionCollection saves; every key lives here.
 namespace kryptopass::desktop::native::settings
 {
+inline constexpr auto kGeneralGroup = "General";
+// System tray: show the StatusNotifierItem and keep running when the window closes.
+inline constexpr auto kShowTrayIcon = "ShowTrayIcon";
+inline constexpr auto kCloseToTray = "CloseToTray";
+
 inline constexpr auto kSecurityGroup = "Security";
 inline constexpr auto kIdleLockSeconds = "IdleLockSeconds";
 inline constexpr auto kClipboardAutoClearSeconds = "ClipboardAutoClearSeconds";

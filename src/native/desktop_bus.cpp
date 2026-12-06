@@ -16,6 +16,7 @@ constexpr auto kVaultObjectPath = "/Vault";
 // Set by installMainWindowStateSaver; marks the main window among the top-level ones.
 constexpr auto kMainWindowProperty = "kryptopassMainWindowStateSaverInstalled";
 QPointer<KDBusService> service;
+QPointer<QObject> vaultActionReceiver;
 
 void raiseMainWindow()
 {
@@ -33,14 +34,53 @@ void raiseMainWindow()
         return;
     }
 }
+
+void dispatchVaultAction(const QString &action)
+{
+    if (!vaultActionReceiver)
+        return;
+    QMetaObject::invokeMethod(vaultActionReceiver, "receiveTrayAction", Qt::QueuedConnection, Q_ARG(QString, action));
+}
 }
 
 namespace kryptopass::desktop::native
 {
 
+void VaultBusAdaptor::set_locked(bool locked)
+{
+    if (locked_ == locked)
+        return;
+    locked_ = locked;
+    Q_EMIT lockedChanged(locked_);
+}
+
 void VaultBusAdaptor::Lock()
 {
     Q_EMIT lockRequested();
+}
+
+void VaultBusAdaptor::ShowWindow()
+{
+    Q_EMIT showWindowRequested();
+}
+
+void VaultBusAdaptor::NewEntry()
+{
+    if (locked_)
+        return;
+    Q_EMIT newEntryRequested();
+}
+
+void VaultBusAdaptor::Search()
+{
+    if (locked_)
+        return;
+    Q_EMIT searchRequested();
+}
+
+bool VaultBusAdaptor::IsLocked() const
+{
+    return locked_;
 }
 
 bool register_unique_application()
@@ -83,9 +123,30 @@ void install_vault_bus(QObject *receiver)
     QObject::connect(adaptor, &VaultBusAdaptor::lockRequested, receiver, [receiver] {
         QMetaObject::invokeMethod(receiver, "lockForSession", Qt::DirectConnection);
     });
+    QObject::connect(adaptor, &VaultBusAdaptor::showWindowRequested, adaptor, [] {
+        dispatchVaultAction(QStringLiteral("show"));
+    });
+    QObject::connect(adaptor, &VaultBusAdaptor::newEntryRequested, adaptor, [] {
+        dispatchVaultAction(QStringLiteral("newEntry"));
+    });
+    QObject::connect(adaptor, &VaultBusAdaptor::searchRequested, adaptor, [] {
+        dispatchVaultAction(QStringLiteral("find"));
+    });
     if (!QDBusConnection::sessionBus().registerObject(QLatin1String(kVaultObjectPath), adaptor, QDBusConnection::ExportScriptableSlots)) {
         qWarning("Could not export the vault D-Bus interface");
     }
+}
+
+void install_vault_bus_actions(QObject *receiver)
+{
+    vaultActionReceiver = receiver;
+}
+
+void set_vault_bus_locked(bool locked)
+{
+    auto *adaptor = qobject_cast<VaultBusAdaptor *>(QDBusConnection::sessionBus().objectRegisteredAt(QLatin1String(kVaultObjectPath)));
+    if (adaptor)
+        adaptor->set_locked(locked);
 }
 
 }

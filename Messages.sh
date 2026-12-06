@@ -11,7 +11,7 @@ domain=$(python3 -c 'import sys; sys.path.insert(0, "packaging"); from metadata 
 
 # --force-po writes the template even before any string is marked.
 # shellcheck disable=SC2046 # one argument per source file
-$XGETTEXT --force-po $(find "src/native" "ui/qml" \( -name '*.cpp' -o -name '*.h' -o -name '*.qml' \) | sort) \
+$XGETTEXT --force-po $(find "src/native" "ui/qml" "plasmoids" \( -name '*.cpp' -o -name '*.h' -o -name '*.qml' \) | sort) \
     -o "$podir/$domain.pot"
 
 # The application description lives in Cargo.toml; extract it with the context that

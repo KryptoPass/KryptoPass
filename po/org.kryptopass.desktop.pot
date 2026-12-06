@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-11-20 11:00-0400\n"
+"POT-Creation-Date: 2026-12-05 21:33-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,45 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#, kde-format
+msgid "KryptoPass is not running"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/lifecycle.rs:147
+#: src/ui_adapters/secrets_controller/lifecycle.rs:210
+#: src/ui_adapters/secrets_controller/lifecycle.rs:365
+#, kde-format
+msgid "Vault locked"
+msgstr ""
+
+#, kde-format
+msgid "Vault unlocked"
+msgstr ""
+
+#, kde-format
+msgid "KryptoPass"
+msgstr ""
+
+#, kde-format
+msgid "Unlock in KryptoPass…"
+msgstr ""
+
+#, kde-format
+msgid "Open KryptoPass"
+msgstr ""
+
+#, kde-format
+msgid "New Item…"
+msgstr ""
+
+#, kde-format
+msgid "Search the Vault…"
+msgstr ""
+
+#, kde-format
+msgid "Lock Vault"
+msgstr ""
 
 #, kde-format
 msgctxt "@info:shell"
@@ -63,6 +102,7 @@ msgctxt "@info:shell argument syntax"
 msgid "[file]"
 msgstr ""
 
+#, kde-format
 msgctxt "@action"
 msgid "New Item…"
 msgstr ""
@@ -271,6 +311,41 @@ msgstr ""
 #, kde-format
 msgctxt "@info reason shown by the system before sleep"
 msgid "Lock the vault before suspending"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Show %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Search the Vault…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Lock Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Quit %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status"
+msgid "Vault locked"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status"
+msgid "Vault unlocked"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Unlock Vault"
 msgstr ""
 
 #, kde-format
@@ -4076,15 +4151,6 @@ msgid "%1 is locked"
 msgstr ""
 
 #, kde-format
-msgid "Importing key"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Importing key…"
-msgstr ""
-
-#, kde-format
 msgctxt "@info:progress"
 msgid "Unlocking…"
 msgstr ""
@@ -4092,30 +4158,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Unlock"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Review Key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Quit"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Review the vault key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Verify the fingerprint and mark the key as your own to unlock the vault."
-msgstr ""
-
-#, kde-format
-msgid "Mark the key as your own to unlock the vault."
 msgstr ""
 
 #, kde-format
@@ -4338,16 +4380,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action"
 msgid "Reload Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Unlock Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Lock Vault"
 msgstr ""
 
 #, kde-format
@@ -5281,6 +5313,26 @@ msgid "Clear from clipboard after"
 msgstr ""
 
 #, kde-format
+msgctxt "@label"
+msgid "System tray:"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show icon in the system tray"
+msgstr ""
+
+#, kde-format
+msgctxt "@label"
+msgid "Background:"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep running when the window is closed"
+msgstr ""
+
+#, kde-format
 msgid "Changes are saved as you choose them."
 msgstr ""
 
@@ -6018,7 +6070,7 @@ msgid ""
 "The file could not be read. Check its location and permissions and try again."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/infrastructure/openpgp.rs:657
+#: ../kryptopass-core/crates/kp-backend/src/infrastructure/openpgp.rs:904
 msgid ""
 "GnuPG cannot encrypt with key %1 because it is not marked as yours. Open it "
 "in Keys and choose “Mark as Mine”."
@@ -7006,111 +7058,6 @@ msgstr ""
 msgid "The Markdown document could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:377
-msgid "Ready for a local test with the emulator."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:465
-msgid "Operation canceled."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:467
-msgid "The invitation or connection expired. Generate another code."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:469
-msgid "Pairing rejected. No trust was granted."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:471
-msgid ""
-"The system keyring could not be accessed to open this computer's identity."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:474
-msgid "This computer's pairing data could not be loaded."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:477
-msgid ""
-"The trust was saved, but the active session could not be opened. You can "
-"reconnect."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:480
-msgid ""
-"The phone did not complete the network connection. Check its error and "
-"generate another invitation; no identities have been verified yet."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:483
-msgid ""
-"The cryptographic verification was not completed. The device was not "
-"authorized. Generate a new invitation."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:487
-msgid ""
-"It cannot be checked whether the Internet connection goes through a VPN on "
-"this system, so it was paused."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:491
-msgid ""
-"You chose to use the Internet only through a VPN and no VPN is active now. "
-"Connect it to continue."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:495
-msgid ""
-"The local network is off while a VPN is required. Turn it on in Privacy if "
-"you need it."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:500
-msgid ""
-"Hiding your IP address turns off the local network: everything goes through "
-"the relay server."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:505
-msgid ""
-"The privacy policy changed. The operation was closed without reusing its "
-"previous route."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:509
-msgid ""
-"The network route changed. The operation was closed and not retried over "
-"another interface."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:513
-msgid "The system route could not be verified. The connection was blocked."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:564
-#: src/ui_adapters/peers_controller/pairing/worker.rs:259
-msgid "Trust saved. Opening the authenticated session…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:567
-msgid "Waiting to recover the connection with the authorized device…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:570
-msgid "Device connected. Authenticated session active."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:573
-msgid "Device disconnected. The saved trust is kept."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:576
-msgid ""
-"The session was interrupted. The saved trust is kept; you can reconnect."
-msgstr ""
-
 #: src/ui_adapters/peers_controller/devices.rs:34
 msgid "The pairing data could not be located."
 msgstr ""
@@ -7475,6 +7422,11 @@ msgstr ""
 msgid "Compare the seven emoji with Android and confirm on both screens."
 msgstr ""
 
+#: src/ui_adapters/peers_controller/pairing/worker.rs:259
+#: src/ui_adapters/peers_controller.rs:564
+msgid "Trust saved. Opening the authenticated session…"
+msgstr ""
+
 #: src/ui_adapters/peers_controller/pairing/worker.rs:298
 msgid ""
 "The session did not pass the security check. The saved trust is kept, but "
@@ -7483,6 +7435,106 @@ msgstr ""
 
 #: src/ui_adapters/peers_controller/resume.rs:156
 msgid "The saved devices could not be loaded."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:377
+msgid "Ready for a local test with the emulator."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:465
+msgid "Operation canceled."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:467
+msgid "The invitation or connection expired. Generate another code."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:469
+msgid "Pairing rejected. No trust was granted."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:471
+msgid ""
+"The system keyring could not be accessed to open this computer's identity."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:474
+msgid "This computer's pairing data could not be loaded."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:477
+msgid ""
+"The trust was saved, but the active session could not be opened. You can "
+"reconnect."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:480
+msgid ""
+"The phone did not complete the network connection. Check its error and "
+"generate another invitation; no identities have been verified yet."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:483
+msgid ""
+"The cryptographic verification was not completed. The device was not "
+"authorized. Generate a new invitation."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:487
+msgid ""
+"It cannot be checked whether the Internet connection goes through a VPN on "
+"this system, so it was paused."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:491
+msgid ""
+"You chose to use the Internet only through a VPN and no VPN is active now. "
+"Connect it to continue."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:495
+msgid ""
+"The local network is off while a VPN is required. Turn it on in Privacy if "
+"you need it."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:500
+msgid ""
+"Hiding your IP address turns off the local network: everything goes through "
+"the relay server."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:505
+msgid ""
+"The privacy policy changed. The operation was closed without reusing its "
+"previous route."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:509
+msgid ""
+"The network route changed. The operation was closed and not retried over "
+"another interface."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:513
+msgid "The system route could not be verified. The connection was blocked."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:567
+msgid "Waiting to recover the connection with the authorized device…"
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:570
+msgid "Device connected. Authenticated session active."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:573
+msgid "Device disconnected. The saved trust is kept."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:576
+msgid ""
+"The session was interrupted. The saved trust is kept; you can reconnect."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/vault_sync.rs:6
@@ -7515,60 +7567,11 @@ msgstr ""
 msgid "No folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:394
-msgid "Vault not loaded"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:495
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:164
 #: src/ui_adapters/secrets_controller/organize.rs:215
+#: src/ui_adapters/secrets_controller.rs:495
 msgid "The selected item is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:500
-msgid "Updating item…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:502
-msgid "The item could not be updated."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:535
-msgid "Unlock the vault before modifying it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:573
-msgid "Changes saved"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:578
-msgid "Change saved; the list could not be updated. Reload it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:584
-msgid "Change saved; the list could not be updated."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:626
-msgid ""
-"The chosen item already has a link. Choose another one or remove its link "
-"first."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:630
-msgid ""
-"The linked item is no longer available. Choose another one or select No link."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:634
-msgid "The item is not valid. Check its fields."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:637
-msgid ""
-"This item changed while you were editing it. Open it again so you do not "
-"lose those changes."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:20
@@ -7819,11 +7822,6 @@ msgstr ""
 msgid "Wait for saving to finish before locking the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:147
-#: src/ui_adapters/secrets_controller/lifecycle.rs:354
-msgid "Vault locked"
-msgstr ""
-
 #: src/ui_adapters/secrets_controller/lifecycle.rs:154
 msgid "Unlock the desktop session before accessing the vault."
 msgstr ""
@@ -7846,23 +7844,23 @@ msgid ""
 "it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:207
+#: src/ui_adapters/secrets_controller/lifecycle.rs:217
 msgid "Your key could not be verified. The vault is still locked."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:228
+#: src/ui_adapters/secrets_controller/lifecycle.rs:239
 msgid "The initial settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:247
+#: src/ui_adapters/secrets_controller/lifecycle.rs:258
 msgid "The primary key preference could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:261
+#: src/ui_adapters/secrets_controller/lifecycle.rs:272
 msgid "The key chosen for the vault is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:271
+#: src/ui_adapters/secrets_controller/lifecycle.rs:282
 msgid "The vault's primary key could not be saved."
 msgstr ""
 
@@ -7917,17 +7915,53 @@ msgstr ""
 msgid "Deleting folder…"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:176
-#: src/ui_adapters/secrets_projection.rs:216
-msgid "Text"
+#: src/ui_adapters/secrets_controller.rs:394
+msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:208
-msgid "Pending to open"
+#: src/ui_adapters/secrets_controller.rs:500
+msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:210
-msgid "Not readable on this device"
+#: src/ui_adapters/secrets_controller.rs:502
+msgid "The item could not be updated."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:535
+msgid "Unlock the vault before modifying it."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:573
+msgid "Changes saved"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:578
+msgid "Change saved; the list could not be updated. Reload it."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:584
+msgid "Change saved; the list could not be updated."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:626
+msgid ""
+"The chosen item already has a link. Choose another one or remove its link "
+"first."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:630
+msgid ""
+"The linked item is no longer available. Choose another one or select No link."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:634
+msgid "The item is not valid. Check its fields."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller.rs:637
+msgid ""
+"This item changed while you were editing it. Open it again so you do not "
+"lose those changes."
 msgstr ""
 
 #: src/ui_adapters/secrets_projection/content.rs:416
@@ -7949,6 +7983,19 @@ msgstr ""
 
 #: src/ui_adapters/secrets_projection/expanded.rs:121
 msgid "Algorithm"
+msgstr ""
+
+#: src/ui_adapters/secrets_projection.rs:176
+#: src/ui_adapters/secrets_projection.rs:216
+msgid "Text"
+msgstr ""
+
+#: src/ui_adapters/secrets_projection.rs:208
+msgid "Pending to open"
+msgstr ""
+
+#: src/ui_adapters/secrets_projection.rs:210
+msgid "Not readable on this device"
 msgstr ""
 
 #: src/ui_adapters/sensitive_clipboard.rs:82

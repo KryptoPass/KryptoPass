@@ -20,6 +20,7 @@ pub(crate) mod ffi {
         include!("native/desktop_integration.h");
         include!("native/session_lock.h");
         include!("native/desktop_bus.h");
+        include!("native/system_tray.h");
         include!("native/file_manager.h");
         include!("native/command_line.h");
         include!("cxx-qt-lib/qqmlengine.h");
@@ -77,6 +78,24 @@ pub(crate) mod ffi {
         unsafe fn install_activation_receiver(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_vault_bus(receiver: QObjectMutPtr);
+        #[namespace = "kryptopass::desktop::native"]
+        unsafe fn install_vault_bus_actions(receiver: QObjectMutPtr);
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_vault_bus_locked(vault_locked: bool);
+        #[namespace = "kryptopass::desktop::native"]
+        unsafe fn install_system_tray(receiver: QObjectMutPtr);
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_system_tray_enabled(enabled: bool);
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_system_tray_locked(vault_locked: bool);
+        #[namespace = "kryptopass::desktop::native"]
+        fn show_tray_icon() -> bool;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_show_tray_icon(enabled: bool);
+        #[namespace = "kryptopass::desktop::native"]
+        fn close_to_tray() -> bool;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_close_to_tray(enabled: bool);
         #[namespace = "kryptopass::desktop::native"]
         fn idle_lock_seconds() -> i32;
         #[namespace = "kryptopass::desktop::native"]

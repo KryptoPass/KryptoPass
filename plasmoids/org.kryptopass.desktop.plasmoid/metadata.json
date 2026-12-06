@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "KryptoPass contributors"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Lock, open, and search your KryptoPass vault from the system tray",
+        "Description[es]": "Bloquea, abre y busca tu bóveda KryptoPass desde la bandeja del sistema",
+        "EnabledByDefault": true,
+        "Icon": "org.kryptopass.desktop",
+        "Id": "org.kryptopass.desktop.plasmoid",
+        "License": "GPL-3.0-or-later",
+        "Name": "KryptoPass",
+        "Name[es]": "KryptoPass",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-DBusActivationService": "org.kryptopass.desktop",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

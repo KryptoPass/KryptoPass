@@ -30,6 +30,20 @@ pub mod qobject {
         #[qproperty(QUrl, app_logo, cxx_name = "appLogo", READ, CONSTANT)]
         #[qproperty(QString, actions_json, cxx_name = "actionsJson", READ, NOTIFY)]
         #[qproperty(i32, idle_lock_seconds, cxx_name = "idleLockSeconds", READ, NOTIFY)]
+        /// False when built without the `system-tray` feature; hides the SNI setting.
+        #[qproperty(bool, tray_available, cxx_name = "trayAvailable", READ, CONSTANT)]
+        /// Whether this session has the Plasma plasmoid as a tray surface.
+        #[qproperty(
+            bool,
+            plasmoid_available,
+            cxx_name = "plasmoidAvailable",
+            READ,
+            CONSTANT
+        )]
+        /// Whether the KDE StatusNotifierItem is shown; persisted in KConfig.
+        #[qproperty(bool, show_tray_icon, cxx_name = "showTrayIcon", READ, NOTIFY)]
+        /// Whether closing the window hides it instead of quitting; needs a tray surface.
+        #[qproperty(bool, close_to_tray, cxx_name = "closeToTray", READ, NOTIFY)]
         /// Backup file handed over by the file manager; empty when none was given.
         #[qproperty(QUrl, launch_backup, cxx_name = "launchBackup", READ, CONSTANT)]
         /// Launcher action requested at startup (`newEntry` or `find`); empty when none.
@@ -78,6 +92,28 @@ pub mod qobject {
         #[cxx_name = "setIdleLockSeconds"]
         fn set_idle_lock_seconds(self: Pin<&mut Self>, seconds: i32);
 
+        #[qinvokable]
+        #[cxx_name = "setShowTrayIcon"]
+        fn set_show_tray_icon(self: Pin<&mut Self>, enabled: bool);
+
+        #[qinvokable]
+        #[cxx_name = "setCloseToTray"]
+        fn set_close_to_tray(self: Pin<&mut Self>, enabled: bool);
+
+        /// Vault lock state, pushed from QML so the tray icon and menu follow it.
+        #[qinvokable]
+        #[cxx_name = "setTrayLocked"]
+        fn set_tray_locked(self: Pin<&mut Self>, locked: bool);
+
+        /// Action chosen in the tray menu; emitted as `trayActionRequested` for QML.
+        #[qinvokable]
+        #[cxx_name = "receiveTrayAction"]
+        fn receive_tray_action(self: Pin<&mut Self>, action: &QString);
+
+        #[qsignal]
+        #[cxx_name = "trayActionRequested"]
+        fn tray_action_requested(self: Pin<&mut Self>, action: QString);
+
         /// Arguments of a later launch, forwarded by the single-instance service.
         #[qinvokable]
         #[cxx_name = "receiveActivation"]
@@ -107,6 +143,10 @@ pub struct ShellControllerRust {
     app_logo: QUrl,
     actions_json: QString,
     idle_lock_seconds: i32,
+    tray_available: bool,
+    plasmoid_available: bool,
+    show_tray_icon: bool,
+    close_to_tray: bool,
     launch_backup: QUrl,
     launch_action: QString,
     launch_devices: bool,
@@ -131,11 +171,28 @@ impl Default for ShellControllerRust {
             ),
             actions_json: crate::ui_adapters::native_ffi::ffi::desktop_actions(),
             idle_lock_seconds: crate::ui_adapters::native_ffi::ffi::idle_lock_seconds(),
+            tray_available: cfg!(feature = "system-tray"),
+            plasmoid_available: plasma_session(),
+            show_tray_icon: crate::ui_adapters::native_ffi::ffi::show_tray_icon(),
+            close_to_tray: crate::ui_adapters::native_ffi::ffi::close_to_tray(),
             launch_backup: launch_backup_url(&crate::launch::startup().files),
             launch_action: QString::from(crate::launch::startup().action_id()),
             launch_devices: crate::launch::startup().devices,
         }
     }
+}
+
+/// Plasma sessions load the bundled plasmoid for as long as this process owns
+/// `org.kryptopass.desktop`; other desktops need the optional SNI instead.
+fn plasma_session() -> bool {
+    if std::env::var_os("KDE_FULL_SESSION").is_some() {
+        return true;
+    }
+    std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|value| {
+        value
+            .split(':')
+            .any(|part| part.eq_ignore_ascii_case("KDE"))
+    })
 }
 
 /// Picks the first file naming an existing `.kpb` backup; the path is only
@@ -160,12 +217,22 @@ fn launch_backup_url(files: &[String]) -> QUrl {
 
 impl cxx_qt::Initialize for qobject::ShellController {
     fn initialize(self: Pin<&mut Self>) {
+        let show_tray_icon = *self.show_tray_icon();
+        // A screenshot run must not register a real StatusNotifierItem.
+        let install_tray = crate::launch::startup().screenshot.is_none();
         let base: Pin<&mut cxx_qt::QObject> = self.upcast_pin();
-        // The connection is bound to this receiver and ends with it.
+        // The connections are bound to this receiver and end with it.
         unsafe {
             let receiver =
                 QObjectMutPtr::from_raw(std::ptr::from_mut(Pin::get_unchecked_mut(base)));
             crate::ui_adapters::native_ffi::ffi::install_activation_receiver(receiver);
+            crate::ui_adapters::native_ffi::ffi::install_vault_bus_actions(receiver);
+            if install_tray {
+                crate::ui_adapters::native_ffi::ffi::install_system_tray(receiver);
+            }
+        }
+        if install_tray {
+            crate::ui_adapters::native_ffi::ffi::set_system_tray_enabled(show_tray_icon);
         }
     }
 }
@@ -191,6 +258,31 @@ impl qobject::ShellController {
             self.as_mut().rust_mut().idle_lock_seconds = seconds;
             self.idle_lock_seconds_changed();
         }
+    }
+
+    pub fn set_show_tray_icon(mut self: Pin<&mut Self>, enabled: bool) {
+        crate::ui_adapters::native_ffi::ffi::set_show_tray_icon(enabled);
+        if *self.show_tray_icon() != enabled {
+            self.as_mut().rust_mut().show_tray_icon = enabled;
+            self.show_tray_icon_changed();
+        }
+    }
+
+    pub fn set_close_to_tray(mut self: Pin<&mut Self>, enabled: bool) {
+        crate::ui_adapters::native_ffi::ffi::set_close_to_tray(enabled);
+        if *self.close_to_tray() != enabled {
+            self.as_mut().rust_mut().close_to_tray = enabled;
+            self.close_to_tray_changed();
+        }
+    }
+
+    pub fn set_tray_locked(self: Pin<&mut Self>, locked: bool) {
+        crate::ui_adapters::native_ffi::ffi::set_system_tray_locked(locked);
+        crate::ui_adapters::native_ffi::ffi::set_vault_bus_locked(locked);
+    }
+
+    pub fn receive_tray_action(self: Pin<&mut Self>, action: &QString) {
+        self.tray_action_requested(action.clone());
     }
 
     pub fn show_about_application_dialog(self: Pin<&mut Self>) {

@@ -24,6 +24,13 @@ execute_process(
 list(GET KRYPTOPASS_IDENTITY 0 KRYPTOPASS_APP_ID)
 list(GET KRYPTOPASS_IDENTITY 1 KRYPTOPASS_BINARY)
 
+option(KRYPTOPASS_SYSTEM_TRAY "Build the legacy StatusNotifierItem fallback" OFF)
+if(KRYPTOPASS_SYSTEM_TRAY)
+    set(KRYPTOPASS_CARGO_FEATURES "--features" "system-tray")
+else()
+    set(KRYPTOPASS_CARGO_FEATURES "")
+endif()
+
 set(KRYPTOPASS_CARGO_ARGS "--locked" CACHE STRING
     "Extra cargo build arguments; packagers can add --offline or --frozen")
 set(KRYPTOPASS_CARGO_TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/cargo CACHE PATH
@@ -39,7 +46,7 @@ separate_arguments(KRYPTOPASS_CARGO_ARGS_LIST UNIX_COMMAND "${KRYPTOPASS_CARGO_A
 # Cargo tracks its own inputs, so the target always runs and rebuilds incrementally.
 add_custom_target(kryptopass-desktop ALL
     COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${KRYPTOPASS_CARGO_TARGET_DIR}
-            ${CARGO_EXECUTABLE} build --release -p kp-desktop ${KRYPTOPASS_CARGO_ARGS_LIST}
+            ${CARGO_EXECUTABLE} build --release -p kp-desktop ${KRYPTOPASS_CARGO_FEATURES} ${KRYPTOPASS_CARGO_ARGS_LIST}
     COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${KRYPTOPASS_CARGO_TARGET_DIR}
             ${CARGO_EXECUTABLE} build --release --manifest-path ${KRYPTOPASS_CORE_DIR}/Cargo.toml
             -p kp-pinentry ${KRYPTOPASS_CARGO_ARGS_LIST}
@@ -73,8 +80,13 @@ install(FILES ${KRYPTOPASS_DESKTOP_FILE} DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES packaging/gen/${KRYPTOPASS_APP_ID}.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES packaging/gen/${KRYPTOPASS_APP_ID}.mime.xml
     DESTINATION ${KDE_INSTALL_MIMEDIR} RENAME ${KRYPTOPASS_APP_ID}.xml)
-install(FILES packaging/icons/${KRYPTOPASS_APP_ID}.svg
+install(FILES
+    packaging/icons/${KRYPTOPASS_APP_ID}.svg
+    packaging/icons/${KRYPTOPASS_APP_ID}-symbolic.svg
     DESTINATION ${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps)
+# Plasma 6 plasmoid shown while KryptoPass owns org.kryptopass.desktop.
+install(DIRECTORY plasmoids/${KRYPTOPASS_APP_ID}.plasmoid
+    DESTINATION ${KDE_INSTALL_DATADIR}/plasma/plasmoids)
 add_subdirectory(doc)
 # Compiles po/<language>/<app id>.po and installs the catalogs under KDE_INSTALL_LOCALEDIR.
 ki18n_install(po)

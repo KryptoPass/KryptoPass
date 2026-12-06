@@ -149,6 +149,8 @@ Controls.ApplicationWindow {
     }
     property bool keysMode: false
     property bool allowClose: false
+    // Set by the tray's Quit entry so it goes through the save guards instead of hiding.
+    property bool forceQuit: false
     property string pendingOperation: ""
     property string pendingOperationId: ""
     property string pendingSensitiveAction: ""
@@ -349,6 +351,37 @@ Controls.ApplicationWindow {
         allowClose = true;
         close();
     }
+    function requestQuit() {
+        forceQuit = true;
+        close();
+    }
+    function handleTrayAction(action) {
+        if (action === "show") {
+            showNormal();
+            raise();
+            requestActivate();
+        } else if (action === "newEntry") {
+            showNormal();
+            raise();
+            requestActivate();
+            newEntry.trigger();
+        } else if (action === "find") {
+            showNormal();
+            raise();
+            requestActivate();
+            findAction.trigger();
+        } else if (action === "lockVault") {
+            if (store.controller.locked) {
+                showNormal();
+                raise();
+                requestActivate();
+            }
+            lockVaultAction.trigger();
+        } else if (action === "configureApp")
+            settingsDialog.open();
+        else if (action === "quit")
+            root.requestQuit();
+    }
     readonly property bool revealed: !!store.detail?.content?.fields?.passwordRevealed
     readonly property bool selectedEntryActionsEnabled: !root.keysMode && !store.controller.locked && !editor.opened && !editor.waitingForEditor && !root.mutationsBlocked && !store.controller.detailBusy && !!store.selected
     readonly property var selectedDetailForActions: store.selected && store.detail && store.detail.id === store.selected.id && !store.controller.detailBusy ? store.detail : null
@@ -358,6 +391,7 @@ Controls.ApplicationWindow {
         deviceController.startResumeOwner();
         store.controller.loadStore();
         keys.controller.refreshKeys();
+        shell.setTrayLocked(store.controller.locked);
         if (shell.launchAction)
             launchActionTimer.run(shell.launchAction);
         if (shell.launchBackup.toString())
@@ -366,9 +400,18 @@ Controls.ApplicationWindow {
             });
     }
     onClosing: function (close) {
+        const quitting = root.forceQuit;
+        root.forceQuit = false;
         if (root.allowClose) {
             store.controller.clearSensitiveState();
             secureClipboard.clearOwned();
+            return;
+        }
+        // Closing hides to the tray; state stays in memory and the idle lock still applies.
+        const hasTray = shell.plasmoidAvailable || (shell.trayAvailable && shell.showTrayIcon);
+        if (hasTray && shell.closeToTray && !quitting) {
+            close.accepted = false;
+            hide();
             return;
         }
         if (root.sensitiveTransitionBlocked || passwordGenerator.generating) {
@@ -434,10 +477,14 @@ Controls.ApplicationWindow {
         function onFileManagerFailed() {
             root.notify(KI18n.i18n("The backup folder could not be opened."), "error");
         }
+        function onTrayActionRequested(action) {
+            root.handleTrayAction(action);
+        }
     }
     Connections {
         target: store.controller
         function onLockedChanged() {
+            shell.setTrayLocked(store.controller.locked);
             if (store.controller.locked) {
                 console.info("Key transfer cancel from vault locked");
                 deviceController.cancelSyntheticKeyTransfer();
@@ -834,7 +881,7 @@ Controls.ApplicationWindow {
         id: quitAction
         controller: shell
         actionId: "quit"
-        onTriggered: root.close()
+        onTriggered: root.requestQuit()
     }
     DesktopAction {
         id: configureAppAction
@@ -1457,11 +1504,21 @@ Controls.ApplicationWindow {
         id: settingsDialog
         idleLockSeconds: shell.idleLockSeconds
         autoClearSeconds: secureClipboard.autoClearSeconds
+        trayAvailable: shell.trayAvailable
+        plasmoidAvailable: shell.plasmoidAvailable
+        showTrayIcon: shell.showTrayIcon
+        closeToTray: shell.closeToTray
         onIdleLockSecondsRequested: function (seconds) {
             shell.setIdleLockSeconds(seconds);
         }
         onAutoClearSecondsRequested: function (seconds) {
             secureClipboard.autoClearSeconds = seconds;
+        }
+        onShowTrayIconRequested: function (enabled) {
+            shell.setShowTrayIcon(enabled);
+        }
+        onCloseToTrayRequested: function (enabled) {
+            shell.setCloseToTray(enabled);
         }
     }
     Backend.ImportController {

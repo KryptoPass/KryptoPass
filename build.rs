@@ -14,6 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-env-changed=KP_SYNTHETIC_FIXTURE_DIR");
     println!("cargo:rerun-if-env-changed=XDG_CACHE_HOME");
     println!("cargo:rerun-if-env-changed=HOME");
+    println!("cargo:rerun-if-env-changed=CARGO_FEATURE_SYSTEM_TRAY");
     let generated = PathBuf::from(env::var_os("OUT_DIR").ok_or("Cargo OUT_DIR is missing")?);
     for (script, args) in [(
         "gen_identity.py",
@@ -95,6 +96,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 cc.include(include);
             }
             kde_compiler_settings(cc);
+            // `system_tray.cpp` compiles the native item only when the feature is on.
+            if env::var_os("CARGO_FEATURE_SYSTEM_TRAY").is_some() {
+                cc.define("KRYPTOPASS_SYSTEM_TRAY", None);
+            }
             // The catalog that i18n() reads in C++, as KDE's CMake sets it.
             cc.define("TRANSLATION_DOMAIN", Some(format!("\"{app_id}\"").as_str()));
         })
@@ -270,6 +275,13 @@ fn kde_dependencies() -> Result<Vec<String>, Box<dyn std::error::Error>> {
             toolchain.to_string_lossy()
         ));
     }
+    // Same switch as the C++ define: only request KF6StatusNotifierItem when built in.
+    let system_tray = if env::var_os("CARGO_FEATURE_SYSTEM_TRAY").is_some() {
+        "ON"
+    } else {
+        "OFF"
+    };
+    configure.arg(format!("-DKRYPTOPASS_SYSTEM_TRAY={system_tray}"));
     let status = configure.status()?;
     if !status.success() {
         return Err("KDE development libraries are required; see BUILD.md".into());

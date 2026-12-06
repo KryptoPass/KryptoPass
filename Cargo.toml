@@ -49,6 +49,12 @@ publish = false
 name = "kryptopass-desktop"
 path = "src/main.rs"
 
+[features]
+default = []
+# Optional KDE StatusNotifierItem fallback for desktops without Plasma applets.
+# Plasma sessions use the bundled plasmoid; enabling this restores the SNI.
+system-tray = []
+
 [dependencies]
 anyhow = "1"
 # KDE Frameworks bindings for CXX-Qt; see third_party/cxx-kde-frameworks/KRYPTOPASS.md.

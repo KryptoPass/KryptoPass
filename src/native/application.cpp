@@ -1,4 +1,5 @@
 #include "application.h"
+#include "native/system_tray.h"
 
 #include "cxx-qt-lib/qcoreapplication.h"
 #include <KWindowStateSaver>
@@ -62,6 +63,7 @@ void installMainWindowStateSaver(const QQmlApplicationEngine &engine)
             return;
 
         new KWindowStateSaver(window, QStringLiteral("MainWindow"));
+        kryptopass::desktop::native::attach_system_tray_window(window);
         window->setProperty(saverInstalledProperty, true);
         return;
     }

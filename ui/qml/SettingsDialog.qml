@@ -12,9 +12,15 @@ Controls.Dialog {
 
     property int idleLockSeconds: 0
     property int autoClearSeconds: 0
+    property bool trayAvailable: true
+    property bool plasmoidAvailable: false
+    property bool showTrayIcon: false
+    property bool closeToTray: false
 
     signal idleLockSecondsRequested(int seconds)
     signal autoClearSecondsRequested(int seconds)
+    signal showTrayIconRequested(bool enabled)
+    signal closeToTrayRequested(bool enabled)
 
     readonly property var idleOptions: [
         {
@@ -60,6 +66,8 @@ Controls.Dialog {
     function syncSelections() {
         idleLock.currentIndex = selectIndex(idleOptions, idleLockSeconds);
         clipboardClear.currentIndex = selectIndex(clipboardOptions, autoClearSeconds);
+        showTrayIconCheck.checked = showTrayIcon;
+        closeToTrayCheck.checked = closeToTray;
     }
 
     anchors.centerIn: parent
@@ -70,6 +78,8 @@ Controls.Dialog {
     onOpened: syncSelections()
     onIdleLockSecondsChanged: syncSelections()
     onAutoClearSecondsChanged: syncSelections()
+    onShowTrayIconChanged: syncSelections()
+    onCloseToTrayChanged: syncSelections()
 
     contentItem: ColumnLayout {
         spacing: Kirigami.Units.largeSpacing
@@ -90,6 +100,21 @@ Controls.Dialog {
                 textRole: "label"
                 Accessible.name: KI18n.i18nc("@label:listbox", "Clear from clipboard after")
                 onActivated: root.autoClearSecondsRequested(root.clipboardOptions[currentIndex].seconds)
+            }
+            Controls.CheckBox {
+                id: showTrayIconCheck
+                visible: root.trayAvailable
+                Kirigami.FormData.label: KI18n.i18nc("@label", "System tray:")
+                text: KI18n.i18nc("@option:check", "Show icon in the system tray")
+                onClicked: root.showTrayIconRequested(checked)
+            }
+            Controls.CheckBox {
+                id: closeToTrayCheck
+                visible: root.trayAvailable || root.plasmoidAvailable
+                Kirigami.FormData.label: root.trayAvailable ? "" : KI18n.i18nc("@label", "Background:")
+                text: KI18n.i18nc("@option:check", "Keep running when the window is closed")
+                enabled: root.plasmoidAvailable || showTrayIconCheck.checked
+                onClicked: root.closeToTrayRequested(checked)
             }
         }
         Controls.Label {
