@@ -3,6 +3,39 @@
 Estado al 2026-12-12, común a Desktop y Android. Se actualiza al cerrar o abrir
 trabajo; las reglas de trabajo están en `AGENTS.md` de cada repo.
 
+## A. Arquitectura: funciones en crates especializadas (2026-12-12)
+
+Decisión: toda funcionalidad compleja que se pueda abstraer vive en una crate
+(o librería C++) con una sola responsabilidad, y esa crate usa otras
+especializadas para lo transversal (textos, sistema de archivos, formatos) en
+vez de resolverlo en línea. No una crate por función: se extrae cuando hay
+reglas o casos borde propios, se usa (o se usará) en más de un sitio y se
+puede probar sin Qt, GnuPG ni red. Nada de textos en español ni en inglés
+sueltos para mostrar: los mensajes pasan por la crate de i18n.
+
+Primero, auditar el estado (qué hay, qué se repite, qué se resuelve en línea)
+y escribir el mapa de crates objetivo antes de mover código. Candidatos vistos:
+- i18n: tres implementaciones (`kryptopass-desktop/src/i18n.rs` con KI18n,
+  `kp-backend/src/i18n.rs` con un traductor instalado y
+  `kp-pinentry/src/i18n.rs` con gettext) y `%1` sustituido a mano en varios
+  sitios (`kp-approval` `fill()`, `trf`). Una `kp-i18n` con `tr`, `trf`,
+  `tr_noop`, plurales y el enganche al catálogo; idealmente el núcleo
+  devuelve códigos tipados y el texto se elige en el borde.
+- `kp-backend` (~6300 líneas) mezcla almacenamiento, OpenPGP, aprobaciones,
+  catálogo de identidades e iconos de entradas: partir por dominio.
+- Controladores Qt con reglas dentro (`secrets_controller.rs` 959 líneas,
+  `peers_controller.rs` 796): la lógica baja a crates, el controlador solo
+  adapta.
+- Iconos y miniaturas de entradas (`kp-backend/src/infrastructure/entry_icons.rs`,
+  `kp-core/src/domain/entry_icon.rs`): carga, normalización y caché como
+  crate propia; si hay que leer HTML, un parser dedicado, nunca a mano.
+- Sistema de archivos: rutas, recorrido de carpetas, escritura atómica y
+  permisos en una crate común (hoy `kp-backend/src/storage/paths.rs` y
+  usos sueltos de `read_dir`).
+- Duplicados pequeños que ya dieron bugs: nombre por defecto del dispositivo
+  (dos sitios en Desktop, dos en Android), hex de `DeviceId` repetido en
+  Android. En Android, el mismo criterio con módulos Gradle.
+
 ## 0. Vista OpenPGP de Desktop (revisiones externas del 2026-12-12)
 
 Comprobado contra el código el mismo día. Lo que ya existe no se repite.
