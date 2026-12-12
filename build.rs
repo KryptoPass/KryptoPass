@@ -71,6 +71,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .qt_module("Quick")
         .qt_module("Widgets")
         .qt_module("DBus")
+        // The default (`Some("")`) exports headers from the whole crate root and emits
+        // `rerun-if-changed` for that directory. Cargo then watches `target/` too, so every
+        // build invalidates the next one. No crate includes exported root headers.
+        .crate_include_root(None)
         .files([
             "src/ui_adapters/app_shell.rs",
             "src/ui_adapters/keyring_controller.rs",
