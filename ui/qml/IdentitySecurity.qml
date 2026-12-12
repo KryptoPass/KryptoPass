@@ -98,7 +98,7 @@ Controls.ScrollView {
             visible: root.hasSecret && !root.revoked
             indicator: "dialog-cancel"
             title: KI18n.i18nc("@title", "Revoke this key permanently")
-            status: KI18n.i18nc("@info", "Invalid everywhere, for good")
+            help: KI18n.i18n("The key stops being valid everywhere, for good. Use it if the key was lost or stolen.")
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth
                 text: KI18n.i18nc("@action:button", "Revoke Key…")
@@ -111,7 +111,7 @@ Controls.ScrollView {
             visible: !root.revoked
             indicator: "document-import"
             title: KI18n.i18nc("@title", "Apply a saved revocation certificate")
-            status: KI18n.i18nc("@info", "Revokes the key on import")
+            help: KI18n.i18n("Importing a revocation certificate revokes the key at once.")
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth
                 text: KI18n.i18nc("@action:button", "Apply Certificate…")
@@ -122,7 +122,8 @@ Controls.ScrollView {
         IdentityRow {
             indicator: "edit-delete"
             title: KI18n.i18nc("@title", "Delete key from this computer")
-            status: root.deleteBlocked ? KI18n.i18nc("@info", "Vault key without backup: export a private copy first") : KI18n.i18nc("@info", "Only here; servers and other people keep it")
+            status: root.deleteBlocked ? KI18n.i18nc("@info review status", "No backup") : ""
+            help: root.deleteBlocked ? KI18n.i18n("This is the vault key and its private copy has not been exported. Export it first, or the items encrypted to it are lost.") : KI18n.i18n("Removes the key only from this computer. Servers and other people keep their copies.")
             level: root.deleteBlocked ? "warning" : ""
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth

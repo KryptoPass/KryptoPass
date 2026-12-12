@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:13-0400\n"
+"POT-Creation-Date: 2026-12-12 18:21-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2899,8 +2899,9 @@ msgid "Revoke this key permanently"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Invalid everywhere, for good"
+msgid ""
+"The key stops being valid everywhere, for good. Use it if the key was lost "
+"or stolen."
 msgstr ""
 
 #, kde-format
@@ -2914,8 +2915,7 @@ msgid "Apply a saved revocation certificate"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Revokes the key on import"
+msgid "Importing a revocation certificate revokes the key at once."
 msgstr ""
 
 #, kde-format
@@ -2929,13 +2929,20 @@ msgid "Delete key from this computer"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Vault key without backup: export a private copy first"
+msgctxt "@info review status"
+msgid "No backup"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Only here; servers and other people keep it"
+msgid ""
+"This is the vault key and its private copy has not been exported. Export it "
+"first, or the items encrypted to it are lost."
+msgstr ""
+
+#, kde-format
+msgid ""
+"Removes the key only from this computer. Servers and other people keep their "
+"copies."
 msgstr ""
 
 #, kde-format

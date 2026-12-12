@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:13-0400\n"
+"POT-Creation-Date: 2026-12-12 18:21-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3033,9 +3033,10 @@ msgid "Revoke this key permanently"
 msgstr "Revocar esta clave permanentemente"
 
 #, kde-format
-msgctxt "@info"
-msgid "Invalid everywhere, for good"
-msgstr "Deja de valer en todas partes, para siempre"
+msgid ""
+"The key stops being valid everywhere, for good. Use it if the key was lost "
+"or stolen."
+msgstr "La clave deja de valer en todas partes, para siempre. Úsalo si la perdiste o te la robaron."
 
 #, kde-format
 msgctxt "@action:button"
@@ -3048,9 +3049,8 @@ msgid "Apply a saved revocation certificate"
 msgstr "Aplicar un certificado de revocación guardado"
 
 #, kde-format
-msgctxt "@info"
-msgid "Revokes the key on import"
-msgstr "Revoca la clave al importarlo"
+msgid "Importing a revocation certificate revokes the key at once."
+msgstr "Importar un certificado de revocación revoca la clave al momento."
 
 #, kde-format
 msgctxt "@action:button"
@@ -3063,14 +3063,21 @@ msgid "Delete key from this computer"
 msgstr "Eliminar clave de este equipo"
 
 #, kde-format
-msgctxt "@info"
-msgid "Vault key without backup: export a private copy first"
-msgstr "Clave de la bóveda sin copia: exporta antes una copia privada"
+msgctxt "@info review status"
+msgid "No backup"
+msgstr "Sin copia"
 
 #, kde-format
-msgctxt "@info"
-msgid "Only here; servers and other people keep it"
-msgstr "Solo aquí; los servidores y otras personas la conservan"
+msgid ""
+"This is the vault key and its private copy has not been exported. Export it "
+"first, or the items encrypted to it are lost."
+msgstr "Es la clave de la bóveda y su copia privada no se ha exportado. Expórtala antes, o se pierden los elementos cifrados con ella."
+
+#, kde-format
+msgid ""
+"Removes the key only from this computer. Servers and other people keep their "
+"copies."
+msgstr "Quita la clave solo de este equipo. Los servidores y otras personas conservan sus copias."
 
 #, kde-format
 msgctxt "@action:button"
@@ -3087,14 +3094,20 @@ msgid ""
 "The public key will be sent to %1. It shows your name and email only after "
 "you verify each address on its website; until then the key can be found by "
 "fingerprint. Verified addresses can be removed later."
-msgstr "La clave pública se enviará a %1. Muestra tu nombre y correo solo después de que verifiques cada dirección en su web; mientras tanto se encuentra por la huella. Las direcciones verificadas se pueden retirar después."
+msgstr ""
+"La clave pública se enviará a %1. Muestra tu nombre y correo solo después de "
+"que verifiques cada dirección en su web; mientras tanto se encuentra por la "
+"huella. Las direcciones verificadas se pueden retirar después."
 
 #, kde-format
 msgid ""
 "The public key, with your name, email and certifications, will be published "
 "on %1 without verification. It cannot be removed: this server shares keys "
 "with others."
-msgstr "La clave pública, con tu nombre, correo y certificaciones, se publicará en %1 sin verificación. No se puede retirar: este servidor comparte las claves con otros."
+msgstr ""
+"La clave pública, con tu nombre, correo y certificaciones, se publicará en "
+"%1 sin verificación. No se puede retirar: este servidor comparte las claves "
+"con otros."
 
 #, kde-format
 msgid ""
@@ -4164,7 +4177,9 @@ msgstr ""
 msgid ""
 "Add a UID (name and email) to this key of yours. Use a name and email you "
 "want to publish in OpenPGP."
-msgstr "Añade un UID (nombre y correo) a esta clave propia. Usa un nombre y correo que quieras publicar en OpenPGP."
+msgstr ""
+"Añade un UID (nombre y correo) a esta clave propia. Usa un nombre y correo "
+"que quieras publicar en OpenPGP."
 
 #, kde-format
 msgid "The chosen identity will become the key's primary identity."
@@ -8628,6 +8643,26 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Invalid everywhere, for good"
+#~ msgstr "Deja de valer en todas partes, para siempre"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Revokes the key on import"
+#~ msgstr "Revoca la clave al importarlo"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Vault key without backup: export a private copy first"
+#~ msgstr "Clave de la bóveda sin copia: exporta antes una copia privada"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Only here; servers and other people keep it"
+#~ msgstr "Solo aquí; los servidores y otras personas la conservan"
 
 #, kde-format
 #~ msgctxt "@action:button"
