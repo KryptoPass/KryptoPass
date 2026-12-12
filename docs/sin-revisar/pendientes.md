@@ -3,7 +3,7 @@
 Estado al 2026-12-12, común a Desktop y Android. Se actualiza al cerrar o abrir
 trabajo; las reglas de trabajo están en `AGENTS.md` de cada repo.
 
-## 0. Vista OpenPGP de Desktop (revisión externa del 2026-12-12)
+## 0. Vista OpenPGP de Desktop (revisiones externas del 2026-12-12)
 
 Comprobado contra el código el mismo día. Lo que ya existe no se repite.
 
@@ -35,6 +35,51 @@ Criterio OpenPGP:
 Personas:
 - Buscar una clave por correo (WKD y servidores). Hoy solo se traen claves por
   huella completa o del servidor configurado (`KeyAddressBook.qml`).
+
+Personas (`KeyContactsOverview.qml`, segunda revisión del mismo día):
+- «People» sale cuatro veces (barra lateral, lista, cabecera del detalle,
+  título interno) y la cabecera muestra «Manage People» estando ya dentro.
+  Quitar el título interno y ese botón.
+- Doble estado vacío: «No keys in this view» en la lista y «No people.» con
+  tres botones arriba en el detalle. Un solo `Kirigami.PlaceholderMessage` que
+  diga para qué sirve y ofrezca buscar por correo e importar clave pública.
+- Decidir el modelo: una persona es un contenedor de varias claves (así lo
+  usa `identidades-desktop.md`). Entonces «Add Person…» debe permitir pegar o
+  buscar la clave en el mismo diálogo, para no crear personas vacías. Hoy hay
+  «Add Person…», «Import Public Key…» y, en la barra global, «Import OpenPGP
+  Key…».
+- La tarjeta de Sync muestra «Device 5c6173e06104» cuando no hay nombre local
+  (`trf("Device %1")`). Mostrar el nombre que anuncia el dispositivo y dejar
+  el id corto en texto secundario o tooltip.
+
+Seguridad y recuperación (`IdentitySecurity.qml`):
+- «Apply Existing…» (revoca con un certificado guardado) está al lado de
+  «Create…». Moverlo a la zona de peligro, dentro del flujo de «Revoke Key…»
+  («Revocar ahora» / «Aplicar certificado guardado»).
+- «Revoke Key…» y «Delete from Keyring…» tienen el estilo de los botones
+  seguros. Estilo destructivo y una línea con la diferencia (revocar invalida
+  para siempre; eliminar solo borra de este equipo). Si es la clave activa de
+  la bóveda, bloquear el borrado o pedir confirmación fuerte mientras la
+  copia esté pendiente.
+- Tras exportar la copia o generar el certificado, pasar de naranja a verde
+  con la fecha. Comprobar si la fecha se guarda hoy; si no, guardarla.
+
+Servidores y firmas (`IdentityServers.qml`):
+- «View on the Web» está en la cabecera y hay dos servidores: un enlace
+  externo por fila.
+- La confirmación de «Publish…» es la misma para todos. Decir lo propio de
+  cada uno: keys.openpgp.org pide confirmar el correo y permite retirarlo;
+  keyserver.ubuntu.com publica nombre y correo para siempre.
+- Comprobar que en la clave de otra persona aparece certificar y ajustar la
+  confianza. «Certify…» ya existe en el menú de cada UID (`canCertify`); falta
+  verlo funcionando en Personas.
+
+Contactos KDE (`KeyContactPanel.qml`, pestaña propia en `KeyDetail.qml`):
+- Pestaña casi vacía con acciones de la agenda que no son de una clave.
+  Sustituirla por una fila en «General and Access» («Contacto KDE: sin
+  vincular · Vincular…») y llevar «Refresh Address Book», «New Contact» y
+  «Open KDE Contacts» a Personas. Con contacto vinculado, usar su foto en la
+  cabecera. Quedan tres pestañas.
 
 Ya hecho, no pendiente: copiar la clave pública SSH (menú de cada subclave) y
 la caducidad sugerida de 1 año al crear una clave.
