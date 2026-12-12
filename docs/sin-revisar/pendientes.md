@@ -94,6 +94,42 @@ Ya existía: copiar la clave pública SSH (menú de cada subclave), caducidad
 propuesta de 1 año, fecha de la copia y del certificado en verde, y «View on
 the Web» abre un menú con cada servicio por nombre.
 
+## 0a. Vista de elementos de Desktop (revisión externa del 2026-12-12)
+
+Lista (`EntryListPane.qml`):
+- Cuentas repetidas indistinguibles: el subtítulo es siempre «carpeta · tipo»
+  (`subtitleText`, línea ~277), así que cuatro `google.com` se ven iguales.
+  Subtítulo = usuario o correo en inicios de sesión, primera línea en notas.
+  La carpeta como punto de color o chip solo en «All Items»; icono pequeño si
+  tiene TOTP.
+- Favicons oscuros sobre fondo oscuro desaparecen (`autodesk.com`): fondo
+  sutil más claro o aro de contraste detrás de cada favicon.
+- Al buscar, «Results: %1» (línea ~182) corta el título de la sección y repite
+  la barra de estado: quitarlo.
+- Búsqueda en una sección sin coincidencias (p. ej. Favoritos con «google»):
+  además de «Clear Search», ofrecer «Buscar "google" en todos los elementos
+  (18)».
+
+Detalle (`SecretDetail.qml`, `DetailActionBar.qml`, `Main.qml`):
+- Sin selección, la columna derecha queda con «Details» y un hueco negro:
+  `PlaceholderMessage` «Selecciona un elemento».
+- Favorito: la estrella se ve rellena aunque no lo sea. La acción es
+  `checkable` con un solo icono (`favoriteEntryAction`, `Main.qml` ~692);
+  probablemente es el estado pulsado. Contorno sin marcar, rellena con acento
+  marcada.
+- Barra de acciones casi a todo el ancho: etiquetas cortas («Edit», «Move…»)
+  o «Move» y «Create Linked Item» en un menú ⋯.
+- TOTP: por debajo de 5 s, barra y texto en ámbar/rojo.
+- Tarjetas vacías (historial «There are no previous versions yet…», línea
+  ~410, y notas vacías): una línea compacta o no mostrarlas.
+- Lápiz y papelera de carpetas sueltos abajo a la izquierda: pasarlos a menú
+  contextual o ⋯ por carpeta en «My Folders».
+- Notas importadas con «Tags: Auto-saved» / «Tags: TOTP,Auto-saved» en texto:
+  el importador debería convertirlas en etiquetas reales (chips) y limpiar la
+  nota.
+
+Siguientes revisiones propuestas: diálogo de edición y estado de Android.
+
 ## 0b. KRunner (sin commit en el árbol de trabajo)
 
 `krunner/`, `packaging/krunner/` y `src/runner_bridge.rs` aún no están
