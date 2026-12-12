@@ -14,6 +14,9 @@ no sean los nuestros.
   forma plural y sustituye `%1`; antes devolvían siempre la forma sin número.
 - `KLocalizedString::add_domain_locale_dir`, para cargar catálogos sin
   instalar durante el desarrollo.
+- `Cargo.toml` permite todos los lints de clippy (`[lints.clippy]`): `just
+  clippy` pasa `-D warnings` también a las dependencias por ruta. No es para
+  upstream.
 - `build.rs` descarta los targets sin resolver (`Qt6::QmlIntegration`, solo
   cabeceras) que `cmake-package` 0.1 pasaba a rustc como librerías.
 
