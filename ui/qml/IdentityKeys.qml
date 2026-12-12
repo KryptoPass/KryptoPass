@@ -17,6 +17,8 @@ Controls.ScrollView {
     readonly property IdentityWording wording: keyStore.wording
     readonly property bool available: !keyStore.controller.busy
     readonly property bool own: !!selectedKey?.own
+    readonly property var contacts: keyStore.contactsController
+    readonly property var linkedContacts: keyStore.contactRows.filter(contact => keyStore.contactFingerprints(contact).includes((selectedKey?.id || "").toUpperCase()))
     readonly property bool hasSecret: !!selectedKey?.hasSecret
     readonly property bool isVaultKey: keyStore.isPrimary(selectedKey?.id)
     readonly property var verification: wording.item(selectedKey, ["verified", "verificationChanged", "unverified"])
@@ -247,6 +249,28 @@ Controls.ScrollView {
                 enabled: root.available
                 onClicked: root.organizeRequested()
             }
+        }
+        IdentityRow {
+            indicator: "view-pim-contacts"
+            title: KI18n.i18nc("@title", "KDE contact")
+            status: root.contacts.busy ? KI18n.i18nc("@info:progress", "Reading…") : root.linkedContacts.map(contact => contact.name || contact.email || contact.uid).join(", ") || KI18n.i18n("Not linked")
+            Controls.Button {
+                visible: root.linkedContacts.length > 0
+                text: KI18n.i18nc("@action:button", "Edit Contact")
+                enabled: !root.contacts.busy
+                onClicked: root.contacts.editContact(root.linkedContacts[0].uid)
+            }
+            Controls.Button {
+                text: root.linkedContacts.length ? KI18n.i18nc("@action:button", "Link Another…") : KI18n.i18nc("@action:button", "Link…")
+                enabled: !root.contacts.busy && !!root.selectedKey
+                onClicked: root.contacts.chooseContactForKey(root.selectedKey.id)
+            }
+        }
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            visible: !!root.contacts.errorMessage
+            type: Kirigami.MessageType.Error
+            text: root.contacts.errorMessage
         }
         IdentityRow {
             visible: !root.own

@@ -17,7 +17,7 @@ ColumnLayout {
     readonly property IdentityWording wording: keyStore.wording
     readonly property bool own: !!selectedKey?.own
     readonly property bool compact: width < Kirigami.Units.gridUnit * 34
-    readonly property var sections: [KI18n.i18nc("@title:tab", "General and Access"), KI18n.i18nc("@title:tab", "Security and Recovery"), KI18n.i18nc("@title:tab", "Servers and Signatures"), KI18n.i18nc("@title:tab", "KDE Contacts")]
+    readonly property var sections: [KI18n.i18nc("@title:tab", "General and Access"), KI18n.i18nc("@title:tab", "Security and Recovery"), KI18n.i18nc("@title:tab", "Servers and Signatures")]
     onSelectedKeyChanged: {
         if (displayedId !== (selectedKey?.id || "")) {
             tabs.currentIndex = 0;
@@ -248,20 +248,5 @@ ColumnLayout {
         selectedKey: root.selectedKey
         keyStore: root.keyStore
         operationDialog: root.operationDialog
-    }
-    Controls.ScrollView {
-        id: contactsScroll
-        visible: tabs.currentIndex === 3
-        Layout.fillWidth: true
-        Layout.fillHeight: true
-        contentWidth: availableWidth
-        clip: true
-        KeyContactPanel {
-            width: Math.min(contactsScroll.availableWidth - 48, 820)
-            x: 24
-            y: 20
-            selectedKey: root.selectedKey
-            keyStore: root.keyStore
-        }
     }
 }
