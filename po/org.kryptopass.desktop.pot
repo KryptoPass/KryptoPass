@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-05 21:33-0400\n"
+"POT-Creation-Date: 2026-12-12 17:50-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5891,6 +5891,86 @@ msgctxt "@info application description"
 msgid "Organize credentials and secure notes with OpenPGP encryption"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:99
+msgid "%1 wants to sign a commit in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:100
+msgid "%1 wants to sign a commit"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:101
+msgid "%1 wants to sign a tag in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:102
+msgid "%1 wants to sign a tag"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:103
+msgid "%1 wants to sign data in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:104
+msgid "%1 wants to sign data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:105
+msgid "%1 wants to decrypt data in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:106
+msgid "%1 wants to decrypt data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:107
+msgid "%1 wants to encrypt data in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:108
+msgid "%1 wants to encrypt data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:110
+msgid "Warning: %1 is trying to export your private key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
+msgid "Warning: %1 is trying to delete your private key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
+msgid "Warning: %1 is trying to change your key's passphrase"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
+msgid "%1 wants to authenticate over SSH to %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
+msgid "%1 wants to authenticate over SSH"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
+msgid "An application on %1 asks to use your key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
+msgid "A remote application asks to use your key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:125
+msgid "%1 asks to use your key in %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
+msgid "%1 asks to use your key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/lib.rs:27
+msgid "KryptoPass wants to unlock your vault"
+msgstr ""
+
 #: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:45
 msgid "Folders"
 msgstr ""
@@ -6598,6 +6678,10 @@ msgstr ""
 msgid ""
 "The operation with the server could not be completed. Check the connection "
 "and try again."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:23
+msgid "You can also answer on your phone."
 msgstr ""
 
 #: src/keyring/online.rs:32
@@ -7570,7 +7654,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:164
 #: src/ui_adapters/secrets_controller/organize.rs:215
-#: src/ui_adapters/secrets_controller.rs:495
+#: src/ui_adapters/secrets_controller.rs:496
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -7919,46 +8003,46 @@ msgstr ""
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:500
+#: src/ui_adapters/secrets_controller.rs:501
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:502
+#: src/ui_adapters/secrets_controller.rs:503
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:535
+#: src/ui_adapters/secrets_controller.rs:536
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:573
+#: src/ui_adapters/secrets_controller.rs:574
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:578
+#: src/ui_adapters/secrets_controller.rs:579
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:584
+#: src/ui_adapters/secrets_controller.rs:585
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:626
+#: src/ui_adapters/secrets_controller.rs:627
 msgid ""
 "The chosen item already has a link. Choose another one or remove its link "
 "first."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:630
+#: src/ui_adapters/secrets_controller.rs:631
 msgid ""
 "The linked item is no longer available. Choose another one or select No link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:634
+#: src/ui_adapters/secrets_controller.rs:635
 msgid "The item is not valid. Check its fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:637
+#: src/ui_adapters/secrets_controller.rs:638
 msgid ""
 "This item changed while you were editing it. Open it again so you do not "
 "lose those changes."
