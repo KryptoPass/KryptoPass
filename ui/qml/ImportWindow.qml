@@ -104,6 +104,23 @@ Controls.ApplicationWindow {
         controller.review(url, selectedImporter.id);
     }
 
+    function droppedFileUrl(event) {
+        const isFile = value => /^file:\/\//i.test(value);
+        const fromList = text => (text || "").split(/\r?\n/).map(line => line.replace(/\0/g, "").trim()).find(line => isFile(line)) || "";
+        for (const url of event.urls || []) {
+            if (isFile(url.toString()))
+                return url.toString();
+        }
+        for (const format of ["application/x-kde4-urilist", "text/x-moz-url", "text/uri-list"]) {
+            if (!event.formats.includes(format))
+                continue;
+            const found = fromList(event.getDataAsString(format));
+            if (found)
+                return found;
+        }
+        return fromList(event.text);
+    }
+
     function displayPath(path) {
         return decodeURIComponent(path.toString().replace(/^file:\/\//, ""));
     }
@@ -269,9 +286,17 @@ Controls.ApplicationWindow {
                 implicitHeight: emptyFile.implicitHeight + Kirigami.Units.gridUnit * 2
                 visible: !dialog.completed && !dialog.hasFile && !!dialog.selectedImporter
                 enabled: !!dialog.selectedImporter && !dialog.busy
+                onEntered: function (drag) {
+                    drag.accepted = drag.hasUrls || drag.formats.includes("text/uri-list") || drag.formats.includes("text/x-moz-url") || drag.formats.includes("application/x-kde4-urilist") || drag.formats.includes("text/plain");
+                    if (drag.accepted)
+                        drag.acceptProposedAction();
+                }
                 onDropped: function (event) {
-                    if (event.hasUrls)
-                        dialog.chooseFile(event.urls[0]);
+                    const url = dialog.droppedFileUrl(event);
+                    if (!url)
+                        return;
+                    event.acceptProposedAction();
+                    dialog.chooseFile(url);
                 }
                 Rectangle {
                     anchors.fill: parent
