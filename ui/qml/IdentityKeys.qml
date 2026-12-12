@@ -420,7 +420,7 @@ Controls.ScrollView {
             Controls.Button {
                 visible: root.hasSecret
                 Layout.preferredWidth: root.addButtonWidth
-                text: KI18n.i18nc("@action:button", "Add Identity…")
+                text: KI18n.i18nc("@action:button", "Add UID…")
                 icon.name: "list-add"
                 enabled: root.available
                 onClicked: root.operationDialog.openFor("addIdentity", root.selectedKey.id)

@@ -199,7 +199,7 @@ Controls.Dialog {
             backupPrivate: KI18n.i18nc("@title:window", "Back Up Private Key"),
             passphrase: KI18n.i18nc("@title:window", "Change Passphrase"),
             expiry: KI18n.i18nc("@title:window", "Change Expiry"),
-            addIdentity: KI18n.i18nc("@action", "Add Identity"),
+            addIdentity: KI18n.i18nc("@action", "Add UID"),
             primaryIdentity: KI18n.i18nc("@title:window", "Choose Primary Identity"),
             revokeIdentity: KI18n.i18nc("@action", "Revoke Identity"),
             addSubkey: KI18n.i18nc("@action", "Add Subkey"),
@@ -223,7 +223,7 @@ Controls.Dialog {
             backupPrivate: KI18n.i18nc("@action:button", "Save Private Backup"),
             passphrase: KI18n.i18nc("@action:button", "Open Secure Dialog"),
             expiry: KI18n.i18nc("@action:button", "Save Expiry"),
-            addIdentity: KI18n.i18nc("@action", "Add Identity"),
+            addIdentity: KI18n.i18nc("@action", "Add UID"),
             primaryIdentity: KI18n.i18nc("@action:button", "Make Primary"),
             revokeIdentity: KI18n.i18nc("@action", "Revoke Identity"),
             addSubkey: KI18n.i18nc("@action", "Add Subkey"),
@@ -536,7 +536,7 @@ Controls.Dialog {
             Controls.Label {
                 Layout.fillWidth: true
                 visible: dialog.action === "addIdentity"
-                text: KI18n.i18n("Add an identity to this key of yours. Use a name and email you want to publish in OpenPGP.")
+                text: KI18n.i18n("Add a UID (name and email) to this key of yours. Use a name and email you want to publish in OpenPGP.")
                 wrapMode: Text.Wrap
             }
             Controls.Label {
