@@ -495,7 +495,7 @@ impl qobject::PeersController {
             .map(|device| {
                 let alias = self.rust().aliases.get(&device.identity.device_id).cloned().unwrap_or_default();
                 let id = device.identity.device_id.to_string();
-                let name = if alias.is_empty() { crate::i18n::trf("Device %1", &[id[..12].to_owned()]) } else { alias.clone() };
+                let name = device_label(&alias, snapshot.peer_names.get(&device.identity.device_id), &id);
                 let info = device.connection_info;
                 let route = match info.route {
                     kryptopass_devices::ConnectionRoute::Unknown => "unknown",
@@ -579,4 +579,15 @@ impl qobject::PeersController {
             "Device session state updated"
         );
     }
+}
+
+/// The user's alias wins; the peer's own name comes next; the ID is the last resort.
+pub(super) fn device_label(alias: &str, advertised: Option<&String>, id: &str) -> String {
+    if !alias.is_empty() {
+        return alias.to_owned();
+    }
+    advertised
+        .filter(|name| !name.is_empty())
+        .cloned()
+        .unwrap_or_else(|| crate::i18n::trf("Device %1", &[id[..12.min(id.len())].to_owned()]))
 }

@@ -99,15 +99,16 @@ impl qobject::PeersController {
                     continue;
                 }
                 let id = peer.to_string();
-                let device_name = self
+                let advertised = self
                     .rust()
-                    .aliases
-                    .get(peer)
-                    .filter(|alias| !alias.is_empty())
-                    .cloned()
-                    .unwrap_or_else(|| {
-                        crate::i18n::trf("Device %1", &[id[..12.min(id.len())].to_owned()])
-                    });
+                    .devices
+                    .as_ref()
+                    .and_then(|devices| devices.snapshot().peer_names.get(peer).cloned());
+                let device_name = super::devices::device_label(
+                    self.rust().aliases.get(peer).map_or("", String::as_str),
+                    advertised.as_ref(),
+                    &id,
+                );
                 tracing::info!(
                     total_size = inbound.total_size,
                     "Inbound key transfer: offer shown to the user, assessing"
