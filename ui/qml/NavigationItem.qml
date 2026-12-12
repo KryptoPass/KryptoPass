@@ -67,6 +67,13 @@ Controls.ItemDelegate {
             root.contextMenuRequested(root, point.position.x, point.position.y);
         }
     }
+    // The context menu holds folder actions; the keyboard reaches it too.
+    Keys.onPressed: function (event) {
+        if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+            root.contextMenuRequested(root, root.width / 2, root.height / 2);
+            event.accepted = true;
+        }
+    }
     DragHandler {
         id: folderDrag
         target: null

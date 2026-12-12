@@ -23,8 +23,8 @@ Controls.Pane {
 
     signal sectionSelectionRequested(bool showKeys)
     signal scopeSelectionRequested(string scopeId)
-    signal renameFolderRequested
-    signal deleteFolderRequested
+    signal renameFolderRequested(string folderId)
+    signal deleteFolderRequested(string folderId)
     signal folderStepRequested(string folderId, int delta)
     signal folderMoveDialogRequested(string folderId)
 
@@ -248,28 +248,6 @@ Controls.Pane {
             Layout.fillWidth: true
             headerHeight: root.headerHeight
             contentItem: RowLayout {
-                Controls.ToolButton {
-                    visible: !root.keysMode
-                    text: KI18n.i18nc("@action:inmenu", "Edit Folder")
-                    icon.name: "edit-rename"
-                    display: Controls.AbstractButton.IconOnly
-                    enabled: !root.storeAdapter.controller.busy && !["all", "favorites", "trash"].includes(root.storeAdapter.scope)
-                    onClicked: root.renameFolderRequested()
-                    Controls.ToolTip.visible: hovered
-                    Controls.ToolTip.text: text
-                    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
-                }
-                Controls.ToolButton {
-                    visible: !root.keysMode
-                    text: KI18n.i18nc("@action:inmenu", "Delete Folder")
-                    icon.name: "edit-delete"
-                    display: Controls.AbstractButton.IconOnly
-                    enabled: !root.storeAdapter.controller.busy && !["all", "favorites", "trash"].includes(root.storeAdapter.scope)
-                    onClicked: root.deleteFolderRequested()
-                    Controls.ToolTip.visible: hovered
-                    Controls.ToolTip.text: text
-                    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
-                }
                 Item {
                     Layout.fillWidth: true
                 }
@@ -279,6 +257,13 @@ Controls.Pane {
     Controls.Menu {
         id: folderMenu
         property string folderId: ""
+        Controls.MenuItem {
+            text: KI18n.i18nc("@action:inmenu", "Edit Folder…")
+            icon.name: "edit-rename"
+            enabled: !root.storeAdapter.controller.busy
+            onTriggered: root.renameFolderRequested(folderMenu.folderId)
+        }
+        Controls.MenuSeparator {}
         Controls.MenuItem {
             text: KI18n.i18nc("@action:inmenu", "Move Folder Up")
             icon.name: "go-up"
@@ -294,6 +279,14 @@ Controls.Pane {
             text: KI18n.i18nc("@action:inmenu", "Move Folder…")
             icon.name: "folder-move"
             onTriggered: root.folderMoveDialogRequested(folderMenu.folderId)
+        }
+        Controls.MenuSeparator {}
+        Controls.MenuItem {
+            text: KI18n.i18nc("@action:inmenu", "Delete Folder…")
+            icon.name: "edit-delete"
+            icon.color: Kirigami.Theme.negativeTextColor
+            enabled: !root.storeAdapter.controller.busy
+            onTriggered: root.deleteFolderRequested(folderMenu.folderId)
         }
     }
     Controls.ToolTip {

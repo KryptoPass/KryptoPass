@@ -1107,16 +1107,16 @@ Controls.ApplicationWindow {
                     return;
                 folderMoveDialog.prepare(folderId);
             }
-            onRenameFolderRequested: {
+            onRenameFolderRequested: folderId => {
                 if (!root.mutationsBlocked && !store.controller.locked)
                     editor.guardNavigation(function () {
-                        folderEditor.openFolder(true);
+                        folderEditor.openFolder(true, folderId);
                     });
             }
-            onDeleteFolderRequested: {
+            onDeleteFolderRequested: folderId => {
                 if (!root.mutationsBlocked && !store.controller.locked)
                     editor.guardNavigation(function () {
-                        deleteFolderDialog.openForSelected();
+                        deleteFolderDialog.openFor(folderId);
                     });
             }
         }

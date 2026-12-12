@@ -21,10 +21,10 @@ Controls.Dialog {
     closePolicy: Controls.Popup.NoAutoClose
     title: KI18n.i18nc("@action:inmenu", "Delete Folder")
 
-    function openForSelected() {
-        if (pending || storeAdapter.controller.busy || ["all", "favorites", "trash"].includes(storeAdapter.scope))
+    function openFor(id) {
+        if (pending || storeAdapter.controller.busy || !id || ["all", "favorites", "trash"].includes(id))
             return;
-        folderId = storeAdapter.scope;
+        folderId = id;
         operationError = "";
         deleteContentsCheck.checked = false;
         open();

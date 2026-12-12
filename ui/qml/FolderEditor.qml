@@ -52,10 +52,11 @@ Controls.ApplicationWindow {
         };
     }
 
-    function openFolder(rename) {
+    /// `id` names the folder to edit; without it, the selected one.
+    function openFolder(rename, id) {
         if (pending || storeAdapter.controller.busy)
             return;
-        folderId = rename ? storeAdapter.scope : "";
+        folderId = rename ? (id || storeAdapter.scope) : "";
         const existing = rename ? storeAdapter.folders.find(folder => folder.id === folderId) : null;
         folderNameField.text = existing ? existing.name : "";
         selectedParentId = existing ? existing.parent || "" : storeAdapter.folderRows.some(folder => folder.id === storeAdapter.scope) ? storeAdapter.scope : "";

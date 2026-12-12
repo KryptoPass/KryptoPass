@@ -1,4 +1,6 @@
+pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 
 Item {
@@ -10,6 +12,22 @@ Item {
     property bool selected: false
     property int iconSize: Kirigami.Units.iconSizes.smallMedium
     readonly property bool favicon: entryIcon?.kind === "favicon"
+    /// Site and custom images, not theme icons, which already follow the palette.
+    readonly property bool raster: image.status === Image.Ready || (favicon && imageSource.toString().length > 0)
+    readonly property bool darkTheme: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
+
+    // The same faint halo for every image, in the opposite tone of the theme: invisible
+    // around icons that already contrast, it outlines a black logo on a dark background.
+    layer.enabled: raster
+    layer.effect: MultiEffect {
+        shadowEnabled: true
+        shadowColor: root.darkTheme ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.45)
+        shadowBlur: 0.18
+        blurMax: 8
+        shadowHorizontalOffset: 0
+        shadowVerticalOffset: 0
+        autoPaddingEnabled: true
+    }
 
     implicitWidth: iconSize
     implicitHeight: iconSize

@@ -391,10 +391,11 @@ ColumnLayout {
                 }
             }
 
+            // Only when there is something to restore: an empty card just takes room.
             Controls.Frame {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                visible: root.hasHistory
+                visible: root.hasHistory && root.versions.length > 0
                 padding: Kirigami.Units.largeSpacing
                 contentItem: ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
