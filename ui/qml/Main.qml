@@ -8,7 +8,7 @@ import org.kde.ki18n
 
 Controls.ApplicationWindow {
     id: root
-    width: Kirigami.Units.gridUnit * 72
+    width: Kirigami.Units.gridUnit * 76
     height: Kirigami.Units.gridUnit * 45
     minimumWidth: Kirigami.Units.gridUnit * 24
     minimumHeight: Kirigami.Units.gridUnit * 24
