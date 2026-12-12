@@ -14,12 +14,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
   <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="Licencia GPL-3.0-or-later"></a>
 </p>
 
-<h3 align="center">Tu bóveda personal, cifrada con OpenPGP y sin salir de tu equipo.</h3>
+<h3 align="center">Gestor de contraseñas y de claves OpenPGP para KDE Plasma.</h3>
 
 <p align="center">
-  KryptoPass Desktop organiza contraseñas, notas y códigos de verificación en una
-  aplicación nativa de KDE. El contenido sensible se cifra antes de guardarse y las
-  claves viven en tu llavero de GnuPG.
+  Guarda contraseñas, notas y códigos de verificación cifrados con tu clave de
+  GnuPG, en una base local. Sin cuentas ni servidores obligatorios.
 </p>
 
 <p align="center">
@@ -30,7 +29,73 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 ---
 
-## Un vistazo
+## Funciones
+
+Estado: **Estable** se puede usar a diario. **Laboratorio** funciona, pero no
+está auditado para producción.
+
+### Bóveda
+
+| Función | Estado |
+|---|---|
+| Inicios de sesión, notas, TOTP, claves SSH, Wi-Fi, tarjetas, identidades, licencias y campos propios | Estable |
+| Carpetas anidadas, favoritos, papelera y elementos vinculados | Estable |
+| Búsqueda en memoria, sin índice de búsqueda en disco | Estable |
+| Historial de versiones con restauración | Estable |
+| Generador de contraseñas | Estable |
+| Portapapeles con borrado automático | Estable |
+| Copia de seguridad cifrada en un archivo `.kpb`, con restauración | Estable |
+| Importación desde Proton Pass | Estable |
+| Bloqueo al bloquear la sesión, al suspender o por inactividad | Estable |
+
+### Claves OpenPGP
+
+| Función | Estado |
+|---|---|
+| Crear claves Ed25519 (primaria solo certifica) con subclaves Cv25519 y Ed25519 | Estable |
+| Añadir subclaves e identidades (UID), cambiar caducidad, revocar | Estable |
+| Copiar la clave pública SSH de una subclave | Estable |
+| Copia privada y certificado de revocación | Estable |
+| Publicar en servidores de claves, con aviso según el servidor | Estable |
+| Personas: agrupar claves de contactos y verificar huellas | Estable |
+| Vincular una clave con un contacto de KDE | Estable |
+
+### Dispositivos
+
+| Función | Estado |
+|---|---|
+| Vincular con Android (Noise XX, código SAS, confianza persistente) | Laboratorio |
+| Reconexión sin repetir el QR ni el SAS | Laboratorio |
+| Conexión por red local o por Internet | Laboratorio |
+| Sync de la bóveda entre Desktop y Android | Laboratorio |
+| Aprobar en el teléfono las peticiones de GnuPG, viendo qué programa las hace | Laboratorio |
+| Transferir la identidad OpenPGP entre Desktop y el teléfono (solo modo debug) | Laboratorio |
+| Integración con el navegador | Laboratorio |
+
+### Escritorio
+
+| Función | Estado |
+|---|---|
+| Interfaz Kirigami que sigue el tema de Plasma | Estable |
+| Atajos configurables (KXMLGUI) | Estable |
+| Mostrar respaldos en el gestor de archivos (KIO) | Estable |
+| Manual sin conexión (KDocTools) | Estable |
+| Interfaz en español e inglés (KI18n) | Estable |
+| Ventana adaptable: de tres paneles a uno en ventanas estrechas | Estable |
+
+## Cómo protege tus datos
+
+<img src="docs/readme/security.png" alt="Flujo: creas una entrada, OpenPGP la cifra y se guarda en SQLite en tu equipo" width="100%">
+
+- Cada elemento se cifra con OpenPGP antes de guardarse en una base SQLite local.
+- Las claves privadas se quedan en el llavero de GnuPG; KryptoPass no las copia.
+- Para listar y buscar, el equipo guarda un índice local con el título y la
+  carpeta **sin cifrar**, junto a las huellas de los destinatarios. El contenido
+  (usuario, contraseña, notas) nunca está en ese índice.
+- Al bloquear la bóveda se invalidan el acceso del navegador y las lecturas
+  pendientes.
+
+## Capturas
 
 <table>
   <tr>
@@ -38,107 +103,22 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <td width="50%"><img src="docs/readme/screenshot-first-run.png" alt="Primera ejecución de KryptoPass"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Una bóveda, tres paneles.</b> Carpetas, búsqueda y detalle sin perder el contexto.</sub></td>
-    <td align="center"><sub><b>Empieza en segundos.</b> Crea una clave dedicada o restaura una copia cifrada.</sub></td>
+    <td align="center"><sub>Ventana principal</sub></td>
+    <td align="center"><sub>Primera ejecución</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/readme/screenshot-devices.png" alt="Dispositivos autorizados"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Dispositivos autorizados</sub></td>
   </tr>
 </table>
 
-## Todo lo que guardas, en su sitio
-
-KryptoPass no es solo un listado de contraseñas. Reúne en una misma bóveda
-logins, notas, códigos TOTP, claves SSH, redes Wi-Fi, tarjetas, identidades,
-licencias y campos personalizados. Organiza todo en carpetas, marca favoritos,
-recupera versiones anteriores y encuentra un login al instante con la búsqueda
-privada en memoria.
-
-- **Generador de contraseñas** y códigos de verificación siempre a mano.
-- **Copias de seguridad cifradas** en un único archivo `.kpb`, con restauración
-  y selección de destinatarios.
-- **Importación desde Proton Pass**, con un flujo que conserva lo que puede y te
-  avisa de lo que no.
-- **Portapapeles sensible** con borrado automático.
-- **Códigos TOTP** con aviso en ámbar y rojo cuando están a punto de renovarse.
-
-## Tus claves OpenPGP, administradas aquí
-
-La vista **Claves** es un gestor completo del llavero de GnuPG, sin tener que
-abrir la terminal:
-
-- **Claves modernas por defecto:** las claves nuevas usan Ed25519 para la
-  primaria (solo certifica), con subclaves Cv25519 para cifrar y Ed25519 para
-  firmar.
-- **Subclaves, identidades (UID) y caducidad** desde la propia ficha: añadir,
-  revocar, cambiar la fecha y copiar la clave pública SSH de una subclave.
-- **Seguridad y recuperación:** copia privada, certificado de revocación y una
-  zona de peligro que avisa del motivo cuando algo está bloqueado (por ejemplo,
-  no se puede borrar la clave de la bóveda sin copia).
-- **Servidores de claves** con un aviso propio de cada servidor antes de
-  publicar (verificación por correo en keys.openpgp.org, publicación permanente
-  en los que sincronizan).
-- **Personas:** agrupa las claves públicas de cada contacto, verifica huellas y
-  vincula la clave con su contacto de KDE.
-
-## Seguridad que no depende de una nube
-
-<img src="docs/readme/security.png" alt="Flujo: creas una entrada, OpenPGP la cifra y se guarda en SQLite en tu equipo" width="100%">
-
-Tú creas la entrada, OpenPGP la cifra con tu clave de GnuPG y el resultado se
-guarda en una base SQLite local. KryptoPass no necesita subir tus secretos a
-ningún servidor para funcionar.
-
-> Cada versión viaja y se guarda con su nombre y carpeta cifrados. Para poder
-> listar y buscar la bóveda, este equipo mantiene un índice local con esos datos
-> sin cifrar, junto con las huellas de los destinatarios.
-
-La bóveda se bloquea al bloquear la sesión, al suspender el equipo o tras un
-periodo de inactividad. El acceso del navegador y las lecturas pendientes se
-invalidan al bloquear.
-
-## Hecho para sentirse en casa en KDE Plasma
-
-- Atajos configurables con **KXMLGUI** y el diálogo nativo de KDE.
-- **KIO** para mostrar los respaldos en el gestor de archivos que uses.
-- Tema, iconos y controles **Kirigami** que siguen a tu escritorio.
-- Manual sin conexión con **KDocTools** y diálogo «Acerca de» nativo.
-- Interfaz traducida al español con **KI18n**; los textos de origen están en
-  inglés y listos para más idiomas.
-- Ventanas adaptables: la composición pasa de tres paneles a uno en ventanas
-  estrechas sin perder el editor ni la selección.
-
-## Tus dispositivos, conectados con cuidado
-
-KryptoPass Desktop incluye integración con el navegador y vinculación con la app
-Android mediante **Noise XX**, **SAS** y confianza persistente. La reconexión de
-dispositivos ya autorizados no vuelve a pedir el QR ni el SAS.
-
-<img src="docs/readme/screenshot-devices.png" alt="Diálogo de dispositivos autorizados con la opción de reconectar" width="100%">
-
-<p align="center"><sub><b>Reconectar sin repetir el ritual.</b> Los dispositivos autorizados conservan su confianza.</sub></p>
-
-Cada dispositivo vinculado aparece con el nombre que él mismo anuncia (el de tu
-equipo o el de tu teléfono), salvo que le pongas otro.
-
-- **Sync de la bóveda** entre Desktop y Android: funciona en el uso básico;
-  faltan pruebas profundas de conflictos y borrados.
-- **Aprobar desde el teléfono:** KryptoPass trae su propio pinentry. Cuando
-  GnuPG pide confirmar una clave o su contraseña, muestra qué programa lo pide
-  (Git, SSH, un agente de IA…) y puedes responder en el teléfono.
-- **Transferencia de la identidad OpenPGP** en los dos sentidos, Desktop →
-  teléfono y teléfono → Desktop.
-
-Todo esto, junto con el transporte por Internet, está en fase de laboratorio y
-no se presenta como una función auditada para producción.
-
-## Estado
+## Estado del proyecto
 
 > [!IMPORTANT]
-> KryptoPass Desktop está en desarrollo (0.1.0). La bóveda, la importación, los
-> respaldos, la gestión de claves OpenPGP y la integración de escritorio son
-> utilizables. La vinculación con Android, el transporte por Internet, Sync y
-> la aprobación desde el teléfono son laboratorio y no deben considerarse
-> auditados para producción. La transferencia de la identidad OpenPGP entre
-> dispositivos está limitada al modo debug y sigue pendiente de una revisión de
-> seguridad independiente.
+> KryptoPass Desktop está en desarrollo (0.1.0). Las funciones marcadas como
+> **Laboratorio** no han pasado una revisión de seguridad independiente.
 
 KryptoPass es un proyecto independiente y no forma parte oficial de KDE.
 
