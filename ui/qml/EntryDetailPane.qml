@@ -81,9 +81,9 @@ Controls.Pane {
                 }
                 Controls.ToolButton {
                     visible: root.keysMode && root.keyStore.scope === "contacts"
-                    text: root.keyStore.selected && root.keyStore.contactsOverviewVisible ? KI18n.i18nc("@action:button", "Back to Key") : KI18n.i18nc("@action:button", "Manage People")
+                    text: root.keyStore.selected && root.keyStore.contactsOverviewVisible ? KI18n.i18nc("@action:button", "Back to Key") : KI18n.i18nc("@action:button", "All People")
                     icon.name: root.keyStore.selected && root.keyStore.contactsOverviewVisible ? "view-certificate" : "view-pim-contacts"
-                    Accessible.name: root.keyStore.selected && root.keyStore.contactsOverviewVisible ? KI18n.i18n("Back to the key details") : KI18n.i18n("View the address book")
+                    Accessible.name: root.keyStore.selected && root.keyStore.contactsOverviewVisible ? KI18n.i18n("Back to the key details") : KI18n.i18n("View all people")
                     onClicked: root.keyStore.contactsOverviewVisible = root.keyStore.selected ? !root.keyStore.contactsOverviewVisible : true
                     Controls.ToolTip.visible: hovered || visualFocus
                     Controls.ToolTip.text: text
