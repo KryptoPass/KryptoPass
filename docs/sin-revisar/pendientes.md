@@ -13,8 +13,6 @@ con la bóveda bloqueada. Se esperan bugs; no bloquean el trabajo en features.
 ## 2. Cabos sueltos
 
 - `just test-sync-session` (Android) apunta a `SyncSessionTest`, que ya no existe.
-- Warnings de código muerto en tests de `kp-desktop` y `kp-protocol`: clippy con
-  `-D warnings` falla.
 - Docs en `docs/sin-revisar/` citan `just pairing-lab` y `--pairing-lab`.
 
 ## 3. Transferencia de la identidad OpenPGP teléfono → Desktop
