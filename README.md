@@ -57,6 +57,26 @@ privada en memoria.
 - **Importación desde Proton Pass**, con un flujo que conserva lo que puede y te
   avisa de lo que no.
 - **Portapapeles sensible** con borrado automático.
+- **Códigos TOTP** con aviso en ámbar y rojo cuando están a punto de renovarse.
+
+## Tus claves OpenPGP, administradas aquí
+
+La vista **Claves** es un gestor completo del llavero de GnuPG, sin tener que
+abrir la terminal:
+
+- **Claves modernas por defecto:** las claves nuevas usan Ed25519 para la
+  primaria (solo certifica), con subclaves Cv25519 para cifrar y Ed25519 para
+  firmar.
+- **Subclaves, identidades (UID) y caducidad** desde la propia ficha: añadir,
+  revocar, cambiar la fecha y copiar la clave pública SSH de una subclave.
+- **Seguridad y recuperación:** copia privada, certificado de revocación y una
+  zona de peligro que avisa del motivo cuando algo está bloqueado (por ejemplo,
+  no se puede borrar la clave de la bóveda sin copia).
+- **Servidores de claves** con un aviso propio de cada servidor antes de
+  publicar (verificación por correo en keys.openpgp.org, publicación permanente
+  en los que sincronizan).
+- **Personas:** agrupa las claves públicas de cada contacto, verifica huellas y
+  vincula la clave con su contacto de KDE.
 
 ## Seguridad que no depende de una nube
 
@@ -80,6 +100,8 @@ invalidan al bloquear.
 - **KIO** para mostrar los respaldos en el gestor de archivos que uses.
 - Tema, iconos y controles **Kirigami** que siguen a tu escritorio.
 - Manual sin conexión con **KDocTools** y diálogo «Acerca de» nativo.
+- Interfaz traducida al español con **KI18n**; los textos de origen están en
+  inglés y listos para más idiomas.
 - Ventanas adaptables: la composición pasa de tres paneles a uno en ventanas
   estrechas sin perder el editor ni la selección.
 
@@ -93,20 +115,30 @@ dispositivos ya autorizados no vuelve a pedir el QR ni el SAS.
 
 <p align="center"><sub><b>Reconectar sin repetir el ritual.</b> Los dispositivos autorizados conservan su confianza.</sub></p>
 
-Sync entre dispositivos, el transporte por Internet y la transferencia de la
-identidad OpenPGP al teléfono están en fase de laboratorio. No se presentan como
-una función auditada para producción. El nuevo formato de Sync ya está en Desktop;
-hasta que llegue a Android, Desktop y el teléfono no sincronizan entre sí.
+Cada dispositivo vinculado aparece con el nombre que él mismo anuncia (el de tu
+equipo o el de tu teléfono), salvo que le pongas otro.
+
+- **Sync de la bóveda** entre Desktop y Android: funciona en el uso básico;
+  faltan pruebas profundas de conflictos y borrados.
+- **Aprobar desde el teléfono:** KryptoPass trae su propio pinentry. Cuando
+  GnuPG pide confirmar una clave o su contraseña, muestra qué programa lo pide
+  (Git, SSH, un agente de IA…) y puedes responder en el teléfono.
+- **Transferencia de la identidad OpenPGP** en los dos sentidos, Desktop →
+  teléfono y teléfono → Desktop.
+
+Todo esto, junto con el transporte por Internet, está en fase de laboratorio y
+no se presenta como una función auditada para producción.
 
 ## Estado
 
 > [!IMPORTANT]
 > KryptoPass Desktop está en desarrollo (0.1.0). La bóveda, la importación, los
-> respaldos y la integración de escritorio son utilizables. La vinculación con
-> Android, el transporte por Internet y Sync son laboratorio y no deben
-> considerarse auditados para producción. La transferencia de la identidad
-> OpenPGP al teléfono está limitada al modo debug y sigue pendiente de una
-> revisión de seguridad independiente.
+> respaldos, la gestión de claves OpenPGP y la integración de escritorio son
+> utilizables. La vinculación con Android, el transporte por Internet, Sync y
+> la aprobación desde el teléfono son laboratorio y no deben considerarse
+> auditados para producción. La transferencia de la identidad OpenPGP entre
+> dispositivos está limitada al modo debug y sigue pendiente de una revisión de
+> seguridad independiente.
 
 KryptoPass es un proyecto independiente y no forma parte oficial de KDE.
 
