@@ -27,33 +27,21 @@ Personas:
 - Buscar una clave por correo (WKD y servidores). Hoy solo se traen claves por
   huella completa o del servidor configurado (`KeyAddressBook.qml`).
 
-Personas (`KeyContactsOverview.qml`, segunda revisión del mismo día):
-- «People» sale cuatro veces (barra lateral, lista, cabecera del detalle,
-  título interno) y la cabecera muestra «Manage People» estando ya dentro.
-  Quitar el título interno y ese botón.
-- Doble estado vacío: «No keys in this view» en la lista y «No people.» con
-  tres botones arriba en el detalle. Un solo `Kirigami.PlaceholderMessage` que
-  diga para qué sirve y ofrezca buscar por correo e importar clave pública.
-- Decidir el modelo: una persona es un contenedor de varias claves (así lo
-  usa `identidades-desktop.md`). Entonces «Add Person…» debe permitir pegar o
-  buscar la clave en el mismo diálogo, para no crear personas vacías. Hoy hay
-  «Add Person…», «Import Public Key…» y, en la barra global, «Import OpenPGP
-  Key…».
-- La tarjeta de Sync muestra «Device 5c6173e06104» cuando no hay nombre local
-  (`trf("Device %1")`). Mostrar el nombre que anuncia el dispositivo y dejar
-  el id corto en texto secundario o tooltip.
+Personas, lo que queda de la segunda revisión:
+- El estado vacío solo ofrece «Add Person…» o «Import Public Key…»; añadir
+  «Buscar por correo» cuando exista (punto anterior).
+- La cabecera conserva «All People» para volver a la lista desde una
+  persona; se puede quitar si la lista de la izquierda basta.
+- El nombre del dispositivo vive solo en memoria: tras reiniciar se ve el id
+  corto hasta la siguiente conexión. Guardarlo si molesta.
 
 Servidores y firmas (`IdentityServers.qml`):
 - Comprobar que en la clave de otra persona aparece certificar y ajustar la
   confianza. «Certify…» ya existe en el menú de cada UID (`canCertify`); falta
   verlo funcionando en Personas.
 
-Contactos KDE (`KeyContactPanel.qml`, pestaña propia en `KeyDetail.qml`):
-- Pestaña casi vacía con acciones de la agenda que no son de una clave.
-  Sustituirla por una fila en «General and Access» («Contacto KDE: sin
-  vincular · Vincular…») y llevar «Refresh Address Book», «New Contact» y
-  «Open KDE Contacts» a Personas. Con contacto vinculado, usar su foto en la
-  cabecera. Quedan tres pestañas.
+Contactos KDE: falta «New Contact» (solo estaba en la pestaña quitada) y usar
+la foto del contacto vinculado en la cabecera.
 
 Hecho el 2026-12-12: claves nuevas Ed25519 (primaria solo certifica) con
 subclaves Cv25519 de cifrado y Ed25519 de firma, también al añadir subclaves;
@@ -61,6 +49,13 @@ aviso de publicación propio de keys.openpgp.org y de los servidores que
 sincronizan; zona de peligro con botones destructivos, «Apply Certificate…»
 fuera de la fila de «Create…» y borrado bloqueado para la clave de la bóveda
 sin copia; «Add UID…» en vez del segundo «Add Identity…».
+
+También el 2026-12-12: Personas sin título repetido, filas compactas con
+menú, un solo estado vacío y «Add Person…» que exige elegir al menos una
+clave sin persona (se asignan en la misma edición, todo o nada, nunca una
+propia); los dispositivos anuncian su nombre en `SessionHello.device_name`
+(campo 10, 0..64 bytes, saneado) y se muestra si no hay alias, en Desktop y
+Android; «Contactos KDE» pasa de pestaña a fila en «General and Access».
 
 Ya existía: copiar la clave pública SSH (menú de cada subclave), caducidad
 propuesta de 1 año, fecha de la copia y del certificado en verde, y «View on

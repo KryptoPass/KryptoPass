@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:21-0400\n"
+"POT-Creation-Date: 2026-12-12 18:51-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1922,16 +1922,16 @@ msgstr "Volver a la clave"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Manage People"
-msgstr "Administrar personas"
+msgid "All People"
+msgstr "Todas las personas"
 
 #, kde-format
 msgid "Back to the key details"
 msgstr "Volver a los detalles de la clave"
 
 #, kde-format
-msgid "View the address book"
-msgstr "Ver la agenda de contactos"
+msgid "View all people"
+msgstr "Ver todas las personas"
 
 #, kde-format
 msgctxt "@action:button"
@@ -2868,6 +2868,35 @@ msgstr "Organizar…"
 
 #, kde-format
 msgctxt "@title"
+msgid "KDE contact"
+msgstr "Contacto KDE"
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reading…"
+msgstr "Leyendo…"
+
+#, kde-format
+msgid "Not linked"
+msgstr "Sin vincular"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Contact"
+msgstr "Editar contacto"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link Another…"
+msgstr "Vincular otro…"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link…"
+msgstr "Vincular…"
+
+#, kde-format
+msgctxt "@title"
 msgid "Fingerprint verification"
 msgstr "Verificación de huella"
 
@@ -3036,7 +3065,9 @@ msgstr "Revocar esta clave permanentemente"
 msgid ""
 "The key stops being valid everywhere, for good. Use it if the key was lost "
 "or stolen."
-msgstr "La clave deja de valer en todas partes, para siempre. Úsalo si la perdiste o te la robaron."
+msgstr ""
+"La clave deja de valer en todas partes, para siempre. Úsalo si la perdiste o "
+"te la robaron."
 
 #, kde-format
 msgctxt "@action:button"
@@ -3071,13 +3102,17 @@ msgstr "Sin copia"
 msgid ""
 "This is the vault key and its private copy has not been exported. Export it "
 "first, or the items encrypted to it are lost."
-msgstr "Es la clave de la bóveda y su copia privada no se ha exportado. Expórtala antes, o se pierden los elementos cifrados con ella."
+msgstr ""
+"Es la clave de la bóveda y su copia privada no se ha exportado. Expórtala "
+"antes, o se pierden los elementos cifrados con ella."
 
 #, kde-format
 msgid ""
 "Removes the key only from this computer. Servers and other people keep their "
 "copies."
-msgstr "Quita la clave solo de este equipo. Los servidores y otras personas conservan sus copias."
+msgstr ""
+"Quita la clave solo de este equipo. Los servidores y otras personas "
+"conservan sus copias."
 
 #, kde-format
 msgctxt "@action:button"
@@ -3629,49 +3664,6 @@ msgid "Fetch Key by Fingerprint…"
 msgstr "Obtener clave por huella…"
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Edit Contact"
-msgstr "Editar contacto"
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Linked contact"
-msgstr "Contacto vinculado"
-
-#, kde-format
-msgid "No linked contact."
-msgstr "Sin contacto vinculado."
-
-#, kde-format
-msgctxt "@action:button markdown mode"
-msgid "Edit"
-msgstr "Editar"
-
-#, kde-format
-msgid "Edit contact %1"
-msgstr "Editar contacto %1"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Link to KDE Contact…"
-msgstr "Vincular a contacto de KDE…"
-
-#, kde-format
-msgctxt "@title:group"
-msgid "KDE address book"
-msgstr "Agenda KDE"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "New Contact"
-msgstr "Nuevo contacto"
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Reading or updating KDE Contacts…"
-msgstr "Consultando o actualizando KDE Contacts…"
-
-#, kde-format
 msgctxt "@title:window"
 msgid "Rename Person"
 msgstr "Cambiar nombre de la persona"
@@ -3685,6 +3677,15 @@ msgstr "Añadir persona"
 msgctxt "@info:placeholder"
 msgid "Person's name"
 msgstr "Nombre de la persona"
+
+#, kde-format
+msgctxt "@label"
+msgid "Keys"
+msgstr "Claves"
+
+#, kde-format
+msgid "No keys without a person. Import their public key first."
+msgstr "No hay claves sin persona. Importa primero su clave pública."
 
 #, kde-format
 msgctxt "@title:window"
@@ -3716,8 +3717,13 @@ msgstr "Volver a personas"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Link with the KDE Address Book…"
-msgstr "Vincular con la agenda de KDE…"
+msgid "KDE Address Book…"
+msgstr "Agenda de KDE…"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Person Actions"
+msgstr "Acciones de la persona"
 
 #, kde-format
 msgctxt "@action:inmenu"
@@ -3725,13 +3731,17 @@ msgid "Remove Person…"
 msgstr "Quitar persona…"
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "View Keys"
-msgstr "Ver claves"
+msgctxt "@title placeholder"
+msgid "No people"
+msgstr "Sin personas"
 
 #, kde-format
-msgid "No people."
-msgstr "Sin personas."
+msgid "Group the public keys of someone you know under their name."
+msgstr "Agrupa las claves públicas de alguien que conoces bajo su nombre."
+
+#, kde-format
+msgid "Import someone's public key to add them."
+msgstr "Importa la clave pública de alguien para añadirlo."
 
 #, kde-format
 msgctxt "@title:tab"
@@ -3747,11 +3757,6 @@ msgstr "Seguridad y recuperación"
 msgctxt "@title:tab"
 msgid "Servers and Signatures"
 msgstr "Servidores y firmas"
-
-#, kde-format
-msgctxt "@title:tab"
-msgid "KDE Contacts"
-msgstr "Contactos KDE"
 
 #, kde-format
 msgctxt "@action:button"
@@ -4083,6 +4088,11 @@ msgstr "Eliminar del llavero"
 #, kde-format
 msgid "Operation complete."
 msgstr "Operación completada."
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link to KDE Contact…"
+msgstr "Vincular a contacto de KDE…"
 
 #, kde-format
 msgid "Target identity: %1"
@@ -4843,6 +4853,11 @@ msgid "Editing mode"
 msgstr "Modo de edición"
 
 #, kde-format
+msgctxt "@action:button markdown mode"
+msgid "Edit"
+msgstr "Editar"
+
+#, kde-format
 msgid "Edit Markdown"
 msgstr "Editar Markdown"
 
@@ -5159,6 +5174,11 @@ msgstr "Obtener clave del servidor…"
 msgctxt "@action:inmenu"
 msgid "Choose from Contacts"
 msgstr "Elegir desde contactos"
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reading or updating KDE Contacts…"
+msgstr "Consultando o actualizando KDE Contacts…"
 
 #, kde-format
 msgid "No keys match the search."
@@ -6489,44 +6509,46 @@ msgstr ""
 "GnuPG no puede cifrar con la clave %1 porque no está marcada como tuya. "
 "Ábrela en Claves y pulsa «Marcar como mía»."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:142
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:146
 msgid "Enter a name of 1 to 160 characters, without line breaks."
 msgstr "Escribe un nombre de entre 1 y 160 caracteres, sin saltos de línea."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:152
-msgid "The identity is no longer in the keyring. Refresh the list."
-msgstr "La identidad ya no está en el llavero. Actualiza la lista."
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:164
-msgid "The request exceeds the allowed size."
-msgstr "La solicitud supera el tamaño permitido."
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:180
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:172
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:224
 msgid "Your own identity is not assigned to another person."
 msgstr "Una identidad propia no se asigna a otra persona."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:185
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:196
+msgid "The identity is no longer in the keyring. Refresh the list."
+msgstr "La identidad ya no está en el llavero. Actualiza la lista."
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:208
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:260
+msgid "The request exceeds the allowed size."
+msgstr "La solicitud supera el tamaño permitido."
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:229
 msgid "Select an existing person."
 msgstr "Selecciona una persona existente."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:207
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:255
 msgid "The person no longer exists."
 msgstr "La persona ya no existe."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:236
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:292
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:300
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:356
 msgid "Select a key of this identity."
 msgstr "Selecciona una clave de esta identidad."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:254
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:318
 msgid "The key is not available for that use."
 msgstr "La clave no está disponible para ese uso."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:262
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:326
 msgid "This identity already has 128 uses."
 msgstr "Esta identidad ya tiene 128 usos."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:325
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:389
 msgid "The identity is not currently valid."
 msgstr "La identidad no está vigente."
 
@@ -7633,11 +7655,6 @@ msgstr ""
 "No se completó el borrado. No se creó otra identidad. Puedes reintentar el "
 "reinicio del perfil."
 
-#: src/ui_adapters/peers_controller/devices.rs:498
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:109
-msgid "Device %1"
-msgstr "Dispositivo %1"
-
 #: src/ui_adapters/peers_controller/devices.rs:510
 msgid "Checking…"
 msgstr "Comprobando…"
@@ -7646,19 +7663,23 @@ msgstr "Comprobando…"
 msgid "Direct"
 msgstr "Directo"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:125
+#: src/ui_adapters/peers_controller/devices.rs:592
+msgid "Device %1"
+msgstr "Dispositivo %1"
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:126
 msgid "Reviewing the offered key…"
 msgstr "Revisando la clave ofrecida…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:147
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:148
 msgid "Receiving the key from the phone…"
 msgstr "Recibiendo la clave del teléfono…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:154
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:155
 msgid "Key received and verified (SHA-256). Importing into GnuPG…"
 msgstr "Clave recibida y verificada (SHA-256). Importando en GnuPG…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:163
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:164
 msgid ""
 "Key imported into GnuPG and checked with the challenge. The phone received "
 "the confirmation."
@@ -7666,22 +7687,22 @@ msgstr ""
 "Clave importada en GnuPG y comprobada con el desafío. El teléfono recibió la "
 "confirmación."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:170
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:171
 msgid "Transfer rejected. Nothing was received."
 msgstr "Transferencia rechazada. No se recibió nada."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:178
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:179
 msgid "The phone canceled the transfer. What was received was discarded."
 msgstr "El teléfono canceló la transferencia. Se descartó lo recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:185
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:186
 msgid ""
 "The transfer expired (5 minutes after the offer). What was received was "
 "discarded."
 msgstr ""
 "La transferencia caducó (5 minutos desde la oferta). Se descartó lo recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:196
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:197
 msgid ""
 "The transfer did not respect the announced order or size. What was received "
 "was discarded."
@@ -7689,38 +7710,38 @@ msgstr ""
 "La transferencia no respetó el orden o el tamaño anunciado. Se descartó lo "
 "recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:199
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:200
 msgid "The received key does not match the offer (SHA-256). It was discarded."
 msgstr "La clave recibida no coincide con la oferta (SHA-256). Se descartó."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:203
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:204
 msgid "The phone interrupted the transfer. What was received was discarded."
 msgstr "El teléfono interrumpió la transferencia. Se descartó lo recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:208
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:209
 msgid ""
 "The connection was lost before finishing. What was received was discarded."
 msgstr "Se perdió la conexión antes de terminar. Se descartó lo recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:213
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:214
 msgid ""
 "The key could not be imported or checked. What was received was discarded."
 msgstr "No se pudo importar o comprobar la clave. Se descartó lo recibido."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:320
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:321
 msgid "Accepted. Waiting for the phone's key…"
 msgstr "Aceptada. Esperando la clave del teléfono…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:322
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:323
 msgid "You rejected the transfer. Nothing will be received."
 msgstr "Rechazaste la transferencia. No se recibirá nada."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:344
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:345
 msgid ""
 "Your decision could not be sent: the session changed or the offer expired."
 msgstr "No se pudo enviar tu decisión: la sesión cambió o la oferta caducó."
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:386
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:387
 msgid ""
 "Key imported. Checking that it decrypts the challenge; GnuPG may ask for its "
 "passphrase…"
@@ -7728,15 +7749,15 @@ msgstr ""
 "Clave importada. Comprobando que descifra el desafío; GnuPG puede pedir su "
 "contraseña…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:388
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:389
 msgid "Importing the key into GnuPG…"
 msgstr "Importando la clave en GnuPG…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:422
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:423
 msgid "Key imported and checked. Sending the confirmation to the phone…"
 msgstr "Clave importada y comprobada. Enviando la confirmación al teléfono…"
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:435
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:436
 msgid "The session changed before importing. Nothing was imported."
 msgstr "La sesión cambió antes de importar. No se importó nada."
 
@@ -8643,6 +8664,43 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Manage People"
+#~ msgstr "Administrar personas"
+
+#, kde-format
+#~ msgid "View the address book"
+#~ msgstr "Ver la agenda de contactos"
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Linked contact"
+#~ msgstr "Contacto vinculado"
+
+#, kde-format
+#~ msgid "No linked contact."
+#~ msgstr "Sin contacto vinculado."
+
+#, kde-format
+#~ msgid "Edit contact %1"
+#~ msgstr "Editar contacto %1"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "New Contact"
+#~ msgstr "Nuevo contacto"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Link with the KDE Address Book…"
+#~ msgstr "Vincular con la agenda de KDE…"
+
+#, kde-format
+#~ msgctxt "@action:inmenu"
+#~ msgid "View Keys"
+#~ msgstr "Ver claves"
 
 #, kde-format
 #~ msgctxt "@info"

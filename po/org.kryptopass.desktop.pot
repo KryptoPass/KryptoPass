@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:21-0400\n"
+"POT-Creation-Date: 2026-12-12 18:51-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1804,7 +1804,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Manage People"
+msgid "All People"
 msgstr ""
 
 #, kde-format
@@ -1812,7 +1812,7 @@ msgid "Back to the key details"
 msgstr ""
 
 #, kde-format
-msgid "View the address book"
+msgid "View all people"
 msgstr ""
 
 #, kde-format
@@ -2734,6 +2734,35 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title"
+msgid "KDE contact"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reading…"
+msgstr ""
+
+#, kde-format
+msgid "Not linked"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Edit Contact"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link Another…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
 msgid "Fingerprint verification"
 msgstr ""
 
@@ -3460,49 +3489,6 @@ msgid "Fetch Key by Fingerprint…"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Edit Contact"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Linked contact"
-msgstr ""
-
-#, kde-format
-msgid "No linked contact."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button markdown mode"
-msgid "Edit"
-msgstr ""
-
-#, kde-format
-msgid "Edit contact %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Link to KDE Contact…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "KDE address book"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "New Contact"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Reading or updating KDE Contacts…"
-msgstr ""
-
-#, kde-format
 msgctxt "@title:window"
 msgid "Rename Person"
 msgstr ""
@@ -3515,6 +3501,15 @@ msgstr ""
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Person's name"
+msgstr ""
+
+#, kde-format
+msgctxt "@label"
+msgid "Keys"
+msgstr ""
+
+#, kde-format
+msgid "No keys without a person. Import their public key first."
 msgstr ""
 
 #, kde-format
@@ -3545,7 +3540,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Link with the KDE Address Book…"
+msgid "KDE Address Book…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Person Actions"
 msgstr ""
 
 #, kde-format
@@ -3554,12 +3554,16 @@ msgid "Remove Person…"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "View Keys"
+msgctxt "@title placeholder"
+msgid "No people"
 msgstr ""
 
 #, kde-format
-msgid "No people."
+msgid "Group the public keys of someone you know under their name."
+msgstr ""
+
+#, kde-format
+msgid "Import someone's public key to add them."
 msgstr ""
 
 #, kde-format
@@ -3575,11 +3579,6 @@ msgstr ""
 #, kde-format
 msgctxt "@title:tab"
 msgid "Servers and Signatures"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:tab"
-msgid "KDE Contacts"
 msgstr ""
 
 #, kde-format
@@ -3911,6 +3910,11 @@ msgstr ""
 
 #, kde-format
 msgid "Operation complete."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link to KDE Contact…"
 msgstr ""
 
 #, kde-format
@@ -4624,6 +4628,11 @@ msgid "Editing mode"
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button markdown mode"
+msgid "Edit"
+msgstr ""
+
+#, kde-format
 msgid "Edit Markdown"
 msgstr ""
 
@@ -4923,6 +4932,11 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Choose from Contacts"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reading or updating KDE Contacts…"
 msgstr ""
 
 #, kde-format
@@ -6212,44 +6226,46 @@ msgid ""
 "in Keys and choose “Mark as Mine”."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:142
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:146
 msgid "Enter a name of 1 to 160 characters, without line breaks."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:152
-msgid "The identity is no longer in the keyring. Refresh the list."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:164
-msgid "The request exceeds the allowed size."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:180
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:172
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:224
 msgid "Your own identity is not assigned to another person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:185
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:196
+msgid "The identity is no longer in the keyring. Refresh the list."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:208
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:260
+msgid "The request exceeds the allowed size."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:229
 msgid "Select an existing person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:207
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:255
 msgid "The person no longer exists."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:236
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:292
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:300
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:356
 msgid "Select a key of this identity."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:254
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:318
 msgid "The key is not available for that use."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:262
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:326
 msgid "This identity already has 128 uses."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:325
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:389
 msgid "The identity is not currently valid."
 msgstr ""
 
@@ -7289,11 +7305,6 @@ msgid ""
 "the profile reset."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:498
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:109
-msgid "Device %1"
-msgstr ""
-
 #: src/ui_adapters/peers_controller/devices.rs:510
 msgid "Checking…"
 msgstr ""
@@ -7302,90 +7313,94 @@ msgstr ""
 msgid "Direct"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:125
+#: src/ui_adapters/peers_controller/devices.rs:592
+msgid "Device %1"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:126
 msgid "Reviewing the offered key…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:147
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:148
 msgid "Receiving the key from the phone…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:154
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:155
 msgid "Key received and verified (SHA-256). Importing into GnuPG…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:163
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:164
 msgid ""
 "Key imported into GnuPG and checked with the challenge. The phone received "
 "the confirmation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:170
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:171
 msgid "Transfer rejected. Nothing was received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:178
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:179
 msgid "The phone canceled the transfer. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:185
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:186
 msgid ""
 "The transfer expired (5 minutes after the offer). What was received was "
 "discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:196
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:197
 msgid ""
 "The transfer did not respect the announced order or size. What was received "
 "was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:199
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:200
 msgid "The received key does not match the offer (SHA-256). It was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:203
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:204
 msgid "The phone interrupted the transfer. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:208
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:209
 msgid ""
 "The connection was lost before finishing. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:213
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:214
 msgid ""
 "The key could not be imported or checked. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:320
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:321
 msgid "Accepted. Waiting for the phone's key…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:322
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:323
 msgid "You rejected the transfer. Nothing will be received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:344
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:345
 msgid ""
 "Your decision could not be sent: the session changed or the offer expired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:386
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:387
 msgid ""
 "Key imported. Checking that it decrypts the challenge; GnuPG may ask for its "
 "passphrase…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:388
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:389
 msgid "Importing the key into GnuPG…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:422
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:423
 msgid "Key imported and checked. Sending the confirmation to the phone…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:435
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:436
 msgid "The session changed before importing. Nothing was imported."
 msgstr ""
 
