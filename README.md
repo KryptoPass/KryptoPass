@@ -99,20 +99,32 @@ está auditado para producción.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshot-vault.png" alt="Ventana principal con carpetas, búsqueda y detalle"></td>
-    <td width="50%"><img src="docs/readme/screenshot-first-run.png" alt="Primera ejecución de KryptoPass"></td>
+    <td width="50%"><img src="docs/readme/screenshot-vault.png" alt="Bóveda con carpetas, lista y detalle de un inicio de sesión con código TOTP"></td>
+    <td width="50%"><img src="docs/readme/screenshot-keys.png" alt="Ficha de una clave OpenPGP con su primaria y subclaves"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Ventana principal</sub></td>
-    <td align="center"><sub>Primera ejecución</sub></td>
+    <td align="center"><sub>Bóveda: inicio de sesión con código TOTP</sub></td>
+    <td align="center"><sub>Claves: primaria y subclaves</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/readme/screenshot-devices.png" alt="Dispositivos autorizados"></td>
+    <td width="50%"><img src="docs/readme/screenshot-key-security.png" alt="Seguridad y recuperación de una clave, con la zona de peligro"></td>
+    <td width="50%"><img src="docs/readme/screenshot-key-servers.png" alt="Servidores de claves y certificaciones de terceros"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><sub>Dispositivos autorizados</sub></td>
+    <td align="center"><sub>Seguridad y recuperación</sub></td>
+    <td align="center"><sub>Servidores de claves</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/screenshot-import.png" alt="Resumen de importación desde Proton Pass"></td>
+    <td width="50%"><img src="docs/readme/screenshot-first-run-key.png" alt="Primera ejecución: elegir la clave de la bóveda"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Importación desde Proton Pass</sub></td>
+    <td align="center"><sub>Primera ejecución: clave de la bóveda</sub></td>
   </tr>
 </table>
+
+Las capturas usan un perfil de demostración con datos inventados.
 
 ## Estado del proyecto
 
