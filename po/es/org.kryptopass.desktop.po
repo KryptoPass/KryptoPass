@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 17:50-0400\n"
+"POT-Creation-Date: 2026-12-12 18:13-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -2940,6 +2940,11 @@ msgid "Identities (UID)"
 msgstr "Identidades (UID)"
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Add UID…"
+msgstr "Añadir UID…"
+
+#, kde-format
 msgctxt "@label badge identity"
 msgid "Primary"
 msgstr "Principal"
@@ -3018,11 +3023,6 @@ msgid "Create…"
 msgstr "Generar…"
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Apply Existing…"
-msgstr "Aplicar existente…"
-
-#, kde-format
 msgctxt "@title:group"
 msgid "Danger zone"
 msgstr "Zona de peligro"
@@ -3033,14 +3033,44 @@ msgid "Revoke this key permanently"
 msgstr "Revocar esta clave permanentemente"
 
 #, kde-format
+msgctxt "@info"
+msgid "Invalid everywhere, for good"
+msgstr "Deja de valer en todas partes, para siempre"
+
+#, kde-format
 msgctxt "@action:button"
 msgid "Revoke Key…"
 msgstr "Revocar clave…"
 
 #, kde-format
 msgctxt "@title"
+msgid "Apply a saved revocation certificate"
+msgstr "Aplicar un certificado de revocación guardado"
+
+#, kde-format
+msgctxt "@info"
+msgid "Revokes the key on import"
+msgstr "Revoca la clave al importarlo"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply Certificate…"
+msgstr "Aplicar certificado…"
+
+#, kde-format
+msgctxt "@title"
 msgid "Delete key from this computer"
 msgstr "Eliminar clave de este equipo"
+
+#, kde-format
+msgctxt "@info"
+msgid "Vault key without backup: export a private copy first"
+msgstr "Clave de la bóveda sin copia: exporta antes una copia privada"
+
+#, kde-format
+msgctxt "@info"
+msgid "Only here; servers and other people keep it"
+msgstr "Solo aquí; los servidores y otras personas la conservan"
 
 #, kde-format
 msgctxt "@action:button"
@@ -3051,6 +3081,20 @@ msgstr "Eliminar del llavero…"
 msgctxt "@title:window"
 msgid "Publish Public Key"
 msgstr "Publicar clave pública"
+
+#, kde-format
+msgid ""
+"The public key will be sent to %1. It shows your name and email only after "
+"you verify each address on its website; until then the key can be found by "
+"fingerprint. Verified addresses can be removed later."
+msgstr "La clave pública se enviará a %1. Muestra tu nombre y correo solo después de que verifiques cada dirección en su web; mientras tanto se encuentra por la huella. Las direcciones verificadas se pueden retirar después."
+
+#, kde-format
+msgid ""
+"The public key, with your name, email and certifications, will be published "
+"on %1 without verification. It cannot be removed: this server shares keys "
+"with others."
+msgstr "La clave pública, con tu nombre, correo y certificaciones, se publicará en %1 sin verificación. No se puede retirar: este servidor comparte las claves con otros."
 
 #, kde-format
 msgid ""
@@ -3909,6 +3953,11 @@ msgid "Change Expiry"
 msgstr "Cambiar caducidad"
 
 #, kde-format
+msgctxt "@action"
+msgid "Add UID"
+msgstr "Añadir UID"
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Primary Identity"
 msgstr "Elegir identidad principal"
@@ -4113,11 +4162,9 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"Add an identity to this key of yours. Use a name and email you want to "
-"publish in OpenPGP."
-msgstr ""
-"Añade una identidad a esta clave propia. Usa un nombre y correo que quieras "
-"publicar en OpenPGP."
+"Add a UID (name and email) to this key of yours. Use a name and email you "
+"want to publish in OpenPGP."
+msgstr "Añade un UID (nombre y correo) a esta clave propia. Usa un nombre y correo que quieras publicar en OpenPGP."
 
 #, kde-format
 msgid "The chosen identity will become the key's primary identity."
@@ -6203,19 +6250,19 @@ msgstr "%1 quiere autenticarse por SSH en %2"
 msgid "%1 wants to authenticate over SSH"
 msgstr "%1 quiere autenticarse por SSH"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
 msgid "An application on %1 asks to use your key"
 msgstr "Una aplicación en %1 solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:125
 msgid "A remote application asks to use your key"
 msgstr "Una aplicación remota solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:125
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:127
 msgid "%1 asks to use your key in %2"
 msgstr "%1 solicita usar tu clave en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:128
 msgid "%1 asks to use your key"
 msgstr "%1 solicita usar tu clave"
 
@@ -6562,83 +6609,87 @@ msgstr ""
 msgid "Primary key %1 was created, but the encryption subkey failed: %2"
 msgstr "La clave primaria %1 ya se creó, pero falló la subclave de cifrado: %2"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:65
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:68
+msgid "Primary key %1 was created, but the signing subkey failed: %2"
+msgstr "La clave primaria %1 ya se creó, pero falló la subclave de firma: %2"
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:72
 msgid "The revocation certificate does not have a valid format."
 msgstr "El certificado de revocación no tiene un formato válido."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:69
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:76
 msgid "GnuPG could not %1: %2"
 msgstr "GnuPG no pudo %1: %2"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:81
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:88
 msgid "Enter a full OpenPGP fingerprint of 40 or 64 hexadecimal digits."
 msgstr "Indica una huella OpenPGP completa de 40 o 64 dígitos hexadecimales."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:84
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:91
 msgid ""
 "The identity must be between 1 and 255 bytes and contain no control "
 "characters."
 msgstr "La identidad debe tener entre 1 y 255 bytes y no contener controles."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:87
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:94
 msgid "The expiration date exceeds the limit GnuPG can represent."
 msgstr "La fecha de caducidad supera el límite que puede representar GnuPG."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:90
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:97
 #: src/keyring/online.rs:57
 msgid "Enter a valid URL with a host and without credentials or spaces."
 msgstr "Indica una URL válida con servidor y sin credenciales ni espacios."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:93
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:100
 msgid "The local path is empty or exceeds the allowed size."
 msgstr "La ruta local está vacía o supera el tamaño permitido."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:96
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:103
 msgid "An expiry request can include at most 64 subkeys."
 msgstr "La solicitud de caducidad puede incluir como máximo 64 subclaves."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:99
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:106
 msgid "The list of subkey fingerprints contains duplicates."
 msgstr "La lista de huellas de subclave contiene duplicados."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:102
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:109
 msgid "Select between 1 and 64 identities to certify."
 msgstr "Selecciona entre 1 y 64 identidades para certificar."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:105
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:112
 msgid "The list of identities contains duplicates."
 msgstr "La lista de identidades contiene duplicados."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:108
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:115
 msgid "The certification must target a key other than the signing one."
 msgstr "La certificación debe dirigirse a una clave distinta de la firmante."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:110
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:117
 msgid "The OpenPGP request contains an invalid value."
 msgstr "La solicitud OpenPGP contiene un valor no válido."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:120
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:127
 msgid "Primary key %1 was created, but it does not appear in the keyring."
 msgstr "La clave primaria %1 se creó, pero no aparece en el llavero."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:126
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:133
 msgid ""
 "GnuPG imported the certificate, but did not confirm the revocation of %1."
 msgstr "GnuPG importó el certificado, pero no confirmó la revocación de %1."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:131
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:138
 msgid "GnuPG did not confirm the revocation of subkey %1."
 msgstr "GnuPG no confirmó la revocación de la subclave %1."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:135
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:142
 msgid "GnuPG finished, but key %1 still appears in the keyring."
 msgstr "GnuPG terminó, pero la clave %1 aún aparece en el llavero."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:140
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:147
 msgid "GnuPG finished, but the private material of %1 is still present."
 msgstr "GnuPG terminó, pero el material privado de %1 sigue presente."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:146
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:153
 msgid ""
 "GnuPG also deleted the public part of %1; the operation was partially "
 "applied."
@@ -6646,7 +6697,7 @@ msgstr ""
 "GnuPG eliminó también la parte pública de %1; la operación quedó "
 "parcialmente aplicada."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:152
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:159
 msgid ""
 "GnuPG did not record trust for key %1. It still cannot encrypt with it; "
 "check GnuPG and try again."
@@ -6654,127 +6705,127 @@ msgstr ""
 "GnuPG no registró la confianza de la clave %1. Sigue sin poder cifrar con "
 "ella; revisa GnuPG e inténtalo de nuevo."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:157
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:164
 msgid "The external source did not return the requested key %1."
 msgstr "La fuente externa no devolvió la clave %1 solicitada."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:161
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:168
 msgid "GnuPG created the key but did not return its fingerprint."
 msgstr "GnuPG creó la clave pero no devolvió su huella."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:164
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:171
 msgid "GnuPG produced no data for the requested export."
 msgstr "GnuPG no produjo datos para la exportación solicitada."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:167
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:174
 msgid "GnuPG returned a public key that is not ASCII/UTF-8."
 msgstr "GnuPG devolvió una clave pública que no es ASCII/UTF-8."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:175
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:182
 msgid "open the context"
 msgstr "abrir el contexto"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:176
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:183
 msgid "query the keyring"
 msgstr "consultar el llavero"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:177
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:184
 msgid "create the key"
 msgstr "crear la clave"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:180
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:187
 msgid "change the passphrase"
 msgstr "cambiar la frase de paso"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:181
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:188
 msgid "update the expiry"
 msgstr "actualizar la caducidad"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:182
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:189
 msgid "add the identity"
 msgstr "añadir la identidad"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:183
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:190
 msgid "change the primary identity"
 msgstr "cambiar la identidad principal"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:184
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:191
 msgid "revoke the identity"
 msgstr "revocar la identidad"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:185
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:192
 msgid "create the subkey"
 msgstr "crear la subclave"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:186
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:193
 msgid "revoke the subkey"
 msgstr "revocar la subclave"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:187
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:194
 msgid "select the signing key"
 msgstr "seleccionar la clave firmante"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:191
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:198
 msgid "complete the operation"
 msgstr "completar la operación"
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:201
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:208
 msgid "The file %1 could not be read."
 msgstr "No se pudo leer el archivo %1."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:205
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:212
 msgid "%1 is not a regular local file."
 msgstr "%1 no es un archivo local regular."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:209
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:216
 msgid "%1 exceeds the allowed size."
 msgstr "%1 supera el tamaño permitido."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:212
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:219
 msgid "%1 does not point to a file."
 msgstr "%1 no indica un archivo."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:215
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:222
 msgid "%1 cannot be used as a destination folder."
 msgstr "No se puede usar %1 como carpeta de destino."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:219
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:226
 msgid "%1 already exists and will not be overwritten."
 msgstr "%1 ya existe y no se sobrescribirá."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:223
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:230
 msgid "%1 has a database extension."
 msgstr "%1 tiene una extensión de base de datos."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:226
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:233
 msgid "%1 is inside the GnuPG folder."
 msgstr "%1 está dentro de la carpeta de GnuPG."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:230
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:237
 msgid "%1 could not be written."
 msgstr "No se pudo escribir %1."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:233
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:240
 msgid "A private temporary file could not be created."
 msgstr "No se pudo crear un archivo temporal privado."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:241
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:248
 msgid "gpg could not be started."
 msgstr "No se pudo iniciar gpg."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:242
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:249
 msgid "gpg could not be reached."
 msgstr "No se pudo comunicar con gpg."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:243
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:250
 msgid "gpg timed out."
 msgstr "gpg superó el tiempo límite."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:245
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:252
 msgid "gpg exited with %1."
 msgstr "gpg terminó con %1."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:247
+#: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:254
 msgid "gpg responded unexpectedly."
 msgstr "gpg respondió de forma inesperada."
 
@@ -8577,6 +8628,11 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Apply Existing…"
+#~ msgstr "Aplicar existente…"
 
 #, kde-format
 #~ msgid "Importing key"

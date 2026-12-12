@@ -8,10 +8,6 @@ trabajo; las reglas de trabajo están en `AGENTS.md` de cada repo.
 Comprobado contra el código el mismo día. Lo que ya existe no se repite.
 
 Interfaz:
-- «Add Identity…» significa dos cosas: en la cabecera (`EntryDetailPane.qml`)
-  crea o importa una clave; en `IdentityKeys.qml` añade un UID. Renombrar la
-  primera a «New Key…» (pareja de «Import OpenPGP Key…») y la segunda a
-  «Add UID…».
 - Cambiar la caducidad de la primaria no toca las subclaves y el diálogo solo
   lo dice (`KeyOperationDialog.qml`). Ofrecer en el mismo diálogo aplicarla
   también a las subclaves activas.
@@ -23,11 +19,6 @@ Interfaz:
   atención, a propósito; choca con la regla de no poner texto de relleno.
 
 Criterio OpenPGP:
-- `create_key` pide el algoritmo «default» de GnuPG: con el mínimo aceptado
-  (2.2.45) es RSA 3072, no Ed25519. Pedir `ed25519`/`cv25519` explícitos,
-  primaria solo para certificar y subclaves separadas para firmar, cifrar y,
-  opcional, autenticar. Hoy la primaria firma y certifica. La caducidad
-  propuesta ya es 1 año.
 - Tarjeta de higiene en «Seguridad y recuperación», sin alertas permanentes:
   clave de la bóveda sin caducidad, RSA de menos de 3072 bits o el mismo
   material para firmar y cifrar.
@@ -52,24 +43,7 @@ Personas (`KeyContactsOverview.qml`, segunda revisión del mismo día):
   (`trf("Device %1")`). Mostrar el nombre que anuncia el dispositivo y dejar
   el id corto en texto secundario o tooltip.
 
-Seguridad y recuperación (`IdentitySecurity.qml`):
-- «Apply Existing…» (revoca con un certificado guardado) está al lado de
-  «Create…». Moverlo a la zona de peligro, dentro del flujo de «Revoke Key…»
-  («Revocar ahora» / «Aplicar certificado guardado»).
-- «Revoke Key…» y «Delete from Keyring…» tienen el estilo de los botones
-  seguros. Estilo destructivo y una línea con la diferencia (revocar invalida
-  para siempre; eliminar solo borra de este equipo). Si es la clave activa de
-  la bóveda, bloquear el borrado o pedir confirmación fuerte mientras la
-  copia esté pendiente.
-- Tras exportar la copia o generar el certificado, pasar de naranja a verde
-  con la fecha. Comprobar si la fecha se guarda hoy; si no, guardarla.
-
 Servidores y firmas (`IdentityServers.qml`):
-- «View on the Web» está en la cabecera y hay dos servidores: un enlace
-  externo por fila.
-- La confirmación de «Publish…» es la misma para todos. Decir lo propio de
-  cada uno: keys.openpgp.org pide confirmar el correo y permite retirarlo;
-  keyserver.ubuntu.com publica nombre y correo para siempre.
 - Comprobar que en la clave de otra persona aparece certificar y ajustar la
   confianza. «Certify…» ya existe en el menú de cada UID (`canCertify`); falta
   verlo funcionando en Personas.
@@ -81,8 +55,16 @@ Contactos KDE (`KeyContactPanel.qml`, pestaña propia en `KeyDetail.qml`):
   «Open KDE Contacts» a Personas. Con contacto vinculado, usar su foto en la
   cabecera. Quedan tres pestañas.
 
-Ya hecho, no pendiente: copiar la clave pública SSH (menú de cada subclave) y
-la caducidad sugerida de 1 año al crear una clave.
+Hecho el 2026-12-12: claves nuevas Ed25519 (primaria solo certifica) con
+subclaves Cv25519 de cifrado y Ed25519 de firma, también al añadir subclaves;
+aviso de publicación propio de keys.openpgp.org y de los servidores que
+sincronizan; zona de peligro con botones destructivos, «Apply Certificate…»
+fuera de la fila de «Create…» y borrado bloqueado para la clave de la bóveda
+sin copia; «Add UID…» en vez del segundo «Add Identity…».
+
+Ya existía: copiar la clave pública SSH (menú de cada subclave), caducidad
+propuesta de 1 año, fecha de la copia y del certificado en verde, y «View on
+the Web» abre un menú con cada servicio por nombre.
 
 ## 0b. KRunner (sin commit en el árbol de trabajo)
 
@@ -102,6 +84,7 @@ con la bóveda bloqueada. Se esperan bugs; no bloquean el trabajo en features.
 
 ## 2. Cabos sueltos
 
+- `just test-items` falla al importar `metadata` (`ui/tests/run_item_types.py`).
 - `just test-sync-session` (Android) apunta a `SyncSessionTest`, que ya no existe.
 - Docs en `docs/sin-revisar/` citan `just pairing-lab` y `--pairing-lab`.
 
