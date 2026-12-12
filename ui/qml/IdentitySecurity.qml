@@ -16,6 +16,9 @@ Controls.ScrollView {
     readonly property bool hasSecret: !!selectedKey?.hasSecret
     readonly property var backup: wording.item(selectedKey, ["backupSaved", "noBackup"])
     readonly property var revocation: wording.item(selectedKey, ["emergencySaved", "noEmergency"])
+    readonly property bool revoked: selectedKey?.statusCode === "revoked"
+    /// Deleting the vault key without a backup would lose every item encrypted to it.
+    readonly property bool deleteBlocked: hasSecret && keyStore.isPrimary(selectedKey?.id) && root.backup?.code !== "backupSaved"
     /// Shared width of the action column, so the states line up.
     readonly property real buttonWidth: Kirigami.Units.gridUnit * 13
     contentWidth: availableWidth
@@ -75,17 +78,11 @@ Controls.ScrollView {
             help: root.wording.tips.revocation
             status: root.hasSecret ? root.wording.health(root.revocation) : ""
             Controls.Button {
-                Layout.preferredWidth: (root.buttonWidth - Kirigami.Units.smallSpacing) / 2
-                visible: root.hasSecret && root.selectedKey?.statusCode !== "revoked"
+                Layout.preferredWidth: root.buttonWidth
+                visible: root.hasSecret && !root.revoked
                 text: KI18n.i18nc("@action:button", "Create…")
                 enabled: root.available
                 onClicked: root.operationDialog.openFor("prepareRevocation", root.selectedKey.id)
-            }
-            Controls.Button {
-                Layout.preferredWidth: root.hasSecret && root.selectedKey?.statusCode !== "revoked" ? (root.buttonWidth - Kirigami.Units.smallSpacing) / 2 : root.buttonWidth
-                text: KI18n.i18nc("@action:button", "Apply Existing…")
-                enabled: root.available
-                onClicked: root.operationDialog.openFor("import")
             }
         }
         Kirigami.Separator {
@@ -98,10 +95,11 @@ Controls.ScrollView {
             text: KI18n.i18nc("@title:group", "Danger zone")
         }
         IdentityRow {
-            visible: root.hasSecret && root.selectedKey?.statusCode !== "revoked"
+            visible: root.hasSecret && !root.revoked
             indicator: "dialog-cancel"
             title: KI18n.i18nc("@title", "Revoke this key permanently")
-            Controls.Button {
+            status: KI18n.i18nc("@info", "Invalid everywhere, for good")
+            DangerButton {
                 Layout.preferredWidth: root.buttonWidth
                 text: KI18n.i18nc("@action:button", "Revoke Key…")
                 enabled: root.available
@@ -109,12 +107,27 @@ Controls.ScrollView {
             }
         }
         IdentityRow {
+            // Importing a saved certificate revokes at once: it lives here, not next to "Create…".
+            visible: !root.revoked
+            indicator: "document-import"
+            title: KI18n.i18nc("@title", "Apply a saved revocation certificate")
+            status: KI18n.i18nc("@info", "Revokes the key on import")
+            DangerButton {
+                Layout.preferredWidth: root.buttonWidth
+                text: KI18n.i18nc("@action:button", "Apply Certificate…")
+                enabled: root.available
+                onClicked: root.operationDialog.openFor("import")
+            }
+        }
+        IdentityRow {
             indicator: "edit-delete"
             title: KI18n.i18nc("@title", "Delete key from this computer")
-            Controls.Button {
+            status: root.deleteBlocked ? KI18n.i18nc("@info", "Vault key without backup: export a private copy first") : KI18n.i18nc("@info", "Only here; servers and other people keep it")
+            level: root.deleteBlocked ? "warning" : ""
+            DangerButton {
                 Layout.preferredWidth: root.buttonWidth
                 text: KI18n.i18nc("@action:button", "Delete from Keyring…")
-                enabled: root.available
+                enabled: root.available && !root.deleteBlocked
                 onClicked: root.operationDialog.openFor("delete", root.selectedKey.id)
             }
         }
