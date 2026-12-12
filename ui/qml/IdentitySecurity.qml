@@ -19,6 +19,10 @@ Controls.ScrollView {
     readonly property bool revoked: selectedKey?.statusCode === "revoked"
     /// Deleting the vault key without a backup would lose every item encrypted to it.
     readonly property bool deleteBlocked: hasSecret && keyStore.isPrimary(selectedKey?.id) && root.backup?.code !== "backupSaved"
+    // The explanation belongs to the key it was asked for.
+    onSelectedKeyChanged: deleteBlockedMessage.visible = false
+    onDeleteBlockedChanged: if (!deleteBlocked)
+        deleteBlockedMessage.visible = false
     /// Shared width of the action column, so the states line up.
     readonly property real buttonWidth: Kirigami.Units.gridUnit * 13
     contentWidth: availableWidth
@@ -101,6 +105,7 @@ Controls.ScrollView {
             help: KI18n.i18n("The key stops being valid everywhere, for good. Use it if the key was lost or stolen.")
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth
+                dangerIcon: "dialog-cancel"
                 text: KI18n.i18nc("@action:button", "Revoke Key…")
                 enabled: root.available
                 onClicked: root.operationDialog.openFor("revokeKey", root.selectedKey.id)
@@ -114,6 +119,7 @@ Controls.ScrollView {
             help: KI18n.i18n("Importing a revocation certificate revokes the key at once.")
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth
+                dangerIcon: "document-import"
                 text: KI18n.i18nc("@action:button", "Apply Certificate…")
                 enabled: root.available
                 onClicked: root.operationDialog.openFor("import")
@@ -128,9 +134,34 @@ Controls.ScrollView {
             DangerButton {
                 Layout.preferredWidth: root.buttonWidth
                 text: KI18n.i18nc("@action:button", "Delete from Keyring…")
-                enabled: root.available && !root.deleteBlocked
-                onClicked: root.operationDialog.openFor("delete", root.selectedKey.id)
+                blocked: root.deleteBlocked
+                enabled: root.available
+                onClicked: {
+                    if (root.deleteBlocked)
+                        deleteBlockedMessage.visible = true;
+                    else
+                        root.operationDialog.openFor("delete", root.selectedKey.id);
+                }
             }
+        }
+        // Shown only after pressing a blocked delete: the reason and the way out.
+        Kirigami.InlineMessage {
+            id: deleteBlockedMessage
+            Layout.fillWidth: true
+            visible: false
+            type: Kirigami.MessageType.Warning
+            showCloseButton: true
+            text: KI18n.i18n("This is the vault key and its private copy has not been exported. Export it first, or the items encrypted to it are lost.")
+            actions: [
+                Kirigami.Action {
+                    text: KI18n.i18nc("@action:button", "Export Private Copy…")
+                    icon.name: "document-export"
+                    onTriggered: {
+                        deleteBlockedMessage.visible = false;
+                        root.operationDialog.openFor("backupPrivate", root.selectedKey.id);
+                    }
+                }
+            ]
         }
         Item {
             implicitHeight: 8
