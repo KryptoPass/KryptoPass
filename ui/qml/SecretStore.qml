@@ -38,6 +38,8 @@ QtObject {
             ids: ids
         };
     }
+    /// Matches of the current search across every item outside the trash.
+    readonly property int matchesEverywhere: searchMatches ? entries.filter(entry => !entry.trashed && !!searchMatches.ids[entry.id]).length : 0
     readonly property var visibleEntries: {
         const filtered = entries.filter(entry => {
             if (scope === "trash" ? !entry.trashed : entry.trashed)

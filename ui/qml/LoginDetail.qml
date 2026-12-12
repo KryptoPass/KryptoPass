@@ -63,7 +63,8 @@ SecretContentView {
                 prominent: true
                 hint: KI18n.i18n("Renews in %1 s", root.totpRemaining)
                 progress: root.totpProgress
-                progressColor: root.totpRemaining < 5 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.highlightColor
+                urgent: root.totpRemaining < 5
+                progressColor: root.totpRemaining < 3 ? Kirigami.Theme.negativeTextColor : root.totpRemaining < 5 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.highlightColor
                 accessibleDescription: KI18n.i18n("Temporary code that renews automatically.")
                 onCopyRequested: root.copyTotpRequested(false)
 

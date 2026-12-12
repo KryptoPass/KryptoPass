@@ -23,6 +23,8 @@ Controls.Frame {
     property bool prominent: false
     property real progress: -1
     property color progressColor: Kirigami.Theme.highlightColor
+    /// The hint is a warning (e.g. a code about to expire): it takes the progress color.
+    property bool urgent: false
     default property alias extraActions: extraActions.data
 
     signal copyRequested
@@ -120,17 +122,29 @@ Controls.Frame {
             Accessible.ignored: root.progress >= 0
             text: root.hint
             textFormat: Text.PlainText
-            color: Kirigami.Theme.disabledTextColor
+            color: root.urgent ? root.progressColor : Kirigami.Theme.disabledTextColor
+            font.weight: root.urgent ? Font.DemiBold : Font.Normal
             wrapMode: Text.Wrap
         }
-        Controls.ProgressBar {
+        // Drawn here: the Breeze style ignores palette colors on its progress bar.
+        Rectangle {
             Layout.fillWidth: true
             visible: root.progress >= 0
-            from: 0
-            to: 1
-            value: Math.max(0, Math.min(1, root.progress))
-            palette.highlight: root.progressColor
+            implicitHeight: 4
+            radius: height / 2
+            color: Qt.alpha(Kirigami.Theme.textColor, 0.15)
             Accessible.ignored: true
+            Rectangle {
+                width: parent.width * Math.max(0, Math.min(1, root.progress))
+                height: parent.height
+                radius: parent.radius
+                color: root.progressColor
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Kirigami.Units.shortDuration
+                    }
+                }
+            }
         }
     }
 }

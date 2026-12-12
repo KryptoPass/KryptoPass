@@ -41,6 +41,7 @@ Controls.Pane {
 
     // The shell owns adapter mutations and the editor dialog; this pane reports user intent.
     signal detailRequested
+    signal scopeRequested(string scopeId)
     signal selectionRequested(string entryId)
     signal entryOpenRequested(var entry)
     signal contextMenuRequested(string entryId, real x, real y)
@@ -176,11 +177,6 @@ Controls.Pane {
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     verticalAlignment: Text.AlignVCenter
-                }
-                Controls.Label {
-                    visible: root.hasSearchQuery && !root.loading && !root.loadFailed
-                    text: KI18n.i18n("Results: %1", root.activeStore.visibleEntries.length)
-                    color: Kirigami.Theme.disabledTextColor
                 }
                 Controls.ToolButton {
                     visible: !root.keysMode
@@ -411,6 +407,15 @@ Controls.Pane {
         helpfulAction: root.loadFailed || (root.hasSearchQuery && !root.loading) ? emptyListAction : !root.keysMode && !root.loading && !root.storeAdapter.controller.locked ? emptyCreateAction : null
         icon.name: root.keysMode && root.keyStore.controller.loadError ? "dialog-error" : root.hasSearchQuery ? "edit-find" : root.keysMode ? "view-certificate" : root.storeAdapter.controller.loadError ? "dialog-error" : "document-new"
         text: root.keysMode ? (root.keyStore.controller.busy ? KI18n.i18nc("@info:progress", "Loading keys…") : root.keyStore.controller.loadError ? KI18n.i18nc("@title placeholder", "Keys unavailable") : root.hasSearchQuery ? KI18n.i18nc("@title placeholder", "No matches") : KI18n.i18nc("@title placeholder", "No keys in this view")) : root.storeAdapter.controller.busy ? KI18n.i18nc("@info:progress", "Updating items…") : root.storeAdapter.controller.loadError ? KI18n.i18nc("@title placeholder", "The vault could not be loaded") : root.hasSearchQuery ? KI18n.i18nc("@title placeholder", "No matches") : KI18n.i18nc("@title placeholder", "Empty folder")
+        Controls.Button {
+            Layout.alignment: Qt.AlignHCenter
+            readonly property int matches: root.keysMode ? 0 : root.storeAdapter.matchesEverywhere
+            visible: !root.keysMode && root.hasSearchQuery && !root.loading && root.storeAdapter.scope !== "all" && matches > 0
+            text: KI18n.i18ncp("@action:button", "Search “%2” in All Items (%1)", "Search “%2” in All Items (%1)", matches, root.activeStore.query.trim())
+            icon.name: "edit-find"
+            flat: true
+            onClicked: root.scopeRequested("all")
+        }
         explanation: root.keysMode ? (root.keyStore.controller.loadError ? KI18n.i18n("Retry loading or check the error details.") : root.keyStore.controller.busy ? KI18n.i18n("Reading the local GnuPG keyring.") : root.hasSearchQuery ? KI18n.i18n("Try another name, email or fingerprint.") : KI18n.i18n("Keys from the local GnuPG keyring will appear here.")) : root.storeAdapter.controller.loadError ? root.storeAdapter.controller.loadError : root.storeAdapter.controller.busy ? KI18n.i18n("Reading the encrypted local storage.") : root.hasSearchQuery ? KI18n.i18n("Try another title, folder or type.") : KI18n.i18n("Create an item to get started.")
     }
     // Part of the placeholder, so it always sits below its text however long that is.

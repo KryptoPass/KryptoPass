@@ -163,6 +163,15 @@ Controls.Pane {
             operationDialog: root.keyOperationDialog
         }
 
+        Kirigami.PlaceholderMessage {
+            visible: !root.editing && !root.keysMode && !root.selected
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.margins: Kirigami.Units.gridUnit * 2
+            icon.name: "document-preview"
+            text: KI18n.i18nc("@info placeholder", "Select an item to see its details")
+        }
+
         Controls.ScrollView {
             id: detailScroll
             objectName: "entryDetailScroll"

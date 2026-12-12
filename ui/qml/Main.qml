@@ -1264,6 +1264,7 @@ Controls.ApplicationWindow {
             anchors.fill: parent
             focus: true
             onDetailRequested: panes.showPane(2)
+            onScopeRequested: scopeId => root.selectScope(false, scopeId)
             contextMenuEnabled: !editor.opened && !root.mutationsBlocked
             entryDraggingEnabled: !root.keysMode && !root.mutationsBlocked && !store.controller.locked && !editor.opened && !editor.waitingForEditor
             searchEnabled: search.enabled
