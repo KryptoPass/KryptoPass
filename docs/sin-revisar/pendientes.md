@@ -1,7 +1,52 @@
 # Pendientes
 
-Estado al 2026-11-07, común a Desktop y Android. Se actualiza al cerrar o abrir
+Estado al 2026-12-12, común a Desktop y Android. Se actualiza al cerrar o abrir
 trabajo; las reglas de trabajo están en `AGENTS.md` de cada repo.
+
+## 0. Vista OpenPGP de Desktop (revisión externa del 2026-12-12)
+
+Comprobado contra el código el mismo día. Lo que ya existe no se repite.
+
+Interfaz:
+- «Add Identity…» significa dos cosas: en la cabecera (`EntryDetailPane.qml`)
+  crea o importa una clave; en `IdentityKeys.qml` añade un UID. Renombrar la
+  primera a «New Key…» (pareja de «Import OpenPGP Key…») y la segunda a
+  «Add UID…».
+- Cambiar la caducidad de la primaria no toca las subclaves y el diálogo solo
+  lo dice (`KeyOperationDialog.qml`). Ofrecer en el mismo diálogo aplicarla
+  también a las subclaves activas.
+- Indicador de dónde está la clave privada en cada clave y subclave: en este
+  equipo, solo stub (offline) o tarjeta. `KEYINFO` ya da tarjeta presente o
+  ausente (`kp-keyring/src/agent.rs`); falta el stub y la UI.
+- Decidir: texto junto a la nube de Sync en la barra de estado («Sincronizado ·
+  1 dispositivo», «Solo local»). Hoy solo hay palabras cuando algo requiere
+  atención, a propósito; choca con la regla de no poner texto de relleno.
+
+Criterio OpenPGP:
+- `create_key` pide el algoritmo «default» de GnuPG: con el mínimo aceptado
+  (2.2.45) es RSA 3072, no Ed25519. Pedir `ed25519`/`cv25519` explícitos,
+  primaria solo para certificar y subclaves separadas para firmar, cifrar y,
+  opcional, autenticar. Hoy la primaria firma y certifica. La caducidad
+  propuesta ya es 1 año.
+- Tarjeta de higiene en «Seguridad y recuperación», sin alertas permanentes:
+  clave de la bóveda sin caducidad, RSA de menos de 3072 bits o el mismo
+  material para firmar y cifrar.
+
+Personas:
+- Buscar una clave por correo (WKD y servidores). Hoy solo se traen claves por
+  huella completa o del servidor configurado (`KeyAddressBook.qml`).
+
+Ya hecho, no pendiente: copiar la clave pública SSH (menú de cada subclave) y
+la caducidad sugerida de 1 año al crear una clave.
+
+## 0b. KRunner (sin commit en el árbol de trabajo)
+
+`krunner/`, `packaging/krunner/` y `src/runner_bridge.rs` aún no están
+integrados. Antes de activarlo: `/Runner` del bus de sesión acepta a cualquier
+proceso, que puede listar títulos y copiar contraseñas sin aviso; aceptar solo
+al binario `kryptopass-krunner` instalado y rechazar campos desconocidos (hoy
+copian la contraseña). Cada tecla abre la bóveda en el hilo de Qt. Textos en
+español fijo, fuera de KI18n.
 
 ## 1. Pruebas profundas de Sync Desktop ↔ Android
 
