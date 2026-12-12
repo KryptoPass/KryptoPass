@@ -27,6 +27,11 @@ Controls.ScrollView {
         id: publishConfirm
         property string server: ""
         property string fingerprint: ""
+        readonly property string host: server.replace(/^[a-z0-9+]+:\/\//i, "").split(/[/:]/)[0].toLowerCase()
+        // keys.openpgp.org hides identities until each email is verified; the
+        // synchronizing servers publish them at once and never delete them.
+        readonly property bool verifies: host === "keys.openpgp.org"
+        readonly property bool permanent: ["keyserver.ubuntu.com", "pgp.mit.edu", "keys.gnupg.net", "pgp.surf.nl"].includes(host)
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         width: Math.min(parent.width - Kirigami.Units.largeSpacing * 2, Kirigami.Units.gridUnit * 28)
@@ -37,7 +42,7 @@ Controls.ScrollView {
         contentItem: Controls.Label {
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
-            text: KI18n.i18n("The public key, with its UIDs and certifications, will be sent to %1. What is published cannot always be withdrawn.", publishConfirm.server)
+            text: publishConfirm.verifies ? KI18n.i18n("The public key will be sent to %1. It shows your name and email only after you verify each address on its website; until then the key can be found by fingerprint. Verified addresses can be removed later.", publishConfirm.host) : publishConfirm.permanent ? KI18n.i18n("The public key, with your name, email and certifications, will be published on %1 without verification. It cannot be removed: this server shares keys with others.", publishConfirm.host) : KI18n.i18n("The public key, with its UIDs and certifications, will be sent to %1. What is published cannot always be withdrawn.", publishConfirm.server)
         }
     }
     Controls.Menu {
