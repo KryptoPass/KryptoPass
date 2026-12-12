@@ -124,6 +124,16 @@ menú ⋯; la tarjeta de versiones solo con versiones; editar y eliminar carpeta
 en su menú contextual (también con la tecla Menú o Mayús+F10). Falta verlo en
 la app y ajustar la intensidad del halo.
 
+Visto en las capturas del perfil de demostración (2026-12-12):
+- «Contacto KDE» se queda en «Reading…» con «Link…» desactivado: el
+  controlador de contactos no sale de `busy` (¿sin Akonadi en ese perfil?).
+- La identidad creada en la primera ejecución se llama «KryptoPass» y muestra
+  «Sin correo electrónico»: pedir un nombre o tomarlo de la cuenta.
+- `AGENTS.md` dice que la transferencia de claves privadas es una función de
+  la app, pero `kp-devices` (`start.rs`), `kp-peers` y
+  `synthetic_key_transfer.rs` la apagan en release (`cfg!(debug_assertions)`).
+- `packaging/screenshots/vault.png` (AppStream) sigue siendo la captura vieja.
+
 Siguientes revisiones propuestas: diálogo de edición y estado de Android.
 
 ## 0b. KRunner (sin commit en el árbol de trabajo)
