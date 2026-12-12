@@ -106,20 +106,8 @@ Lista (`EntryListPane.qml`):
   columna local en claro como el título, Android) o descifrar para la lista.
   La carpeta como punto de color o chip solo en «All Items»; icono pequeño si
   tiene TOTP.
-- Favicons oscuros sobre fondo oscuro desaparecen (`autodesk.com`): fondo
-  sutil más claro o aro de contraste detrás de cada favicon.
 
 Detalle (`SecretDetail.qml`, `DetailActionBar.qml`, `Main.qml`):
-- Favorito: la estrella se ve rellena aunque no lo sea. La acción es
-  `checkable` con un solo icono (`favoriteEntryAction`, `Main.qml` ~692);
-  probablemente es el estado pulsado. Contorno sin marcar, rellena con acento
-  marcada.
-- Barra de acciones casi a todo el ancho: etiquetas cortas («Edit», «Move…»)
-  o «Move» y «Create Linked Item» en un menú ⋯.
-- Tarjetas vacías (historial «There are no previous versions yet…», línea
-  ~410, y notas vacías): una línea compacta o no mostrarlas.
-- Lápiz y papelera de carpetas sueltos abajo a la izquierda: pasarlos a menú
-  contextual o ⋯ por carpeta en «My Folders».
 - Notas importadas con «Tags: Auto-saved» / «Tags: TOTP,Auto-saved» en texto:
   el importador debería convertirlas en etiquetas reales (chips) y limpiar la
   nota.
@@ -128,6 +116,13 @@ Hecho el 2026-12-12: sin «Results: %1» en la cabecera; «Search "x" in All
 Items (n)» cuando la sección no tiene coincidencias; estado vacío en el
 detalle sin selección; TOTP con texto y barra en ámbar (<5 s) y rojo (<3 s),
 con barra propia porque Breeze ignora el color de `ProgressBar`.
+
+También: halo uniforme y tenue en todos los favicons e imágenes (claro en tema
+oscuro, oscuro en claro, `EntryIcon.qml`); estrella de favorito con contorno o
+rellena en ámbar, sin el estado pulsado; «Move…» y «Create Linked Item» en un
+menú ⋯; la tarjeta de versiones solo con versiones; editar y eliminar carpeta
+en su menú contextual (también con la tecla Menú o Mayús+F10). Falta verlo en
+la app y ajustar la intensidad del halo.
 
 Siguientes revisiones propuestas: diálogo de edición y estado de Android.
 

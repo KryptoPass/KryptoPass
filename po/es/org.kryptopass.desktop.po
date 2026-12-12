@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 19:06-0400\n"
+"POT-Creation-Date: 2026-12-12 19:15-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -815,6 +815,21 @@ msgstr "Eliminar también los elementos y subcarpetas"
 #, kde-format
 msgid "Item actions"
 msgstr "Acciones del elemento"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr "Quitar de favoritos"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr "Añadir a favoritos"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "More Actions"
+msgstr "Más acciones"
 
 #, kde-format
 msgctxt "@action:button"
@@ -5684,6 +5699,11 @@ msgstr "Mis carpetas"
 
 #, kde-format
 msgctxt "@action:inmenu"
+msgid "Edit Folder…"
+msgstr "Editar carpeta…"
+
+#, kde-format
+msgctxt "@action:inmenu"
 msgid "Move Folder Up"
 msgstr "Subir carpeta"
 
@@ -5696,6 +5716,11 @@ msgstr "Bajar carpeta"
 msgctxt "@action:inmenu"
 msgid "Move Folder…"
 msgstr "Mover carpeta…"
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Delete Folder…"
+msgstr "Eliminar carpeta…"
 
 #, kde-format
 msgctxt "@info:tooltip"
