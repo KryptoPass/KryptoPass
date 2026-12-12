@@ -580,7 +580,7 @@ fn spoiler_inside_image_never_leaks_alt_url_title_or_actions() -> TestResult {
 
     document.load("![||ONLY_IMAGE_SECRET||](file:///ONLY_IMAGE_URL)")?;
     let image_only = document.render()?;
-    assert_eq!(image_only.html.trim(), "<p>[Imagen omitida]</p>");
+    assert_eq!(image_only.html.trim(), "<p>[Image omitted]</p>");
     assert!(image_only.actions.is_empty());
     assert!(image_only.revealed_actions.is_empty());
     assert_absent(&image_only, &["ONLY_IMAGE_SECRET", "ONLY_IMAGE_URL"]);

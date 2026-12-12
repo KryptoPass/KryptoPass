@@ -197,6 +197,10 @@ fn records_keep_identity_validity_and_certification_contract() -> Result<(), ser
                 "isPrimary": true,
                 "algorithm": "ed25519",
                 "expiresAt": 1_700_000_000_u64,
+                "canEncrypt": true,
+                "canSign": true,
+                "canCertify": false,
+                "canAuthenticate": true,
                 "capabilities": ["Encrypt", "Sign", "Authenticate"],
                 "status": "Valid",
                 "statusCode": "valid",
@@ -310,11 +314,11 @@ fn records_keep_status_precedence_capability_order_and_optional_fields()
                 "validity": "Not verified", "validityCode": "unknown", "status": "Valid", "statusCode": "valid",
                 "identities": [],
                 "subkeys": [
-                    {"fingerprint": "B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1", "isPrimary": true, "algorithm": "rsa", "expiresAt": 1_700_000_000_u64, "capabilities": ["Encrypt", "Sign", "Certify", "Authenticate"], "status": "Revoked", "statusCode": "revoked"},
-                    {"fingerprint": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "capabilities": ["Encrypt", "Sign"], "status": "Expired", "statusCode": "expired"},
-                    {"fingerprint": "B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3", "isPrimary": false, "algorithm": "rsa", "expiresAt": 0, "capabilities": ["Sign", "Authenticate"], "status": "Disabled", "statusCode": "disabled"},
-                    {"fingerprint": "B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4", "isPrimary": false, "algorithm": "rsa", "expiresAt": 1, "capabilities": ["Certify"], "status": "Invalid", "statusCode": "invalid"},
-                    {"fingerprint": "B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "capabilities": [], "status": "Valid", "statusCode": "valid"},
+                    {"fingerprint": "B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1", "isPrimary": true, "algorithm": "rsa", "expiresAt": 1_700_000_000_u64, "canEncrypt": true, "canSign": true, "canCertify": true, "canAuthenticate": true, "capabilities": ["Encrypt", "Sign", "Certify", "Authenticate"], "status": "Revoked", "statusCode": "revoked"},
+                    {"fingerprint": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "canEncrypt": true, "canSign": true, "canCertify": false, "canAuthenticate": false, "capabilities": ["Encrypt", "Sign"], "status": "Expired", "statusCode": "expired"},
+                    {"fingerprint": "B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3", "isPrimary": false, "algorithm": "rsa", "expiresAt": 0, "canEncrypt": false, "canSign": true, "canCertify": false, "canAuthenticate": true, "capabilities": ["Sign", "Authenticate"], "status": "Disabled", "statusCode": "disabled"},
+                    {"fingerprint": "B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4", "isPrimary": false, "algorithm": "rsa", "expiresAt": 1, "canEncrypt": false, "canSign": false, "canCertify": true, "canAuthenticate": false, "capabilities": ["Certify"], "status": "Invalid", "statusCode": "invalid"},
+                    {"fingerprint": "B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "canEncrypt": false, "canSign": false, "canCertify": false, "canAuthenticate": false, "capabilities": [], "status": "Valid", "statusCode": "valid"},
                 ],
                 "signatures": [],
             },
@@ -345,7 +349,7 @@ fn summaries_use_the_first_identity_and_keep_key_order() {
         strings(&summaries),
         [
             "First identity\nC1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1",
-            "Sin identidad\nC2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2",
+            "No identity\nC2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2",
             "Third identity\nC3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3",
         ]
     );
