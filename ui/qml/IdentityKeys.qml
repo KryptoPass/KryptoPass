@@ -28,6 +28,9 @@ Controls.ScrollView {
     /// Same width for the two "add" buttons so their sections line up.
     readonly property real addButtonWidth: Kirigami.Units.gridUnit * 11
     contentWidth: availableWidth
+    // Explicit: the hidden clipboard TextEdit is a second content item, and with
+    // two items ScrollView cannot infer the height and never scrolls.
+    contentHeight: content.implicitHeight
     clip: true
 
     function addSubkey() {
@@ -185,6 +188,7 @@ Controls.ScrollView {
     }
 
     ColumnLayout {
+        id: content
         // Rows stay readable on wide windows: controls never drift far from their label.
         width: Math.min(root.availableWidth - 48, 820)
         x: 24
