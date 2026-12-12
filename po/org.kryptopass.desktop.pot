@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:51-0400\n"
+"POT-Creation-Date: 2026-12-12 19:06-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1821,6 +1821,11 @@ msgid "Add Identity…"
 msgstr ""
 
 #, kde-format
+msgctxt "@info placeholder"
+msgid "Select an item to see its details"
+msgstr ""
+
+#, kde-format
 msgctxt "@label two parts of a subtitle"
 msgid "%1 · %2"
 msgstr ""
@@ -1911,10 +1916,6 @@ msgid "OK"
 msgstr ""
 
 #, kde-format
-msgid "Results: %1"
-msgstr ""
-
-#, kde-format
 msgctxt "@action:button sort order"
 msgid "Z to A"
 msgstr ""
@@ -1994,6 +1995,13 @@ msgstr ""
 msgctxt "@title placeholder"
 msgid "Empty folder"
 msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search “%2” in All Items (%1)"
+msgid_plural "Search “%2” in All Items (%1)"
+msgstr[0] ""
+msgstr[1] ""
 
 #, kde-format
 msgid "Retry loading or check the error details."

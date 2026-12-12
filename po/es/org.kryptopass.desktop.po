@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 18:51-0400\n"
+"POT-Creation-Date: 2026-12-12 19:06-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1939,6 +1939,11 @@ msgid "Add Identity…"
 msgstr "Añadir identidad…"
 
 #, kde-format
+msgctxt "@info placeholder"
+msgid "Select an item to see its details"
+msgstr "Selecciona un elemento para ver sus detalles"
+
+#, kde-format
 msgctxt "@label two parts of a subtitle"
 msgid "%1 · %2"
 msgstr "%1 · %2"
@@ -2038,10 +2043,6 @@ msgid "OK"
 msgstr "Aceptar"
 
 #, kde-format
-msgid "Results: %1"
-msgstr "Resultados: %1"
-
-#, kde-format
 msgctxt "@action:button sort order"
 msgid "Z to A"
 msgstr "Z a A"
@@ -2121,6 +2122,13 @@ msgstr "No se pudo cargar la bóveda"
 msgctxt "@title placeholder"
 msgid "Empty folder"
 msgstr "Carpeta vacía"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search “%2” in All Items (%1)"
+msgid_plural "Search “%2” in All Items (%1)"
+msgstr[0] "Buscar «%2» en todos los elementos (%1)"
+msgstr[1] "Buscar «%2» en todos los elementos (%1)"
 
 #, kde-format
 msgid "Retry loading or check the error details."
@@ -8664,6 +8672,10 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgid "Results: %1"
+#~ msgstr "Resultados: %1"
 
 #, kde-format
 #~ msgctxt "@action:button"
