@@ -10,7 +10,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "GPL-3.0-or-later"
 description = "Organize credentials and secure notes with OpenPGP encryption"
-homepage = "https://github.com/KryptoPass/KryptoPass"
+homepage = "https://kryptopass.org"
 repository = "https://github.com/KryptoPass/KryptoPass"
 authors = ["KryptoPass contributors"]
 

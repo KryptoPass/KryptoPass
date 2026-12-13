@@ -13,7 +13,7 @@
     <p xml:lang="es">Genera contraseñas, usa códigos de verificación temporales, conserva versiones anteriores y crea copias de seguridad cifradas. Los nombres, las carpetas y las huellas de destinatarios permanecen como metadatos sin cifrar.</p>
   </description>
   <developer id="org.kryptopass"><name>KryptoPass contributors</name></developer>
-  <url type="homepage">https://github.com/KryptoPass/KryptoPass</url>
+  <url type="homepage">https://kryptopass.org</url>
   <url type="vcs-browser">https://github.com/KryptoPass/KryptoPass</url>
   <url type="bugtracker">https://github.com/KryptoPass/KryptoPass/issues</url>
   <screenshots>

@@ -3,10 +3,13 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "KryptoPass contributors"
+                "Name": "KryptoPass contributors",
+                "Website": "https://kryptopass.org"
             }
         ],
+        "BugReportUrl": "https://github.com/KryptoPass/KryptoPass/issues",
         "Category": "Utilities",
+        "Copyright": "2026 KryptoPass contributors",
         "Description": "Lock, open, and search your KryptoPass vault from the system tray",
         "Description[es]": "Bloquea, abre y busca tu bóveda KryptoPass desde la bandeja del sistema",
         "EnabledByDefault": true,
@@ -15,7 +18,8 @@
         "License": "GPL-3.0-or-later",
         "Name": "KryptoPass",
         "Name[es]": "KryptoPass",
-        "Version": "0.1.0"
+        "Version": "0.1.0",
+        "Website": "https://kryptopass.org"
     },
     "X-Plasma-API": "declarativeappletscript",
     "X-Plasma-API-Minimum-Version": "6.0",
