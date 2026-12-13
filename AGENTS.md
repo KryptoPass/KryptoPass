@@ -13,9 +13,11 @@ CXX-Qt, proyecciones a QML, i18n y C++ nativo. Un cambio en el core se verifica
 también compilando Desktop.
 
 Android (`../kryptopass-android`) es un igual de Desktop, no su cliente. El
-formato común está en `docs/sync/contrato.md`: cualquier cambio de formato se
+formato común está en `docs/sin-revisar/sync/contrato.md`: cualquier cambio de formato se
 registra ahí antes de implementarlo en un lado. Lo pendiente está en
-`docs/pendientes.md`; el historial de peticiones, en `docs/historial-peticiones.md`.
+`docs/hoja-de-ruta.md`, por prioridad y comprobado contra el código; lo
+anterior sin revisar, en `docs/sin-revisar/pendientes.md`. El historial de
+peticiones, en `docs/sin-revisar/historial-peticiones.md`.
 
 `experiments/` guarda prototipos. Ningún código de la app depende de ellos;
 algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
