@@ -46,8 +46,8 @@ que queda:
    sabe unirse a la sala de otro (`RelayHost` solo acepta; Desktop siempre
    responde la oferta WebRTC). Entre dos Desktop no hay Internet. Plan
    simétrico, igual en Desktop y Android:
-   1. **Anuncio en ambos sentidos**: cada lado anuncia en cada sesión la sala
-      que aloja para ese par y guarda la del otro, aparte de la suya.
+   1. ~~Anuncio en ambos sentidos~~ hecho: el teléfono crea y anuncia su sala;
+      Desktop la guarda en `peer-routes-v1.json`. Falta probarlo.
    2. **Unirse a la sala del otro**: `RelayGuest` en `kp-lan` (`/join`, oferta
       WebRTC con TURN, misma comprobación de VPN); Android vía `kp-ffi`.
    3. **Reconexión**: cualquiera prueba LAN, luego la sala del otro, y sigue
