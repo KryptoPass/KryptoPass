@@ -4,176 +4,169 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
 <div align="center">
-  <img src="docs/readme/hero.png" alt="KryptoPass Desktop: contraseñas y notas seguras, cifradas con OpenPGP" width="100%">
+
+<img src="docs/readme/hero.png" alt="KryptoPass Desktop: contraseñas y notas seguras, cifradas con OpenPGP" width="100%">
+
+<br>
+<br>
+
+<img src="packaging/icons/org.kryptopass.desktop.svg" alt="" width="72">
+
+# KryptoPass
+
+### Tus contraseñas y tus claves OpenPGP, en tu equipo.
+
+Un gestor de contraseñas nativo de KDE Plasma que cifra cada secreto con tu propia clave de GnuPG.
+
+<br>
+
+![Para KDE Plasma](https://img.shields.io/badge/Para-KDE%20Plasma-1D6FB0?style=for-the-badge&logo=kde&logoColor=white)
+![Cifrado OpenPGP](https://img.shields.io/badge/Cifrado-OpenPGP-1D6FB0?style=for-the-badge&logo=gnuprivacyguard&logoColor=white)
+![Hecho con Rust y Qt](https://img.shields.io/badge/Hecho%20con-Rust%20%2B%20Qt-1D6FB0?style=for-the-badge&logo=rust&logoColor=white)
+
+[![Última release](https://img.shields.io/github/v/release/KryptoPass/KryptoPass?label=release&sort=semver)](https://github.com/KryptoPass/KryptoPass/releases)
+[![Licencia GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](COPYING)
+[![Estado REUSE](https://api.reuse.software/badge/github.com/KryptoPass/KryptoPass)](https://api.reuse.software/info/github.com/KryptoPass/KryptoPass)
+
+**[Descargar la última release](https://github.com/KryptoPass/KryptoPass/releases)**
+
 </div>
 
-<p align="center">
-  <a href="https://github.com/KryptoPass/KryptoPass/releases"><img src="https://img.shields.io/github/v/release/KryptoPass/KryptoPass?label=release&sort=semver" alt="Última release"></a>
-  <a href="https://develop.kde.org/frameworks/kirigami/"><img src="https://img.shields.io/badge/Qt_6-Kirigami-1d99f3" alt="Qt 6 y Kirigami"></a>
-  <a href="https://api.reuse.software/info/github.com/KryptoPass/KryptoPass"><img src="https://api.reuse.software/badge/github.com/KryptoPass/KryptoPass" alt="Estado REUSE"></a>
-  <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="Licencia GPL-3.0-or-later"></a>
-</p>
+<br>
 
-<h3 align="center">Gestor de contraseñas y de claves OpenPGP para KDE Plasma.</h3>
+## Tus secretos, sin entregárselos a nadie
 
-<p align="center">
-  Guarda contraseñas, notas y códigos de verificación cifrados con tu clave de
-  GnuPG, en una base local. Sin cuentas ni servidores obligatorios.
-</p>
+Casi todos los gestores de contraseñas guardan tu bóveda en sus servidores y te piden confiar en
+ellos. **KryptoPass la guarda en tu equipo.** Cada contraseña, nota o código se cifra con tu clave
+de GnuPG antes de tocar el disco, y esa clave nunca sale de tu llavero. Sin cuentas, sin
+suscripciones y sin nube obligatoria.
 
-<p align="center">
-  <a href="https://github.com/KryptoPass/KryptoPass/releases"><b>Descargar la última release</b></a>
-  ·
-  <a href="BUILD.md">Compilar desde el código</a>
-</p>
-
----
-
-## Funciones
-
-Estado: **Estable** se puede usar a diario. **Laboratorio** funciona, pero no
-está auditado para producción.
-
-### Bóveda
-
-| Función | Estado |
-|---|---|
-| Inicios de sesión, notas, TOTP, claves SSH, Wi-Fi, tarjetas, identidades, licencias y campos propios | Estable |
-| Carpetas anidadas, favoritos, papelera y elementos vinculados | Estable |
-| Búsqueda en memoria, sin índice de búsqueda en disco | Estable |
-| Historial de versiones con restauración | Estable |
-| Generador de contraseñas | Estable |
-| Portapapeles con borrado automático | Estable |
-| Copia de seguridad cifrada en un archivo `.kpb`, con restauración | Estable |
-| Importación desde Proton Pass | Estable |
-| Bloqueo al bloquear la sesión, al suspender o por inactividad | Estable |
-
-### Claves OpenPGP
-
-| Función | Estado |
-|---|---|
-| Crear claves Ed25519 (primaria solo certifica) con subclaves Cv25519 y Ed25519 | Estable |
-| Añadir subclaves e identidades (UID), cambiar caducidad, revocar | Estable |
-| Copiar la clave pública SSH de una subclave | Estable |
-| Copia privada y certificado de revocación | Estable |
-| Publicar en servidores de claves, con aviso según el servidor | Estable |
-| Personas: agrupar claves de contactos y verificar huellas | Estable |
-| Vincular una clave con un contacto de KDE | Estable |
-
-### Dispositivos
-
-| Función | Estado |
-|---|---|
-| Vincular con Android (Noise XX, código SAS, confianza persistente) | Laboratorio |
-| Reconexión sin repetir el QR ni el SAS | Laboratorio |
-| Conexión por red local o por Internet | Laboratorio |
-| Sync de la bóveda entre Desktop y Android | Laboratorio |
-| Aprobar en el teléfono las peticiones de GnuPG, viendo qué programa las hace | Laboratorio |
-| Transferir la identidad OpenPGP entre Desktop y el teléfono (solo modo debug) | Laboratorio |
-| Integración con el navegador | Laboratorio |
-
-### Escritorio
-
-| Función | Estado |
-|---|---|
-| Interfaz Kirigami que sigue el tema de Plasma | Estable |
-| Atajos configurables (KXMLGUI) | Estable |
-| Mostrar respaldos en el gestor de archivos (KIO) | Estable |
-| Manual sin conexión (KDocTools) | Estable |
-| Interfaz en español e inglés (KI18n) | Estable |
-| Ventana adaptable: de tres paneles a uno en ventanas estrechas | Estable |
-
-## Cómo protege tus datos
-
-<img src="docs/readme/security.png" alt="Flujo: creas una entrada, OpenPGP la cifra y se guarda en SQLite en tu equipo" width="100%">
-
-- Cada elemento se cifra con OpenPGP antes de guardarse en una base SQLite local.
-- Las claves privadas se quedan en el llavero de GnuPG; KryptoPass no las copia.
-- Para listar y buscar, el equipo guarda un índice local con el título y la
-  carpeta **sin cifrar**, junto a las huellas de los destinatarios. El contenido
-  (usuario, contraseña, notas) nunca está en ese índice.
-- Al bloquear la bóveda se invalidan el acceso del navegador y las lecturas
-  pendientes.
-
-## Capturas
+<br>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshot-vault.png" alt="Bóveda con carpetas, lista y detalle de un inicio de sesión con código TOTP"></td>
-    <td width="50%"><img src="docs/readme/screenshot-keys.png" alt="Ficha de una clave OpenPGP con su primaria y subclaves"></td>
+    <td width="55%"><img src="docs/readme/screenshot-vault.png" alt="Bóveda con carpetas, lista y detalle de un inicio de sesión con código TOTP"></td>
+    <td width="45%">
+      <h3>🗂️ Todo en su sitio</h3>
+      <p>Inicios de sesión, notas, códigos de verificación, claves SSH, redes Wi-Fi, tarjetas e
+      identidades, en carpetas y con favoritos. La búsqueda es instantánea y no deja índice en
+      disco.</p>
+    </td>
   </tr>
   <tr>
-    <td align="center"><sub>Bóveda: inicio de sesión con código TOTP</sub></td>
-    <td align="center"><sub>Claves: primaria y subclaves</sub></td>
+    <td width="45%">
+      <h3>🔑 Tus claves OpenPGP, sin terminal</h3>
+      <p>Crea claves modernas (Ed25519) con una subclave para cada tarea, añade identidades,
+      cambia la caducidad y copia tu clave SSH. Todo lo que antes era <code>gpg --edit-key</code>,
+      con botones.</p>
+    </td>
+    <td width="55%"><img src="docs/readme/screenshot-keys.png" alt="Ficha de una clave OpenPGP con su primaria y subclaves"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshot-key-security.png" alt="Seguridad y recuperación de una clave, con la zona de peligro"></td>
-    <td width="50%"><img src="docs/readme/screenshot-key-servers.png" alt="Servidores de claves y certificaciones de terceros"></td>
+    <td width="55%"><img src="docs/readme/screenshot-key-security.png" alt="Seguridad y recuperación de una clave, con la zona de peligro"></td>
+    <td width="45%">
+      <h3>🛟 Preparado para lo peor</h3>
+      <p>Te recuerda guardar una copia de tu clave y su certificado de revocación. Las acciones
+      que no tienen vuelta atrás están aparte y te dicen por qué están bloqueadas: no puedes
+      borrar la clave de tu bóveda sin tener copia.</p>
+    </td>
   </tr>
   <tr>
-    <td align="center"><sub>Seguridad y recuperación</sub></td>
-    <td align="center"><sub>Servidores de claves</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/readme/screenshot-import.png" alt="Resumen de importación desde Proton Pass"></td>
-    <td width="50%"><img src="docs/readme/screenshot-first-run-key.png" alt="Primera ejecución: elegir la clave de la bóveda"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Importación desde Proton Pass</sub></td>
-    <td align="center"><sub>Primera ejecución: clave de la bóveda</sub></td>
+    <td width="45%">
+      <h3>📥 Trae lo que ya tienes</h3>
+      <p>Importa tu bóveda de Proton Pass. Antes de importar ves qué entra y con qué clave se
+      cifra, y lo que no tiene equivalente se conserva en vez de perderse.</p>
+    </td>
+    <td width="55%"><img src="docs/readme/screenshot-import.png" alt="Resumen de importación desde Proton Pass"></td>
   </tr>
 </table>
 
-Las capturas usan un perfil de demostración con datos inventados.
+<br>
 
-## Estado del proyecto
+## Y además
 
-> [!IMPORTANT]
-> KryptoPass Desktop está en desarrollo (0.1.0). Las funciones marcadas como
-> **Laboratorio** no han pasado una revisión de seguridad independiente.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>⏱️ Códigos de verificación</h4>
+      Los códigos TOTP se renuevan solos y la barra cambia a ámbar y a rojo cuando están a punto
+      de caducar, para que no copies uno que ya no sirve.
+    </td>
+    <td width="50%" valign="top">
+      <h4>💾 Copias cifradas</h4>
+      Toda la bóveda en un único archivo <code>.kpb</code>, cifrado igual que el original. Se
+      restaura en otro equipo con tu clave.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🌐 Servidores de claves</h4>
+      Publica y actualiza tu clave pública. Antes de publicar te avisa de lo que hace cada servidor:
+      unos verifican tu correo y otros la guardan para siempre.
+    </td>
+    <td width="50%" valign="top">
+      <h4>👥 Personas</h4>
+      Agrupa las claves de tus contactos, verifica sus huellas y vincúlalas con tu agenda de KDE.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🔒 Se bloquea solo</h4>
+      Al bloquear la sesión, suspender el equipo o tras un rato sin uso. El portapapeles se borra
+      solo después de copiar una contraseña.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🖥️ Nativo de Plasma</h4>
+      Sigue tu tema, tus iconos y tus atajos, y trae su manual sin conexión. En ventanas estrechas pasa de
+      tres paneles a uno. En español e inglés.
+    </td>
+  </tr>
+</table>
 
-KryptoPass es un proyecto independiente y no forma parte oficial de KDE.
+<br>
 
-## Compilar y ejecutar
+## Con tu teléfono
 
-Requisitos, dependencias y detalles de empaquetado: [BUILD.md](BUILD.md).
+> [!NOTE]
+> En pruebas: funciona, pero aún no tiene una revisión de seguridad independiente.
 
-```bash
-just build       # compila el binario de desarrollo
-just run         # abre la aplicación
-just install     # instala en ~/.local
-just verify      # puerta local: formato, Clippy, lint QML, pruebas y metadatos
-```
+- **Vincula** la app de Android con un código QR y una comprobación de seis cifras. Después se
+  reconecta sola, en la red local o por Internet.
+- **Sincroniza** la bóveda entre el escritorio y el teléfono.
+- **Aprueba en el teléfono** cuando GnuPG pide tu clave, viendo qué programa la pide: Git, SSH o un
+  agente de IA.
+- **Lleva tu identidad** OpenPGP de un dispositivo a otro (por ahora, solo en compilaciones de
+  desarrollo).
 
-Para distribuciones, el proyecto usa el flujo estándar de CMake/KDE:
+<br>
 
-```bash
-cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-```
+## Seguro por diseño
 
-Las releases incluyen el tarball de fuentes y un árbol instalable para Arch
-Linux x86_64; no son paquetes portables para otras distribuciones.
+<img src="docs/readme/security.png" alt="Flujo: creas una entrada, OpenPGP la cifra y se guarda en SQLite en tu equipo" width="100%">
 
-## Enlaces
+- **Cifrado antes de guardar:** el contenido de cada elemento se cifra con OpenPGP y se guarda en
+  una base local.
+- **Tus claves no se mueven:** las claves privadas se quedan en tu llavero de GnuPG.
+- **Sin secretos ocultos:** para listar y buscar, el título, la carpeta y las huellas de los
+  destinatarios quedan en un índice local sin cifrar. Usuario, contraseña y notas, nunca.
 
-- [Compilación y empaquetado](BUILD.md)
-- [Releases](https://github.com/KryptoPass/KryptoPass/releases)
-- [Incidencias](https://github.com/KryptoPass/KryptoPass/issues)
-- [Procedencia y licencias](REUSE.toml)
+<br>
 
-## Contribuir
+<div align="center">
 
-Las contribuciones son bienvenidas mediante incidencias y pull requests. Antes
-de enviar un cambio, ejecuta `just verify` y `just clean`; las recetas están
-descritas en [BUILD.md](BUILD.md). Los mensajes de commit siguen
-[Conventional Commits](https://www.conventionalcommits.org/).
+<sub>KryptoPass Desktop 0.1.0 está en desarrollo. Es un proyecto independiente y no forma parte
+oficial de KDE. Las capturas usan un perfil de demostración con datos inventados.</sub>
 
-Las releases se publican solo al empujar una etiqueta `v<versión>` que coincida
-con `Cargo.toml`. Los commits normales no generan releases.
+<br>
+<br>
 
-## Licencia
+**[Descargar](https://github.com/KryptoPass/KryptoPass/releases)** ·
+**[Informar de un problema](https://github.com/KryptoPass/KryptoPass/issues)**
 
-KryptoPass Desktop se distribuye bajo [GPL-3.0-or-later](COPYING). Los metadatos
-de AppStream usan CC0-1.0. La procedencia de cada archivo se declara en
-[REUSE.toml](REUSE.toml) y se comprueba con `just licenses`.
+<sub>¿Vas a compilar, empaquetar o contribuir? Todo lo técnico está en <a href="BUILD.md">BUILD.md</a>.
+Las contribuciones siguen <a href="https://www.conventionalcommits.org/">Conventional Commits</a> y pasan
+<code>just verify</code>.<br>
+Licencia <a href="COPYING">GPL-3.0-or-later</a>; metadatos de AppStream en CC0-1.0. Procedencia de
+cada archivo en <a href="REUSE.toml">REUSE.toml</a>.</sub>
+
+</div>
