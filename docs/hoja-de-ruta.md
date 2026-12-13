@@ -41,19 +41,19 @@ comprueba en el código antes de anotarlo.
 
 Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), lo
 que queda:
-0. **Importante: Desktop debe poder llegar al teléfono por Internet.** Hoy
-   solo el teléfono marca: Desktop no guarda la ruta que anuncia el teléfono
-   (`RouteAnnouncement` se acepta y se registra) y Core no tiene lado «join»
-   del relay (`RelayHost` solo acepta; Desktop siempre responde la oferta
-   WebRTC). El teléfono ya mantiene salas propias (`HostedRoomStore`,
-   `DeviceHosting`). Plan:
-   1. El teléfono anuncia su sala en cada sesión, como Desktop.
-   2. Desktop la guarda por par (`internet-routes`, ruta remota aparte de la
-      sala que aloja).
-   3. Core: `RelayGuest` en `kp-lan` (unirse a `/join`, crear la oferta
-      WebRTC con TURN y la misma comprobación de VPN).
-   4. Desktop reconecta marcando esa sala cuando la LAN no responde; Noise
-      autentica igual que ahora.
+0. **Importante: conexión por Internet en ambos sentidos.** Hoy solo el
+   teléfono marca: Desktop no guarda la sala que anuncia el teléfono y Core no
+   sabe unirse a la sala de otro (`RelayHost` solo acepta; Desktop siempre
+   responde la oferta WebRTC). Entre dos Desktop no hay Internet. Plan
+   simétrico, igual en Desktop y Android:
+   1. **Anuncio en ambos sentidos**: cada lado anuncia en cada sesión la sala
+      que aloja para ese par y guarda la del otro, aparte de la suya.
+   2. **Unirse a la sala del otro**: `RelayGuest` en `kp-lan` (`/join`, oferta
+      WebRTC con TURN, misma comprobación de VPN); Android vía `kp-ffi`.
+   3. **Reconexión**: cualquiera prueba LAN, luego la sala del otro, y sigue
+      esperando en la suya. Si ambos llaman a la vez se queda la sesión que
+      inició el id menor.
+   4. Después: el teléfono con una sesión por par (hoy `activeSession` es una).
 1. **Probar en el teléfono** lo hecho el 2026-12-13: `RouteAnnouncement`,
    `kp2:` con varias direcciones, ajustes nuevos. Hay que volver a emparejar.
 2. **Direcciones de VPN en malla desde el teléfono.** Desktop ya las pone en el
@@ -63,6 +63,24 @@ que queda:
    red VPN del sistema.
 3. El listener LAN del teléfono se reinicia en bucle con `SocketException`
    (visto con Proton).
+
+Dispositivos (identidad y revocación, a planear con el anuncio bidireccional):
+- **Ficha del dispositivo** en el `SessionHello` autenticado, solo para
+  mostrar: tipo (escritorio, portátil, teléfono, tableta), sistema y versión
+  de la app, además del nombre que ya va. Lista y avisos con icono y texto.
+  Huella corta de la identidad visible para comparar entre equipos. Último
+  contacto y última vía (LAN o Internet).
+- **Revocación con más de dos equipos.** Hoy la confianza es por pares:
+  «Olvidar» borra solo de este lado (`forget_authorized_peer`) y
+  `revoke_peer` deja una lápida permanente que nadie usa aún. Si A revoca a C,
+  B sigue confiando en C. Propuesta:
+  1. Al revocar, cerrar la sesión con `TrustRevoked` y avisar al revocado
+     para que borre su ruta y su sala.
+  2. `PeerRevocation` firmado por quien revoca (id revocado, fecha) y enviado
+     a los demás pares de confianza; cada uno lo pide confirmar al usuario y
+     deja la lápida. Nunca añade confianza, solo la quita.
+  3. Diferenciar «Olvidar» (se puede volver a emparejar) de «Revocar»
+     (bloqueado, p. ej. teléfono perdido).
 
 Lista de elementos (`EntryListPane.qml`):
 - **Subtítulo con usuario o correo.** Hoy es siempre «carpeta · tipo»
