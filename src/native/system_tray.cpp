@@ -203,7 +203,7 @@ void set_show_tray_icon(bool enabled)
 
 bool close_to_tray()
 {
-    return settings::group(settings::kGeneralGroup).readEntry(settings::kCloseToTray, false);
+    return settings::group(settings::kGeneralGroup).readEntry(settings::kCloseToTray, true);
 }
 
 void set_close_to_tray(bool enabled)

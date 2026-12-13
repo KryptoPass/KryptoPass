@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 08:02-0400\n"
+"POT-Creation-Date: 2026-12-13 10:00-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -70,6 +70,11 @@ msgstr "Abre la búsqueda en cuanto la bóveda esté abierta."
 msgctxt "@info:shell"
 msgid "Opens the devices window."
 msgstr "Abre la ventana de dispositivos."
+
+#, kde-format
+msgctxt "@info:shell"
+msgid "Starts without a window, locked, for session autostart."
+msgstr "Arranca sin ventana y bloqueada, para el inicio con la sesión."
 
 #, kde-format
 msgctxt "@info:shell"
@@ -1375,7 +1380,9 @@ msgstr ""
 
 #, kde-format
 msgid "Check that both devices have a network connection and try again."
-msgstr "Comprueba que ambos dispositivos tengan conexión de red y vuelve a intentarlo."
+msgstr ""
+"Comprueba que ambos dispositivos tengan conexión de red y vuelve a "
+"intentarlo."
 
 #, kde-format
 msgid ""
@@ -2593,6 +2600,56 @@ msgstr "Seleccionada"
 #, kde-format
 msgid "Select folder"
 msgstr "Seleccionar carpeta"
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "General"
+msgstr "General"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Startup and background"
+msgstr "Inicio y segundo plano"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Start with the session"
+msgstr "Iniciar con la sesión"
+
+#, kde-format
+msgctxt "@info"
+msgid "Starts hidden, with the vault locked."
+msgstr "Arranca oculta y con la bóveda bloqueada."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show icon in the system tray"
+msgstr "Mostrar icono en la bandeja del sistema"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep running when the window is closed"
+msgstr "Seguir en ejecución al cerrar la ventana"
+
+#, kde-format
+msgctxt "@info"
+msgid "Devices stay connected and keep syncing."
+msgstr "Los dispositivos siguen conectados y sincronizando."
+
+#, kde-format
+msgctxt "@info"
+msgid "Needs the system tray."
+msgstr "Necesita la bandeja del sistema."
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Keyboard"
+msgstr "Teclado"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Keyboard Shortcuts…"
+msgstr "Configurar atajos de teclado…"
 
 #, kde-format
 msgctxt "@action:button"
@@ -5540,53 +5597,29 @@ msgid "60 seconds"
 msgstr "60 segundos"
 
 #, kde-format
+msgctxt "@title:tab settings module"
+msgid "Security"
+msgstr "Seguridad"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Vault"
+msgstr "Bóveda"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Lock after inactivity"
+msgstr "Bloquear tras inactividad"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Clear copied secrets after"
+msgstr "Borrar secretos copiados tras"
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure %1"
 msgstr "Configurar %1"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Lock the vault after inactivity:"
-msgstr "Bloquear la bóveda tras inactividad:"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Lock the vault after inactivity"
-msgstr "Bloquear la bóveda tras inactividad"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Clear from clipboard after:"
-msgstr "Borrar del portapapeles tras:"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Clear from clipboard after"
-msgstr "Borrar del portapapeles tras"
-
-#, kde-format
-msgctxt "@label"
-msgid "System tray:"
-msgstr "Bandeja del sistema:"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show icon in the system tray"
-msgstr "Mostrar icono en la bandeja del sistema"
-
-#, kde-format
-msgctxt "@label"
-msgid "Background:"
-msgstr "Segundo plano:"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Keep running when the window is closed"
-msgstr "Seguir en ejecución al cerrar la ventana"
-
-#, kde-format
-msgid "Changes are saved as you choose them."
-msgstr "Los cambios se guardan al elegirlos."
 
 #, kde-format
 msgctxt "@title sidebar section"
@@ -7779,8 +7812,8 @@ msgstr ""
 msgid "Chosen interface without address"
 msgstr "Interfaz elegida sin dirección"
 
-#: src/ui_adapters/peers_controller/network.rs:24
 #
+#: src/ui_adapters/peers_controller/network.rs:24
 msgid "No local network"
 msgstr "Sin red local"
 
@@ -7796,18 +7829,18 @@ msgstr "LAN apagada con VPN"
 msgid "LAN off (relay only)"
 msgstr "LAN apagada (solo retransmisión)"
 
-#: src/ui_adapters/peers_controller/network.rs:28
 #
+#: src/ui_adapters/peers_controller/network.rs:28
 msgid "LAN unavailable"
 msgstr "LAN no disponible"
 
-#: src/ui_adapters/peers_controller/network.rs:32
 #
+#: src/ui_adapters/peers_controller/network.rs:32
 msgid "Internet through VPN"
 msgstr "Internet por VPN"
 
-#: src/ui_adapters/peers_controller/network.rs:33
 #
+#: src/ui_adapters/peers_controller/network.rs:33
 msgid "Internet"
 msgstr "Internet"
 
@@ -7819,8 +7852,8 @@ msgstr "Internet en pausa: sin VPN"
 msgid "Internet paused: VPN not verifiable"
 msgstr "Internet en pausa: no se puede comprobar la VPN"
 
-#: src/ui_adapters/peers_controller/network.rs:36
 #
+#: src/ui_adapters/peers_controller/network.rs:36
 msgid "Internet unavailable"
 msgstr "Internet no disponible"
 
@@ -7836,18 +7869,18 @@ msgstr ""
 msgid "All"
 msgstr "Todas"
 
-#: src/ui_adapters/peers_controller/network.rs:95
 #
+#: src/ui_adapters/peers_controller/network.rs:95
 msgid "network"
 msgstr "red"
 
-#: src/ui_adapters/peers_controller/network.rs:96
 #
+#: src/ui_adapters/peers_controller/network.rs:96
 msgid "VPN"
 msgstr "VPN"
 
-#: src/ui_adapters/peers_controller/network.rs:97
 #
+#: src/ui_adapters/peers_controller/network.rs:97
 msgid "virtual"
 msgstr "virtual"
 
@@ -7855,8 +7888,8 @@ msgstr "virtual"
 msgid "%1 (not connected)"
 msgstr "%1 (no conectada)"
 
-#: src/ui_adapters/peers_controller/network.rs:177
 #
+#: src/ui_adapters/peers_controller/network.rs:177
 msgid "The LAN interface could not be saved. No changes were applied."
 msgstr "No se pudo guardar la interfaz LAN. No se aplicaron cambios."
 
@@ -8035,7 +8068,9 @@ msgstr ""
 msgid ""
 "A VPN is connected and “Local network with VPN” is off, so the local network "
 "is not used."
-msgstr "Hay una VPN conectada y «Red local con VPN» está apagado, así que no se usa la red local."
+msgstr ""
+"Hay una VPN conectada y «Red local con VPN» está apagado, así que no se usa "
+"la red local."
 
 #: src/ui_adapters/peers_controller.rs:511
 msgid ""
@@ -8088,19 +8123,21 @@ msgstr ""
 msgid "Enter a server name such as signal.kryptopass.org, without a path."
 msgstr "Escribe un nombre de servidor como signal.kryptopass.org, sin ruta."
 
-#: src/ui_adapters/peers_controller/server.rs:34
 #
+#: src/ui_adapters/peers_controller/server.rs:34
 msgid "The server could not be saved. Nothing changed."
 msgstr "No se pudo guardar el servidor. No cambió nada."
 
-#: src/ui_adapters/peers_controller/server.rs:68
 #
+#: src/ui_adapters/peers_controller/server.rs:68
 msgid "Checking the server…"
 msgstr "Comprobando el servidor…"
 
 #: src/ui_adapters/peers_controller/server.rs:96
 msgid "Pair a device first: the check signs with this computer's identity."
-msgstr "Vincula antes un dispositivo: la comprobación firma con la identidad de este equipo."
+msgstr ""
+"Vincula antes un dispositivo: la comprobación firma con la identidad de este "
+"equipo."
 
 #: src/ui_adapters/peers_controller/server.rs:100
 msgid "Server OK · TURN available"
@@ -8108,14 +8145,16 @@ msgstr "Servidor correcto · TURN disponible"
 
 #: src/ui_adapters/peers_controller/server.rs:102
 msgid "Server OK · TURN: this computer is not on the server's access list"
-msgstr "Servidor correcto · TURN: este equipo no está en la lista de acceso del servidor"
+msgstr ""
+"Servidor correcto · TURN: este equipo no está en la lista de acceso del "
+"servidor"
 
 #: src/ui_adapters/peers_controller/server.rs:104
 msgid "Server OK · TURN unavailable"
 msgstr "Servidor correcto · TURN no disponible"
 
-#: src/ui_adapters/peers_controller/server.rs:105
 #
+#: src/ui_adapters/peers_controller/server.rs:105
 msgid "The server does not answer"
 msgstr "El servidor no responde"
 
@@ -8682,6 +8721,30 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgctxt "@label:listbox"
+#~ msgid "Lock the vault after inactivity:"
+#~ msgstr "Bloquear la bóveda tras inactividad:"
+
+#, kde-format
+#~ msgctxt "@label:listbox"
+#~ msgid "Clear from clipboard after:"
+#~ msgstr "Borrar del portapapeles tras:"
+
+#, kde-format
+#~ msgctxt "@label"
+#~ msgid "System tray:"
+#~ msgstr "Bandeja del sistema:"
+
+#, kde-format
+#~ msgctxt "@label"
+#~ msgid "Background:"
+#~ msgstr "Segundo plano:"
+
+#, kde-format
+#~ msgid "Changes are saved as you choose them."
+#~ msgstr "Los cambios se guardan al elegirlos."
 
 #, kde-format
 #~ msgid "Check the Internet access and try again."

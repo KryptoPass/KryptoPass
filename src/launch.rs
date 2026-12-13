@@ -11,6 +11,8 @@ pub struct LaunchOptions {
     pub new_entry: bool,
     pub search: bool,
     pub devices: bool,
+    /// Started by the session autostart entry: no window until asked for.
+    pub background: bool,
     pub new_instance: bool,
     pub browser_integration: bool,
     /// File the window capture is saved to.
@@ -58,6 +60,7 @@ pub fn startup() -> &'static LaunchOptions {
         new_entry: false,
         search: false,
         devices: false,
+        background: false,
         new_instance: false,
         browser_integration: false,
         screenshot: None,

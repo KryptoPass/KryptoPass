@@ -63,6 +63,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "QtQuick.Controls",
             "QtQuick.Layouts",
             "org.kde.kirigami",
+            "org.kde.kirigamiaddons.formcard",
+            "org.kde.kirigamiaddons.settings",
         ]);
 
     let builder = CxxQtBuilder::new_qml_module(qml_module)

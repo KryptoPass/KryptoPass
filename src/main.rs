@@ -1,4 +1,5 @@
 mod app_info;
+mod autostart;
 mod i18n;
 mod keyring;
 mod launch;

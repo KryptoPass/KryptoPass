@@ -12,7 +12,10 @@ Controls.ApplicationWindow {
     height: Kirigami.Units.gridUnit * 45
     minimumWidth: Kirigami.Units.gridUnit * 24
     minimumHeight: Kirigami.Units.gridUnit * 24
-    visible: true
+    // A session autostart (`--background`) stays hidden and locked while there is a
+    // tray surface to bring it back; without one the window opens as usual.
+    readonly property bool hasTraySurface: shell.plasmoidAvailable || (shell.trayAvailable && shell.showTrayIcon)
+    visible: !(shell.launchBackground && hasTraySurface)
     // Qt appends the display name unless the title already is it.
     title: Application.displayName
     LayoutMirroring.enabled: Qt.locale().textDirection === Qt.RightToLeft
@@ -408,8 +411,7 @@ Controls.ApplicationWindow {
             return;
         }
         // Closing hides to the tray; state stays in memory and the idle lock still applies.
-        const hasTray = shell.plasmoidAvailable || (shell.trayAvailable && shell.showTrayIcon);
-        if (hasTray && shell.closeToTray && !quitting) {
+        if (root.hasTraySurface && shell.closeToTray && !quitting) {
             close.accepted = false;
             hide();
             return;
@@ -1503,24 +1505,8 @@ Controls.ApplicationWindow {
     }
     SettingsDialog {
         id: settingsDialog
-        idleLockSeconds: shell.idleLockSeconds
-        autoClearSeconds: secureClipboard.autoClearSeconds
-        trayAvailable: shell.trayAvailable
-        plasmoidAvailable: shell.plasmoidAvailable
-        showTrayIcon: shell.showTrayIcon
-        closeToTray: shell.closeToTray
-        onIdleLockSecondsRequested: function (seconds) {
-            shell.setIdleLockSeconds(seconds);
-        }
-        onAutoClearSecondsRequested: function (seconds) {
-            secureClipboard.autoClearSeconds = seconds;
-        }
-        onShowTrayIconRequested: function (enabled) {
-            shell.setShowTrayIcon(enabled);
-        }
-        onCloseToTrayRequested: function (enabled) {
-            shell.setCloseToTray(enabled);
-        }
+        shellController: shell
+        clipboard: secureClipboard
     }
     Backend.ImportController {
         id: importController

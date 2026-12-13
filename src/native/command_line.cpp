@@ -18,6 +18,7 @@ struct Options {
     QCommandLineOption newEntry{QStringLiteral("new-entry"), i18nc("@info:shell", "Creates an item as soon as the vault is open.")};
     QCommandLineOption search{QStringLiteral("search"), i18nc("@info:shell", "Opens the search as soon as the vault is open.")};
     QCommandLineOption devices{QStringLiteral("devices"), i18nc("@info:shell", "Opens the devices window.")};
+    QCommandLineOption background{QStringLiteral("background"), i18nc("@info:shell", "Starts without a window, locked, for session autostart.")};
     QCommandLineOption newInstance{QStringLiteral("new-instance"), i18nc("@info:shell", "Starts separately from an instance that is already open.")};
     QCommandLineOption browserIntegration{QStringLiteral("browser-integration"), i18nc("@info:shell", "Serves the browser integration.")};
     QCommandLineOption screenshot{QStringLiteral("screenshot"),
@@ -29,7 +30,7 @@ void setup(QCommandLineParser &parser, const Options &options)
 {
     auto about = KAboutData::applicationData();
     parser.setApplicationDescription(about.shortDescription());
-    parser.addOptions({options.newEntry, options.search, options.devices, options.newInstance, options.browserIntegration, options.screenshot});
+    parser.addOptions({options.newEntry, options.search, options.devices, options.background, options.newInstance, options.browserIntegration, options.screenshot});
     parser.addPositionalArgument(QStringLiteral("file"),
                                  i18nc("@info:shell", "A .kpb backup to preselect for restoring."),
                                  i18nc("@info:shell argument syntax", "[file]"));
@@ -47,6 +48,7 @@ QString toJson(const QCommandLineParser &parser, const Options &options, const Q
         {QStringLiteral("newEntry"), parser.isSet(options.newEntry)},
         {QStringLiteral("search"), parser.isSet(options.search)},
         {QStringLiteral("devices"), parser.isSet(options.devices)},
+        {QStringLiteral("background"), parser.isSet(options.background)},
         {QStringLiteral("newInstance"), parser.isSet(options.newInstance)},
         {QStringLiteral("browserIntegration"), parser.isSet(options.browserIntegration)},
         {QStringLiteral("screenshot"), parser.isSet(options.screenshot) ? QJsonValue(parser.value(options.screenshot)) : QJsonValue()},

@@ -50,6 +50,18 @@ pub mod qobject {
         #[qproperty(QString, launch_action, cxx_name = "launchAction", READ, CONSTANT)]
         /// Whether the launch asked for the devices window (`--devices`).
         #[qproperty(bool, launch_devices, cxx_name = "launchDevices", READ, CONSTANT)]
+        /// Started by the session autostart (`--background`): keep the window hidden.
+        #[qproperty(bool, launch_background, cxx_name = "launchBackground", READ, CONSTANT)]
+        /// Whether this platform can start the app with the session.
+        #[qproperty(
+            bool,
+            autostart_available,
+            cxx_name = "autostartAvailable",
+            READ,
+            CONSTANT
+        )]
+        /// Whether the app starts, hidden and locked, with the session.
+        #[qproperty(bool, autostart, READ, NOTIFY)]
         type ShellController = super::ShellControllerRust;
 
         #[qinvokable]
@@ -99,6 +111,10 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "setCloseToTray"]
         fn set_close_to_tray(self: Pin<&mut Self>, enabled: bool);
+
+        #[qinvokable]
+        #[cxx_name = "setAutostart"]
+        fn set_autostart(self: Pin<&mut Self>, enabled: bool);
 
         /// Vault lock state, pushed from QML so the tray icon and menu follow it.
         #[qinvokable]
@@ -150,6 +166,9 @@ pub struct ShellControllerRust {
     launch_backup: QUrl,
     launch_action: QString,
     launch_devices: bool,
+    launch_background: bool,
+    autostart_available: bool,
+    autostart: bool,
 }
 
 impl Default for ShellControllerRust {
@@ -178,6 +197,9 @@ impl Default for ShellControllerRust {
             launch_backup: launch_backup_url(&crate::launch::startup().files),
             launch_action: QString::from(crate::launch::startup().action_id()),
             launch_devices: crate::launch::startup().devices,
+            launch_background: crate::launch::startup().background,
+            autostart_available: crate::autostart::supported(),
+            autostart: crate::autostart::enabled(),
         }
     }
 }
@@ -248,6 +270,16 @@ impl qobject::ShellController {
         let backup = launch_backup_url(&options.files);
         if !action.is_empty() || backup.is_valid() {
             self.activation_requested(QString::from(action), backup);
+        }
+    }
+
+    pub fn set_autostart(mut self: Pin<&mut Self>, enabled: bool) {
+        // The file is the truth: read it back so a failed write shows the old state.
+        let _ = crate::autostart::set_enabled(enabled);
+        let now = crate::autostart::enabled();
+        if *self.autostart() != now {
+            self.as_mut().rust_mut().autostart = now;
+            self.autostart_changed();
         }
     }
 

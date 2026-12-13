@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 08:02-0400\n"
+"POT-Creation-Date: 2026-12-13 10:00-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,6 +70,11 @@ msgstr ""
 #, kde-format
 msgctxt "@info:shell"
 msgid "Opens the devices window."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:shell"
+msgid "Starts without a window, locked, for session autostart."
 msgstr ""
 
 #, kde-format
@@ -2469,6 +2474,56 @@ msgstr ""
 
 #, kde-format
 msgid "Select folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "General"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Startup and background"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Start with the session"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Starts hidden, with the vault locked."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show icon in the system tray"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep running when the window is closed"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Devices stay connected and keep syncing."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Needs the system tray."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Keyboard"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Keyboard Shortcuts…"
 msgstr ""
 
 #, kde-format
@@ -5302,52 +5357,28 @@ msgid "60 seconds"
 msgstr ""
 
 #, kde-format
+msgctxt "@title:tab settings module"
+msgid "Security"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Lock after inactivity"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Clear copied secrets after"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Lock the vault after inactivity:"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Lock the vault after inactivity"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Clear from clipboard after:"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Clear from clipboard after"
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "System tray:"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show icon in the system tray"
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "Background:"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Keep running when the window is closed"
-msgstr ""
-
-#, kde-format
-msgid "Changes are saved as you choose them."
 msgstr ""
 
 #, kde-format
