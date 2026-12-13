@@ -4,6 +4,8 @@ Aprobada el 2026-12-13.
 
 - Nombre en el bus: `org.kryptopass.Vault`
 - Objeto: `/org/kryptopass/Vault`
+- Interfaces: `org.kryptopass.Vault.Session`, `.Window`, `.Items`,
+  `.Devices` y `.Approvals`
 - Quien tenga ese nombre es el único dueño de la bóveda: hoy la app de
   escritorio, mañana `kryptopassd`. Si nadie lo tiene, D-Bus arranca la app
   oculta y bloqueada.
@@ -140,7 +142,8 @@ hora; nunca el valor.
 ## Fases
 
 1. `kp-bus` con `Session`, `Window` y `Devices`; el widget pasa a usarla y se
-   quita `/Vault`.
+   quita `/Vault`. Hecha; `kind`, `platform` y `last_seen` van vacíos hasta
+   que exista la ficha del dispositivo.
 2. `Items` y `Approvals`, el registro de entregas; KRunner pasa a `Items` y se
    quita `/Runner`.
 3. La CLI `kp`.

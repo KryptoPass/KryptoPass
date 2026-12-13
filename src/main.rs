@@ -7,6 +7,7 @@ mod markdown;
 mod qt;
 mod runner_bridge;
 mod ui_adapters;
+mod vault_bus;
 
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{

@@ -84,13 +84,11 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_activation_receiver(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
-        unsafe fn install_vault_bus(receiver: QObjectMutPtr);
-        #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_runner_bus(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_vault_bus_actions(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
-        fn set_vault_bus_locked(vault_locked: bool);
+        fn dispatch_bus_action(action: &str, argument: &str);
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_system_tray(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]

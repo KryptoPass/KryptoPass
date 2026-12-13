@@ -26,27 +26,19 @@ No se registran como instancia única, y pueden convivir con la del usuario:
 Si el registro falla (sin bus de sesión), la app arranca igual y lo anota en
 el log.
 
-## `org.kryptopass.desktop.Vault` en `/Vault`
+## `org.kryptopass.Vault`
 
-La v1 solo exponía `Lock()`. La v2 añade el estado de bloqueo y las acciones
-que usa el plasmoid de la bandeja; sigue sin devolver secretos, usuarios,
-nombres de entradas ni metadatos de la bóveda.
-
-| Método       | Efecto |
-|--------------|--------|
-| `Lock()`     | Bloquea la bóveda como un bloqueo de sesión: caduca acceso y proyecciones aunque haya una escritura en curso, olvida la frase en gpg-agent si está configurado y vacía el portapapeles propio. |
-| `ShowWindow()` | Trae la ventana principal al frente. |
-| `NewEntry()` | Abre el editor de un elemento nuevo. No hace nada si la bóveda está bloqueada. |
-| `Search()`   | Abre la búsqueda de la bóveda. No hace nada si la bóveda está bloqueada. |
-| `IsLocked()` | Devuelve `true` si la bóveda está bloqueada; es el único estado expuesto. |
-
-Cualquier proceso de la sesión del usuario puede consultar si la bóveda está
-bloqueada y pedir estas acciones; no puede desbloquearla, leerla ni obtener
-entradas.
+La interfaz `/Vault` ya no existe. El widget de Plasma usa ahora la API del
+dueño de la bóveda, `org.kryptopass.Vault` en `/org/kryptopass/Vault`, que
+sirve la crate `kp-bus`. Los métodos, los datos y el nivel de acceso de cada
+uno están en [`plan-api-dbus.md`](../plan-api-dbus.md). Si la app no está en
+marcha, una llamada la arranca oculta y bloqueada
+(`packaging/dbus/org.kryptopass.Vault.service.in`).
 
 ```bash
-qdbus6 org.kryptopass.desktop /Vault org.kryptopass.desktop.Vault.IsLocked
-qdbus6 org.kryptopass.desktop /Vault org.kryptopass.desktop.Vault.ShowWindow
+busctl --user get-property org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vault.Session Locked
+busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vault.Window Show
+busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vault.Devices List
 ```
 
 ## `org.kryptopass.desktop.Runner` en `/Runner`

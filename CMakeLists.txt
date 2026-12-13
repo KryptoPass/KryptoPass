@@ -102,7 +102,13 @@ install(FILES
     packaging/icons/${KRYPTOPASS_APP_ID}.svg
     packaging/icons/${KRYPTOPASS_APP_ID}-symbolic.svg
     DESTINATION ${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps)
-# Plasma 6 plasmoid shown while KryptoPass owns org.kryptopass.desktop.
+# A call to org.kryptopass.Vault (widget, KRunner, CLI) starts the vault
+# owner hidden and locked when it is not running.
+configure_file(packaging/dbus/org.kryptopass.Vault.service.in
+    ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.Vault.service @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.Vault.service
+    DESTINATION ${KDE_INSTALL_DATADIR}/dbus-1/services)
+# Plasma 6 plasmoid shown while KryptoPass owns org.kryptopass.Vault.
 install(DIRECTORY plasmoids/${KRYPTOPASS_APP_ID}.plasmoid
     DESTINATION ${KDE_INSTALL_DATADIR}/plasma/plasmoids)
 if(KRYPTOPASS_KRUNNER)

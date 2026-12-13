@@ -10,26 +10,25 @@ import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 import org.kde.plasma.workspace.dbus as DBus
 
+// Talks to the vault owner over org.kryptopass.Vault (docs/plan-api-dbus.md).
 PlasmoidItem {
     id: root
 
-    readonly property string serviceName: "org.kryptopass.desktop"
-    readonly property string objectPath: "/Vault"
-    readonly property string interfaceName: "org.kryptopass.desktop.Vault"
+    readonly property string serviceName: "org.kryptopass.Vault"
+    readonly property string objectPath: "/org/kryptopass/Vault"
     readonly property bool running: serviceWatcher.registered
     readonly property bool inPanel: {
         const edges = [PlasmaCore.Types.TopEdge, PlasmaCore.Types.RightEdge, PlasmaCore.Types.BottomEdge, PlasmaCore.Types.LeftEdge];
         return edges.includes(Plasmoid.location);
     }
-    readonly property bool unlocked: running && !root.locked
+    // Locked until the owner says otherwise.
+    readonly property bool locked: !root.running || sessionProperties.properties.Locked !== false
+    readonly property bool unlocked: !root.locked
     readonly property string statusText: {
         if (!root.running)
             return KI18n.i18nd("org.kryptopass.desktop", "KryptoPass is not running");
         return root.locked ? KI18n.i18nd("org.kryptopass.desktop", "Vault locked") : KI18n.i18nd("org.kryptopass.desktop", "Vault unlocked");
     }
-
-    property bool locked: true
-    property bool checking: false
 
     Plasmoid.icon: root.inPanel ? "org.kryptopass.desktop-symbolic" : "org.kryptopass.desktop"
     Plasmoid.title: KI18n.i18nd("org.kryptopass.desktop", "KryptoPass")
@@ -44,31 +43,20 @@ PlasmoidItem {
         busType: DBus.BusType.Session
         watchedService: root.serviceName
         onRegisteredChanged: {
-            if (serviceWatcher.registered) {
-                root.refreshLocked();
-                refreshTimer.restart();
-                return;
-            }
-            refreshTimer.stop();
-            root.expanded = false;
-            root.locked = true;
-            root.checking = false;
+            if (serviceWatcher.registered)
+                sessionProperties.updateAll();
+            else
+                root.expanded = false;
         }
     }
 
-    Timer {
-        id: refreshTimer
-        interval: 800
-        repeat: false
-        onTriggered: root.refreshLocked()
-    }
-
-    Timer {
-        // The service name appears before /Vault is exported, so keep retrying.
-        interval: root.expanded ? 1500 : 5000
-        repeat: true
-        running: root.running
-        onTriggered: root.refreshLocked()
+    // Session.Locked, kept current by PropertiesChanged.
+    DBus.Properties {
+        id: sessionProperties
+        busType: DBus.BusType.Session
+        service: root.serviceName
+        path: root.objectPath
+        iface: "org.kryptopass.Vault.Session"
     }
 
     // «Configure…» in the widget's menu opens KryptoPass's own settings, not
@@ -78,7 +66,7 @@ PlasmoidItem {
         text: KI18n.i18nd("org.kryptopass.desktop", "Configure KryptoPass…")
         icon.name: "configure"
         enabled: root.running
-        onTriggered: root.invokeAndClose("Configure")
+        onTriggered: root.invokeAndClose("Window", "Configure")
     }
 
     Plasmoid.contextualActions: [
@@ -86,60 +74,27 @@ PlasmoidItem {
             text: KI18n.i18nd("org.kryptopass.desktop", "Devices…")
             icon.name: "smartphone"
             enabled: root.running
-            onTriggered: root.invokeAndClose("ShowDevices")
+            onTriggered: root.invokeAndClose("Window", "ShowDevices")
         }
     ]
 
-    Component.onCompleted: {
-        Plasmoid.setInternalAction("configure", configureAction);
-        root.refreshLocked();
-        if (root.running)
-            refreshTimer.restart();
-    }
-    onExpandedChanged: function (expanded) {
-        if (expanded)
-            root.refreshLocked();
-    }
+    Component.onCompleted: Plasmoid.setInternalAction("configure", configureAction)
 
-    function refreshLocked() {
-        if (!root.running) {
-            root.locked = true;
-            root.checking = false;
-            return;
-        }
-        if (root.checking)
-            return;
-        root.checking = true;
-        DBus.SessionBus.asyncCall({
-            service: root.serviceName,
-            path: root.objectPath,
-            iface: root.interfaceName,
-            member: "IsLocked"
-        }, function (reply) {
-            root.locked = Boolean(reply.value);
-            root.checking = false;
-        }, function (error) {
-            root.locked = true;
-            root.checking = false;
-            console.debug("KryptoPass: vault state unavailable yet");
-        });
-    }
-
-    function invoke(member) {
+    function invoke(iface, member, args) {
         if (!root.running)
             return;
         DBus.SessionBus.asyncCall({
             service: root.serviceName,
             path: root.objectPath,
-            iface: root.interfaceName,
-            member: member
+            iface: "org.kryptopass.Vault." + iface,
+            member: member,
+            arguments: args ?? []
         });
     }
 
-    function invokeAndClose(member) {
-        root.invoke(member);
+    function invokeAndClose(iface, member, args) {
+        root.invoke(iface, member, args);
         root.expanded = false;
-        refreshTimer.restart();
     }
 
     fullRepresentation: PlasmaExtras.Representation {
@@ -174,31 +129,28 @@ PlasmoidItem {
                 icon.name: "window-new"
                 text: root.locked ? KI18n.i18nd("org.kryptopass.desktop", "Unlock in KryptoPass…") : KI18n.i18nd("org.kryptopass.desktop", "Open KryptoPass")
                 enabled: root.running
-                onClicked: root.invokeAndClose("ShowWindow")
+                onClicked: root.locked ? root.invokeAndClose("Session", "RequestUnlock") : root.invokeAndClose("Window", "Show")
             }
             PlasmaComponents3.Button {
                 Layout.fillWidth: true
                 icon.name: "document-new"
                 text: KI18n.i18nd("org.kryptopass.desktop", "New Item…")
-                enabled: root.unlocked && !root.checking
-                onClicked: root.invokeAndClose("NewEntry")
+                enabled: root.unlocked
+                onClicked: root.invokeAndClose("Window", "NewItem")
             }
             PlasmaComponents3.Button {
                 Layout.fillWidth: true
                 icon.name: "edit-find"
                 text: KI18n.i18nd("org.kryptopass.desktop", "Search the Vault…")
-                enabled: root.unlocked && !root.checking
-                onClicked: root.invokeAndClose("Search")
+                enabled: root.unlocked
+                onClicked: root.invokeAndClose("Window", "Search", [""])
             }
             PlasmaComponents3.Button {
                 Layout.fillWidth: true
                 icon.name: "object-locked"
                 text: KI18n.i18nd("org.kryptopass.desktop", "Lock Vault")
-                enabled: root.unlocked && !root.checking
-                onClicked: {
-                    root.locked = true;
-                    root.invokeAndClose("Lock");
-                }
+                enabled: root.unlocked
+                onClicked: root.invokeAndClose("Session", "Lock")
             }
             Item {
                 Layout.fillHeight: true

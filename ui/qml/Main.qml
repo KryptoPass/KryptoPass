@@ -358,6 +358,28 @@ Controls.ApplicationWindow {
         forceQuit = true;
         close();
     }
+    // org.kryptopass.Vault (kp-bus): the widget, KRunner and the CLI.
+    function handleBusAction(action, argument) {
+        if (action === "show" || action === "requestUnlock")
+            handleTrayAction("show");
+        else if (action === "newItem")
+            handleTrayAction("newEntry");
+        else if (action === "search") {
+            handleTrayAction("show");
+            if (!store.controller.locked && !root.keysMode) {
+                store.query = argument;
+                findAction.trigger();
+            }
+        } else if (action === "configure")
+            handleTrayAction("configureApp");
+        else if (action === "showDevices")
+            handleTrayAction("devices");
+        else if (action === "lock") {
+            if (!store.controller.locked)
+                store.controller.lockForSession();
+        } else if (action === "syncNow")
+            deviceController.retryVaultSync(argument);
+    }
     function handleTrayAction(action) {
         if (action === "show") {
             showNormal();
@@ -486,6 +508,9 @@ Controls.ApplicationWindow {
         }
         function onTrayActionRequested(action) {
             root.handleTrayAction(action);
+        }
+        function onBusActionRequested(action, argument) {
+            root.handleBusAction(action, argument);
         }
     }
     Connections {

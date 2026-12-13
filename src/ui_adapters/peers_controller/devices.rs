@@ -565,6 +565,7 @@ impl qobject::PeersController {
             })
             .collect::<Vec<_>>();
         let value = serde_json::json!({"revision": snapshot.revision, "devices": devices});
+        crate::vault_bus::set_devices(self.as_ref().bus_devices(snapshot));
         self.as_mut()
             .set_devices_snapshot(QString::from(value.to_string()));
         let active_routes: Vec<_> = snapshot
@@ -578,6 +579,52 @@ impl qobject::PeersController {
             active_routes = ?active_routes,
             "Device session state updated"
         );
+    }
+}
+
+impl qobject::PeersController {
+    /// The same list for `org.kryptopass.Vault.Devices` (level 1: no vault data).
+    fn bus_devices(&self, snapshot: &DeviceDirectorySnapshot) -> Vec<kryptopass_bus::Device> {
+        snapshot
+            .devices
+            .iter()
+            .map(|device| {
+                let id = device.identity.device_id.to_string();
+                let alias = self
+                    .rust()
+                    .aliases
+                    .get(&device.identity.device_id)
+                    .cloned()
+                    .unwrap_or_default();
+                let connected = device.connection == ConnectionState::Connected;
+                let route = match (connected, device.connection_info.route) {
+                    (false, _) | (true, kryptopass_devices::ConnectionRoute::Unknown) => "none",
+                    (true, kryptopass_devices::ConnectionRoute::Local) => "lan",
+                    (
+                        true,
+                        kryptopass_devices::ConnectionRoute::Direct
+                        | kryptopass_devices::ConnectionRoute::Turn,
+                    ) => "internet",
+                };
+                kryptopass_bus::Device {
+                    name: device_label(
+                        &alias,
+                        snapshot.peer_names.get(&device.identity.device_id),
+                        &id,
+                    ),
+                    id,
+                    route: route.to_owned(),
+                    connected,
+                    sync: if device.connection == ConnectionState::Failed {
+                        "error"
+                    } else {
+                        "idle"
+                    }
+                    .to_owned(),
+                    ..Default::default()
+                }
+            })
+            .collect()
     }
 }
 

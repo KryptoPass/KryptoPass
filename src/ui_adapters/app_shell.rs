@@ -130,6 +130,15 @@ pub mod qobject {
         #[cxx_name = "trayActionRequested"]
         fn tray_action_requested(self: Pin<&mut Self>, action: QString);
 
+        /// Action from `org.kryptopass.Vault` (kp-bus), queued to the UI thread.
+        #[qinvokable]
+        #[cxx_name = "receiveBusAction"]
+        fn receive_bus_action(self: Pin<&mut Self>, action: &QString, argument: &QString);
+
+        #[qsignal]
+        #[cxx_name = "busActionRequested"]
+        fn bus_action_requested(self: Pin<&mut Self>, action: QString, argument: QString);
+
         /// Arguments of a later launch, forwarded by the single-instance service.
         #[qinvokable]
         #[cxx_name = "receiveActivation"]
@@ -253,7 +262,9 @@ impl cxx_qt::Initialize for qobject::ShellController {
                 crate::ui_adapters::native_ffi::ffi::install_system_tray(receiver);
             }
         }
+        // A screenshot run must not take the vault owner's bus name either.
         if install_tray {
+            crate::vault_bus::start();
             crate::ui_adapters::native_ffi::ffi::set_system_tray_enabled(show_tray_icon);
         }
     }
@@ -310,11 +321,15 @@ impl qobject::ShellController {
 
     pub fn set_tray_locked(self: Pin<&mut Self>, locked: bool) {
         crate::ui_adapters::native_ffi::ffi::set_system_tray_locked(locked);
-        crate::ui_adapters::native_ffi::ffi::set_vault_bus_locked(locked);
+        crate::vault_bus::set_locked(locked);
     }
 
     pub fn receive_tray_action(self: Pin<&mut Self>, action: &QString) {
         self.tray_action_requested(action.clone());
+    }
+
+    pub fn receive_bus_action(self: Pin<&mut Self>, action: &QString, argument: &QString) {
+        self.bus_action_requested(action.clone(), argument.clone());
     }
 
     pub fn show_about_application_dialog(self: Pin<&mut Self>) {
