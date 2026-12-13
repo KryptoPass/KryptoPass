@@ -70,17 +70,13 @@ Dispositivos (identidad y revocación, a planear con el anuncio bidireccional):
   de la app, además del nombre que ya va. Lista y avisos con icono y texto.
   Huella corta de la identidad visible para comparar entre equipos. Último
   contacto y última vía (LAN o Internet).
-- **Revocación con más de dos equipos.** Hoy la confianza es por pares:
-  «Olvidar» borra solo de este lado (`forget_authorized_peer`) y
-  `revoke_peer` deja una lápida permanente que nadie usa aún. Si A revoca a C,
-  B sigue confiando en C. Propuesta:
-  1. Al revocar, cerrar la sesión con `TrustRevoked` y avisar al revocado
-     para que borre su ruta y su sala.
-  2. `PeerRevocation` firmado por quien revoca (id revocado, fecha) y enviado
-     a los demás pares de confianza; cada uno lo pide confirmar al usuario y
-     deja la lápida. Nunca añade confianza, solo la quita.
-  3. Diferenciar «Olvidar» (se puede volver a emparejar) de «Revocar»
-     (bloqueado, p. ej. teléfono perdido).
+- **Quitar dispositivo** (un solo botón; sustituye a «Olvidar»): lo bloquea
+  aquí (`revoke_peer`, lápida) y, si hay sesión, le envía «bórrame» antes de
+  cerrarla con `TrustRevoked`. El otro borra solo lo de conexión de quien lo
+  quitó: confianza, rutas, sala, nombre y permiso de frase de paso; nunca
+  contraseñas ni claves (sería un borrado remoto). Un equipo solo puede pedir
+  que lo borren a él, nunca a un tercero, y no se propaga: un teléfono perdido
+  se quita a mano en cada equipo. Para volver, se empareja de nuevo.
 
 Lista de elementos (`EntryListPane.qml`):
 - **Subtítulo con usuario o correo.** Hoy es siempre «carpeta · tipo»
