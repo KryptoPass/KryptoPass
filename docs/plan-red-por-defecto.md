@@ -1,11 +1,13 @@
 # Red: valores por defecto, QR y servidor
 
-Estado: aprobado el 2026-12-13. Paso 1 hecho (Core `8dacadc`).
+Estado: aprobado y hecho el 2026-12-13 (pasos 1 a 5 del «Orden»). Falta probarlo
+en el teléfono; lo pendiente está en la hoja de ruta. «Cómo funcionaba antes»
+describe lo que había antes.
 
 Principio (KDE): simple por defecto, flexible cuando hace falta. Ninguna
 combinación de ajustes deja a los equipos sin una ruta posible y sin decirlo.
 
-## Cómo funciona hoy
+## Cómo funcionaba antes
 
 **QR.** Android acepta cinco formatos: `kpdev1`, `kpdevr1`, `kplan1`, `kpnet1` y
 `kpauto1`. El más completo, `kpauto1`, lleva **una** IP LAN y su puerto, la URL

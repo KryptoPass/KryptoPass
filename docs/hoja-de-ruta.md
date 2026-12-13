@@ -39,15 +39,18 @@ comprueba en el código antes de anotarlo.
 
 ## P1. Desktop de uso diario
 
-Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), en
-este orden:
-1. **QR único `kp2:`** (protobuf `PairingOffer`) con todas las direcciones o
-   las de la interfaz elegida; el teléfono las prueba a la vez y luego el
-   servidor. Desktop escucha en esas mismas direcciones.
-2. **Ajustes nuevos** en Desktop: «Solo por VPN», «Red local con VPN» e
-   interfaz LAN en Avanzado; fuera «Seguir sistema», «Ocultar mi IP» y la
-   elección de vía. Android ya tiene los dos interruptores.
-3. Borrar los cinco formatos de QR viejos.
+Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), lo
+que queda:
+1. **Probar en el teléfono** lo hecho el 2026-12-13: `RouteAnnouncement`,
+   `kp2:` con varias direcciones, ajustes nuevos. Hay que volver a emparejar.
+2. **Direcciones de VPN en malla desde el teléfono.** Desktop ya las pone en el
+   QR (Tailscale `100.64/10`, ULA), pero la regla LAN del teléfono solo acepta
+   destinos dentro de la red Wi‑Fi capturada (`captureLan`,
+   `LanRouteReachability`), así que la carrera las descarta. Enrutarlas por la
+   red VPN del sistema.
+3. **Desktop no guarda las rutas que anuncia el teléfono** (`RouteAnnouncement`
+   se acepta y se registra). Hace falta cuando el teléfono sea anfitrión de
+   una sala.
 4. El listener LAN del teléfono se reinicia en bucle con `SocketException`
    (visto con Proton).
 
@@ -187,6 +190,20 @@ porque el portal pide permiso en cada sesión.
 
 ## Hecho el 2026-12-13
 
+- **QR único `kp2:`** (protobuf `PairingOffer`, códec en `kp-protocol`, Android
+  vía `kp-ffi`): invitación o reconexión, hasta 16 direcciones LAN y el
+  servidor con su sala. Desktop escucha en todas las interfaces activas (VPN
+  incluidas; sin loopback, puentes ni `fe80::`) o en la elegida, tanto al
+  emparejar como para reconectar, y vuelve a enlazar si cambian. El teléfono
+  prueba las direcciones a la vez (RFC 8305, 250 ms) y, a los 3 s sin
+  respuesta, usa el servidor. `100.64/10` cuenta como red local.
+- **Ajustes de red de Desktop**: «Solo por VPN», «Red local con VPN» y una
+  línea de estado; el servidor; en Avanzado la interfaz LAN y, solo en
+  depuración, relay-only y el emulador. Fuera «Seguir sistema», «Ocultar mi
+  IP» y la elección de vía. Guardado en `network-settings-v3.json`, con la
+  misma regla que el teléfono.
+- **Formatos viejos borrados**: `kpdev1`, `kpdevr1`, `kplan1`, `kpnet1` y
+  `kpauto1`. El emulador usa `kp2:` con `127.0.0.1`.
 - **`RouteAnnouncement`** (tipo 33): tras el saludo de sesión, también por
   LAN, Desktop envía su servidor y sala para ese teléfono (la guardada si es
   del servidor actual, si no una nueva); el teléfono la guarda como ruta de
