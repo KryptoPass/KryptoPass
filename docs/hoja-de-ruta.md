@@ -41,18 +41,14 @@ comprueba en el código antes de anotarlo.
 
 Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), en
 este orden:
-1. **`RouteAnnouncement`**: al abrir una sesión, también por LAN, cada lado
-   envía su servidor y sala de Internet y el otro los guarda. Hoy un teléfono
-   emparejado por LAN no tiene ruta de Internet (`cached_internet=false`).
-   Núcleo y Android.
-2. **QR único `kp2:`** (protobuf `PairingOffer`) con todas las direcciones o
+1. **QR único `kp2:`** (protobuf `PairingOffer`) con todas las direcciones o
    las de la interfaz elegida; el teléfono las prueba a la vez y luego el
    servidor. Desktop escucha en esas mismas direcciones.
-3. **Ajustes nuevos** en Desktop: «Solo por VPN», «Red local con VPN» e
+2. **Ajustes nuevos** en Desktop: «Solo por VPN», «Red local con VPN» e
    interfaz LAN en Avanzado; fuera «Seguir sistema», «Ocultar mi IP» y la
    elección de vía. Android ya tiene los dos interruptores.
-4. Borrar los cinco formatos de QR viejos.
-5. El listener LAN del teléfono se reinicia en bucle con `SocketException`
+3. Borrar los cinco formatos de QR viejos.
+4. El listener LAN del teléfono se reinicia en bucle con `SocketException`
    (visto con Proton).
 
 Lista de elementos (`EntryListPane.qml`):
@@ -191,6 +187,11 @@ porque el portal pide permiso en cada sesión.
 
 ## Hecho el 2026-12-13
 
+- **`RouteAnnouncement`** (tipo 33): tras el saludo de sesión, también por
+  LAN, Desktop envía su servidor y sala para ese teléfono (la guardada si es
+  del servidor actual, si no una nueva); el teléfono la guarda como ruta de
+  Internet sin tocar la de LAN. Desktop acepta el mensaje pero aún no guarda
+  rutas ajenas. Falta probar en el teléfono.
 - **Servidor de señalización** en Desktop: un solo host para relay y broker
   TURN, con «Comprobar» (relay, TURN disponible o equipo fuera de la lista de
   acceso). Ya no depende de `KP_TURN_BROKER_ORIGIN`.
