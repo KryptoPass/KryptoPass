@@ -6,17 +6,9 @@ fn persist_network_settings(lan_bind_ip: Option<IpAddr>) -> Result<(), ()> {
     let directory = peers_directory()?;
     // Selecting a local address does not authorize changing the saved privacy
     // policy. An unreadable file must not be replaced with stale UI defaults.
-    let policy = load_network_privacy_settings(&directory)
-        .map_err(|_| ())?
-        .policy;
-    save_network_privacy_settings(
-        &directory,
-        NetworkPrivacySettings {
-            policy,
-            lan_bind_ip,
-        },
-    )
-    .map_err(|_| ())
+    let mut settings = load_network_privacy_settings(&directory).map_err(|_| ())?;
+    settings.lan_bind_ip = lan_bind_ip;
+    save_network_privacy_settings(&directory, &settings).map_err(|_| ())
 }
 
 /// VPN state for QML: 0 not required, 1 unverifiable, 2 active, 3 inactive.
@@ -81,6 +73,10 @@ impl qobject::PeersController {
             .set_allow_lan_exception(settings.policy.allow_lan_exception);
         self.as_mut().set_relay_only(settings.policy.relay_only);
         self.as_mut()
+            .set_signaling_server(QString::from(settings.server.host()));
+        self.as_mut()
+            .set_relay_origin(QString::from(settings.server.relay_origin().as_str()));
+        self.as_mut()
             .set_vpn_status(vpn_status_code(settings.policy));
         self.as_mut().align_pairing_method_with_policy();
         let previous = usize::try_from(self.rust().network_index)
@@ -126,22 +122,11 @@ impl qobject::PeersController {
     }
 
     /// Internet is an explicit carrier choice; it never changes device authorization.
-    pub fn configure_internet(mut self: Pin<&mut Self>, enabled: bool, relay_origin: QString) {
+    /// The relay is the saved signaling server.
+    pub fn configure_internet(mut self: Pin<&mut Self>, enabled: bool) {
         self.as_mut().cancel_synthetic_key_transfer_operation();
         if *self.busy() || self.rust().maintenance_busy {
             return;
-        }
-        if enabled {
-            let origin = relay_origin.to_string();
-            if kryptopass_lan::RelayRoute::new(origin.trim(), [1; 32]).is_err() {
-                self.as_mut()
-                    .set_status_code(QString::from("network_error"));
-                self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                    "Enter a valid WSS server, without credentials or parameters.",
-                )));
-                return;
-            }
-            self.as_mut().set_relay_origin(QString::from(origin.trim()));
         }
         self.as_mut().set_internet_enabled(enabled);
     }
@@ -239,11 +224,16 @@ impl qobject::PeersController {
                 return;
             }
         };
+        // Keep the saved server; an unreadable file starts over from defaults.
+        let server = load_network_privacy_settings(&directory)
+            .map(|settings| settings.server)
+            .unwrap_or_default();
         if save_network_privacy_settings(
             &directory,
-            NetworkPrivacySettings {
+            &NetworkPrivacySettings {
                 policy,
                 lan_bind_ip: bind_ip,
+                server,
             },
         )
         .is_err()

@@ -129,8 +129,10 @@ algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
   identidad existente; el token del proveedor solo vive en el servidor y la lista
   de uso TURN la provisiona el operador. Relay-only es una prueba explícita sin
   fallback directo.
-- `just run` exporta `KP_TURN_BROKER_ORIGIN=https://signal.kryptopass.org` si no
-  está definido, y `just install` lo fija con `KRYPTOPASS_TURN_BROKER_ORIGIN`.
+- El servidor de señalización (relay + broker TURN en el mismo host) es un
+  ajuste guardado en `network-settings-v2.json`, por defecto
+  `signal.kryptopass.org`. `KP_TURN_BROKER_ORIGIN` solo lo sustituye en
+  desarrollo. La lista de acceso TURN del servidor se rellena a mano por ahora.
   Nunca incluir `KP_TURN_RELAY_ONLY` ni tokens del proveedor.
 - Respetar las rutas del sistema y la VPN del usuario; no añadir interfaces
   físicas arbitrarias a ICE. «Exigir VPN» bloquea si no se puede verificar, con

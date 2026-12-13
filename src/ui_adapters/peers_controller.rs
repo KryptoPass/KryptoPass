@@ -39,6 +39,7 @@ mod key_transfer;
 mod network;
 mod pairing;
 mod resume;
+mod server;
 mod vault_sync;
 
 #[cxx_qt::bridge]
@@ -70,6 +71,9 @@ pub mod qobject {
         #[qproperty(bool, relay_only, cxx_name = "relayOnly", READ, NOTIFY)]
         #[qproperty(i32, vpn_status, cxx_name = "vpnStatus", READ, NOTIFY)]
         #[qproperty(QString, relay_origin, cxx_name = "relayOrigin", READ, NOTIFY)]
+        #[qproperty(QString, signaling_server, cxx_name = "signalingServer", READ, NOTIFY)]
+        #[qproperty(QString, server_status, cxx_name = "serverStatus", READ, NOTIFY)]
+        #[qproperty(bool, server_checking, cxx_name = "serverChecking", READ, NOTIFY)]
         #[qproperty(
             QStringList,
             network_addresses,
@@ -200,7 +204,13 @@ pub mod qobject {
         );
         #[qinvokable]
         #[cxx_name = "configureInternet"]
-        fn configure_internet(self: Pin<&mut Self>, enabled: bool, relay_origin: QString);
+        fn configure_internet(self: Pin<&mut Self>, enabled: bool);
+        #[qinvokable]
+        #[cxx_name = "configureServer"]
+        fn configure_server(self: Pin<&mut Self>, server: QString);
+        #[qinvokable]
+        #[cxx_name = "checkServer"]
+        fn check_server(self: Pin<&mut Self>);
         #[qinvokable]
         #[cxx_name = "startPairing"]
         fn start_pairing(self: Pin<&mut Self>);
@@ -296,6 +306,9 @@ pub struct PeersControllerRust {
     relay_only: bool,
     vpn_status: i32,
     relay_origin: QString,
+    signaling_server: QString,
+    server_status: QString,
+    server_checking: bool,
     network_addresses: QStringList,
     network_index: i32,
     network_ips: Vec<IpAddr>,
@@ -369,7 +382,14 @@ impl Default for PeersControllerRust {
             allow_lan_exception: false,
             relay_only: false,
             vpn_status: 0,
-            relay_origin: QString::from("wss://signal.kryptopass.org"),
+            relay_origin: QString::from(
+                kryptopass_lan::SignalingServer::default()
+                    .relay_origin()
+                    .as_str(),
+            ),
+            signaling_server: QString::from(kryptopass_lan::DEFAULT_SIGNALING_SERVER),
+            server_status: QString::default(),
+            server_checking: false,
             network_addresses: QStringList::default(),
             network_index: -1,
             network_ips: Vec::new(),
@@ -618,6 +638,24 @@ notifying_property!(
     relay_origin,
     relay_origin_changed,
     QString
+);
+notifying_property!(
+    set_signaling_server,
+    signaling_server,
+    signaling_server_changed,
+    QString
+);
+notifying_property!(
+    set_server_status,
+    server_status,
+    server_status_changed,
+    QString
+);
+notifying_property!(
+    set_server_checking,
+    server_checking,
+    server_checking_changed,
+    bool
 );
 notifying_property!(
     set_network_addresses,

@@ -28,11 +28,10 @@ _default:
 # Desarrollo
 #
 
-# Usa el broker TURN de desarrollo salvo que KP_TURN_BROKER_ORIGIN ya esté definido.
 # Corre la app en ventana (pásale args: `just run -- --help`).
 [group('Desarrollo')]
 run *args:
-    export KP_TURN_BROKER_ORIGIN="${KP_TURN_BROKER_ORIGIN-https://signal.kryptopass.org}"; if [[ "$(locale charmap)" == "UTF-8" ]]; then cargo run -- {{ args }}; else LANG=C.UTF-8 LC_ALL=C.UTF-8 cargo run -- {{ args }}; fi
+    if [[ "$(locale charmap)" == "UTF-8" ]]; then cargo run -- {{ args }}; else LANG=C.UTF-8 LC_ALL=C.UTF-8 cargo run -- {{ args }}; fi
 
 alias r := run
 
@@ -302,11 +301,10 @@ distro-check:
     cmake -S . -B {{ quote(target_dir / "cmake-check") }} -Wno-dev >/dev/null
     ctest --test-dir {{ quote(target_dir / "cmake-check") }} --output-on-failure
 
-# Lanzador con el broker TURN de desarrollo, como `just run`; KP_TURN_BROKER_ORIGIN= lo omite.
 # Compila en release e instala con CMake, como lo haría una distro (por defecto ~/.local).
 [group('Empaquetado y distribución')]
 install prefix=(home_directory() / ".local"):
-    cmake -S . -B {{ quote(target_dir / "cmake") }} -DCMAKE_INSTALL_PREFIX={{ quote(prefix) }} -DKRYPTOPASS_CARGO_TARGET_DIR={{ quote(target_dir) }} -DKRYPTOPASS_TURN_BROKER_ORIGIN="${KP_TURN_BROKER_ORIGIN-https://signal.kryptopass.org}"
+    cmake -S . -B {{ quote(target_dir / "cmake") }} -DCMAKE_INSTALL_PREFIX={{ quote(prefix) }} -DKRYPTOPASS_CARGO_TARGET_DIR={{ quote(target_dir) }}
     cmake --build {{ quote(target_dir / "cmake") }}
     cmake --install {{ quote(target_dir / "cmake") }}
 

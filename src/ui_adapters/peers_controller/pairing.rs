@@ -173,11 +173,7 @@ impl qobject::PeersController {
             );
             return None;
         };
-        let settings = NetworkPrivacySettings {
-            policy: stored.policy,
-            lan_bind_ip: stored.lan_bind_ip,
-        };
-        if save_network_privacy_settings(&directory, settings).is_err() {
+        if save_network_privacy_settings(&directory, &stored).is_err() {
             self.as_mut().show(
                 "network_policy_blocked",
                 crate::i18n::tr_noop(

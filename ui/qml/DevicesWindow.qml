@@ -807,6 +807,50 @@ Controls.ApplicationWindow {
                 }
             }
 
+            // One host serves the signaling relay and the TURN broker.
+            Kirigami.ListSectionHeader {
+                Layout.fillWidth: true
+                visible: dialog.networkOptionsVisible
+                text: KI18n.i18nc("@title:group", "Signaling server")
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing
+                Layout.rightMargin: Kirigami.Units.largeSpacing
+                visible: dialog.networkOptionsVisible
+                spacing: Kirigami.Units.smallSpacing
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    Controls.TextField {
+                        id: serverField
+                        Layout.fillWidth: true
+                        text: dialog.controller.signalingServer
+                        enabled: !dialog.controller.busy && !dialog.controller.serverChecking
+                        placeholderText: "signal.kryptopass.org"
+                        Accessible.name: KI18n.i18n("Signaling server")
+                        onEditingFinished: {
+                            if (text !== dialog.controller.signalingServer)
+                                dialog.controller.configureServer(text);
+                        }
+                    }
+                    Controls.Button {
+                        text: KI18n.i18nc("@action:button", "Check")
+                        icon.name: "network-connect"
+                        enabled: !dialog.controller.serverChecking
+                        onClicked: dialog.controller.checkServer()
+                    }
+                }
+                Controls.Label {
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: dialog.controller.serverStatus
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    color: Kirigami.Theme.disabledTextColor
+                }
+            }
+
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.networkOptionsVisible
@@ -828,7 +872,7 @@ Controls.ApplicationWindow {
                     onToggled: {
                         if (checked) {
                             dialog.controller.configureNetwork(true, dialog.controller.networkIndex);
-                            dialog.controller.configureInternet(true, relayField.text);
+                            dialog.controller.configureInternet(true);
                         }
                         checked = Qt.binding(() => dialog.controller.internetEnabled && dialog.controller.lanEnabled);
                     }
@@ -842,21 +886,10 @@ Controls.ApplicationWindow {
                     onToggled: {
                         if (checked) {
                             dialog.controller.configureNetwork(false, -1);
-                            dialog.controller.configureInternet(true, relayField.text);
+                            dialog.controller.configureInternet(true);
                         }
                         checked = Qt.binding(() => dialog.controller.internetEnabled && !dialog.controller.lanEnabled);
                     }
-                }
-                Controls.TextField {
-                    id: relayField
-                    Layout.fillWidth: true
-                    Layout.leftMargin: pairByInternet.indicator.width + pairByInternet.spacing
-                    visible: dialog.controller.internetEnabled
-                    enabled: !dialog.controller.busy
-                    text: dialog.controller.relayOrigin
-                    placeholderText: KI18n.i18nc("@info:placeholder", "Connection server (wss://…)")
-                    Accessible.name: KI18n.i18n("Internet connection server")
-                    onEditingFinished: dialog.controller.configureInternet(true, text)
                 }
                 Controls.RadioButton {
                     id: pairByLan
@@ -866,7 +899,7 @@ Controls.ApplicationWindow {
                     enabled: !dialog.controller.busy && dialog.lanAllowed
                     onToggled: {
                         if (checked) {
-                            dialog.controller.configureInternet(false, relayField.text);
+                            dialog.controller.configureInternet(false);
                             dialog.controller.configureNetwork(true, dialog.controller.networkIndex);
                         }
                         checked = Qt.binding(() => dialog.controller.lanEnabled && !dialog.controller.internetEnabled);
@@ -920,7 +953,7 @@ Controls.ApplicationWindow {
                     enabled: !dialog.controller.busy && dialog.lanAllowed
                     onToggled: {
                         if (checked) {
-                            dialog.controller.configureInternet(false, relayField.text);
+                            dialog.controller.configureInternet(false);
                             dialog.controller.configureNetwork(false, -1);
                         }
                         checked = Qt.binding(() => !dialog.controller.lanEnabled && !dialog.controller.internetEnabled);
