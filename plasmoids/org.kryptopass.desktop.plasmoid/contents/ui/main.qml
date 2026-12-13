@@ -71,7 +71,27 @@ PlasmoidItem {
         onTriggered: root.refreshLocked()
     }
 
+    // «Configure…» in the widget's menu opens KryptoPass's own settings, not
+    // Plasma's generic page for this widget (it has nothing to configure).
+    PlasmaCore.Action {
+        id: configureAction
+        text: KI18n.i18nd("org.kryptopass.desktop", "Configure KryptoPass…")
+        icon.name: "configure"
+        enabled: root.running
+        onTriggered: root.invokeAndClose("Configure")
+    }
+
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: KI18n.i18nd("org.kryptopass.desktop", "Devices…")
+            icon.name: "smartphone"
+            enabled: root.running
+            onTriggered: root.invokeAndClose("ShowDevices")
+        }
+    ]
+
     Component.onCompleted: {
+        Plasmoid.setInternalAction("configure", configureAction);
         root.refreshLocked();
         if (root.running)
             refreshTimer.restart();

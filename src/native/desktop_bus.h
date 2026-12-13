@@ -26,12 +26,18 @@ public Q_SLOTS:
     Q_SCRIPTABLE void NewEntry();
     Q_SCRIPTABLE void Search();
     Q_SCRIPTABLE bool IsLocked() const;
+    // Opens the app's own settings window (the Plasma widget's «Configure…»).
+    Q_SCRIPTABLE void Configure();
+    // Shows the window with the devices list.
+    Q_SCRIPTABLE void ShowDevices();
 
 Q_SIGNALS:
     void lockRequested();
     void showWindowRequested();
     void newEntryRequested();
     void searchRequested();
+    void configureRequested();
+    void showDevicesRequested();
     void lockedChanged(bool locked);
 
 private:

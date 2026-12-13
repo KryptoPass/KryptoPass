@@ -380,6 +380,11 @@ Controls.ApplicationWindow {
                 requestActivate();
             }
             lockVaultAction.trigger();
+        } else if (action === "devices") {
+            showNormal();
+            raise();
+            requestActivate();
+            devicesWindow.open();
         } else if (action === "configureApp")
             settingsDialog.open();
         else if (action === "quit")

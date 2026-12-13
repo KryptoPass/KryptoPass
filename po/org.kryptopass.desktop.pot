@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 10:00-0400\n"
+"POT-Creation-Date: 2026-12-13 10:06-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,6 +35,14 @@ msgstr ""
 
 #, kde-format
 msgid "KryptoPass"
+msgstr ""
+
+#, kde-format
+msgid "Configure KryptoPass…"
+msgstr ""
+
+#, kde-format
+msgid "Devices…"
 msgstr ""
 
 #, kde-format

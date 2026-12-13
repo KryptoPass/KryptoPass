@@ -87,6 +87,16 @@ bool VaultBusAdaptor::IsLocked() const
     return locked_;
 }
 
+void VaultBusAdaptor::Configure()
+{
+    Q_EMIT configureRequested();
+}
+
+void VaultBusAdaptor::ShowDevices()
+{
+    Q_EMIT showDevicesRequested();
+}
+
 bool register_unique_application()
 {
     // KDBusService names the bus <reversed organization domain>.<component>, and our
@@ -135,6 +145,12 @@ void install_vault_bus(QObject *receiver)
     });
     QObject::connect(adaptor, &VaultBusAdaptor::searchRequested, adaptor, [] {
         dispatchVaultAction(QStringLiteral("find"));
+    });
+    QObject::connect(adaptor, &VaultBusAdaptor::configureRequested, adaptor, [] {
+        dispatchVaultAction(QStringLiteral("configureApp"));
+    });
+    QObject::connect(adaptor, &VaultBusAdaptor::showDevicesRequested, adaptor, [] {
+        dispatchVaultAction(QStringLiteral("devices"));
     });
     if (!QDBusConnection::sessionBus().registerObject(QLatin1String(kVaultObjectPath), adaptor, QDBusConnection::ExportScriptableSlots)) {
         qWarning("Could not export the vault D-Bus interface");
