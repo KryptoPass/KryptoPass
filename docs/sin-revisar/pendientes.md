@@ -136,14 +136,22 @@ Visto en las capturas del perfil de demostración (2026-12-12):
 
 Siguientes revisiones propuestas: diálogo de edición y estado de Android.
 
-## 0b. KRunner (sin commit en el árbol de trabajo)
+## 0b. KRunner
 
-`krunner/`, `packaging/krunner/` y `src/runner_bridge.rs` aún no están
-integrados. Antes de activarlo: `/Runner` del bus de sesión acepta a cualquier
-proceso, que puede listar títulos y copiar contraseñas sin aviso; aceptar solo
-al binario `kryptopass-krunner` instalado y rechazar campos desconocidos (hoy
-copian la contraseña). Cada tecla abre la bóveda en el hilo de Qt. Textos en
-español fijo, fuera de KI18n.
+Hecho el 2026-12-12: los dos saltos comprueban quién llama con la crate nueva
+`kp-process` (extraída de `kp-approval`): el runner solo acepta a `krunner` y
+`plasmashell`, y `/Runner` solo al `kryptopass-krunner` instalado junto a la
+app; un campo o acción desconocidos ya no copian la contraseña; los candidatos
+se piden una vez por sesión (máx. 30 s), no en cada tecla. Ver
+`docs/escritorio-kde/instancia-unica-e-interfaz-dbus-v1.md`.
+
+Falta:
+- Textos del runner (acciones y `.desktop`) en español fijo, fuera de KI18n.
+  Encaja con la crate de i18n compartida de la sección A.
+- `Candidates` y `Copy` siguen abriendo la bóveda en el hilo de Qt (ahora una
+  vez por sesión, no por tecla).
+- Probarlo instalado (`just install`): KRunner, Kickoff y un `busctl` ajeno,
+  que debe quedar rechazado en el log.
 
 ## 1. Pruebas profundas de Sync Desktop ↔ Android
 
