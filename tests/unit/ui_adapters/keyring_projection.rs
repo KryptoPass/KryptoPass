@@ -1,6 +1,6 @@
 use super::{key_records, key_summaries};
 use cxx_qt_lib::QStringList;
-use kryptopass_keyring::{
+use kryptopass_openpgp::{
     CertificationInfo, Fingerprint, KeyInfo, SubkeyInfo, UserIdInfo, Validity,
 };
 use serde_json::{Value, json};
@@ -20,7 +20,7 @@ fn at(seconds: u64) -> Option<SystemTime> {
 fn key(fingerprint: &str) -> KeyInfo {
     KeyInfo {
         fingerprint: self::fingerprint(fingerprint),
-        owner_trust: kryptopass_keyring::Validity::Unknown,
+        owner_trust: kryptopass_openpgp::Validity::Unknown,
         user_ids: Vec::new(),
         subkeys: Vec::new(),
         has_secret: false,

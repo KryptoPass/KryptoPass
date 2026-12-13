@@ -1,5 +1,5 @@
 use cxx_qt_lib::{QString, QStringList};
-use kryptopass_keyring::{
+use kryptopass_openpgp::{
     CertificationInfo, Fingerprint, KeyInfo, SubkeyInfo, UserIdInfo, Validity,
 };
 use serde_json::{Value, json};

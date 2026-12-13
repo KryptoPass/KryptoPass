@@ -2038,7 +2038,7 @@ dependencies = [
  "kp-generator",
  "kp-identity",
  "kp-import",
- "kp-keyring",
+ "kp-openpgp",
  "kp-search",
  "kp-store",
  "kp-template",
@@ -2071,8 +2071,8 @@ dependencies = [
  "kp-devices",
  "kp-identity",
  "kp-import",
- "kp-keyring",
  "kp-memsec",
+ "kp-openpgp",
  "kp-peers",
  "kp-process",
  "kp-search",
@@ -2149,7 +2149,6 @@ dependencies = [
  "cxx-qt-build",
  "cxx-qt-lib",
  "getrandom 0.3.4",
- "gpgme",
  "image",
  "kp-app",
  "kp-approval",
@@ -2160,9 +2159,9 @@ dependencies = [
  "kp-generator",
  "kp-identity",
  "kp-import",
- "kp-keyring",
  "kp-lan",
  "kp-memsec",
+ "kp-openpgp",
  "kp-pairing",
  "kp-peers",
  "kp-process",
@@ -2247,22 +2246,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "kp-keyring"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "gpgme",
- "kp-core",
- "kp-memsec",
- "kp-process",
- "libc",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
- "url",
-]
-
-[[package]]
 name = "kp-krunner"
 version = "0.1.0"
 dependencies = [
@@ -2323,6 +2306,22 @@ dependencies = [
  "serde",
  "windows-sys 0.59.0",
  "zeroize",
+]
+
+[[package]]
+name = "kp-openpgp"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "gpgme",
+ "kp-core",
+ "kp-memsec",
+ "kp-process",
+ "libc",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "url",
 ]
 
 [[package]]

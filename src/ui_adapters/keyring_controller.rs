@@ -114,7 +114,7 @@ pub mod qobject {
 
 pub struct KeyringControllerRust {
     /// Last listed keys, kept so identity health follows catalog edits without asking GnuPG.
-    keys: Vec<kryptopass_keyring::KeyInfo>,
+    keys: Vec<kryptopass_openpgp::KeyInfo>,
     identity_health: QString,
     key_availability: QString,
     identity_catalog: QString,
@@ -181,9 +181,9 @@ impl qobject::KeyringController {
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || {
-                let fingerprint = kryptopass_keyring::Fingerprint::parse(&fingerprint)?;
-                let target = kryptopass_keyring::Fingerprint::parse(&target)?;
-                kryptopass_keyring::Keyring::system().public_ssh_key(&fingerprint, &target)
+                let fingerprint = kryptopass_openpgp::Fingerprint::parse(&fingerprint)?;
+                let target = kryptopass_openpgp::Fingerprint::parse(&target)?;
+                kryptopass_openpgp::Keyring::system().public_ssh_key(&fingerprint, &target)
             },
             |mut controller, result| {
                 controller.as_mut().set_busy(false);
