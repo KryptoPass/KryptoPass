@@ -50,9 +50,9 @@ que queda:
       Desktop la guarda en `peer-routes-v1.json`. Falta probarlo.
    2. ~~Unirse a la sala del otro~~ hecho en Core: `RelayGuest` (`/join`,
       oferta WebRTC). Falta exponerlo a Android vía `kp-ffi`.
-   3. **Reconexión**: cualquiera prueba LAN, luego la sala del otro, y sigue
-      esperando en la suya. Si ambos llaman a la vez se queda la sesión que
-      inició el id menor.
+   3. ~~Reconexión~~ hecho en Desktop: si el par lleva 15 s desconectado,
+      Desktop marca su sala (Noise iniciador); el de id mayor espera 4 s más.
+      Falta probar con el teléfono (`phase=peer_dial`).
    4. Después: el teléfono con una sesión por par (hoy `activeSession` es una).
 1. **Probar en el teléfono** lo hecho el 2026-12-13: `RouteAnnouncement`,
    `kp2:` con varias direcciones, ajustes nuevos. Hay que volver a emparejar.
