@@ -1,132 +1,140 @@
-# API de D-Bus
+# API de D-Bus (v1)
 
-Estado: propuesta del 2026-12-13, pendiente de revisión. Nada de esto está
-implementado salvo lo que «Lo que hay hoy» describe.
+Propuesta del 2026-12-13, en revisión.
 
-Objetivo: un solo proceso es dueño de la bóveda y todo lo demás le pide las
-cosas. Hoy ese dueño es la app de escritorio; después será `kryptopassd`
-(servicio de usuario de systemd) y la app pasará a ser un cliente más. Los
-clientes no notan el cambio porque hablan con un nombre de bus, no con un
-proceso.
+- Nombre en el bus: `org.kryptopass.Vault`
+- Objeto: `/org/kryptopass/Vault`
+- Quien tenga ese nombre es el único dueño de la bóveda: hoy la app de
+  escritorio, mañana `kryptopassd`. Si nadie lo tiene, D-Bus arranca la app
+  oculta y bloqueada.
 
-## Lo que hay hoy
+## Qué se va y qué se queda
 
-| Vía | Quién la usa | Qué ofrece | Control del llamante |
-|---|---|---|---|
-| `org.kryptopass.desktop` (KDBusService) | otra instancia de la app | activación: pasa argumentos y trae la ventana | ninguno |
-| `/Vault` · `org.kryptopass.desktop.Vault` | widget de Plasma | `Lock`, `ShowWindow`, `NewEntry`, `Search`, `IsLocked`, `Configure`, `ShowDevices` | ninguno (solo acciones de interfaz) |
-| `/Runner` · `org.kryptopass.desktop.Runner` | KRunner | `Candidates` (JSON sin secretos), `Copy(id, campo)` | el ejecutable debe ser `kryptopass-krunner` junto al binario; PID comprobado dos veces |
-| `$XDG_RUNTIME_DIR/<app-id>/approval.sock` | `kp-pinentry` (gpg-agent) | peticiones de aprobación | mismo usuario (`SO_PEERCRED`) |
-| socket de `kp-browser` | `kryptopass-browser-proxy` | protocolo del navegador | emparejamiento propio del navegador |
-
-Los dos sockets se quedan como están: tienen protocolo y seguridad propios.
-Esta API sustituye a `/Vault` y `/Runner`.
-
-## Principios
-
-1. **Un dueño.** Ningún cliente abre la base de datos ni los archivos de la
-   bóveda. Así no hay escrituras de dos procesos que reconciliar.
-2. **Nombre estable:** `org.kryptopass.Vault`. Hoy lo registra la app junto
-   a `org.kryptopass.desktop`; mañana lo registra `kryptopassd`. Un archivo
-   de activación D-Bus arranca al dueño con `--background` si nadie lo tiene.
-3. **Interfaces versionadas** (`…Vault1.*`). Un cambio incompatible es una
-   interfaz nueva, nunca un cambio de firma.
-4. **El llamante se identifica por lo que es, no por lo que dice:** PID del
-   bus, después `/proc/<pid>/exe`, y de nuevo el PID para descartar un PID
-   reciclado, como ya hace `/Runner`. El nombre o el motivo que envía un
-   cliente se muestran como texto no verificado.
-5. **Los secretos no viajan en mensajes D-Bus.** `dbus-monitor` puede leer
-   el bus de sesión. Un secreto se entrega por un descriptor de archivo
-   (`h`, una tubería que el dueño escribe y cierra) o lo copia el propio
-   dueño al portapapeles, con su borrado automático.
-6. **Nada se desbloquea por D-Bus.** `RequestUnlock` solo muestra la
-   pantalla de desbloqueo del dueño; la frase de paso no pasa por el bus.
-7. **Aprobar solo desde la interfaz del dueño.** Un cliente, el widget
-   incluido, puede ver que hay una petición pendiente y abrirla, pero no
-   puede responderla: cualquier proceso del usuario podría llamar a
-   `Approve`.
+| Hoy | Destino |
+|---|---|
+| `/Vault` (widget de Plasma) | se va; lo sustituyen `Window` y `Session` |
+| `/Runner` (KRunner) | se va; lo sustituye `Items` |
+| activación de `org.kryptopass.desktop` (abrir otra instancia) | se queda |
+| socket de aprobación de gpg-agent (`approval.sock`) | se queda, no es D-Bus |
+| socket del navegador | se queda, no es D-Bus |
 
 ## Niveles de acceso
 
-| Nivel | Ejemplos | Requisito |
+| Nivel | Quién puede | Qué hace falta |
 |---|---|---|
-| Interfaz | mostrar ventana, configurar, bloquear | ninguno |
-| Estado | bloqueada o no, dispositivos, sincronización | ninguno; no incluye nada de la bóveda |
-| Metadatos | buscar: id, título, carpeta, dominio | bóveda abierta y programa autorizado (KRunner, widget y CLI propios por ruta; cualquier otro, aprobación la primera vez) |
-| Secreto | contraseña, TOTP, nota | bóveda abierta y aprobación por elemento; se puede conceder «para este programa hasta que se bloquee la bóveda» |
-| Escritura | crear o editar elementos | v2; aprobación por operación |
+| **0 · Libre** | cualquier programa del usuario | nada |
+| **1 · Estado** | cualquier programa del usuario | nada; nunca incluye datos de la bóveda |
+| **2 · Lectura** | KRunner, widget y CLI propios; otro programa tras aprobarlo una vez | bóveda abierta |
+| **3 · Secreto** | igual que el nivel 2 | bóveda abierta y aprobación por elemento |
+| **4 · Escritura** | igual que el nivel 2 | bóveda abierta y aprobación por operación |
 
-Cada entrega de un secreto queda en un registro local: programa, elemento,
-campo y hora, nunca el valor.
+El programa que llama se reconoce por su ejecutable real, no por el nombre
+que diga. Si la bóveda está bloqueada, todo lo de nivel 2 o superior falla
+con `Locked` y no pide nada.
 
-## Interfaces (v1)
+## Datos
 
-Objeto `/org/kryptopass/Vault`.
+```text
+Item            // resumen; nunca lleva secretos
+  id        texto   UUID
+  kind      texto   login | card | note | identity | key
+  title     texto
+  user      texto   usuario o correo; vacío si no hay
+  domain    texto   vacío si no hay
+  folder    texto   ruta de la carpeta, "Trabajo/Bancos"
+  fields    lista   campos que se pueden pedir: password, totp, note, number…
 
-`org.kryptopass.Vault1.Session`
-- propiedad `Locked` (b), con `PropertiesChanged`;
-- `Lock()`;
-- `RequestUnlock()`: muestra el desbloqueo; la respuesta llega por `Locked`.
+Device
+  id        texto   64 hex
+  name      texto
+  kind      texto   phone | desktop
+  platform  texto   android | linux | windows | macos
+  route     texto   lan | internet | none
+  connected bool
+  last_seen entero  segundos Unix; 0 si nunca
+  sync      texto   idle | syncing | error
 
-`org.kryptopass.Vault1.Items` (bóveda abierta)
-- `Search(query s, limit u) → a(ssss)`: id, título, carpeta, dominio. El
-  usuario se añadirá cuando la lista lo tenga (ver «Subtítulo» en la hoja de
-  ruta);
-- `CopySecret(id s, field s, reason s)`: tras la aprobación, el dueño lo copia
-  con borrado automático;
-- `ReadSecret(id s, field s, reason s) → h`: tras la aprobación, una tubería
-  con el valor. Para la CLI y los agentes.
+Approval        // petición esperando respuesta en la ventana del dueño
+  id        texto
+  kind      texto   gpg | secret | read | write
+  program   texto   ejecutable real que pide
+  item      texto   título del elemento; vacío si no aplica
+  since     entero  segundos Unix
+```
 
-`org.kryptopass.Vault1.Devices`
-- `List() → a(ssssb)`: id, nombre, tipo, vía (LAN, Internet o ninguna) y
-  conectado;
-- señal `Changed(id s)`;
-- `SyncNow(id s)`.
+## Métodos
 
-`org.kryptopass.Vault1.Approvals`
-- `Pending() → a(sss)`: id, tipo (gpg, secreto, metadatos) y quién pide;
-- señal `Changed()`;
-- `Show(id s)`: abre la petición en la interfaz del dueño. No existe
-  `Approve`.
+### `Session`: bloqueo
 
-`org.kryptopass.Vault1.Window`: `Show()`, `NewItem()`, `Search(query s)`,
-`Configure()`, `ShowDevices()`. Sustituye a `/Vault`.
+| Método o propiedad | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Locked` (propiedad, avisa al cambiar) | — | bool | 0 |
+| `Lock()` | — | — | 0 |
+| `RequestUnlock()` | — | — | 0 · solo muestra la pantalla de desbloqueo; la frase de paso no pasa por el bus |
 
-Errores: `org.kryptopass.Error.Locked`, `.Denied`, `.NotFound`, `.Busy` y
-`.InvalidArgument`. Nunca llevan datos de la bóveda.
+### `Window`: interfaz del dueño
 
-## Clientes previstos
+| Método | Parámetros | Nivel |
+|---|---|---|
+| `Show()` | — | 0 |
+| `NewItem()` | — | 0 |
+| `Search(query)` | texto | 0 · abre la ventana con la búsqueda escrita |
+| `Configure()` | — | 0 |
+| `ShowDevices()` | — | 0 |
 
-- **Widget de Plasma:** buscar y copiar sin abrir la ventana, dispositivos
-  conectados, estado de la sincronización y peticiones pendientes.
-- **KRunner:** `Search` y `CopySecret`; deja `/Runner`.
-- **CLI `kp`:** cliente fino (`kp search`, `kp copy`, `kp get`, `kp lock`,
-  `kp devices`). `kp get` usa `ReadSecret`; un agente que lo use dispara
-  una aprobación por elemento.
-- **App de escritorio**, cuando exista `kryptopassd`.
+### `Items`: la bóveda
 
-## Implementación
+| Método | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Search(query, limit)` | texto, entero | lista de `Item` | 2 |
+| `Get(id)` | texto | `Item` | 2 |
+| `Copy(id, field)` | texto, texto | — | 3 · lo copia el dueño al portapapeles y lo borra a los N segundos |
+| `Read(id, field)` | texto, texto | descriptor de archivo | 3 · el valor llega por una tubería, nunca dentro del mensaje |
+| `Create(kind, values)` | texto, diccionario | id | 4 · después de la v1 |
+| `Update(id, values)` | texto, diccionario | — | 4 · después de la v1 |
 
-Una crate nueva, `kp-bus`, con zbus: interfaces, tipos, identificación del
-llamante y política de acceso, sin Qt, para que `kryptopassd` la use tal
-cual. La app la sirve desde su runtime de Tokio; la lógica que hoy vive en
-los controladores Qt baja a crates a medida que la API la necesita, tal
-como pide la P3.
+### `Devices`: dispositivos y sincronización
 
-Fases:
-1. `kp-bus` con `Session`, `Window` y `Devices`; migrar el widget y quitar
-   `/Vault`.
-2. `Items` y `Approvals`, el registro de entregas, y KRunner pasa a `Items`
-   (se quita `/Runner`).
-3. La CLI `kp`.
-4. `kryptopassd` toma `org.kryptopass.Vault` y la app pasa a ser cliente.
+| Método o señal | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `List()` | — | lista de `Device` | 1 |
+| `Changed` (señal) | id | — | 1 |
+| `SyncNow(id)` | texto | — | 1 |
 
-## Preguntas abiertas
+### `Approvals`: peticiones pendientes
 
-1. Metadatos para programas que no son nuestros: ¿aprobación la primera vez,
-   o nunca salvo la CLI propia?
-2. `ReadSecret` para la CLI y los agentes: ¿se permite, o solo
-   `CopySecret`?
-3. Duración de una concesión: ¿solo ese elemento, o «este programa hasta que
-   se bloquee la bóveda»?
-4. zbus en una crate (propuesto) frente a seguir con Qt D-Bus en C++.
+| Método o señal | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Pending()` | — | lista de `Approval` | 1 |
+| `Changed` (señal) | — | — | 1 |
+| `Show(id)` | texto | — | 0 · abre la petición en la ventana del dueño |
+
+No hay `Approve`: si existiera, cualquier programa podría aprobarse a sí
+mismo. Se aprueba solo en la ventana del dueño.
+
+## Errores
+
+`Locked`, `Denied`, `NotFound`, `Busy`, `InvalidArgument`
+(`org.kryptopass.Error.*`). Ninguno lleva datos de la bóveda.
+
+## Quién usa qué
+
+| Cliente | Usa |
+|---|---|
+| Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
+| KRunner | `Items.Search` y `Copy` |
+| CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
+| App de escritorio | todo, cuando exista `kryptopassd` |
+
+Cada `Copy` y `Read` queda en un registro local: programa, elemento, campo y
+hora; nunca el valor.
+
+## Por decidir
+
+1. ¿Un programa que no es nuestro puede tener nivel 2 tras aprobarlo una vez,
+   o nunca?
+2. ¿Existe `Read` para la CLI y los agentes, o solo `Copy`?
+3. Una aprobación de nivel 3, ¿vale solo para ese elemento, o para ese
+   programa hasta que se bloquee la bóveda?
+4. Implementarla con zbus en una crate `kp-bus` (propuesto) o con Qt D-Bus en
+   C++.
