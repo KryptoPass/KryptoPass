@@ -262,9 +262,9 @@ plan.
 - **Correspondencia con `Unlock`**: `Unlock::Ask` pide biometría ahora;
   `Unlock::Cached` usa la ventana de autenticación vigente o falla sin
   preguntar.
-- **API**: en API 30+, `setUserAuthenticationParameters(timeout, AUTH_BIOMETRIC_STRONG | AUTH_DEVICE_CREDENTIAL)`,
-  no el obsoleto `setUserAuthenticationValidityDurationSeconds`. Hoy
-  `minSdk = 28` (§7).
+- **API**: `setUserAuthenticationParameters(timeout, AUTH_BIOMETRIC_STRONG | AUTH_DEVICE_CREDENTIAL)`,
+  no el obsoleto `setUserAuthenticationValidityDurationSeconds`. `minSdk` es
+  30 desde el 2026-12-12.
 
 ### Features por target (`kp-openpgp/Cargo.toml`, Fase 2)
 
@@ -404,9 +404,8 @@ OpenPGP vive solo en `kp-openpgp`; ninguna otra crate depende de `gpgme`.
 - **Política de desbloqueo en Android**: plazo de la ventana de
   autenticación, si `Unlock::Ask` acepta credencial del dispositivo además de
   biometría fuerte, y qué operaciones son `Ask` y cuáles `Cached`.
-  `setUserAuthenticationParameters` es de API 30 y hoy `minSdk = 28`: subir
-  `minSdk` a 30 (sin usuarios que perder en la 0.1) o mantener una rama para
-  28–29.
+  `minSdk` ya es 30 (Android `a1651c8`): la clave de Keystore usa siempre
+  `setUserAuthenticationParameters`.
 - **`crypto-cng` y Curve25519.** Hasta donde recuerdo, CNG no implementa
   Ed25519/X25519 y Sequoia recurre a las crates `*-dalek` (RustCrypto) para
   esas curvas, que son las que crea la app. Si se confirma, en Windows hay que
