@@ -96,7 +96,10 @@ impl PairingJob {
                 devices.clone(),
                 outcome.session,
                 peer,
-                SessionOptions { reconnect_port },
+                SessionOptions {
+                    reconnect_port,
+                    internet_route: None,
+                },
                 vault_sync::sync_binding(&self.directory, peer.device_id),
             )
             .map_err(|_| PeerError::Session)?;
