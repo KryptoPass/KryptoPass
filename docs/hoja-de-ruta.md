@@ -1,6 +1,6 @@
 # Hoja de ruta hacia la v1.0
 
-Estado al 2026-12-12, común a Core, Desktop y Android. Cada punto se comprobó
+Estado al 2026-12-13, común a Core, Desktop y Android. Cada punto se comprobó
 contra el código ese día; lo que ya existe no se repite. Lo anterior y aún sin
 revisar sigue en [`sin-revisar/pendientes.md`](sin-revisar/pendientes.md).
 
@@ -38,6 +38,22 @@ comprueba en el código antes de anotarlo.
    `app_shell.rs`, `runner_bridge.rs`, `lifecycle.rs`, `build.rs`).
 
 ## P1. Desktop de uso diario
+
+Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), en
+este orden:
+1. **`RouteAnnouncement`**: al abrir una sesión, también por LAN, cada lado
+   envía su servidor y sala de Internet y el otro los guarda. Hoy un teléfono
+   emparejado por LAN no tiene ruta de Internet (`cached_internet=false`).
+   Núcleo y Android.
+2. **QR único `kp2:`** (protobuf `PairingOffer`) con todas las direcciones o
+   las de la interfaz elegida; el teléfono las prueba a la vez y luego el
+   servidor. Desktop escucha en esas mismas direcciones.
+3. **Ajustes nuevos** en Desktop: «Solo por VPN», «Red local con VPN» e
+   interfaz LAN en Avanzado; fuera «Seguir sistema», «Ocultar mi IP» y la
+   elección de vía. Android ya tiene los dos interruptores.
+4. Borrar los cinco formatos de QR viejos.
+5. El listener LAN del teléfono se reinicia en bucle con `SocketException`
+   (visto con Proton).
 
 Lista de elementos (`EntryListPane.qml`):
 - **Subtítulo con usuario o correo.** Hoy es siempre «carpeta · tipo»
@@ -172,6 +188,18 @@ implemente sobre un plan viejo.
 Descartado por ahora: Secret Service (`org.freedesktop.secrets`), porque KWallet
 ya cumple ese papel en Plasma y sería un proyecto entero; Auto-Type en Wayland,
 porque el portal pide permiso en cada sesión.
+
+## Hecho el 2026-12-13
+
+- **Servidor de señalización** en Desktop: un solo host para relay y broker
+  TURN, con «Comprobar» (relay, TURN disponible o equipo fuera de la lista de
+  acceso). Ya no depende de `KP_TURN_BROKER_ORIGIN`.
+- **Crate `kp-net`**: interfaces, guarda de rutas, regla de los dos
+  interruptores y comprobación de candidatos VPN. Android la usa vía `kp-ffi`
+  en lugar de su copia en Kotlin; probado en el teléfono con Proton (LAN con
+  VPN, reconexión autenticada).
+- **Android**: emparejamiento y sesión en Rust (`kp-ffi`, paso 1); VPN usable
+  con Proton (no saltable) en LAN e Internet.
 
 ## Hecho el 2026-12-12
 
