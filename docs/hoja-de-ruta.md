@@ -48,8 +48,8 @@ que queda:
    simétrico, igual en Desktop y Android:
    1. ~~Anuncio en ambos sentidos~~ hecho: el teléfono crea y anuncia su sala;
       Desktop la guarda en `peer-routes-v1.json`. Falta probarlo.
-   2. **Unirse a la sala del otro**: `RelayGuest` en `kp-lan` (`/join`, oferta
-      WebRTC con TURN, misma comprobación de VPN); Android vía `kp-ffi`.
+   2. ~~Unirse a la sala del otro~~ hecho en Core: `RelayGuest` (`/join`,
+      oferta WebRTC). Falta exponerlo a Android vía `kp-ffi`.
    3. **Reconexión**: cualquiera prueba LAN, luego la sala del otro, y sigue
       esperando en la suya. Si ambos llaman a la vez se queda la sesión que
       inició el id menor.
