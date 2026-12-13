@@ -22,6 +22,10 @@ std::unique_ptr<QGuiApplication> newApplication(const QVector<QByteArray> &args)
     auto app = std::make_unique<QApplication>(argsData->size(), argsData->data());
     // The application owns the arguments as their QObject parent.
     argsData.release()->setParent(app.get());
+    // The main window may be hidden in the tray while Settings or Devices is the
+    // last visible window; closing that must not end the app. Main.qml quits
+    // explicitly when the main window really closes.
+    QGuiApplication::setQuitOnLastWindowClosed(false);
     return app;
 }
 

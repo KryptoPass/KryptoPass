@@ -435,6 +435,7 @@ Controls.ApplicationWindow {
         if (root.allowClose) {
             store.controller.clearSensitiveState();
             secureClipboard.clearOwned();
+            Qt.callLater(Qt.quit);
             return;
         }
         // Closing hides to the tray; state stays in memory and the idle lock still applies.
@@ -472,6 +473,8 @@ Controls.ApplicationWindow {
             passwordGenerator.close();
         store.controller.clearSensitiveState();
         secureClipboard.clearOwned();
+        // quitOnLastWindowClosed is off (application.cpp): the main window ends the app.
+        Qt.callLater(Qt.quit);
     }
     Timer {
         id: closeMessageTimer
