@@ -1,6 +1,6 @@
 # API de D-Bus (v1)
 
-Propuesta del 2026-12-13, en revisión.
+Aprobada el 2026-12-13.
 
 - Nombre en el bus: `org.kryptopass.Vault`
 - Objeto: `/org/kryptopass/Vault`
@@ -129,12 +129,19 @@ mismo. Se aprueba solo en la ventana del dueño.
 Cada `Copy` y `Read` queda en un registro local: programa, elemento, campo y
 hora; nunca el valor.
 
-## Por decidir
+## Decisiones (2026-12-13)
 
-1. ¿Un programa que no es nuestro puede tener nivel 2 tras aprobarlo una vez,
-   o nunca?
-2. ¿Existe `Read` para la CLI y los agentes, o solo `Copy`?
-3. Una aprobación de nivel 3, ¿vale solo para ese elemento, o para ese
-   programa hasta que se bloquee la bóveda?
-4. Implementarla con zbus en una crate `kp-bus` (propuesto) o con Qt D-Bus en
-   C++.
+1. Un programa que no es nuestro puede tener nivel 2 tras aprobarlo una vez.
+2. `Read` existe, para la CLI y los agentes.
+3. La ventana de aprobación de nivel 3 pregunta cada vez el alcance: «solo
+   este elemento» o «este programa hasta que se bloquee la bóveda».
+4. zbus, en una crate nueva `kp-bus` de `kryptopass-core`, sin Qt.
+
+## Fases
+
+1. `kp-bus` con `Session`, `Window` y `Devices`; el widget pasa a usarla y se
+   quita `/Vault`.
+2. `Items` y `Approvals`, el registro de entregas; KRunner pasa a `Items` y se
+   quita `/Runner`.
+3. La CLI `kp`.
+4. `kryptopassd` toma `org.kryptopass.Vault` y la app pasa a ser cliente.
