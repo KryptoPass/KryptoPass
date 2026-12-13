@@ -197,48 +197,37 @@ impl qobject::PeersController {
         owner
     }
 
-    /// The address chosen in the UI for LAN, if any.
-    fn chosen_lan_address(&self) -> Option<IpAddr> {
-        usize::try_from(self.rust().network_index)
-            .ok()
-            .and_then(|index| self.rust().network_ips.get(index))
-            .copied()
-    }
-
     /// The routes the invitation offers, from the enabled carriers. `None`
     /// after telling the user what is missing.
     fn select_network(mut self: Pin<&mut Self>) -> Option<PeerNetwork> {
-        // Without an explicit choice (e.g. after a reset), use the address the
-        // system would pick for LAN, the same rule the recovery listener uses.
-        let lan_bind_ip = self
-            .chosen_lan_address()
-            .or_else(|| {
-                kryptopass_net::select_local_bind_address(
-                    None,
-                    &kryptopass_net::local_addresses().unwrap_or_default(),
-                    kryptopass_net::os_selected_local_address(),
-                )
-            })
-            .filter(|_| {
-                *self.lan_enabled()
-                    && network::lan_permitted(
-                        self.rust().require_vpn,
-                        self.rust().allow_lan_exception,
-                        self.rust().relay_only,
-                    )
-            });
+        // Every interface (VPN tunnels included), or only the saved address:
+        // the same rule the recovery listener uses. The phone tries them all.
+        let lan_allowed = *self.lan_enabled()
+            && network::lan_permitted(
+                self.rust().require_vpn,
+                self.rust().allow_lan_exception,
+                self.rust().relay_only,
+            );
+        let lan_bind_ips = if lan_allowed {
+            kryptopass_net::listen_addresses(self.rust().saved_lan_bind_ip)
+        } else {
+            Vec::new()
+        };
         let internet = *self.internet_enabled();
         tracing::info!(
-            lan = lan_bind_ip.is_some(),
+            lan = !lan_bind_ips.is_empty(),
+            lan_addresses = lan_bind_ips.len(),
+            saved_address = self.rust().saved_lan_bind_ip.is_some(),
             internet,
             "Pairing carrier selected"
         );
         if internet {
             let relay = self.rust().relay_origin.to_string();
-            let network = match lan_bind_ip {
+            let network = if lan_bind_ips.is_empty() {
+                PeerNetwork::internet(relay.trim()).ok()
+            } else {
                 // One invitation with both routes: the phone tries LAN, then the relay.
-                Some(bind_ip) => PeerNetwork::auto(bind_ip, relay.trim()).ok(),
-                None => PeerNetwork::internet(relay.trim()).ok(),
+                PeerNetwork::auto(lan_bind_ips, relay.trim()).ok()
             };
             if network.is_none() {
                 self.show(
@@ -249,13 +238,15 @@ impl qobject::PeersController {
             return network;
         }
         if *self.lan_enabled() {
-            let Some(bind_ip) = self.chosen_lan_address() else {
+            if lan_bind_ips.is_empty() {
                 self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
                     "Select the Desktop's address on your local network.",
                 )));
                 return None;
-            };
-            return Some(PeerNetwork::Lan { bind_ip });
+            }
+            return Some(PeerNetwork::Lan {
+                bind_ips: lan_bind_ips,
+            });
         }
         Some(PeerNetwork::EmulatorLoopback)
     }

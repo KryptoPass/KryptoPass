@@ -312,6 +312,8 @@ pub struct PeersControllerRust {
     network_addresses: QStringList,
     network_index: i32,
     network_ips: Vec<IpAddr>,
+    /// The LAN address the user saved, if any; otherwise every interface.
+    saved_lan_bind_ip: Option<IpAddr>,
     status: QString,
     bootstrap: QString,
     sas: QString,
@@ -393,6 +395,7 @@ impl Default for PeersControllerRust {
             network_addresses: QStringList::default(),
             network_index: -1,
             network_ips: Vec::new(),
+            saved_lan_bind_ip: None,
             status: QString::from(crate::i18n::tr_noop(
                 "Ready for a local test with the emulator.",
             )),

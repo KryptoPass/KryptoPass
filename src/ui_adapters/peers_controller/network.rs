@@ -79,6 +79,7 @@ impl qobject::PeersController {
         self.as_mut()
             .set_vpn_status(vpn_status_code(settings.policy));
         self.as_mut().align_pairing_method_with_policy();
+        self.as_mut().rust_mut().saved_lan_bind_ip = settings.lan_bind_ip;
         let previous = usize::try_from(self.rust().network_index)
             .ok()
             .and_then(|index| self.rust().network_ips.get(index))
@@ -173,6 +174,7 @@ impl qobject::PeersController {
                 ));
                 return;
             }
+            self.as_mut().rust_mut().saved_lan_bind_ip = Some(bind_ip);
             self.as_mut().set_network_index(index);
             self.as_mut().set_lan_enabled(true);
             if let Some(owner) = self.rust().resume_owner.as_ref() {
