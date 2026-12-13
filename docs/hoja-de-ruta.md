@@ -62,7 +62,7 @@ OpenPGP:
 - Caducidad de la primaria: ofrecer en el mismo diálogo aplicarla a las
   subclaves activas (`KeyOperationDialog.qml`; hoy solo lo dice).
 - Dónde está cada clave privada: en este equipo, solo stub o tarjeta. `KEYINFO`
-  ya da tarjeta presente o ausente (`kp-keyring/src/agent.rs`); falta el stub y
+  ya da tarjeta presente o ausente (`kp-openpgp/src/backends/gpgme/agent.rs`); falta el stub y
   la UI.
 - Tarjeta de higiene en «Seguridad y recuperación», sin alertas permanentes:
   clave de la bóveda sin caducidad, RSA de menos de 3072 bits o el mismo
@@ -103,7 +103,9 @@ Decisión del 2026-12-12: toda funcionalidad compleja que se pueda abstraer vive
 en una crate (o librería C++) con una sola responsabilidad, y esa crate usa
 otras especializadas para lo transversal (textos, sistema de archivos,
 formatos). No una crate por función: se extrae cuando hay reglas o casos borde
-propios, se usa en más de un sitio y se puede probar sin Qt, GnuPG ni red. Nada
+propios, se usa en más de un sitio y se puede probar sin Qt, GnuPG ni red.
+OpenPGP (`kp-openpgp`) y núcleo compartido con Android (`kp-ffi`): plan en
+revisión en [`plan-openpgp-y-nucleo-compartido.md`](plan-openpgp-y-nucleo-compartido.md). Nada
 de textos para mostrar sueltos: pasan por la crate de i18n. Antes de mover
 código, auditar y escribir el mapa de crates objetivo. Candidatos:
 
