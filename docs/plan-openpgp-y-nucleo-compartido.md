@@ -346,6 +346,33 @@ restringida de `androidx.autofill`).
 - **Pánicos**: UniFFI los convierte en excepciones de Kotlin; Kotlin los
   trata como fallo de la operación, nunca como éxito parcial.
 
+### Paso 1: emparejamiento y sesión
+
+**Hecho el 2026-12-13**, a falta de un emparejamiento nuevo con SAS en el
+teléfono. Validado en el teléfono: la reconexión con Desktop corre en Rust
+(`Pairing: authenticated session ready mode=Reconnect`) y una ronda de Sync
+completa pasa por la sesión de Rust.
+
+- `kp-ffi/src/pairing/`: `FfiDeviceIdentity` (registro KPID, el mismo
+  formato), `FfiInvitation` (registro de invitaciones de un solo uso en
+  memoria del proceso), `run_pairing` y `FfiSession`. Callbacks de Kotlin:
+  `FfiTransport`, `FfiTrustStore`, `FfiApproval`, `FfiPairingListener`.
+- Los mensajes cruzan como `(tipo, bytes protobuf)`: Kotlin conserva sus
+  clases de Wire y el códec de Rust valida los bytes igual que un mensaje
+  tipado (`SessionCodec::encode_bytes`, `MessagePayload::encode_to_vec`,
+  `EstablishedSession::send_payload_bytes`).
+- La recepción de la sesión espera la trama sin bloquear la sesión, así que
+  los envíos no esperan a las lecturas. Una lectura de Kotlin en curso se
+  conserva si se cancela su espera, así que no se pierde ninguna trama.
+- `tests/pairing_bridge.rs` empareja dos extremos a través de la superficie
+  FFI.
+- Android: `peers` pasa a librería Android sobre `core-ffi` y conserva su API
+  pública. Se borran `PairingRunner.kt`, `IdentityCrypto.kt`,
+  `PairingCrypto.kt`, `SessionCodec.kt`, `NoiseHandshakeOrder.kt`,
+  `MatrixSasCatalog.kt`, sus tests y torann. `core-protocol` se queda con el
+  `.proto`, los límites y `SasEmoji`. `sync-core` deriva el id del
+  dispositivo con `DeviceIdDigest` hasta el paso 3.
+
 ### Pasos
 
 Orden fijo. Sin migraciones ni compatibilidad: cada paso borra los módulos de
