@@ -3,12 +3,16 @@
 #include <KAboutData>
 #include <KDBusService>
 #include <KWindowSystem>
+#include <QByteArray>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusReply>
 #include <QGuiApplication>
 #include <QPointer>
 #include <QWindow>
 
 #include <algorithm>
+#include <cstddef>
 
 namespace
 {
@@ -140,6 +144,58 @@ void install_vault_bus(QObject *receiver)
 void install_vault_bus_actions(QObject *receiver)
 {
     vaultActionReceiver = receiver;
+}
+
+// The sender's PID is asked twice around the check: had the process exited in
+// between, its bus connection would be gone, so a recycled PID cannot pass.
+bool RunnerBusAdaptor::callerAllowed() const
+{
+    if (!calledFromDBus()) {
+        return false;
+    }
+    const QString sender = message().service();
+    QDBusConnectionInterface *bus = connection().interface();
+    if (bus == nullptr) {
+        return false;
+    }
+    const QDBusReply<uint> before = bus->servicePid(sender);
+    if (!before.isValid() || !runner_caller_allowed(before.value())) {
+        return false;
+    }
+    const QDBusReply<uint> after = bus->servicePid(sender);
+    return after.isValid() && after.value() == before.value();
+}
+
+QString RunnerBusAdaptor::Candidates() const
+{
+    if (!callerAllowed()) {
+        return QStringLiteral("[]");
+    }
+    const auto bytes = runner_candidates_json();
+    return QString::fromUtf8(reinterpret_cast<const char *>(bytes.data()), static_cast<qsizetype>(bytes.size()));
+}
+
+bool RunnerBusAdaptor::Copy(const QString &id, const QString &field)
+{
+    if (!callerAllowed()) {
+        return false;
+    }
+    const QByteArray idBytes = id.toUtf8();
+    const QByteArray fieldBytes = field.toUtf8();
+    return runner_copy(rust::Str(idBytes.constData(), static_cast<std::size_t>(idBytes.size())),
+                       rust::Str(fieldBytes.constData(), static_cast<std::size_t>(fieldBytes.size())));
+}
+
+void install_runner_bus(QObject *receiver)
+{
+#ifdef KRYPTOPASS_KRUNNER
+    auto *adaptor = new RunnerBusAdaptor(receiver);
+    if (!QDBusConnection::sessionBus().registerObject(QStringLiteral("/Runner"), adaptor, QDBusConnection::ExportScriptableSlots)) {
+        qWarning("Could not export the runner D-Bus interface");
+    }
+#else
+    Q_UNUSED(receiver);
+#endif
 }
 
 void set_vault_bus_locked(bool locked)

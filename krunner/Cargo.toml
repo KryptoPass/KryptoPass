@@ -1,0 +1,22 @@
+[package]
+name = "kp-krunner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "KRunner integration for KryptoPass"
+publish = false
+
+[[bin]]
+name = "kryptopass-krunner"
+path = "src/main.rs"
+
+[dependencies]
+kryptopass-process = { package = "kp-process", path = "../../kryptopass-core/crates/kp-process" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zbus = "4"
+
+[lints]
+workspace = true

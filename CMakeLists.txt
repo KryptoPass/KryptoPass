@@ -16,19 +16,32 @@ find_program(CARGO_EXECUTABLE cargo REQUIRED)
 
 # The identity lives in Cargo.toml; read it instead of repeating it here.
 execute_process(
-    COMMAND ${Python3_EXECUTABLE} -c "import sys; sys.path.insert(0, 'packaging'); from metadata import load_metadata; m = load_metadata(); print(m['app-id'] + ';' + m['binary'])"
+    COMMAND ${Python3_EXECUTABLE} -c "import sys; sys.path.insert(0, 'packaging'); from metadata import load_metadata; m = load_metadata(); print(';'.join([m['app-id'], m['binary'], m['display-name'], m['version'], m['license'], m['developer-name']]))"
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     OUTPUT_VARIABLE KRYPTOPASS_IDENTITY
     OUTPUT_STRIP_TRAILING_WHITESPACE
     COMMAND_ERROR_IS_FATAL ANY)
 list(GET KRYPTOPASS_IDENTITY 0 KRYPTOPASS_APP_ID)
 list(GET KRYPTOPASS_IDENTITY 1 KRYPTOPASS_BINARY)
+list(GET KRYPTOPASS_IDENTITY 2 KRYPTOPASS_DISPLAY_NAME)
+list(GET KRYPTOPASS_IDENTITY 3 KRYPTOPASS_VERSION)
+list(GET KRYPTOPASS_IDENTITY 4 KRYPTOPASS_LICENSE)
+list(GET KRYPTOPASS_IDENTITY 5 KRYPTOPASS_DEVELOPER_NAME)
 
 option(KRYPTOPASS_SYSTEM_TRAY "Build the legacy StatusNotifierItem fallback" OFF)
+option(KRYPTOPASS_KRUNNER "Build the KRunner integration" ON)
+set(KRYPTOPASS_CARGO_FEATURE_LIST "")
 if(KRYPTOPASS_SYSTEM_TRAY)
-    set(KRYPTOPASS_CARGO_FEATURES "--features" "system-tray")
+    list(APPEND KRYPTOPASS_CARGO_FEATURE_LIST system-tray)
+endif()
+if(KRYPTOPASS_KRUNNER)
+    list(APPEND KRYPTOPASS_CARGO_FEATURE_LIST krunner)
+endif()
+if(KRYPTOPASS_CARGO_FEATURE_LIST)
+    string(REPLACE ";" "," KRYPTOPASS_CARGO_FEATURES_JOINED "${KRYPTOPASS_CARGO_FEATURE_LIST}")
+    set(KRYPTOPASS_CARGO_FEATURES "--no-default-features" "--features" "${KRYPTOPASS_CARGO_FEATURES_JOINED}")
 else()
-    set(KRYPTOPASS_CARGO_FEATURES "")
+    set(KRYPTOPASS_CARGO_FEATURES "--no-default-features")
 endif()
 
 set(KRYPTOPASS_CARGO_ARGS "--locked" CACHE STRING
@@ -36,6 +49,8 @@ set(KRYPTOPASS_CARGO_ARGS "--locked" CACHE STRING
 set(KRYPTOPASS_CARGO_TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/cargo CACHE PATH
     "Cargo target directory; point it at an existing one to reuse its build")
 set(KRYPTOPASS_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/${KRYPTOPASS_BINARY})
+# KRunner runner, built only when the integration is enabled.
+set(KRYPTOPASS_KRUNNER_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/kryptopass-krunner)
 # Pinentry for gpg-agent that lets a paired phone answer (docs/aprobacion-desde-telefono.md).
 set(KRYPTOPASS_PINENTRY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/kryptopass-pinentry)
 # Crates without UI, in the sibling kryptopass-core checkout; the pinentry is built from there.
@@ -54,6 +69,17 @@ add_custom_target(kryptopass-desktop ALL
     BYPRODUCTS ${KRYPTOPASS_BINARY_PATH} ${KRYPTOPASS_PINENTRY_PATH}
     USES_TERMINAL
     COMMENT "Building ${KRYPTOPASS_BINARY} with Cargo")
+
+if(KRYPTOPASS_KRUNNER)
+    add_custom_target(kryptopass-krunner ALL
+        COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${KRYPTOPASS_CARGO_TARGET_DIR}
+                ${CARGO_EXECUTABLE} build --release -p kp-krunner ${KRYPTOPASS_CARGO_ARGS_LIST}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        BYPRODUCTS ${KRYPTOPASS_KRUNNER_BINARY_PATH}
+        USES_TERMINAL
+        COMMENT "Building kryptopass-krunner with Cargo")
+    add_dependencies(kryptopass-krunner kryptopass-desktop)
+endif()
 
 set(KRYPTOPASS_TURN_BROKER_ORIGIN "" CACHE STRING
     "HTTPS origin of the TURN credential broker exported by the launcher; empty keeps STUN only")
@@ -87,6 +113,18 @@ install(FILES
 # Plasma 6 plasmoid shown while KryptoPass owns org.kryptopass.desktop.
 install(DIRECTORY plasmoids/${KRYPTOPASS_APP_ID}.plasmoid
     DESTINATION ${KDE_INSTALL_DATADIR}/plasma/plasmoids)
+if(KRYPTOPASS_KRUNNER)
+    set(KRYPTOPASS_KRUNNER_LAUNCH_COMMAND ${KDE_INSTALL_FULL_BINDIR}/kryptopass-krunner)
+    configure_file(packaging/krunner/org.kryptopass.krunner.service.in
+        ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.krunner.service @ONLY)
+    configure_file(packaging/krunner/org.kryptopass.krunner.desktop.in
+        ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.krunner.desktop @ONLY)
+    install(PROGRAMS ${KRYPTOPASS_KRUNNER_BINARY_PATH} DESTINATION ${KDE_INSTALL_BINDIR})
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.krunner.service
+        DESTINATION ${KDE_INSTALL_DATADIR}/dbus-1/services)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kryptopass.krunner.desktop
+        DESTINATION ${KDE_INSTALL_DATADIR}/krunner/dbusplugins)
+endif()
 add_subdirectory(doc)
 # Compiles po/<language>/<app id>.po and installs the catalogs under KDE_INSTALL_LOCALEDIR.
 ki18n_install(po)

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = [".", "experiments/kp-url-sanitizer", "experiments/kp-login-analysis"]
+members = [".", "krunner", "experiments/kp-url-sanitizer", "experiments/kp-login-analysis"]
 # Código de terceros con sus propios lints; se usa como dependencia por ruta.
 exclude = ["third_party/cxx-kde-frameworks"]
 
@@ -50,10 +50,13 @@ name = "kryptopass-desktop"
 path = "src/main.rs"
 
 [features]
-default = []
+# The KRunner integration is optional but on by default.
+default = ["krunner"]
 # Optional KDE StatusNotifierItem fallback for desktops without Plasma applets.
 # Plasma sessions use the bundled plasmoid; enabling this restores the SNI.
 system-tray = []
+# Non-secret search candidates and clipboard actions for the KRunner runner.
+krunner = []
 
 [dependencies]
 anyhow = "1"
@@ -80,6 +83,7 @@ kryptopass-search = { package = "kp-search", path = "../kryptopass-core/crates/k
 kryptopass-keyring = { package = "kp-keyring", path = "../kryptopass-core/crates/kp-keyring" }
 kryptopass-app = { package = "kp-app", path = "../kryptopass-core/crates/kp-app" }
 kryptopass-backend = { package = "kp-backend", path = "../kryptopass-core/crates/kp-backend" }
+kryptopass-process = { package = "kp-process", path = "../kryptopass-core/crates/kp-process" }
 kryptopass-store = { package = "kp-store", path = "../kryptopass-core/crates/kp-store" }
 kp-template = { path = "../kryptopass-core/crates/kp-template" }
 kryptopass-generator = { package = "kp-generator", path = "../kryptopass-core/crates/kp-generator" }
