@@ -39,6 +39,10 @@ comprueba en el código antes de anotarlo.
 
 ## P1. Desktop de uso diario
 
+API de D-Bus ([`plan-api-dbus.md`](plan-api-dbus.md), en revisión): un solo
+dueño de la bóveda con el nombre `org.kryptopass.Vault`; base para el widget
+útil, KRunner, la CLI `kp` y, después, `kryptopassd`.
+
 Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), lo
 que queda:
 0. **Importante: conexión por Internet en ambos sentidos.** Hoy solo el
