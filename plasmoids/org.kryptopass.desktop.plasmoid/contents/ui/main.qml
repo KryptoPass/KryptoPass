@@ -71,10 +71,10 @@ PlasmoidItem {
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
-            text: KI18n.i18nd("org.kryptopass.desktop", "Devices…")
-            icon.name: "smartphone"
+            text: KI18n.i18nd("org.kryptopass.desktop", "Open KryptoPass")
+            icon.name: "window-new"
             enabled: root.running
-            onTriggered: root.invokeAndClose("Window", "ShowDevices")
+            onTriggered: root.locked ? root.invokeAndClose("Session", "RequestUnlock") : root.invokeAndClose("Window", "Show")
         }
     ]
 

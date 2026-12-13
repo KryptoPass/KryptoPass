@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 10:06-0400\n"
+"POT-Creation-Date: 2026-12-13 13:27-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,15 +42,11 @@ msgid "Configure KryptoPass…"
 msgstr ""
 
 #, kde-format
-msgid "Devices…"
+msgid "Open KryptoPass"
 msgstr ""
 
 #, kde-format
 msgid "Unlock in KryptoPass…"
-msgstr ""
-
-#, kde-format
-msgid "Open KryptoPass"
 msgstr ""
 
 #, kde-format
@@ -7306,7 +7302,7 @@ msgstr ""
 msgid "Direct"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:592
+#: src/ui_adapters/peers_controller/devices.rs:639
 msgid "Device %1"
 msgstr ""
 
@@ -7791,7 +7787,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:164
 #: src/ui_adapters/secrets_controller/organize.rs:215
-#: src/ui_adapters/secrets_controller.rs:496
+#: src/ui_adapters/secrets_controller.rs:495
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8140,46 +8136,46 @@ msgstr ""
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:501
+#: src/ui_adapters/secrets_controller.rs:500
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:503
+#: src/ui_adapters/secrets_controller.rs:502
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:536
+#: src/ui_adapters/secrets_controller.rs:535
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:574
+#: src/ui_adapters/secrets_controller.rs:573
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:579
+#: src/ui_adapters/secrets_controller.rs:578
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:585
+#: src/ui_adapters/secrets_controller.rs:584
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:627
+#: src/ui_adapters/secrets_controller.rs:626
 msgid ""
 "The chosen item already has a link. Choose another one or remove its link "
 "first."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:631
+#: src/ui_adapters/secrets_controller.rs:630
 msgid ""
 "The linked item is no longer available. Choose another one or select No link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:635
+#: src/ui_adapters/secrets_controller.rs:634
 msgid "The item is not valid. Check its fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:638
+#: src/ui_adapters/secrets_controller.rs:637
 msgid ""
 "This item changed while you were editing it. Open it again so you do not "
 "lose those changes."
