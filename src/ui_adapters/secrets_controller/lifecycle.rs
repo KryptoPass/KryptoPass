@@ -317,6 +317,7 @@ impl qobject::SecretsController {
             .clone()
             .filter(|key| key.forget_on_lock);
         std::thread::spawn(move || {
+            let primary_wanted = primary.is_some();
             let mut fingerprints = std::collections::BTreeSet::new();
             if let Some(key) = primary {
                 fingerprints.insert(key.fingerprint.as_str().to_owned());
@@ -331,11 +332,18 @@ impl qobject::SecretsController {
                 ),
                 Err(error) => tracing::warn!(%error, "could not read identity cache preferences"),
             }
+            tracing::info!(
+                identities = fingerprints.len(),
+                vault_key = primary_wanted,
+                "Lock: forgetting gpg-agent passphrases"
+            );
             for fingerprint in fingerprints {
-                if let Ok(fingerprint) = KeyFingerprint::parse(&fingerprint)
-                    && let Err(error) = GnuPgOpenPgp.forget_cached_passphrase(&fingerprint)
-                {
-                    tracing::warn!(%error, "could not make gpg-agent forget an identity");
+                let Ok(fingerprint) = KeyFingerprint::parse(&fingerprint) else {
+                    tracing::warn!(reason = "invalid_fingerprint", "Lock: forget skipped");
+                    continue;
+                };
+                if let Err(error) = GnuPgOpenPgp.forget_cached_passphrase(&fingerprint) {
+                    tracing::warn!(%error, "Lock: gpg-agent did not forget an identity");
                 }
             }
         });
