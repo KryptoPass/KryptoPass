@@ -13,7 +13,7 @@ impl qobject::PeersController {
     }
 
     pub fn start_reconnect(mut self: Pin<&mut Self>) {
-        if *self.lan_enabled() {
+        if !*self.emulator_mode() {
             self.as_mut().start_durable_reconnect();
         } else {
             // The emulator's TCP harness still uses the explicit legacy flow.
@@ -197,58 +197,56 @@ impl qobject::PeersController {
         owner
     }
 
-    /// The routes the invitation offers, from the enabled carriers. `None`
-    /// after telling the user what is missing.
-    fn select_network(mut self: Pin<&mut Self>) -> Option<PeerNetwork> {
-        // Every interface (VPN tunnels included), or only the saved address:
-        // the same rule the recovery listener uses. The phone tries them all.
-        let lan_allowed = *self.lan_enabled()
-            && network::lan_permitted(
-                self.rust().require_vpn,
-                self.rust().allow_lan_exception,
-                self.rust().relay_only,
-            );
-        let lan_bind_ips = if lan_allowed {
-            kryptopass_net::listen_addresses(self.rust().saved_lan_bind_ip)
+    /// The routes the invitation offers: the LAN (every interface, or the
+    /// one chosen in Advanced) and the Internet, each when the switches allow
+    /// it now. `None` after telling the user why neither can be used.
+    fn select_network(self: Pin<&mut Self>) -> Option<PeerNetwork> {
+        if self.rust().emulator_mode && cfg!(debug_assertions) {
+            tracing::info!("Pairing carrier selected: emulator");
+            return Some(PeerNetwork::EmulatorLoopback);
+        }
+        let stored = peers_directory()
+            .ok()
+            .and_then(|directory| load_network_privacy_settings(&directory).ok())
+            .unwrap_or_default();
+        // Fresh guards only ask what the switches allow now; the operation
+        // pins its own route generation later.
+        let lan = NetworkPolicyGuard::new(stored.policy).preflight(NetworkUse::Lan);
+        let internet = NetworkPolicyGuard::new(stored.policy).preflight(NetworkUse::Internet);
+        let lan_bind_ips = if lan.is_ok() {
+            kryptopass_net::listen_addresses(stored.lan_interface.as_deref())
         } else {
             Vec::new()
         };
-        let internet = *self.internet_enabled();
         tracing::info!(
-            lan = !lan_bind_ips.is_empty(),
+            lan_allowed = lan.is_ok(),
             lan_addresses = lan_bind_ips.len(),
-            saved_address = self.rust().saved_lan_bind_ip.is_some(),
-            internet,
+            chosen_interface = stored.lan_interface.is_some(),
+            internet_allowed = internet.is_ok(),
             "Pairing carrier selected"
         );
-        if internet {
-            let relay = self.rust().relay_origin.to_string();
-            let network = if lan_bind_ips.is_empty() {
-                PeerNetwork::internet(relay.trim()).ok()
-            } else {
-                // One invitation with both routes: the phone tries LAN, then the relay.
-                PeerNetwork::auto(lan_bind_ips, relay.trim()).ok()
-            };
-            if network.is_none() {
-                self.show(
-                    "network_error",
-                    crate::i18n::tr_noop("The Internet connection server could not be prepared."),
-                );
-            }
-            return network;
-        }
-        if *self.lan_enabled() {
-            if lan_bind_ips.is_empty() {
-                self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                    "Select the Desktop's address on your local network.",
-                )));
+        let relay = self.rust().relay_origin.to_string();
+        let network = match (lan_bind_ips.is_empty(), internet) {
+            // One invitation with both routes: the phone tries LAN, then the relay.
+            (false, Ok(())) => PeerNetwork::auto(lan_bind_ips, relay.trim()).ok(),
+            (true, Ok(())) => PeerNetwork::internet(relay.trim()).ok(),
+            (false, Err(_)) => Some(PeerNetwork::Lan {
+                bind_ips: lan_bind_ips,
+            }),
+            (true, Err(error)) => {
+                let message =
+                    error_status(&kryptopass_peers::PeerError::NetworkPrivacyBlocked(error));
+                self.show("network_policy_blocked", message);
                 return None;
             }
-            return Some(PeerNetwork::Lan {
-                bind_ips: lan_bind_ips,
-            });
+        };
+        if network.is_none() {
+            self.show(
+                "network_error",
+                crate::i18n::tr_noop("The Internet connection server could not be prepared."),
+            );
         }
-        Some(PeerNetwork::EmulatorLoopback)
+        network
     }
 
     pub(super) fn show(mut self: Pin<&mut Self>, code: &str, text: &str) {

@@ -10,7 +10,7 @@ use kryptopass_devices::{
 };
 use kryptopass_identity::{DeviceId, PublicIdentity};
 use kryptopass_net::{
-    NetworkPolicyError, NetworkPolicyGuard, NetworkPrivacyPolicy, VpnMode, VpnStatus,
+    NetworkPolicyError, NetworkPolicyGuard, NetworkPrivacyPolicy, NetworkUse, VpnStatus,
 };
 use kryptopass_pairing::LocalDecision;
 use kryptopass_peers::{
@@ -20,7 +20,6 @@ use kryptopass_peers::{
 };
 use std::{
     collections::BTreeMap,
-    net::IpAddr,
     path::PathBuf,
     pin::Pin,
     sync::{
@@ -58,30 +57,19 @@ pub mod qobject {
         #[qproperty(bool, can_reconnect, cxx_name = "canReconnect", READ, NOTIFY)]
         #[qproperty(QStringList, device_ids, cxx_name = "deviceIds", READ, NOTIFY)]
         #[qproperty(i32, selected_index, cxx_name = "selectedIndex", READ, NOTIFY)]
-        #[qproperty(bool, lan_enabled, cxx_name = "lanEnabled", READ, NOTIFY)]
-        #[qproperty(bool, internet_enabled, cxx_name = "internetEnabled", READ, NOTIFY)]
-        #[qproperty(bool, require_vpn, cxx_name = "requireVpn", READ, NOTIFY)]
-        #[qproperty(
-            bool,
-            allow_lan_exception,
-            cxx_name = "allowLanException",
-            READ,
-            NOTIFY
-        )]
+        #[qproperty(bool, emulator_mode, cxx_name = "emulatorMode", READ, NOTIFY)]
+        #[qproperty(bool, debug_build, cxx_name = "debugBuild", READ, NOTIFY)]
+        #[qproperty(bool, vpn_only, cxx_name = "vpnOnly", READ, NOTIFY)]
+        #[qproperty(bool, lan_with_vpn, cxx_name = "lanWithVpn", READ, NOTIFY)]
         #[qproperty(bool, relay_only, cxx_name = "relayOnly", READ, NOTIFY)]
+        #[qproperty(QString, network_summary, cxx_name = "networkSummary", READ, NOTIFY)]
         #[qproperty(i32, vpn_status, cxx_name = "vpnStatus", READ, NOTIFY)]
         #[qproperty(QString, relay_origin, cxx_name = "relayOrigin", READ, NOTIFY)]
         #[qproperty(QString, signaling_server, cxx_name = "signalingServer", READ, NOTIFY)]
         #[qproperty(QString, server_status, cxx_name = "serverStatus", READ, NOTIFY)]
         #[qproperty(bool, server_checking, cxx_name = "serverChecking", READ, NOTIFY)]
-        #[qproperty(
-            QStringList,
-            network_addresses,
-            cxx_name = "networkAddresses",
-            READ,
-            NOTIFY
-        )]
-        #[qproperty(i32, network_index, cxx_name = "networkIndex", READ, NOTIFY)]
+        #[qproperty(QStringList, lan_interfaces, cxx_name = "lanInterfaces", READ, NOTIFY)]
+        #[qproperty(i32, lan_interface_index, cxx_name = "lanInterfaceIndex", READ, NOTIFY)]
         #[qproperty(QString, status, READ, NOTIFY)]
         #[qproperty(QString, bootstrap, READ, NOTIFY)]
         #[qproperty(QString, sas, READ, NOTIFY)]
@@ -192,19 +180,19 @@ pub mod qobject {
         #[cxx_name = "loadNetworkAddresses"]
         fn load_network_addresses(self: Pin<&mut Self>);
         #[qinvokable]
-        #[cxx_name = "configureNetwork"]
-        fn configure_network(self: Pin<&mut Self>, enabled: bool, index: i32);
+        #[cxx_name = "configureLanInterface"]
+        fn configure_lan_interface(self: Pin<&mut Self>, index: i32);
         #[qinvokable]
         #[cxx_name = "configurePrivacy"]
         fn configure_privacy(
             self: Pin<&mut Self>,
-            require_vpn: bool,
-            allow_lan_exception: bool,
+            vpn_only: bool,
+            lan_with_vpn: bool,
             relay_only: bool,
         );
         #[qinvokable]
-        #[cxx_name = "configureInternet"]
-        fn configure_internet(self: Pin<&mut Self>, enabled: bool);
+        #[cxx_name = "configureEmulator"]
+        fn configure_emulator(self: Pin<&mut Self>, enabled: bool);
         #[qinvokable]
         #[cxx_name = "configureServer"]
         fn configure_server(self: Pin<&mut Self>, server: QString);
@@ -299,21 +287,21 @@ pub struct PeersControllerRust {
     can_reconnect: bool,
     device_ids: QStringList,
     selected_index: i32,
-    lan_enabled: bool,
-    internet_enabled: bool,
-    require_vpn: bool,
-    allow_lan_exception: bool,
+    emulator_mode: bool,
+    debug_build: bool,
+    vpn_only: bool,
+    lan_with_vpn: bool,
     relay_only: bool,
+    network_summary: QString,
     vpn_status: i32,
     relay_origin: QString,
     signaling_server: QString,
     server_status: QString,
     server_checking: bool,
-    network_addresses: QStringList,
-    network_index: i32,
-    network_ips: Vec<IpAddr>,
-    /// The LAN address the user saved, if any; otherwise every interface.
-    saved_lan_bind_ip: Option<IpAddr>,
+    lan_interfaces: QStringList,
+    lan_interface_index: i32,
+    /// Interface names behind `lan_interfaces` after its first entry, «All».
+    lan_interface_names: Vec<String>,
     status: QString,
     bootstrap: QString,
     sas: QString,
@@ -378,11 +366,12 @@ impl Default for PeersControllerRust {
             can_reconnect: false,
             device_ids: QStringList::default(),
             selected_index: -1,
-            lan_enabled: true,
-            internet_enabled: true,
-            require_vpn: false,
-            allow_lan_exception: false,
+            emulator_mode: false,
+            debug_build: cfg!(debug_assertions),
+            vpn_only: false,
+            lan_with_vpn: true,
             relay_only: false,
+            network_summary: QString::default(),
             vpn_status: 0,
             relay_origin: QString::from(
                 kryptopass_lan::SignalingServer::default()
@@ -392,10 +381,9 @@ impl Default for PeersControllerRust {
             signaling_server: QString::from(kryptopass_lan::DEFAULT_SIGNALING_SERVER),
             server_status: QString::default(),
             server_checking: false,
-            network_addresses: QStringList::default(),
-            network_index: -1,
-            network_ips: Vec::new(),
-            saved_lan_bind_ip: None,
+            lan_interfaces: QStringList::default(),
+            lan_interface_index: 0,
+            lan_interface_names: Vec::new(),
             status: QString::from(crate::i18n::tr_noop(
                 "Ready for a local test with the emulator.",
             )),
@@ -513,9 +501,9 @@ fn error_status(error: &kryptopass_peers::PeerError) -> &'static str {
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnInactive) => crate::i18n::tr_noop(
             "You chose to use the Internet only through a VPN and no VPN is active now. Connect it to continue.",
         ),
-        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::LanExceptionRequired) => {
+        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::LanOffWithVpn) => {
             crate::i18n::tr_noop(
-                "The local network is off while a VPN is required. Turn it on in Privacy if you need it.",
+                "A VPN is connected and “Local network with VPN” is off, so the local network is not used.",
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RelayRequired) => {
@@ -620,19 +608,19 @@ notifying_property!(
     inbound_key_transfer_changed,
     QString
 );
-notifying_property!(set_lan_enabled, lan_enabled, lan_enabled_changed, bool);
 notifying_property!(
-    set_internet_enabled,
-    internet_enabled,
-    internet_enabled_changed,
+    set_emulator_mode,
+    emulator_mode,
+    emulator_mode_changed,
     bool
 );
-notifying_property!(set_require_vpn, require_vpn, require_vpn_changed, bool);
+notifying_property!(set_vpn_only, vpn_only, vpn_only_changed, bool);
+notifying_property!(set_lan_with_vpn, lan_with_vpn, lan_with_vpn_changed, bool);
 notifying_property!(
-    set_allow_lan_exception,
-    allow_lan_exception,
-    allow_lan_exception_changed,
-    bool
+    set_network_summary,
+    network_summary,
+    network_summary_changed,
+    QString
 );
 notifying_property!(set_relay_only, relay_only, relay_only_changed, bool);
 notifying_property!(set_vpn_status, vpn_status, vpn_status_changed, i32);
@@ -661,12 +649,17 @@ notifying_property!(
     bool
 );
 notifying_property!(
-    set_network_addresses,
-    network_addresses,
-    network_addresses_changed,
+    set_lan_interfaces,
+    lan_interfaces,
+    lan_interfaces_changed,
     QStringList
 );
-notifying_property!(set_network_index, network_index, network_index_changed, i32);
+notifying_property!(
+    set_lan_interface_index,
+    lan_interface_index,
+    lan_interface_index_changed,
+    i32
+);
 notifying_property!(set_device_ids, device_ids, device_ids_changed, QStringList);
 notifying_property!(
     set_selected_index,

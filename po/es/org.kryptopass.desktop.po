@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-12 19:15-0400\n"
+"POT-Creation-Date: 2026-12-13 08:02-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -23,7 +23,7 @@ msgstr "KryptoPass no se está ejecutando"
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:147
 #: src/ui_adapters/secrets_controller/lifecycle.rs:210
-#: src/ui_adapters/secrets_controller/lifecycle.rs:365
+#: src/ui_adapters/secrets_controller/lifecycle.rs:373
 #, kde-format
 msgid "Vault locked"
 msgstr "Bóveda bloqueada"
@@ -1374,13 +1374,8 @@ msgstr ""
 "La operación se canceló. La confianza que ya estaba guardada se conserva."
 
 #, kde-format
-msgid "Check the Internet access and try again."
-msgstr "Comprueba el acceso a Internet y vuelve a intentarlo."
-
-#, kde-format
-msgid "Check that both devices are on the same network and try again."
-msgstr ""
-"Comprueba que ambos dispositivos estén en la misma red y vuelve a intentarlo."
+msgid "Check that both devices have a network connection and try again."
+msgstr "Comprueba que ambos dispositivos tengan conexión de red y vuelve a intentarlo."
 
 #, kde-format
 msgid ""
@@ -1450,20 +1445,6 @@ msgid "Local pairing QR code"
 msgstr "Código QR de vinculación local"
 
 #, kde-format
-msgid ""
-"The phone tries the local network first and, if it cannot reach it, uses the "
-"Internet."
-msgstr "El teléfono prueba primero la red local y, si no llega, usa Internet."
-
-#, kde-format
-msgid "Both devices need Internet access."
-msgstr "Ambos dispositivos necesitan acceso a Internet."
-
-#, kde-format
-msgid "Both devices must be on the same local network."
-msgstr "Ambos dispositivos deben estar en la misma red local."
-
-#, kde-format
 msgid "Emulator mode: only for Android on this computer."
 msgstr "Modo emulador: solo para Android en esta computadora."
 
@@ -1519,109 +1500,46 @@ msgstr "Los 7 coinciden"
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Connection privacy"
-msgstr "Privacidad de la conexión"
-
-#, kde-format
-msgctxt "@option:radio"
-msgid "Automatic (recommended)"
-msgstr "Automática (recomendada)"
-
-#, kde-format
-msgid ""
-"Uses the route the system chooses, including your VPN if it is connected."
-msgstr "Usa la ruta que elija el sistema, incluida tu VPN si está conectada."
-
-#, kde-format
-msgctxt "@option:radio"
-msgid "Only through a VPN"
-msgstr "Solo a través de VPN"
-
-#, kde-format
-msgid ""
-"The Internet is only used while the system sends it through a VPN. If the "
-"VPN disconnects, the connection pauses."
-msgstr ""
-"Internet solo se usa mientras el sistema lo envía por una VPN. Si la VPN se "
-"desconecta, la conexión se pausa."
-
-#, kde-format
-msgid "VPN connected: the Internet connection goes through it."
-msgstr "VPN conectada: la conexión a Internet pasa por ella."
-
-#, kde-format
-msgid ""
-"No VPN is connected. Internet connections are paused until you connect it."
-msgstr ""
-"No hay una VPN conectada. Las conexiones por Internet están en pausa hasta "
-"que la conectes."
-
-#, kde-format
-msgid ""
-"This system does not allow checking the VPN, so Internet connections are "
-"paused."
-msgstr ""
-"Este sistema no permite comprobar la VPN, así que las conexiones por "
-"Internet están en pausa."
+msgid "Network"
+msgstr "Red"
 
 #, kde-format
 msgctxt "@option:check"
-msgid "Also allow the local network"
-msgstr "Permitir también la red local"
+msgid "Internet only through a VPN"
+msgstr "Solo por VPN"
 
 #, kde-format
 msgctxt "@option:check"
-msgid "Hide my IP address from the other device"
-msgstr "Ocultar mi dirección IP al otro dispositivo"
-
-#, kde-format
-msgid ""
-"Everything goes through the relay server. It is a bit slower and disables "
-"the local network."
-msgstr ""
-"Todo pasa por el servidor de retransmisión. Es algo más lento y desactiva la "
-"red local."
+msgid "Local network with VPN"
+msgstr "Red local con VPN"
 
 #, kde-format
 msgctxt "@title:group"
-msgid "How to pair a new device"
-msgstr "Cómo emparejar un dispositivo nuevo"
+msgid "Signaling server"
+msgstr "Servidor de señalización"
 
 #, kde-format
-msgctxt "@option:radio"
-msgid "Automatic: local network and, if it cannot reach it, the Internet"
-msgstr "Automático: red local y, si no llega, Internet"
+msgid "Signaling server"
+msgstr "Servidor de señalización"
 
 #, kde-format
-msgctxt "@option:radio"
-msgid "Internet only"
-msgstr "Solo por Internet"
+msgctxt "@action:button"
+msgid "Check"
+msgstr "Comprobar"
 
 #, kde-format
-msgctxt "@info:placeholder"
-msgid "Connection server (wss://…)"
-msgstr "Servidor de conexión (wss://…)"
+msgctxt "@title:group"
+msgid "Advanced"
+msgstr "Avanzado"
 
 #, kde-format
-msgid "Internet connection server"
-msgstr "Servidor de conexión por Internet"
+msgctxt "@label:listbox"
+msgid "LAN interface:"
+msgstr "Interfaz LAN:"
 
 #, kde-format
-msgctxt "@option:radio"
-msgid "Local network only"
-msgstr "Solo red local"
-
-#, kde-format
-msgid "Unavailable while you hide your IP address."
-msgstr "No disponible mientras ocultas tu dirección IP."
-
-#, kde-format
-msgid "Unavailable: enable “Also allow the local network” in Privacy."
-msgstr "No disponible: activa «Permitir también la red local» en Privacidad."
-
-#, kde-format
-msgid "This computer's local network"
-msgstr "Red local de este equipo"
+msgid "LAN interface"
+msgstr "Interfaz LAN"
 
 #, kde-format
 msgctxt "@action:button"
@@ -1629,17 +1547,14 @@ msgid "Refresh Networks"
 msgstr "Actualizar redes"
 
 #, kde-format
-msgid ""
-"No local network was found. Connect to Wi-Fi or Ethernet and refresh the "
-"networks."
-msgstr ""
-"No se encontró una red local. Conéctate a Wi-Fi o Ethernet y actualiza las "
-"redes."
+msgctxt "@option:check"
+msgid "Relay only (debug)"
+msgstr "Solo retransmisión (depuración)"
 
 #, kde-format
-msgctxt "@option:radio"
-msgid "Android emulator on this computer (advanced)"
-msgstr "Emulador Android en este equipo (avanzado)"
+msgctxt "@option:check"
+msgid "Android emulator on this computer (debug)"
+msgstr "Emulador Android en este equipo (depuración)"
 
 #, kde-format
 msgctxt "@title:group"
@@ -3198,11 +3113,6 @@ msgstr "Actualizar desde servidor…"
 msgctxt "@action:button"
 msgid "Configure Servers…"
 msgstr "Configurar servidores…"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Check"
-msgstr "Comprobar"
 
 #, kde-format
 msgctxt "@action:button"
@@ -6258,79 +6168,79 @@ msgctxt "@info application description"
 msgid "Organize credentials and secure notes with OpenPGP encryption"
 msgstr "Organiza credenciales y notas seguras con cifrado OpenPGP"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:99
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:94
 msgid "%1 wants to sign a commit in %2"
 msgstr "%1 quiere firmar un commit en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:100
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:95
 msgid "%1 wants to sign a commit"
 msgstr "%1 quiere firmar un commit"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:101
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:96
 msgid "%1 wants to sign a tag in %2"
 msgstr "%1 quiere firmar una etiqueta en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:102
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:97
 msgid "%1 wants to sign a tag"
 msgstr "%1 quiere firmar una etiqueta"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:103
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:98
 msgid "%1 wants to sign data in %2"
 msgstr "%1 quiere firmar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:104
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:99
 msgid "%1 wants to sign data"
 msgstr "%1 quiere firmar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:105
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:100
 msgid "%1 wants to decrypt data in %2"
 msgstr "%1 quiere descifrar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:106
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:101
 msgid "%1 wants to decrypt data"
 msgstr "%1 quiere descifrar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:107
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:102
 msgid "%1 wants to encrypt data in %2"
 msgstr "%1 quiere cifrar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:108
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:103
 msgid "%1 wants to encrypt data"
 msgstr "%1 quiere cifrar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:110
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:105
 msgid "Warning: %1 is trying to export your private key"
 msgstr "Alerta: %1 intenta exportar tu clave privada"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:108
 msgid "Warning: %1 is trying to delete your private key"
 msgstr "Alerta: %1 intenta eliminar tu clave privada"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:111
 msgid "Warning: %1 is trying to change your key's passphrase"
 msgstr "Alerta: %1 intenta cambiar la contraseña de tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
 msgid "%1 wants to authenticate over SSH to %2"
 msgstr "%1 quiere autenticarse por SSH en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
 msgid "%1 wants to authenticate over SSH"
 msgstr "%1 quiere autenticarse por SSH"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
 msgid "An application on %1 asks to use your key"
 msgstr "Una aplicación en %1 solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:125
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
 msgid "A remote application asks to use your key"
 msgstr "Una aplicación remota solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:127
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
 msgid "%1 asks to use your key in %2"
 msgstr "%1 solicita usar tu clave en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:128
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
 msgid "%1 asks to use your key"
 msgstr "%1 solicita usar tu clave"
 
@@ -6534,7 +6444,7 @@ msgstr ""
 "No se pudo leer el archivo. Comprueba su ubicación y los permisos y vuelve a "
 "intentarlo."
 
-#: ../kryptopass-core/crates/kp-backend/src/infrastructure/openpgp.rs:904
+#: ../kryptopass-core/crates/kp-backend/src/infrastructure/openpgp.rs:923
 msgid ""
 "GnuPG cannot encrypt with key %1 because it is not marked as yours. Open it "
 "in Keys and choose “Mark as Mine”."
@@ -7593,7 +7503,7 @@ msgid "The pairing data could not be located."
 msgstr "No se pudieron localizar los datos de vinculación."
 
 #: src/ui_adapters/peers_controller/devices.rs:43
-#: src/ui_adapters/peers_controller/pairing.rs:198
+#: src/ui_adapters/peers_controller/pairing.rs:194
 msgid "The local recovery listener could not be started."
 msgstr "No se pudo iniciar el listener de recuperación local."
 
@@ -7865,7 +7775,56 @@ msgstr ""
 "La sesión cambió antes de activar la transferencia. No se enviará material "
 "privado."
 
-#: src/ui_adapters/peers_controller/network.rs:55
+#: src/ui_adapters/peers_controller/network.rs:23
+msgid "Chosen interface without address"
+msgstr "Interfaz elegida sin dirección"
+
+#: src/ui_adapters/peers_controller/network.rs:24
+#
+msgid "No local network"
+msgstr "Sin red local"
+
+#: src/ui_adapters/peers_controller/network.rs:25
+msgid "LAN on %1 addresses"
+msgstr "LAN en %1 direcciones"
+
+#: src/ui_adapters/peers_controller/network.rs:26
+msgid "LAN off with VPN"
+msgstr "LAN apagada con VPN"
+
+#: src/ui_adapters/peers_controller/network.rs:27
+msgid "LAN off (relay only)"
+msgstr "LAN apagada (solo retransmisión)"
+
+#: src/ui_adapters/peers_controller/network.rs:28
+#
+msgid "LAN unavailable"
+msgstr "LAN no disponible"
+
+#: src/ui_adapters/peers_controller/network.rs:32
+#
+msgid "Internet through VPN"
+msgstr "Internet por VPN"
+
+#: src/ui_adapters/peers_controller/network.rs:33
+#
+msgid "Internet"
+msgstr "Internet"
+
+#: src/ui_adapters/peers_controller/network.rs:34
+msgid "Internet paused: no VPN"
+msgstr "Internet en pausa: sin VPN"
+
+#: src/ui_adapters/peers_controller/network.rs:35
+msgid "Internet paused: VPN not verifiable"
+msgstr "Internet en pausa: no se puede comprobar la VPN"
+
+#: src/ui_adapters/peers_controller/network.rs:36
+#
+msgid "Internet unavailable"
+msgstr "Internet no disponible"
+
+#: src/ui_adapters/peers_controller/network.rs:56
 msgid ""
 "The network privacy policy could not be read. Recovery connections are "
 "blocked until the settings are repaired."
@@ -7873,47 +7832,44 @@ msgstr ""
 "No se pudo leer la política de privacidad de red. Las conexiones de "
 "recuperación quedan bloqueadas hasta reparar la configuración."
 
-#: src/ui_adapters/peers_controller/network.rs:109
-msgid "VPN / virtual"
-msgstr "VPN / virtual"
+#: src/ui_adapters/peers_controller/network.rs:91
+msgid "All"
+msgstr "Todas"
 
-#: src/ui_adapters/peers_controller/network.rs:111
-msgid "Network"
-msgstr "Red"
+#: src/ui_adapters/peers_controller/network.rs:95
+#
+msgid "network"
+msgstr "red"
 
-#: src/ui_adapters/peers_controller/network.rs:140
-msgid "Enter a valid WSS server, without credentials or parameters."
-msgstr "Introduce un servidor WSS válido, sin credenciales ni parámetros."
+#: src/ui_adapters/peers_controller/network.rs:96
+#
+msgid "VPN"
+msgstr "VPN"
 
-#: src/ui_adapters/peers_controller/network.rs:168
-msgid "The local network is not available with the chosen privacy."
-msgstr "La red local no está disponible con la privacidad elegida."
+#: src/ui_adapters/peers_controller/network.rs:97
+#
+msgid "virtual"
+msgstr "virtual"
 
-#: src/ui_adapters/peers_controller/network.rs:187
-msgid ""
-"The selected LAN address could not be saved. A connection will not start "
-"with an unsaved policy."
-msgstr ""
-"No se pudo guardar la dirección LAN seleccionada. No se iniciará una "
-"conexión con una política sin guardar."
+#: src/ui_adapters/peers_controller/network.rs:114
+msgid "%1 (not connected)"
+msgstr "%1 (no conectada)"
 
-#: src/ui_adapters/peers_controller/network.rs:198
-msgid ""
-"No LAN address is selected. Refresh the interfaces or use emulator mode."
-msgstr ""
-"No hay una dirección LAN seleccionada. Actualiza las interfaces o usa el "
-"modo emulador."
+#: src/ui_adapters/peers_controller/network.rs:177
+#
+msgid "The LAN interface could not be saved. No changes were applied."
+msgstr "No se pudo guardar la interfaz LAN. No se aplicaron cambios."
 
-#: src/ui_adapters/peers_controller/network.rs:237
+#: src/ui_adapters/peers_controller/network.rs:221
 msgid "The network policy file could not be located. No changes were applied."
 msgstr ""
 "No se pudo localizar el archivo de política de red. No se aplicaron cambios."
 
-#: src/ui_adapters/peers_controller/network.rs:254
+#: src/ui_adapters/peers_controller/network.rs:243
 msgid "The network policy could not be saved. No changes were applied."
 msgstr "No se pudo guardar la política de red. No se aplicaron cambios."
 
-#: src/ui_adapters/peers_controller/network.rs:276
+#: src/ui_adapters/peers_controller/network.rs:272
 msgid ""
 "The network policy changed. The operation is being closed and its previous "
 "route will not be reused."
@@ -7963,44 +7919,40 @@ msgid ""
 msgstr ""
 "No se pudo leer la política de privacidad de red. No se inició una conexión."
 
-#: src/ui_adapters/peers_controller/pairing.rs:184
+#: src/ui_adapters/peers_controller/pairing.rs:180
 msgid "The network policy could not be saved. No connection was started."
 msgstr "No se pudo guardar la política de red. No se inició una conexión."
 
-#: src/ui_adapters/peers_controller/pairing.rs:250
+#: src/ui_adapters/peers_controller/pairing.rs:246
 msgid "The Internet connection server could not be prepared."
 msgstr "No se pudo preparar el servidor de conexión por Internet."
 
-#: src/ui_adapters/peers_controller/pairing.rs:258
-msgid "Select the Desktop's address on your local network."
-msgstr "Selecciona la dirección de Desktop en tu red local."
-
-#: src/ui_adapters/peers_controller/pairing.rs:293
+#: src/ui_adapters/peers_controller/pairing.rs:278
 msgid "Waiting for the phone's confirmation…"
 msgstr "Esperando la confirmación del teléfono…"
 
-#: src/ui_adapters/peers_controller/pairing.rs:295
+#: src/ui_adapters/peers_controller/pairing.rs:280
 msgid "Rejecting…"
 msgstr "Rechazando…"
 
-#: src/ui_adapters/peers_controller/pairing.rs:318
+#: src/ui_adapters/peers_controller/pairing.rs:303
 msgid "Operation canceled. The trust already saved is kept."
 msgstr "Operación cancelada. La confianza ya guardada se conserva."
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:193
+#: src/ui_adapters/peers_controller/pairing/worker.rs:196
 msgid "Scan the QR code from Android or copy the connection code."
 msgstr "Escanea el QR desde Android o copia el código de conexión."
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:225
+#: src/ui_adapters/peers_controller/pairing/worker.rs:228
 msgid "Compare the seven emoji with Android and confirm on both screens."
 msgstr "Compara los siete emojis con Android y confirma en ambas pantallas."
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:259
-#: src/ui_adapters/peers_controller.rs:564
+#: src/ui_adapters/peers_controller/pairing/worker.rs:262
+#: src/ui_adapters/peers_controller.rs:575
 msgid "Trust saved. Opening the authenticated session…"
 msgstr "Confianza guardada. Abriendo la sesión autenticada…"
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:298
+#: src/ui_adapters/peers_controller/pairing/worker.rs:301
 msgid ""
 "The session did not pass the security check. The saved trust is kept, but "
 "the connection was stopped."
@@ -8012,34 +7964,34 @@ msgstr ""
 msgid "The saved devices could not be loaded."
 msgstr "No se pudieron cargar los dispositivos guardados."
 
-#: src/ui_adapters/peers_controller.rs:377
+#: src/ui_adapters/peers_controller.rs:388
 msgid "Ready for a local test with the emulator."
 msgstr "Listo para una prueba local con el emulador."
 
-#: src/ui_adapters/peers_controller.rs:465
+#: src/ui_adapters/peers_controller.rs:476
 msgid "Operation canceled."
 msgstr "Operación cancelada."
 
-#: src/ui_adapters/peers_controller.rs:467
+#: src/ui_adapters/peers_controller.rs:478
 msgid "The invitation or connection expired. Generate another code."
 msgstr "La invitación o conexión caducó. Genera otro código."
 
-#: src/ui_adapters/peers_controller.rs:469
+#: src/ui_adapters/peers_controller.rs:480
 msgid "Pairing rejected. No trust was granted."
 msgstr "Emparejamiento rechazado. No se concedió confianza."
 
-#: src/ui_adapters/peers_controller.rs:471
+#: src/ui_adapters/peers_controller.rs:482
 msgid ""
 "The system keyring could not be accessed to open this computer's identity."
 msgstr ""
 "No se pudo acceder al llavero del sistema para abrir la identidad de este "
 "equipo."
 
-#: src/ui_adapters/peers_controller.rs:474
+#: src/ui_adapters/peers_controller.rs:485
 msgid "This computer's pairing data could not be loaded."
 msgstr "No se pudieron cargar los datos de vinculación de este equipo."
 
-#: src/ui_adapters/peers_controller.rs:477
+#: src/ui_adapters/peers_controller.rs:488
 msgid ""
 "The trust was saved, but the active session could not be opened. You can "
 "reconnect."
@@ -8047,7 +7999,7 @@ msgstr ""
 "La confianza se guardó, pero no se pudo abrir la sesión activa. Puedes "
 "reconectar."
 
-#: src/ui_adapters/peers_controller.rs:480
+#: src/ui_adapters/peers_controller.rs:491
 msgid ""
 "The phone did not complete the network connection. Check its error and "
 "generate another invitation; no identities have been verified yet."
@@ -8055,7 +8007,7 @@ msgstr ""
 "El teléfono no completó la conexión de red. Comprueba su error y genera otra "
 "invitación; todavía no se verificaron identidades."
 
-#: src/ui_adapters/peers_controller.rs:483
+#: src/ui_adapters/peers_controller.rs:494
 msgid ""
 "The cryptographic verification was not completed. The device was not "
 "authorized. Generate a new invitation."
@@ -8063,7 +8015,7 @@ msgstr ""
 "La verificación criptográfica no se completó. No se autorizó el dispositivo. "
 "Genera una invitación nueva."
 
-#: src/ui_adapters/peers_controller.rs:487
+#: src/ui_adapters/peers_controller.rs:498
 msgid ""
 "It cannot be checked whether the Internet connection goes through a VPN on "
 "this system, so it was paused."
@@ -8071,7 +8023,7 @@ msgstr ""
 "No se puede comprobar si la conexión a Internet pasa por una VPN en este "
 "sistema, así que quedó en pausa."
 
-#: src/ui_adapters/peers_controller.rs:491
+#: src/ui_adapters/peers_controller.rs:502
 msgid ""
 "You chose to use the Internet only through a VPN and no VPN is active now. "
 "Connect it to continue."
@@ -8079,15 +8031,13 @@ msgstr ""
 "Elegiste usar Internet solo a través de VPN y ahora no hay una VPN activa. "
 "Conéctala para continuar."
 
-#: src/ui_adapters/peers_controller.rs:495
+#: src/ui_adapters/peers_controller.rs:506
 msgid ""
-"The local network is off while a VPN is required. Turn it on in Privacy if "
-"you need it."
-msgstr ""
-"La red local está desactivada mientras se exige VPN. Actívala en Privacidad "
-"si la necesitas."
+"A VPN is connected and “Local network with VPN” is off, so the local network "
+"is not used."
+msgstr "Hay una VPN conectada y «Red local con VPN» está apagado, así que no se usa la red local."
 
-#: src/ui_adapters/peers_controller.rs:500
+#: src/ui_adapters/peers_controller.rs:511
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
@@ -8095,7 +8045,7 @@ msgstr ""
 "Ocultar tu dirección IP desactiva la red local: todo pasa por el servidor de "
 "retransmisión."
 
-#: src/ui_adapters/peers_controller.rs:505
+#: src/ui_adapters/peers_controller.rs:516
 msgid ""
 "The privacy policy changed. The operation was closed without reusing its "
 "previous route."
@@ -8103,7 +8053,7 @@ msgstr ""
 "La política de privacidad cambió. La operación se cerró sin reutilizar su "
 "ruta anterior."
 
-#: src/ui_adapters/peers_controller.rs:509
+#: src/ui_adapters/peers_controller.rs:520
 msgid ""
 "The network route changed. The operation was closed and not retried over "
 "another interface."
@@ -8111,28 +8061,63 @@ msgstr ""
 "La ruta de red cambió. La operación se cerró y no se reintentó por otra "
 "interfaz."
 
-#: src/ui_adapters/peers_controller.rs:513
+#: src/ui_adapters/peers_controller.rs:524
 msgid "The system route could not be verified. The connection was blocked."
 msgstr "No se pudo verificar la ruta del sistema. La conexión quedó bloqueada."
 
-#: src/ui_adapters/peers_controller.rs:567
+#: src/ui_adapters/peers_controller.rs:578
 msgid "Waiting to recover the connection with the authorized device…"
 msgstr "Esperando recuperar la conexión con el dispositivo autorizado…"
 
-#: src/ui_adapters/peers_controller.rs:570
+#: src/ui_adapters/peers_controller.rs:581
 msgid "Device connected. Authenticated session active."
 msgstr "Dispositivo conectado. Sesión autenticada activa."
 
-#: src/ui_adapters/peers_controller.rs:573
+#: src/ui_adapters/peers_controller.rs:584
 msgid "Device disconnected. The saved trust is kept."
 msgstr "Dispositivo desconectado. La confianza guardada se conserva."
 
-#: src/ui_adapters/peers_controller.rs:576
+#: src/ui_adapters/peers_controller.rs:587
 msgid ""
 "The session was interrupted. The saved trust is kept; you can reconnect."
 msgstr ""
 "La sesión se interrumpió. La confianza guardada se conserva; puedes "
 "reconectar."
+
+#: src/ui_adapters/peers_controller/server.rs:21
+msgid "Enter a server name such as signal.kryptopass.org, without a path."
+msgstr "Escribe un nombre de servidor como signal.kryptopass.org, sin ruta."
+
+#: src/ui_adapters/peers_controller/server.rs:34
+#
+msgid "The server could not be saved. Nothing changed."
+msgstr "No se pudo guardar el servidor. No cambió nada."
+
+#: src/ui_adapters/peers_controller/server.rs:68
+#
+msgid "Checking the server…"
+msgstr "Comprobando el servidor…"
+
+#: src/ui_adapters/peers_controller/server.rs:96
+msgid "Pair a device first: the check signs with this computer's identity."
+msgstr "Vincula antes un dispositivo: la comprobación firma con la identidad de este equipo."
+
+#: src/ui_adapters/peers_controller/server.rs:100
+msgid "Server OK · TURN available"
+msgstr "Servidor correcto · TURN disponible"
+
+#: src/ui_adapters/peers_controller/server.rs:102
+msgid "Server OK · TURN: this computer is not on the server's access list"
+msgstr "Servidor correcto · TURN: este equipo no está en la lista de acceso del servidor"
+
+#: src/ui_adapters/peers_controller/server.rs:104
+msgid "Server OK · TURN unavailable"
+msgstr "Servidor correcto · TURN no disponible"
+
+#: src/ui_adapters/peers_controller/server.rs:105
+#
+msgid "The server does not answer"
+msgstr "El servidor no responde"
 
 #: src/ui_adapters/peers_controller/vault_sync.rs:6
 msgid "This computer's Sync settings could not be accessed."
@@ -8209,36 +8194,36 @@ msgstr "Guardando la combinación…"
 msgid "The combination could not be saved. The conflict is still open."
 msgstr "No se pudo guardar la combinación. El conflicto sigue abierto."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:150
+#: src/ui_adapters/secrets_controller/conflicts.rs:152
 msgid "The conflicting versions could not be shown."
 msgstr "No se pudieron mostrar las versiones en conflicto."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:210
+#: src/ui_adapters/secrets_controller/conflicts.rs:229
 #: src/ui_adapters/secrets_projection/expanded.rs:92
 msgid "Yes"
 msgstr "Sí"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:225
+#: src/ui_adapters/secrets_controller/conflicts.rs:244
 msgid "Chosen icon"
 msgstr "Icono elegido"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:251
+#: src/ui_adapters/secrets_controller/conflicts.rs:270
 msgid "Name"
 msgstr "Nombre"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:252
+#: src/ui_adapters/secrets_controller/conflicts.rs:271
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:253
+#: src/ui_adapters/secrets_controller/conflicts.rs:272
 msgid "Favorite"
 msgstr "Favorito"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:254
+#: src/ui_adapters/secrets_controller/conflicts.rs:273
 msgid "In the trash"
 msgstr "En la papelera"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:255
+#: src/ui_adapters/secrets_controller/conflicts.rs:274
 msgid "Icon"
 msgstr "Icono"
 
@@ -8697,6 +8682,160 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgid "Check the Internet access and try again."
+#~ msgstr "Comprueba el acceso a Internet y vuelve a intentarlo."
+
+#, kde-format
+#~ msgid ""
+#~ "The phone tries the local network first and, if it cannot reach it, uses "
+#~ "the Internet."
+#~ msgstr ""
+#~ "El teléfono prueba primero la red local y, si no llega, usa Internet."
+
+#, kde-format
+#~ msgid "Both devices need Internet access."
+#~ msgstr "Ambos dispositivos necesitan acceso a Internet."
+
+#, kde-format
+#~ msgid "Both devices must be on the same local network."
+#~ msgstr "Ambos dispositivos deben estar en la misma red local."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Connection privacy"
+#~ msgstr "Privacidad de la conexión"
+
+#, kde-format
+#~ msgctxt "@option:radio"
+#~ msgid "Automatic (recommended)"
+#~ msgstr "Automática (recomendada)"
+
+#, kde-format
+#~ msgid ""
+#~ "Uses the route the system chooses, including your VPN if it is connected."
+#~ msgstr ""
+#~ "Usa la ruta que elija el sistema, incluida tu VPN si está conectada."
+
+#, kde-format
+#~ msgid ""
+#~ "The Internet is only used while the system sends it through a VPN. If the "
+#~ "VPN disconnects, the connection pauses."
+#~ msgstr ""
+#~ "Internet solo se usa mientras el sistema lo envía por una VPN. Si la VPN "
+#~ "se desconecta, la conexión se pausa."
+
+#, kde-format
+#~ msgid "VPN connected: the Internet connection goes through it."
+#~ msgstr "VPN conectada: la conexión a Internet pasa por ella."
+
+#, kde-format
+#~ msgid ""
+#~ "No VPN is connected. Internet connections are paused until you connect it."
+#~ msgstr ""
+#~ "No hay una VPN conectada. Las conexiones por Internet están en pausa "
+#~ "hasta que la conectes."
+
+#, kde-format
+#~ msgid ""
+#~ "This system does not allow checking the VPN, so Internet connections are "
+#~ "paused."
+#~ msgstr ""
+#~ "Este sistema no permite comprobar la VPN, así que las conexiones por "
+#~ "Internet están en pausa."
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Also allow the local network"
+#~ msgstr "Permitir también la red local"
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Hide my IP address from the other device"
+#~ msgstr "Ocultar mi dirección IP al otro dispositivo"
+
+#, kde-format
+#~ msgid ""
+#~ "Everything goes through the relay server. It is a bit slower and disables "
+#~ "the local network."
+#~ msgstr ""
+#~ "Todo pasa por el servidor de retransmisión. Es algo más lento y desactiva "
+#~ "la red local."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "How to pair a new device"
+#~ msgstr "Cómo emparejar un dispositivo nuevo"
+
+#, kde-format
+#~ msgctxt "@option:radio"
+#~ msgid "Automatic: local network and, if it cannot reach it, the Internet"
+#~ msgstr "Automático: red local y, si no llega, Internet"
+
+#, kde-format
+#~ msgctxt "@option:radio"
+#~ msgid "Internet only"
+#~ msgstr "Solo por Internet"
+
+#, kde-format
+#~ msgctxt "@info:placeholder"
+#~ msgid "Connection server (wss://…)"
+#~ msgstr "Servidor de conexión (wss://…)"
+
+#, kde-format
+#~ msgid "Internet connection server"
+#~ msgstr "Servidor de conexión por Internet"
+
+#, kde-format
+#~ msgid "Unavailable while you hide your IP address."
+#~ msgstr "No disponible mientras ocultas tu dirección IP."
+
+#, kde-format
+#~ msgid "Unavailable: enable “Also allow the local network” in Privacy."
+#~ msgstr ""
+#~ "No disponible: activa «Permitir también la red local» en Privacidad."
+
+#, kde-format
+#~ msgid "This computer's local network"
+#~ msgstr "Red local de este equipo"
+
+#, kde-format
+#~ msgid ""
+#~ "No local network was found. Connect to Wi-Fi or Ethernet and refresh the "
+#~ "networks."
+#~ msgstr ""
+#~ "No se encontró una red local. Conéctate a Wi-Fi o Ethernet y actualiza "
+#~ "las redes."
+
+#~ msgid "Enter a valid WSS server, without credentials or parameters."
+#~ msgstr "Introduce un servidor WSS válido, sin credenciales ni parámetros."
+
+#~ msgid "The local network is not available with the chosen privacy."
+#~ msgstr "La red local no está disponible con la privacidad elegida."
+
+#~ msgid ""
+#~ "The selected LAN address could not be saved. A connection will not start "
+#~ "with an unsaved policy."
+#~ msgstr ""
+#~ "No se pudo guardar la dirección LAN seleccionada. No se iniciará una "
+#~ "conexión con una política sin guardar."
+
+#~ msgid ""
+#~ "No LAN address is selected. Refresh the interfaces or use emulator mode."
+#~ msgstr ""
+#~ "No hay una dirección LAN seleccionada. Actualiza las interfaces o usa el "
+#~ "modo emulador."
+
+#~ msgid "Select the Desktop's address on your local network."
+#~ msgstr "Selecciona la dirección de Desktop en tu red local."
+
+#~ msgid ""
+#~ "The local network is off while a VPN is required. Turn it on in Privacy "
+#~ "if you need it."
+#~ msgstr ""
+#~ "La red local está desactivada mientras se exige VPN. Actívala en "
+#~ "Privacidad si la necesitas."
 
 #, kde-format
 #~ msgid "Results: %1"

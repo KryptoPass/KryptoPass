@@ -129,13 +129,16 @@ algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
   identidad existente; el token del proveedor solo vive en el servidor y la lista
   de uso TURN la provisiona el operador. Relay-only es una prueba explícita sin
   fallback directo.
-- El servidor de señalización (relay + broker TURN en el mismo host) es un
-  ajuste guardado en `network-settings-v2.json`, por defecto
-  `signal.kryptopass.org`. `KP_TURN_BROKER_ORIGIN` solo lo sustituye en
+- Ajustes de red, en `network-settings-v3.json`: «Solo por VPN» (apagado),
+  «Red local con VPN» (encendido), el servidor de señalización (relay + broker
+  TURN en el mismo host, por defecto `signal.kryptopass.org`) y, en Avanzado,
+  la interfaz LAN («Todas» o una). LAN e Internet se eligen solos; relay-only
+  y el emulador existen solo en builds de depuración. `KP_TURN_BROKER_ORIGIN` solo lo sustituye en
   desarrollo. La lista de acceso TURN del servidor se rellena a mano por ahora.
   Nunca incluir `KP_TURN_RELAY_ONLY` ni tokens del proveedor.
 - Respetar las rutas del sistema y la VPN del usuario; no añadir interfaces
-  físicas arbitrarias a ICE. «Exigir VPN» bloquea si no se puede verificar, con
-  excepción LAN explícita y persistente. No modificar VPN ni firewall del sistema.
+  físicas arbitrarias a ICE. «Solo por VPN» bloquea Internet si no se puede
+  verificar la VPN; con «Red local con VPN» apagado, la LAN se corta mientras
+  una VPN lleva la ruta. No modificar VPN ni firewall del sistema.
 - No atribuir seguridad de producción a que algo compile o funcione: pairing,
   reconexión, Sync y transferencia de claves siguen sin revisión independiente.

@@ -1,17 +1,10 @@
-//! Network addresses, Internet routes and the VPN privacy policy.
+//! Network settings: the two VPN switches, the LAN interface (Advanced) and,
+//! in debug builds, relay-only and the emulator. LAN and Internet are chosen
+//! automatically; nothing here picks a carrier.
 
 use super::*;
 
-fn persist_network_settings(lan_bind_ip: Option<IpAddr>) -> Result<(), ()> {
-    let directory = peers_directory()?;
-    // Selecting a local address does not authorize changing the saved privacy
-    // policy. An unreadable file must not be replaced with stale UI defaults.
-    let mut settings = load_network_privacy_settings(&directory).map_err(|_| ())?;
-    settings.lan_bind_ip = lan_bind_ip;
-    save_network_privacy_settings(&directory, &settings).map_err(|_| ())
-}
-
-/// VPN state for QML: 0 not required, 1 unverifiable, 2 active, 3 inactive.
+/// VPN state for QML: 0 no VPN needed, 1 unverifiable, 2 active, 3 inactive.
 fn vpn_status_code(policy: NetworkPrivacyPolicy) -> i32 {
     match NetworkPolicyGuard::new(policy).vpn_status() {
         VpnStatus::NotRequired => 0,
@@ -21,16 +14,32 @@ fn vpn_status_code(policy: NetworkPrivacyPolicy) -> i32 {
     }
 }
 
-/// Whether any LAN path is allowed by the privacy choices.
-pub(super) const fn lan_permitted(
-    require_vpn: bool,
-    allow_lan_exception: bool,
-    relay_only: bool,
-) -> bool {
-    !relay_only && (!require_vpn || allow_lan_exception)
+/// One line for the window: what LAN and the Internet will do right now,
+/// or the concrete reason one of them will not be used.
+fn network_summary(policy: NetworkPrivacyPolicy, lan_addresses: usize, chosen: bool) -> String {
+    use crate::i18n::{tr, trf};
+    // Fresh guards: the summary must not pin a route generation.
+    let lan = match NetworkPolicyGuard::new(policy).preflight(NetworkUse::Lan) {
+        Ok(()) if lan_addresses == 0 && chosen => tr("Chosen interface without address"),
+        Ok(()) if lan_addresses == 0 => tr("No local network"),
+        Ok(()) => trf("LAN on %1 addresses", &[lan_addresses.to_string()]),
+        Err(NetworkPolicyError::LanOffWithVpn) => tr("LAN off with VPN"),
+        Err(NetworkPolicyError::RelayRequired) => tr("LAN off (relay only)"),
+        Err(_) => tr("LAN unavailable"),
+    };
+    let guard = NetworkPolicyGuard::new(policy);
+    let internet = match guard.preflight(NetworkUse::Internet) {
+        Ok(()) if guard.vpn_status() == VpnStatus::Active => tr("Internet through VPN"),
+        Ok(()) => tr("Internet"),
+        Err(NetworkPolicyError::VpnInactive) => tr("Internet paused: no VPN"),
+        Err(NetworkPolicyError::VpnUnverifiable) => tr("Internet paused: VPN not verifiable"),
+        Err(_) => tr("Internet unavailable"),
+    };
+    format!("{lan} · {internet}")
 }
 
 impl qobject::PeersController {
+    /// Reload the saved settings, the interface list and the summary line.
     pub fn load_network_addresses(mut self: Pin<&mut Self>) {
         if *self.busy() {
             return;
@@ -51,12 +60,8 @@ impl qobject::PeersController {
         };
         let loaded_policy_changed = settings.policy
             != (NetworkPrivacyPolicy {
-                vpn_mode: if self.rust().require_vpn {
-                    VpnMode::RequireVpn
-                } else {
-                    VpnMode::FollowSystem
-                },
-                allow_lan_exception: self.rust().allow_lan_exception,
+                vpn_only: self.rust().vpn_only,
+                lan_with_vpn: self.rust().lan_with_vpn,
                 relay_only: self.rust().relay_only,
             });
         if loaded_policy_changed {
@@ -67,10 +72,8 @@ impl qobject::PeersController {
                 owner.refresh_network_policy();
             }
         }
-        self.as_mut()
-            .set_require_vpn(settings.policy.vpn_mode == VpnMode::RequireVpn);
-        self.as_mut()
-            .set_allow_lan_exception(settings.policy.allow_lan_exception);
+        self.as_mut().set_vpn_only(settings.policy.vpn_only);
+        self.as_mut().set_lan_with_vpn(settings.policy.lan_with_vpn);
         self.as_mut().set_relay_only(settings.policy.relay_only);
         self.as_mut()
             .set_signaling_server(QString::from(settings.server.host()));
@@ -78,142 +81,136 @@ impl qobject::PeersController {
             .set_relay_origin(QString::from(settings.server.relay_origin().as_str()));
         self.as_mut()
             .set_vpn_status(vpn_status_code(settings.policy));
-        self.as_mut().align_pairing_method_with_policy();
-        self.as_mut().rust_mut().saved_lan_bind_ip = settings.lan_bind_ip;
-        let previous = usize::try_from(self.rust().network_index)
-            .ok()
-            .and_then(|index| self.rust().network_ips.get(index))
-            .copied();
-        let interfaces = kryptopass_net::local_interfaces().unwrap_or_default();
-        let addresses: Vec<_> = interfaces
+
+        let interfaces = kryptopass_net::offer_interfaces().unwrap_or_default();
+        let mut names: Vec<String> = interfaces
             .iter()
-            .map(|interface| interface.address)
+            .map(|interface| interface.name.clone())
             .collect();
-        let selected = kryptopass_net::select_local_bind_address(
-            settings.lan_bind_ip,
-            &addresses,
-            kryptopass_net::os_selected_local_address(),
-        )
-        .or_else(|| previous.filter(|address| addresses.contains(address)));
-        let index = selected.and_then(|selected| addresses.iter().position(|ip| *ip == selected));
-        let display = interfaces
-            .iter()
-            .map(|interface| {
-                use kryptopass_net::InterfaceKind;
-                let label = match interface.kind {
-                    InterfaceKind::Wifi => "Wi-Fi",
-                    InterfaceKind::Ethernet => "Ethernet",
-                    InterfaceKind::Virtual => crate::i18n::tr_noop("VPN / virtual"),
-                    InterfaceKind::Loopback => "Local",
-                    InterfaceKind::Other => crate::i18n::tr_noop("Network"),
-                };
-                QString::from(format!(
-                    "{label} · {} — {}",
-                    interface.name, interface.address
-                ))
-            })
-            .collect();
-        self.as_mut().rust_mut().network_ips = addresses;
-        self.as_mut().set_network_addresses(display);
-        self.as_mut().set_network_index(
-            index
-                .and_then(|index| i32::try_from(index).ok())
-                .unwrap_or(-1),
+        let mut display = QStringList::default();
+        display.append(QString::from(crate::i18n::tr("All")));
+        for interface in &interfaces {
+            use kryptopass_net::OfferInterfaceKind;
+            let kind = match interface.kind {
+                OfferInterfaceKind::Hardware => crate::i18n::tr("network"),
+                OfferInterfaceKind::Tunnel => crate::i18n::tr("VPN"),
+                OfferInterfaceKind::Virtual => crate::i18n::tr("virtual"),
+            };
+            let addresses = interface
+                .addresses
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(", ");
+            display.append(QString::from(format!(
+                "{} ({kind}) — {addresses}",
+                interface.name
+            )));
+        }
+        // Keep a saved interface that is gone now, so the choice is not lost.
+        if let Some(saved) = settings.lan_interface.as_ref() {
+            if !names.contains(saved) {
+                display.append(QString::from(crate::i18n::trf(
+                    "%1 (not connected)",
+                    std::slice::from_ref(saved),
+                )));
+                names.push(saved.clone());
+            }
+        }
+        let index = settings
+            .lan_interface
+            .as_ref()
+            .and_then(|saved| names.iter().position(|name| name == saved))
+            .map_or(0, |position| position + 1);
+        tracing::info!(
+            interfaces = interfaces.len(),
+            chosen = settings.lan_interface.is_some(),
+            vpn_only = settings.policy.vpn_only,
+            lan_with_vpn = settings.policy.lan_with_vpn,
+            relay_only = settings.policy.relay_only,
+            "Network settings loaded"
         );
+        self.as_mut().rust_mut().lan_interface_names = names;
+        self.as_mut().set_lan_interfaces(display);
+        self.as_mut()
+            .set_lan_interface_index(i32::try_from(index).unwrap_or(0));
+        self.as_mut()
+            .refresh_network_summary(settings.policy, settings.lan_interface.as_deref());
     }
 
-    /// Internet is an explicit carrier choice; it never changes device authorization.
-    /// The relay is the saved signaling server.
-    pub fn configure_internet(mut self: Pin<&mut Self>, enabled: bool) {
+    fn refresh_network_summary(
+        mut self: Pin<&mut Self>,
+        policy: NetworkPrivacyPolicy,
+        interface: Option<&str>,
+    ) {
+        let addresses = kryptopass_net::listen_addresses(interface).len();
+        let summary = network_summary(policy, addresses, interface.is_some());
+        self.as_mut().set_network_summary(QString::from(summary));
+    }
+
+    /// Advanced: listen and offer on every interface (index 0) or one.
+    pub fn configure_lan_interface(mut self: Pin<&mut Self>, index: i32) {
         self.as_mut().cancel_synthetic_key_transfer_operation();
         if *self.busy() || self.rust().maintenance_busy {
             return;
         }
-        self.as_mut().set_internet_enabled(enabled);
-    }
-
-    pub fn configure_network(mut self: Pin<&mut Self>, enabled: bool, index: i32) {
-        self.as_mut().cancel_synthetic_key_transfer_operation();
-        if *self.busy() {
-            return;
-        }
-        if !enabled {
-            self.as_mut().set_lan_enabled(false);
-            return;
-        }
-        // The UI disables this choice too; the backend still refuses it so a
-        // stale binding can never enable LAN against the saved privacy policy.
-        if !lan_permitted(
-            self.rust().require_vpn,
-            self.rust().allow_lan_exception,
-            self.rust().relay_only,
-        ) {
+        let interface = match usize::try_from(index) {
+            Ok(0) => None,
+            Ok(position) => {
+                let Some(name) = self.rust().lan_interface_names.get(position - 1).cloned() else {
+                    return;
+                };
+                Some(name)
+            }
+            Err(_) => return,
+        };
+        let saved = peers_directory().and_then(|directory| {
+            let mut settings = load_network_privacy_settings(&directory).map_err(|_| ())?;
+            settings.lan_interface.clone_from(&interface);
+            save_network_privacy_settings(&directory, &settings).map_err(|_| ())?;
+            Ok(settings.policy)
+        });
+        let Ok(policy) = saved else {
             self.as_mut()
                 .set_status_code(QString::from("network_policy_blocked"));
             self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "The local network is not available with the chosen privacy.",
+                "The LAN interface could not be saved. No changes were applied.",
             )));
             return;
+        };
+        tracing::info!(chosen = interface.is_some(), "LAN interface saved");
+        self.as_mut().set_lan_interface_index(index);
+        self.as_mut()
+            .refresh_network_summary(policy, interface.as_deref());
+        if let Some(owner) = self.rust().resume_owner.as_ref() {
+            owner.refresh_network_policy();
         }
-        if usize::try_from(index)
-            .ok()
-            .is_some_and(|index| index < self.rust().network_ips.len())
-        {
-            let Some(bind_ip) = usize::try_from(index)
-                .ok()
-                .and_then(|index| self.rust().network_ips.get(index))
-                .copied()
-            else {
-                return;
-            };
-            if let Err(()) = persist_network_settings(Some(bind_ip)) {
-                self.as_mut()
-                    .set_status_code(QString::from("network_policy_blocked"));
-                self.as_mut().set_status(QString::from(
-                    crate::i18n::tr_noop("The selected LAN address could not be saved. A connection will not start with an unsaved policy."),
-                ));
-                return;
-            }
-            self.as_mut().rust_mut().saved_lan_bind_ip = Some(bind_ip);
-            self.as_mut().set_network_index(index);
-            self.as_mut().set_lan_enabled(true);
-            if let Some(owner) = self.rust().resume_owner.as_ref() {
-                owner.refresh_network_policy();
-            }
-        } else {
-            self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "No LAN address is selected. Refresh the interfaces or use emulator mode.",
-            )));
+    }
+
+    /// Debug builds only: pair with an Android emulator on this computer.
+    pub fn configure_emulator(mut self: Pin<&mut Self>, enabled: bool) {
+        if *self.busy() {
+            return;
         }
+        let enabled = enabled && cfg!(debug_assertions);
+        tracing::info!(enabled, "Emulator mode");
+        self.as_mut().set_emulator_mode(enabled);
     }
 
     pub fn configure_privacy(
         mut self: Pin<&mut Self>,
-        require_vpn: bool,
-        allow_lan_exception: bool,
+        vpn_only: bool,
+        lan_with_vpn: bool,
         relay_only: bool,
     ) {
         self.as_mut().cancel_synthetic_key_transfer_operation();
         if self.rust().maintenance_busy {
             return;
         }
-        // Changing privacy settings must not pin an automatically displayed
-        // route address. Only the explicit LAN selection saves such a preference.
-        let bind_ip = peers_directory()
-            .ok()
-            .and_then(|directory| load_network_privacy_settings(&directory).ok())
-            .and_then(|settings| settings.lan_bind_ip);
-        // Save only meaningful combinations: the LAN exception exists only
-        // while VPN is required, and relay-only excludes every LAN path.
-        let allow_lan_exception = require_vpn && allow_lan_exception && !relay_only;
         let policy = NetworkPrivacyPolicy {
-            vpn_mode: if require_vpn {
-                VpnMode::RequireVpn
-            } else {
-                VpnMode::FollowSystem
-            },
-            allow_lan_exception,
-            relay_only,
+            vpn_only,
+            lan_with_vpn,
+            relay_only: relay_only && cfg!(debug_assertions),
         };
         let directory = match peers_directory() {
             Ok(directory) => directory,
@@ -226,16 +223,16 @@ impl qobject::PeersController {
                 return;
             }
         };
-        // Keep the saved server; an unreadable file starts over from defaults.
-        let server = load_network_privacy_settings(&directory)
-            .map(|settings| settings.server)
-            .unwrap_or_default();
+        // Keep the saved server and interface; an unreadable file starts over
+        // from the defaults.
+        let stored = load_network_privacy_settings(&directory).unwrap_or_default();
+        let lan_interface = stored.lan_interface.clone();
         if save_network_privacy_settings(
             &directory,
             &NetworkPrivacySettings {
                 policy,
-                lan_bind_ip: bind_ip,
-                server,
+                lan_interface: stored.lan_interface,
+                server: stored.server,
             },
         )
         .is_err()
@@ -247,17 +244,24 @@ impl qobject::PeersController {
             )));
             return;
         }
+        tracing::info!(
+            vpn_only,
+            lan_with_vpn,
+            relay_only = policy.relay_only,
+            "Network switches saved"
+        );
 
         // Invalidate the guard shared by the pending pairing and its active
         // WebRTC transport. Its monitor closes locally without a route fallback.
         if let Some(guard) = self.as_mut().rust_mut().active_network_guard.take() {
             guard.invalidate();
         }
-        self.as_mut().set_require_vpn(require_vpn);
-        self.as_mut().set_allow_lan_exception(allow_lan_exception);
-        self.as_mut().set_relay_only(relay_only);
+        self.as_mut().set_vpn_only(policy.vpn_only);
+        self.as_mut().set_lan_with_vpn(policy.lan_with_vpn);
+        self.as_mut().set_relay_only(policy.relay_only);
         self.as_mut().set_vpn_status(vpn_status_code(policy));
-        self.as_mut().align_pairing_method_with_policy();
+        self.as_mut()
+            .refresh_network_summary(policy, lan_interface.as_deref());
         if let Some(owner) = self.rust().resume_owner.as_ref() {
             owner.refresh_network_policy();
         }
@@ -267,23 +271,6 @@ impl qobject::PeersController {
             self.as_mut().set_status(QString::from(
                 crate::i18n::tr_noop("The network policy changed. The operation is being closed and its previous route will not be reused."),
             ));
-        }
-    }
-
-    /// Keep the pairing method on a route the saved privacy choices allow, so
-    /// the window never opens with LAN selected while LAN is disabled.
-    fn align_pairing_method_with_policy(mut self: Pin<&mut Self>) {
-        let allowed = lan_permitted(
-            self.rust().require_vpn,
-            self.rust().allow_lan_exception,
-            self.rust().relay_only,
-        );
-        if allowed || self.rust().internet_enabled {
-            return;
-        }
-        self.as_mut().set_lan_enabled(false);
-        if !self.rust().relay_origin.is_empty() {
-            self.as_mut().set_internet_enabled(true);
         }
     }
 }

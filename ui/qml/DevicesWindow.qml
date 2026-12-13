@@ -48,8 +48,6 @@ Controls.ApplicationWindow {
     }
     readonly property bool sasReady: sasRows.length === 7
     readonly property bool waitingForPeer: controller.bootstrap.length > 0 && controller.statusCode === "waiting_peer"
-    // Any LAN path (pairing, recovery, emulator) is allowed by the privacy choices.
-    readonly property bool lanAllowed: !controller.relayOnly && (!controller.requireVpn || controller.allowLanException)
     readonly property bool comparing: controller.awaiting || controller.statusCode === "confirming"
     readonly property string statusHint: hintForStatus(controller.statusCode)
     readonly property bool statusIsProblem: ["expired", "rejected", "profile_error", "keystore_error", "authentication_error", "transport_error", "network_policy_blocked", "network_policy_changed", "sync_history_error"].includes(controller.statusCode)
@@ -257,7 +255,7 @@ Controls.ApplicationWindow {
         case "cancelled":
             return KI18n.i18n("The operation was canceled. The trust already saved is kept.");
         case "transport_error":
-            return dialog.controller.internetEnabled ? KI18n.i18n("Check the Internet access and try again.") : KI18n.i18n("Check that both devices are on the same network and try again.");
+            return KI18n.i18n("Check that both devices have a network connection and try again.");
         case "disconnected":
             return KI18n.i18n("The session is disconnected. The saved trust is kept; you can reconnect the device.");
         case "connected":
@@ -580,7 +578,7 @@ Controls.ApplicationWindow {
                     }
                     Controls.Label {
                         Layout.fillWidth: true
-                        text: dialog.controller.internetEnabled && dialog.controller.lanEnabled ? KI18n.i18n("The phone tries the local network first and, if it cannot reach it, uses the Internet.") : dialog.controller.internetEnabled ? KI18n.i18n("Both devices need Internet access.") : (dialog.controller.lanEnabled ? KI18n.i18n("Both devices must be on the same local network.") : KI18n.i18n("Emulator mode: only for Android on this computer."))
+                        text: dialog.controller.emulatorMode ? KI18n.i18n("Emulator mode: only for Android on this computer.") : dialog.controller.networkSummary
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
                         color: Kirigami.Theme.disabledTextColor
@@ -702,14 +700,14 @@ Controls.ApplicationWindow {
                 }
             }
 
-            // Connection options, folded by default. Choices that cannot work
-            // together are disabled here; the controller refuses them as well.
-            // Each control restores its binding after a click so later backend
-            // updates (normalization, VPN state) stay visible.
+            // Network settings, folded by default. LAN and the Internet are
+            // chosen automatically; the switches only restrict them. Each
+            // control restores its binding after a click so later backend
+            // updates stay visible.
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.networkOptionsVisible
-                text: KI18n.i18nc("@title:group", "Connection privacy")
+                text: KI18n.i18nc("@title:group", "Network")
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -718,89 +716,30 @@ Controls.ApplicationWindow {
                 visible: dialog.networkOptionsVisible
                 spacing: Kirigami.Units.smallSpacing
 
-                Controls.RadioButton {
-                    id: privacyAutomatic
+                Controls.Switch {
                     Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Automatic (recommended)")
-                    checked: !dialog.controller.requireVpn
+                    text: KI18n.i18nc("@option:check", "Internet only through a VPN")
+                    checked: dialog.controller.vpnOnly
                     enabled: !dialog.controller.maintenanceBusy
                     onToggled: {
-                        if (checked)
-                            dialog.controller.configurePrivacy(false, false, dialog.controller.relayOnly);
-                        checked = Qt.binding(() => !dialog.controller.requireVpn);
+                        dialog.controller.configurePrivacy(checked, dialog.controller.lanWithVpn, dialog.controller.relayOnly);
+                        checked = Qt.binding(() => dialog.controller.vpnOnly);
+                    }
+                }
+                Controls.Switch {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@option:check", "Local network with VPN")
+                    checked: dialog.controller.lanWithVpn
+                    enabled: !dialog.controller.maintenanceBusy
+                    onToggled: {
+                        dialog.controller.configurePrivacy(dialog.controller.vpnOnly, checked, dialog.controller.relayOnly);
+                        checked = Qt.binding(() => dialog.controller.lanWithVpn);
                     }
                 }
                 Controls.Label {
                     Layout.fillWidth: true
-                    Layout.leftMargin: privacyAutomatic.indicator.width + privacyAutomatic.spacing
-                    text: KI18n.i18n("Uses the route the system chooses, including your VPN if it is connected.")
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
-                Controls.RadioButton {
-                    id: privacyVpn
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Only through a VPN")
-                    checked: dialog.controller.requireVpn
-                    enabled: !dialog.controller.maintenanceBusy
-                    onToggled: {
-                        if (checked)
-                            dialog.controller.configurePrivacy(true, dialog.controller.allowLanException, dialog.controller.relayOnly);
-                        checked = Qt.binding(() => dialog.controller.requireVpn);
-                    }
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: privacyVpn.indicator.width + privacyVpn.spacing
-                    text: KI18n.i18n("The Internet is only used while the system sends it through a VPN. If the VPN disconnects, the connection pauses.")
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: dialog.controller.requireVpn
-                    type: dialog.controller.vpnStatus === 2 ? Kirigami.MessageType.Positive : Kirigami.MessageType.Warning
-                    text: {
-                        switch (dialog.controller.vpnStatus) {
-                        case 2:
-                            return KI18n.i18n("VPN connected: the Internet connection goes through it.");
-                        case 3:
-                            return KI18n.i18n("No VPN is connected. Internet connections are paused until you connect it.");
-                        default:
-                            return KI18n.i18n("This system does not allow checking the VPN, so Internet connections are paused.");
-                        }
-                    }
-                }
-                Controls.CheckBox {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: privacyVpn.indicator.width + privacyVpn.spacing
-                    visible: dialog.controller.requireVpn
-                    text: KI18n.i18nc("@option:check", "Also allow the local network")
-                    checked: dialog.controller.allowLanException && !dialog.controller.relayOnly
-                    enabled: !dialog.controller.relayOnly && !dialog.controller.maintenanceBusy
-                    onToggled: {
-                        dialog.controller.configurePrivacy(true, checked, dialog.controller.relayOnly);
-                        checked = Qt.binding(() => dialog.controller.allowLanException && !dialog.controller.relayOnly);
-                    }
-                }
-                Controls.CheckBox {
-                    id: hideAddress
-                    Layout.fillWidth: true
-                    Layout.topMargin: Kirigami.Units.smallSpacing
-                    text: KI18n.i18nc("@option:check", "Hide my IP address from the other device")
-                    checked: dialog.controller.relayOnly
-                    enabled: !dialog.controller.maintenanceBusy
-                    onToggled: {
-                        dialog.controller.configurePrivacy(dialog.controller.requireVpn, dialog.controller.allowLanException, checked);
-                        checked = Qt.binding(() => dialog.controller.relayOnly);
-                    }
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: hideAddress.indicator.width + hideAddress.spacing
-                    text: KI18n.i18n("Everything goes through the relay server. It is a bit slower and disables the local network.")
+                    visible: text.length > 0
+                    text: dialog.controller.networkSummary
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor
@@ -854,7 +793,7 @@ Controls.ApplicationWindow {
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.networkOptionsVisible
-                text: KI18n.i18nc("@title:group", "How to pair a new device")
+                text: KI18n.i18nc("@title:group", "Advanced")
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -863,68 +802,22 @@ Controls.ApplicationWindow {
                 visible: dialog.networkOptionsVisible
                 spacing: Kirigami.Units.smallSpacing
 
-                Controls.RadioButton {
-                    id: pairByAuto
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Automatic: local network and, if it cannot reach it, the Internet")
-                    checked: dialog.controller.internetEnabled && dialog.controller.lanEnabled
-                    enabled: !dialog.controller.busy && dialog.lanAllowed
-                    onToggled: {
-                        if (checked) {
-                            dialog.controller.configureNetwork(true, dialog.controller.networkIndex);
-                            dialog.controller.configureInternet(true);
-                        }
-                        checked = Qt.binding(() => dialog.controller.internetEnabled && dialog.controller.lanEnabled);
-                    }
-                }
-                Controls.RadioButton {
-                    id: pairByInternet
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Internet only")
-                    checked: dialog.controller.internetEnabled && !dialog.controller.lanEnabled
-                    enabled: !dialog.controller.busy
-                    onToggled: {
-                        if (checked) {
-                            dialog.controller.configureNetwork(false, -1);
-                            dialog.controller.configureInternet(true);
-                        }
-                        checked = Qt.binding(() => dialog.controller.internetEnabled && !dialog.controller.lanEnabled);
-                    }
-                }
-                Controls.RadioButton {
-                    id: pairByLan
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Local network only")
-                    checked: dialog.controller.lanEnabled && !dialog.controller.internetEnabled
-                    enabled: !dialog.controller.busy && dialog.lanAllowed
-                    onToggled: {
-                        if (checked) {
-                            dialog.controller.configureInternet(false);
-                            dialog.controller.configureNetwork(true, dialog.controller.networkIndex);
-                        }
-                        checked = Qt.binding(() => dialog.controller.lanEnabled && !dialog.controller.internetEnabled);
-                    }
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: pairByLan.indicator.width + pairByLan.spacing
-                    visible: !dialog.lanAllowed
-                    text: dialog.controller.relayOnly ? KI18n.i18n("Unavailable while you hide your IP address.") : KI18n.i18n("Unavailable: enable “Also allow the local network” in Privacy.")
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
                 RowLayout {
                     Layout.fillWidth: true
-                    Layout.leftMargin: pairByLan.indicator.width + pairByLan.spacing
-                    visible: dialog.lanAllowed && dialog.controller.lanEnabled
+                    Controls.Label {
+                        text: KI18n.i18nc("@label:listbox", "LAN interface:")
+                        textFormat: Text.PlainText
+                    }
                     Controls.ComboBox {
                         Layout.fillWidth: true
-                        enabled: !dialog.controller.busy
-                        model: dialog.controller.networkAddresses
-                        currentIndex: dialog.controller.networkIndex
-                        Accessible.name: KI18n.i18n("This computer's local network")
-                        onActivated: index => dialog.controller.configureNetwork(true, index)
+                        enabled: !dialog.controller.busy && !dialog.controller.maintenanceBusy
+                        model: dialog.controller.lanInterfaces
+                        currentIndex: dialog.controller.lanInterfaceIndex
+                        Accessible.name: KI18n.i18n("LAN interface")
+                        onActivated: index => {
+                            dialog.controller.configureLanInterface(index);
+                            currentIndex = Qt.binding(() => dialog.controller.lanInterfaceIndex);
+                        }
                     }
                     Controls.ToolButton {
                         icon.name: "view-refresh"
@@ -936,27 +829,27 @@ Controls.ApplicationWindow {
                         onClicked: dialog.controller.loadNetworkAddresses()
                     }
                 }
-                Controls.Label {
+                // Debug builds only: TURN-only tests and the Android emulator.
+                Controls.CheckBox {
                     Layout.fillWidth: true
-                    Layout.leftMargin: pairByLan.indicator.width + pairByLan.spacing
-                    visible: dialog.lanAllowed && dialog.controller.lanEnabled && dialog.controller.networkIndex < 0
-                    text: KI18n.i18n("No local network was found. Connect to Wi-Fi or Ethernet and refresh the networks.")
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
-                Controls.RadioButton {
-                    id: pairByEmulator
-                    Layout.fillWidth: true
-                    text: KI18n.i18nc("@option:radio", "Android emulator on this computer (advanced)")
-                    checked: !dialog.controller.lanEnabled && !dialog.controller.internetEnabled
-                    enabled: !dialog.controller.busy && dialog.lanAllowed
+                    visible: dialog.controller.debugBuild
+                    text: KI18n.i18nc("@option:check", "Relay only (debug)")
+                    checked: dialog.controller.relayOnly
+                    enabled: !dialog.controller.maintenanceBusy
                     onToggled: {
-                        if (checked) {
-                            dialog.controller.configureInternet(false);
-                            dialog.controller.configureNetwork(false, -1);
-                        }
-                        checked = Qt.binding(() => !dialog.controller.lanEnabled && !dialog.controller.internetEnabled);
+                        dialog.controller.configurePrivacy(dialog.controller.vpnOnly, dialog.controller.lanWithVpn, checked);
+                        checked = Qt.binding(() => dialog.controller.relayOnly);
+                    }
+                }
+                Controls.CheckBox {
+                    Layout.fillWidth: true
+                    visible: dialog.controller.debugBuild
+                    text: KI18n.i18nc("@option:check", "Android emulator on this computer (debug)")
+                    checked: dialog.controller.emulatorMode
+                    enabled: !dialog.controller.busy
+                    onToggled: {
+                        dialog.controller.configureEmulator(checked);
+                        checked = Qt.binding(() => dialog.controller.emulatorMode);
                     }
                 }
             }
