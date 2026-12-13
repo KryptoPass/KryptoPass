@@ -41,6 +41,19 @@ comprueba en el código antes de anotarlo.
 
 Red por defecto ([`plan-red-por-defecto.md`](plan-red-por-defecto.md)), lo
 que queda:
+0. **Importante: Desktop debe poder llegar al teléfono por Internet.** Hoy
+   solo el teléfono marca: Desktop no guarda la ruta que anuncia el teléfono
+   (`RouteAnnouncement` se acepta y se registra) y Core no tiene lado «join»
+   del relay (`RelayHost` solo acepta; Desktop siempre responde la oferta
+   WebRTC). El teléfono ya mantiene salas propias (`HostedRoomStore`,
+   `DeviceHosting`). Plan:
+   1. El teléfono anuncia su sala en cada sesión, como Desktop.
+   2. Desktop la guarda por par (`internet-routes`, ruta remota aparte de la
+      sala que aloja).
+   3. Core: `RelayGuest` en `kp-lan` (unirse a `/join`, crear la oferta
+      WebRTC con TURN y la misma comprobación de VPN).
+   4. Desktop reconecta marcando esa sala cuando la LAN no responde; Noise
+      autentica igual que ahora.
 1. **Probar en el teléfono** lo hecho el 2026-12-13: `RouteAnnouncement`,
    `kp2:` con varias direcciones, ajustes nuevos. Hay que volver a emparejar.
 2. **Direcciones de VPN en malla desde el teléfono.** Desktop ya las pone en el
@@ -48,10 +61,7 @@ que queda:
    destinos dentro de la red Wi‑Fi capturada (`captureLan`,
    `LanRouteReachability`), así que la carrera las descarta. Enrutarlas por la
    red VPN del sistema.
-3. **Desktop no guarda las rutas que anuncia el teléfono** (`RouteAnnouncement`
-   se acepta y se registra). Hace falta cuando el teléfono sea anfitrión de
-   una sala.
-4. El listener LAN del teléfono se reinicia en bucle con `SocketException`
+3. El listener LAN del teléfono se reinicia en bucle con `SocketException`
    (visto con Proton).
 
 Lista de elementos (`EntryListPane.qml`):
