@@ -143,8 +143,10 @@ impl qobject::SecretsController {
             Some(Ok(projection)) => self
                 .as_mut()
                 .set_conflict_json(QString::from(projection.as_str())),
-            Some(Err(error)) => {
-                tracing::warn!(error = %format!("{error:#}"), "conflict projection failed");
+            Some(Err(stage)) => {
+                // Only the stage is logged: the underlying errors are never formatted, so
+                // no value from either version can reach the log.
+                tracing::warn!(stage = stage.as_str(), "conflict projection failed");
                 self.as_mut().rust_mut().conflict = None;
                 self.as_mut().fail(crate::i18n::tr_noop(
                     "The conflicting versions could not be shown.",
@@ -175,12 +177,28 @@ pub(super) fn conflict_key(target: &DiffTarget) -> String {
     }
 }
 
+/// The step at which the merge dialog could not be built.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum ProjectionStage {
+    Template,
+    Serialize,
+}
+
+impl ProjectionStage {
+    pub(super) const fn as_str(self) -> &'static str {
+        match self {
+            Self::Template => "template",
+            Self::Serialize => "serialize",
+        }
+    }
+}
+
 /// What the merge dialog shows. Concealed values stay out until revealed, and
 /// values come from the versions the conflict already holds.
 pub(super) fn conflict_projection(
     conflict: &Conflict,
     revealed: &std::collections::BTreeSet<String>,
-) -> anyhow::Result<SensitiveText> {
+) -> Result<SensitiveText, ProjectionStage> {
     #[derive(serde::Serialize)]
     #[serde(rename_all = "camelCase")]
     struct Row {
@@ -199,7 +217,8 @@ pub(super) fn conflict_projection(
         title: String,
         rows: Vec<Row>,
     }
-    let (templates, template) = template_of(conflict.ours.meta.state.template.as_str())?;
+    let (templates, template) = template_of(conflict.ours.meta.state.template.as_str())
+        .map_err(|_| ProjectionStage::Template)?;
     let form = kryptopass_app::Form::build(
         templates.library(),
         template,
@@ -309,4 +328,5 @@ pub(super) fn conflict_projection(
         title: conflict.ours.meta.state.title.clone(),
         rows,
     })
+    .map_err(|_| ProjectionStage::Serialize)
 }
