@@ -1,6 +1,6 @@
 # Plan: `kp-openpgp` y núcleo compartido con UniFFI
 
-Estado al 2026-12-12: **Fase 1 hecha** (§3); lo demás, sin empezar. Común a
+Estado al 2026-12-12: **Fase 1** (§3) y **paso 0 de `kp-ffi`** (§5) hechos; lo demás, sin empezar. Común a
 Core, Desktop y Android. Mapa comprobado contra el código ese día.
 
 ## Decisiones cerradas
@@ -317,6 +317,15 @@ proyecto.
 ## 5. Migración de Android a `kp-ffi`
 
 ### Paso 0: base
+
+**Hecho el 2026-12-12**: Core `b2e818e`, Android `e8ed1d6`. Validado en el
+teléfono (SM-S918U): Logcat muestra `Core self test passed` desde Rust y
+`Shared core 0.1.0 loaded; self test passed` desde Kotlin, tras una llamada
+`suspend` que corrió en tokio. UniFFI 0.33, JNA 5.19.1, coroutines 1.11.0,
+`cargo-ndk` 4.1.2. Las interfaces de callback (`PeerTransport`, `TrustStore`,
+`LocalApproval`) se añaden en el paso 1, cuando se usan. `:app:lintDebug` ya
+fallaba antes por `KryptoAutofillService.kt` (API 30 con `minSdk` 28 y una API
+restringida de `androidx.autofill`).
 
 - Crate `kp-ffi` con `uniffi` (proc-macros, sin UDL). Runtime de tokio propio
   dentro de `kp-ffi`; las funciones `async` se ven como `suspend` en Kotlin.
