@@ -83,22 +83,22 @@ impl qobject::PeersController {
             .ok()
             .and_then(|index| self.rust().network_ips.get(index))
             .copied();
-        let interfaces = kryptopass_lan::local_interfaces().unwrap_or_default();
+        let interfaces = kryptopass_net::local_interfaces().unwrap_or_default();
         let addresses: Vec<_> = interfaces
             .iter()
             .map(|interface| interface.address)
             .collect();
-        let selected = kryptopass_lan::select_local_bind_address(
+        let selected = kryptopass_net::select_local_bind_address(
             settings.lan_bind_ip,
             &addresses,
-            kryptopass_lan::os_selected_local_address(),
+            kryptopass_net::os_selected_local_address(),
         )
         .or_else(|| previous.filter(|address| addresses.contains(address)));
         let index = selected.and_then(|selected| addresses.iter().position(|ip| *ip == selected));
         let display = interfaces
             .iter()
             .map(|interface| {
-                use kryptopass_lan::InterfaceKind;
+                use kryptopass_net::InterfaceKind;
                 let label = match interface.kind {
                     InterfaceKind::Wifi => "Wi-Fi",
                     InterfaceKind::Ethernet => "Ethernet",

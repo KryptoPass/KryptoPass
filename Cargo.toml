@@ -100,6 +100,7 @@ kryptopass-identity = { package = "kp-identity", path = "../kryptopass-core/crat
 kryptopass-pairing = { package = "kp-pairing", path = "../kryptopass-core/crates/kp-pairing" }
 kryptopass-devices = { package = "kp-devices", path = "../kryptopass-core/crates/kp-devices" }
 kryptopass-lan = { package = "kp-lan", path = "../kryptopass-core/crates/kp-lan" }
+kryptopass-net = { package = "kp-net", path = "../kryptopass-core/crates/kp-net" }
 kryptopass-sync = { package = "kp-sync", path = "../kryptopass-core/crates/kp-sync" }
 tokio = { version = "1", features = ["rt", "sync", "time", "macros", "net"] }
 rqrr = "0.11"

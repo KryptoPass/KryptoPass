@@ -9,7 +9,7 @@ use kryptopass_devices::{
     SessionCloseReason, SessionEvent, SessionFailure, SessionOptions,
 };
 use kryptopass_identity::{DeviceId, PublicIdentity};
-use kryptopass_lan::{
+use kryptopass_net::{
     NetworkPolicyError, NetworkPolicyGuard, NetworkPrivacyPolicy, VpnMode, VpnStatus,
 };
 use kryptopass_pairing::LocalDecision;

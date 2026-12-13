@@ -2161,6 +2161,7 @@ dependencies = [
  "kp-import",
  "kp-lan",
  "kp-memsec",
+ "kp-net",
  "kp-openpgp",
  "kp-pairing",
  "kp-peers",
@@ -2265,6 +2266,7 @@ dependencies = [
  "futures-util",
  "getrandom 0.3.4",
  "if-addrs",
+ "kp-net",
  "kp-protocol",
  "kp-transport",
  "mdns-sd",
@@ -2306,6 +2308,17 @@ dependencies = [
  "serde",
  "windows-sys 0.59.0",
  "zeroize",
+]
+
+[[package]]
+name = "kp-net"
+version = "0.1.0"
+dependencies = [
+ "if-addrs",
+ "serde",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2352,6 +2365,7 @@ dependencies = [
  "kp-devices",
  "kp-identity",
  "kp-lan",
+ "kp-net",
  "kp-pairing",
  "kp-process",
  "kp-protocol",

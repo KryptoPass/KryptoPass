@@ -213,10 +213,10 @@ impl qobject::PeersController {
         let lan_bind_ip = self
             .chosen_lan_address()
             .or_else(|| {
-                kryptopass_lan::select_local_bind_address(
+                kryptopass_net::select_local_bind_address(
                     None,
-                    &kryptopass_lan::local_addresses().unwrap_or_default(),
-                    kryptopass_lan::os_selected_local_address(),
+                    &kryptopass_net::local_addresses().unwrap_or_default(),
+                    kryptopass_net::os_selected_local_address(),
                 )
             })
             .filter(|_| {
