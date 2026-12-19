@@ -123,6 +123,25 @@ Personas y contactos:
 Decidir: texto junto a la nube de Sync («Sincronizado · 1 dispositivo»). Hoy
 solo hay palabras cuando algo requiere atención, a propósito.
 
+Identidad personal (plan acordado el 2026-12-13): ver tu identidad como un
+conjunto, con los documentos que dependen de ella.
+
+1. Relación «pertenece a»: un documento apunta a una identidad; una identidad
+   tiene muchos. La vista de la identidad muestra sus datos y debajo las
+   tarjetas de sus documentos (número, vencimiento); cada documento dice de
+   quién es. Los enlaces de pareja actuales se quedan. Cambio de formato:
+   primero `contrato.md`, luego Android.
+2. Plantilla «Documento de identidad»: tipo (cédula, RIF, partida de
+   nacimiento, pasaporte, licencia, residencia), país, número, emisor,
+   fechas y MRZ. Identidad gana nacionalidad, lugar de nacimiento, sexo y
+   biografía. Campos de persona según `autocomplete` HTML, schema.org
+   `Person` y vCard; direcciones por país con los datos de libaddressinput.
+3. Adjuntos cifrados (P5) para fotos y PDF del documento.
+4. OCR local: primero la MRZ (ICAO 9303), después Tesseract para precargar
+   campos que el usuario revisa.
+5. El bus entrega campos de la identidad, no solo de inicios de sesión, con
+   aprobación por campo.
+
 ## P2. Salud de la bóveda y migración
 
 - **Panel de salud local**: contraseñas débiles, repetidas (ignorando los
@@ -211,6 +230,12 @@ implemente sobre un plan viejo.
 - **`kp-cli`** (`kp get`, `kp totp`, variables de entorno).
 - **Agente SSH** que sirva las claves SSH ya guardadas (hoy no existe).
 - **Passkeys (WebAuthn).**
+- **El teléfono como control remoto (idea, por decidir)**: un solo centro de
+  aprobaciones en el dueño de la bóveda. Las peticiones de gpg-agent y las del
+  bus (`org.kryptopass.Vault`) van a la misma cola y se muestran a la vez en la
+  ventana local y en el teléfono; vale la primera respuesta. Opcional: los
+  secretos solo se aprueban en el teléfono. Cambio de formato: primero
+  `contrato.md`.
 
 Descartado por ahora: Secret Service (`org.freedesktop.secrets`), porque KWallet
 ya cumple ese papel en Plasma y sería un proyecto entero; Auto-Type en Wayland,
