@@ -19,12 +19,12 @@ impl qobject::SecretsController {
             else {
                 return;
             };
-            (id, state.selection_operation, *version)
+            (id, state.selection_operation, version.id)
         };
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || -> anyhow::Result<Item> {
-                Ok(open_session()?.vault().open_version(id, version.0)?)
+                Ok(open_session()?.vault().open_version(id, version)?)
             },
             move |mut controller, result| {
                 if controller.as_ref().rust().selection_operation != selection
@@ -66,12 +66,12 @@ impl qobject::SecretsController {
             else {
                 return;
             };
-            let Some((_, at)) = state.detail_versions.get(index) else {
+            let Some(at) = state.detail_versions.get(index).map(|version| version.at) else {
                 return;
             };
             version_projection(
                 item,
-                *at,
+                at,
                 index,
                 state.history_password_revealed,
                 state.detail_content.as_ref(),
@@ -244,7 +244,7 @@ pub(super) fn write_activity_report(report: &str) -> anyhow::Result<std::path::P
     Ok(path)
 }
 
-pub(super) fn activity_report(versions: &[(VersionId, u64)]) -> anyhow::Result<String> {
+pub(super) fn activity_report(versions: &[EarlierVersion]) -> anyhow::Result<String> {
     let zone = QTimeZone::system_time_zone();
     let zone = zone
         .as_ref()
@@ -252,7 +252,7 @@ pub(super) fn activity_report(versions: &[(VersionId, u64)]) -> anyhow::Result<S
     let mut report = String::from(crate::i18n::tr_noop(
         "KryptoPass activity\nPrevious versions, from the most recent to the oldest.\nIt does not include passwords or credential values.\n\n",
     ));
-    for (_, at) in versions {
+    for EarlierVersion { at, .. } in versions {
         let date = i64::try_from(*at)
             .ok()
             .map(|timestamp| QDateTime::from_secs_since_epoch(timestamp, zone))

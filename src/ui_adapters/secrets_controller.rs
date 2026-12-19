@@ -10,7 +10,7 @@ use cxx_qt_lib::{QDateTime, QObjectMutPtr, QString, QStringList, QTimeZone, QUrl
 use kryptopass_app::{VaultSession, qr_payload};
 use kryptopass_core::vault::{
     Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, ItemMeta, KeySettings,
-    NewFolder, NewItem, Recipients, VaultError, VersionId,
+    NewFolder, NewItem, Recipients, VaultError,
 };
 use kryptopass_core::{
     DiffKind, DiffTarget, EntryIcon, EntryIconAsset, FieldValue, FolderAppearance, FolderId,
@@ -36,9 +36,10 @@ mod organize;
 
 use super::item_issues;
 use super::secrets_projection::{
-    DetailView, EntryDraft, OpenedEntry, SshKeyMaterial, StoreSnapshot, content_field,
-    content_projection, draft_matches_session, earlier_versions, editor_projection, field_text,
-    kind_of, new_editor_projection, prepare_save, snapshot_revision, store_snapshot, template_of,
+    DetailView, EarlierVersion, EntryDraft, OpenedEntry, SshKeyMaterial, StoreSnapshot,
+    content_field, content_projection, draft_matches_session, earlier_versions, editor_projection,
+    field_text, kind_of, new_editor_projection, prepare_save, snapshot_revision, store_snapshot,
+    template_of,
 };
 use lifecycle::read_primary_key;
 
@@ -349,7 +350,7 @@ pub struct SecretsControllerRust {
     selected_revision: Option<u64>,
     detail_content: Option<ItemContent>,
     /// Earlier versions of the selected item, newest first.
-    detail_versions: Vec<(VersionId, u64)>,
+    detail_versions: Vec<EarlierVersion>,
     /// The earlier version open in the history view.
     history_item: Option<Item>,
     history_password_revealed: bool,

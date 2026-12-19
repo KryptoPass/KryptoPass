@@ -256,13 +256,14 @@ impl qobject::SecretsController {
 pub(super) struct LoadedDetail {
     content: ItemContent,
     revision: u64,
-    versions: Vec<(VersionId, u64)>,
+    versions: Vec<EarlierVersion>,
 }
 
 pub(super) fn load_detail(id: SecretId) -> anyhow::Result<LoadedDetail> {
     let session = open_session()?;
     let Item { meta, content, .. } = session.vault().open_item(id)?;
-    let versions = earlier_versions(meta.head, session.vault().item_history(id)?);
+    let (local, paired) = version_authors();
+    let versions = earlier_versions(meta.head, session.vault().item_history(id)?, local, &paired);
     Ok(LoadedDetail {
         content,
         revision: meta.revision,
@@ -279,4 +280,36 @@ pub(super) fn is_unreadable(error: &anyhow::Error) -> bool {
                 | VaultError::ItemNotFound
         )
     )
+}
+
+/// This device's id and the paired devices with their names, to say where each
+/// version was edited. Missing data only leaves versions marked as retired.
+fn version_authors() -> (
+    Option<[u8; 32]>,
+    std::collections::BTreeMap<[u8; 32], String>,
+) {
+    let local = match crate::vault_access::identity() {
+        Ok(identity) => identity.device_id(),
+        Err(error) => {
+            tracing::warn!(error = %format!("{error:#}"), "history: device identity unavailable");
+            return (None, std::collections::BTreeMap::new());
+        }
+    };
+    let paired = crate::vault_access::profile_directory()
+        .map_err(|error| format!("{error:#}"))
+        .and_then(|directory| {
+            kryptopass_peers::PeerHost::paired_device_names(&directory, local)
+                .map_err(|error| error.to_string())
+        })
+        .map(|names| {
+            names
+                .into_iter()
+                .map(|(device, name)| (*device.as_bytes(), name))
+                .collect()
+        })
+        .unwrap_or_else(|error| {
+            tracing::warn!(%error, "history: paired devices unavailable");
+            std::collections::BTreeMap::new()
+        });
+    (Some(*local.as_bytes()), paired)
 }

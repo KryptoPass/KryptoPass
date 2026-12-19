@@ -94,33 +94,83 @@ pub(super) struct HistoryProjection {
 struct VersionMetadataProjection {
     index: usize,
     at: u64,
+    /// `this` | `paired` | `retired`.
+    edited_on: &'static str,
+    /// The paired device's local name; empty otherwise or when it has none.
+    device_name: String,
+}
+
+/// Where a version was written. Only informative: the author orders Sync
+/// history and is not a guarantee (an unknown author's signature is not
+/// checked).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) enum EditedOn {
+    ThisDevice,
+    /// A device paired now, with its local name (empty when it has none).
+    Paired(String),
+    /// A device no longer paired, or never paired with this one.
+    Retired,
+}
+
+/// One earlier version as the history list shows it.
+#[derive(Clone, Debug)]
+pub(super) struct EarlierVersion {
+    pub(super) id: VersionId,
+    /// Unix seconds.
+    pub(super) at: u64,
+    pub(super) edited_on: EditedOn,
 }
 
 /// The earlier versions of an item, newest first: readable ones without the
-/// head, which the detail already shows.
+/// head, which the detail already shows. `local` is this device's id and
+/// `paired` the paired devices with their names.
 pub(super) fn earlier_versions(
     head: VersionId,
     history: Vec<VersionInfo>,
-) -> Vec<(VersionId, u64)> {
+    local: Option<[u8; 32]>,
+    paired: &std::collections::BTreeMap<[u8; 32], String>,
+) -> Vec<EarlierVersion> {
     let mut versions: Vec<_> = history
         .into_iter()
         .filter(|version| version.id != head && version.state.is_some())
-        .map(|version| (version.clock, version.id))
+        .map(|version| (version.clock, version.id, version.author.0))
         .collect();
     versions.sort_by(|a, b| b.cmp(a));
     versions
         .into_iter()
-        .map(|(clock, id)| (id, clock.millis / 1000))
+        .map(|(clock, id, author)| EarlierVersion {
+            id,
+            at: clock.millis / 1000,
+            edited_on: if local == Some(author) {
+                EditedOn::ThisDevice
+            } else if let Some(name) = paired.get(&author) {
+                EditedOn::Paired(name.clone())
+            } else {
+                EditedOn::Retired
+            },
+        })
         .collect()
 }
 
-fn history_projection(versions: &[(VersionId, u64)]) -> HistoryProjection {
+fn history_projection(versions: &[EarlierVersion]) -> HistoryProjection {
     HistoryProjection {
         events: Vec::new(),
         versions: versions
             .iter()
             .enumerate()
-            .map(|(index, (_, at))| VersionMetadataProjection { index, at: *at })
+            .map(|(index, version)| {
+                let (edited_on, device_name) = match &version.edited_on {
+                    EditedOn::ThisDevice => ("this", String::new()),
+                    EditedOn::Paired(name) => ("paired", name.clone()),
+                    EditedOn::Retired => ("retired", String::new()),
+                };
+                VersionMetadataProjection {
+                    index,
+                    at: version.at,
+                    edited_on,
+                    device_name,
+                }
+            })
             .collect(),
     }
 }
@@ -363,7 +413,7 @@ pub(super) struct DetailView<'a> {
     pub(super) unix_seconds: u64,
     pub(super) revealed_fields: &'a std::collections::BTreeSet<String>,
     pub(super) qr_source: Option<&'a str>,
-    pub(super) versions: &'a [(VersionId, u64)],
+    pub(super) versions: &'a [EarlierVersion],
 }
 
 pub(super) fn content_projection(

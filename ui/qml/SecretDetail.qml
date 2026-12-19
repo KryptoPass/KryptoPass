@@ -43,6 +43,16 @@ ColumnLayout {
 
     spacing: Kirigami.Units.largeSpacing
 
+    // Where a version was written; informative only, never a guarantee.
+    function editedOnText(version) {
+        switch (version?.editedOn) {
+        case "this":
+            return KI18n.i18nc("@info where a version was edited", "Edited on this computer");
+        case "paired":
+            return version.deviceName ? KI18n.i18nc("@info where a version was edited; %1 is a device name", "Edited on %1", version.deviceName) : KI18n.i18nc("@info where a version was edited", "Edited on a paired device");
+        }
+        return KI18n.i18nc("@info where a version was edited", "Edited on a removed device");
+    }
     function eventText(kind) {
         switch (kind) {
         case "create":
@@ -429,7 +439,7 @@ ColumnLayout {
                                 }
                                 Controls.Label {
                                     Layout.fillWidth: true
-                                    text: root.formatEventTime(versionRow.modelData.at)
+                                    text: KI18n.i18nc("@label two parts of a subtitle", "%1 · %2", root.formatEventTime(versionRow.modelData.at), root.editedOnText(versionRow.modelData))
                                     color: Kirigami.Theme.disabledTextColor
                                     wrapMode: Text.Wrap
                                 }

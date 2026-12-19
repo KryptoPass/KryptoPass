@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 13:44-0400\n"
+"POT-Creation-Date: 2026-12-19 13:20-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -5354,6 +5354,26 @@ msgstr ""
 "Vincula un elemento complementario. Ambos elementos mostrarán esta relación."
 
 #, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on this computer"
+msgstr "Editado en este equipo"
+
+#, kde-format
+msgctxt "@info where a version was edited; %1 is a device name"
+msgid "Edited on %1"
+msgstr "Editado en %1"
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on a paired device"
+msgstr "Editado en un dispositivo vinculado"
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on a removed device"
+msgstr "Editado en un dispositivo retirado"
+
+#, kde-format
 msgctxt "@item activity event"
 msgid "Login created"
 msgstr "Credencial creada"
@@ -8702,16 +8722,16 @@ msgstr "Vencimiento"
 msgid "Algorithm"
 msgstr "Algoritmo"
 
-#: src/ui_adapters/secrets_projection.rs:176
-#: src/ui_adapters/secrets_projection.rs:216
+#: src/ui_adapters/secrets_projection.rs:226
+#: src/ui_adapters/secrets_projection.rs:266
 msgid "Text"
 msgstr "Texto"
 
-#: src/ui_adapters/secrets_projection.rs:208
+#: src/ui_adapters/secrets_projection.rs:258
 msgid "Pending to open"
 msgstr "Pendiente de abrir"
 
-#: src/ui_adapters/secrets_projection.rs:210
+#: src/ui_adapters/secrets_projection.rs:260
 msgid "Not readable on this device"
 msgstr "No legible en este dispositivo"
 
@@ -8991,10 +9011,6 @@ msgstr ""
 #, kde-format
 #~ msgid "No linked contact."
 #~ msgstr "Sin contacto vinculado."
-
-#, kde-format
-#~ msgid "Edit contact %1"
-#~ msgstr "Editar contacto %1"
 
 #, kde-format
 #~ msgctxt "@action:button"

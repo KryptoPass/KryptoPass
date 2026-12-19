@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 13:44-0400\n"
+"POT-Creation-Date: 2026-12-19 13:20-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5117,6 +5117,26 @@ msgid "Link a related item. Both items will show this relationship."
 msgstr ""
 
 #, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on this computer"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited; %1 is a device name"
+msgid "Edited on %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on a paired device"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on a removed device"
+msgstr ""
+
+#, kde-format
 msgctxt "@item activity event"
 msgid "Login created"
 msgstr ""
@@ -8264,16 +8284,16 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:176
-#: src/ui_adapters/secrets_projection.rs:216
+#: src/ui_adapters/secrets_projection.rs:226
+#: src/ui_adapters/secrets_projection.rs:266
 msgid "Text"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:208
+#: src/ui_adapters/secrets_projection.rs:258
 msgid "Pending to open"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:210
+#: src/ui_adapters/secrets_projection.rs:260
 msgid "Not readable on this device"
 msgstr ""
 
