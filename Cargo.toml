@@ -125,5 +125,10 @@ debug = "line-tables-only"
 split-debuginfo = "unpacked"
 incremental = true
 
+# Sin optimizar, una vuelta del driver de webrtc puede pasar de 1 ms y su freno
+# contra bucles deja de actuar: acapara el hilo del listener (webrtc-rs/webrtc#862).
+[profile.dev.package."*"]
+opt-level = 2
+
 [profile.release]
 lto = "thin"
