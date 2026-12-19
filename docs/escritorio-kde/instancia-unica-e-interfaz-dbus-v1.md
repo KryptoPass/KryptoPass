@@ -41,43 +41,14 @@ busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vau
 busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vault.Devices List
 ```
 
-## `org.kryptopass.desktop.Runner` en `/Runner`
+## KRunner
 
-La integración opcional con KRunner (`--features krunner`, activada por defecto)
-expone una segunda interfaz en la misma instancia. Sigue sin devolver secretos:
-entrega solo los títulos de los inicios de sesión rellenables y copia un campo al
-portapapeles sensible de la app cuando se lo piden.
-
-| Método                  | Efecto |
-|-------------------------|--------|
-| `Candidates()`          | Devuelve un array JSON de `{id, title, revision}` con los inicios de sesión que se pueden rellenar. Vacío si la bóveda está bloqueada. |
-| `Copy(id, field)`       | Copia `username`, `password` o `totp` del elemento indicado al portapapeles sensible (con borrado automático) y devuelve si lo consiguió. Nunca devuelve el valor. |
-
-El runner `org.kryptopass.krunner` (binario `kryptopass-krunner`, en `/runner`)
-implementa `org.kde.krunner1`, se activa con el prefijo `kp` y reenvía las
-acciones a esta interfaz. Los secretos no cruzan el bus: el runner solo pide la
-copia y el pegado ocurre dentro de KryptoPass. La app tiene que estar en
-ejecución; si no lo está, el runner no devuelve resultados.
-
-Cualquier proceso de la sesión puede llamar a un servicio D-Bus, así que los
-dos saltos comprueban quién llama, con `kp-process`:
-
-| Salto | Acepta solo a | Si no |
-|-------|---------------|-------|
-| `org.kde.krunner1` del runner | `/usr/bin/krunner` y `/usr/bin/plasmashell` (Kickoff, Milou); otra lista con `KP_KRUNNER_CALLERS` al compilar | sin resultados, `Run` no copia |
-| `/Runner` de la app | `kryptopass-krunner` del mismo directorio que la app | `Candidates()` da `[]`, `Copy` da `false` |
-
-El PID del remitente se pide al bus antes y después de comprobar su ejecutable
-(`/proc/<pid>/exe`, mismo usuario, misma hora de arranque). Si el proceso
-hubiera terminado, su conexión al bus ya no existiría, así que un PID reciclado
-no pasa. `Copy` solo acepta `password`, `username` y `totp`; el runner, solo
-sus tres acciones. Los candidatos se piden a la app una vez por sesión de
-KRunner (como mucho cada 30 s), no en cada tecla.
-
-Un proceso con el mismo usuario y sin aislamiento puede inyectarse en
-`plasmashell`; por eso el límite fuerte es que ningún secreto cruza el bus.
-
-Por eso `qdbus6` ya no sirve para probar `/Runner`: la app rechaza la llamada.
+`/Runner` ya no existe. El runner `org.kryptopass.krunner` (binario
+`kryptopass-krunner`, en `/runner`) implementa `org.kde.krunner1`, se activa
+con el prefijo `kp` y usa `org.kryptopass.Vault.Items`: `Search` para los
+resultados y `Copy` para copiar. Es un programa de confianza (nivel 2 sin
+preguntar), pero cada copia pasa por la aprobación de nivel 3 en la app. Solo
+acepta llamadas de KRunner y de plasmashell (`KP_KRUNNER_CALLERS`).
 
 ## Plasmoid de la bandeja
 

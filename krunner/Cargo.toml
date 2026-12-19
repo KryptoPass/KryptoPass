@@ -13,10 +13,9 @@ path = "src/main.rs"
 
 [dependencies]
 kryptopass-process = { package = "kp-process", path = "../../kryptopass-core/crates/kp-process" }
+kryptopass-bus = { package = "kp-bus", path = "../../kryptopass-core/crates/kp-bus" }
 anyhow = "1"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-zbus = "4"
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
 
 [lints]
 workspace = true

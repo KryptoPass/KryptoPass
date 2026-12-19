@@ -106,10 +106,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if env::var_os("CARGO_FEATURE_SYSTEM_TRAY").is_some() {
                 cc.define("KRYPTOPASS_SYSTEM_TRAY", None);
             }
-            // `desktop_bus.cpp` exports the KRunner interface only when the feature is on.
-            if env::var_os("CARGO_FEATURE_KRUNNER").is_some() {
-                cc.define("KRYPTOPASS_KRUNNER", None);
-            }
             // The catalog that i18n() reads in C++, as KDE's CMake sets it.
             cc.define("TRANSLATION_DOMAIN", Some(format!("\"{app_id}\"").as_str()));
         })

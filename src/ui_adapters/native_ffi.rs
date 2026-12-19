@@ -1,5 +1,4 @@
 use crate::infrastructure::entry_icons::entry_icon_bytes;
-use crate::runner_bridge::{runner_caller_allowed, runner_candidates_json, runner_copy};
 
 // Shared native C++ functions used by the small Qt adapters.
 
@@ -8,12 +7,6 @@ pub(crate) mod ffi {
     extern "Rust" {
         #[namespace = "kryptopass::desktop::native"]
         fn entry_icon_bytes(source: &str) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn runner_candidates_json() -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn runner_copy(id: &str, field: &str) -> bool;
-        #[namespace = "kryptopass::desktop::native"]
-        fn runner_caller_allowed(pid: u32) -> bool;
     }
     unsafe extern "C++" {
         include!("cxx-qt-lib/qstring.h");
@@ -84,11 +77,11 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_activation_receiver(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
-        unsafe fn install_runner_bus(receiver: QObjectMutPtr);
-        #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_vault_bus_actions(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
         fn dispatch_bus_action(action: &str, argument: &str);
+        #[namespace = "kryptopass::desktop::native"]
+        fn queue_sensitive_copy(text: &str);
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_system_tray(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]

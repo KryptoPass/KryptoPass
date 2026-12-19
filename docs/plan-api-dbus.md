@@ -128,8 +128,8 @@ mismo. Se aprueba solo en la ventana del dueño.
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
-Cada `Copy` y `Read` queda en un registro local: programa, elemento, campo y
-hora; nunca el valor.
+Cada `Copy` y `Read` quedará en el registro de accesos, cifrado en la
+bóveda: programa, elemento, campo y hora; nunca el valor.
 
 ## Decisiones (2026-12-13)
 
@@ -145,6 +145,11 @@ hora; nunca el valor.
    quita `/Vault`. Hecha; `kind`, `platform` y `last_seen` van vacíos hasta
    que exista la ficha del dispositivo.
 2. `Items` y `Approvals`, el registro de entregas; KRunner pasa a `Items` y se
-   quita `/Runner`.
+   quita `/Runner`. Hecha. Solo los inicios de sesión exponen campos
+   (`password`, `username`, `totp`). Los permisos de nivel 2 se guardan en
+   `bus-grants-v1.json`, en el perfil. Una aprobación espera 2 minutos; al
+   bloquear se rechazan las pendientes. El registro de entregas queda
+   pendiente: va cifrado en la bóveda («Registro de accesos», P5); hasta
+   entonces el log solo dice programa y campo, sin elemento.
 3. La CLI `kp`.
 4. `kryptopassd` toma `org.kryptopass.Vault` y la app pasa a ser cliente.

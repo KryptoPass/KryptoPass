@@ -139,6 +139,16 @@ pub mod qobject {
         #[cxx_name = "busActionRequested"]
         fn bus_action_requested(self: Pin<&mut Self>, action: QString, argument: QString);
 
+        /// Approvals waiting on org.kryptopass.Vault, as a JSON array.
+        #[qinvokable]
+        #[cxx_name = "busApprovals"]
+        fn bus_approvals(self: &Self) -> QString;
+
+        /// `deny`, `reader`, `item` or `program`.
+        #[qinvokable]
+        #[cxx_name = "answerBusApproval"]
+        fn answer_bus_approval(self: &Self, id: &QString, answer: &QString) -> bool;
+
         /// Arguments of a later launch, forwarded by the single-instance service.
         #[qinvokable]
         #[cxx_name = "receiveActivation"]
@@ -330,6 +340,14 @@ impl qobject::ShellController {
 
     pub fn receive_bus_action(self: Pin<&mut Self>, action: &QString, argument: &QString) {
         self.bus_action_requested(action.clone(), argument.clone());
+    }
+
+    pub fn bus_approvals(&self) -> QString {
+        QString::from(crate::vault_bus::pending_json().as_str())
+    }
+
+    pub fn answer_bus_approval(&self, id: &QString, answer: &QString) -> bool {
+        crate::vault_bus::answer(&id.to_string(), &answer.to_string())
     }
 
     pub fn show_about_application_dialog(self: Pin<&mut Self>) {

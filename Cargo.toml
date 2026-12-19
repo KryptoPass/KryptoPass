@@ -55,7 +55,8 @@ default = ["krunner"]
 # Optional KDE StatusNotifierItem fallback for desktops without Plasma applets.
 # Plasma sessions use the bundled plasmoid; enabling this restores the SNI.
 system-tray = []
-# Non-secret search candidates and clipboard actions for the KRunner runner.
+# Builds and installs the KRunner runner (CMake); the app itself serves it
+# through org.kryptopass.Vault.Items either way.
 krunner = []
 
 [dependencies]

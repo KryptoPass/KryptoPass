@@ -74,6 +74,10 @@ Controls.ApplicationWindow {
                 store.controller.loadStore();
         }
     }
+    BusApprovalWindow {
+        id: busApprovalWindow
+        shellController: shell
+    }
     BrowserAccessWindow {
         id: browserAccessWindow
         requestJson: store.controller.browserAccess
@@ -379,6 +383,13 @@ Controls.ApplicationWindow {
                 store.controller.lockForSession();
         } else if (action === "syncNow")
             deviceController.retryVaultSync(argument);
+        else if (action === "approvalsChanged" || action === "showApproval") {
+            busApprovalWindow.refresh();
+            if (action === "showApproval" && busApprovalWindow.visible) {
+                busApprovalWindow.raise();
+                busApprovalWindow.requestActivate();
+            }
+        }
     }
     function handleTrayAction(action) {
         if (action === "show") {

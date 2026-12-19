@@ -5,7 +5,6 @@ mod keyring;
 mod launch;
 mod markdown;
 mod qt;
-mod runner_bridge;
 mod ui_adapters;
 mod vault_bus;
 

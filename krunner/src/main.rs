@@ -1,8 +1,9 @@
 //! KRunner D-Bus runner that forwards queries to a running KryptoPass.
 //!
 //! KRunner starts this service on demand and calls `org.kde.krunner1`. The
-//! runner asks the app for non-secret candidates and only ever requests a
-//! clipboard copy; secrets never cross this process.
+//! runner searches through `org.kryptopass.Vault.Items` and only ever asks
+//! for a clipboard copy, which the vault owner approves and performs;
+//! secrets never cross this process.
 //!
 //! Any process of the session can call a D-Bus service, so every call is
 //! checked: the sender must run one of [`CALLERS`] (KRunner itself, or
@@ -11,24 +12,18 @@
 
 use std::collections::HashMap;
 use std::path::Path;
-use std::time::{Duration, Instant};
 
+use kryptopass_bus::{BUS_NAME, Item, OBJECT_PATH};
 use kryptopass_process::{Procfs, identify, is_still, runs_one_of};
-use serde::Deserialize;
 use zbus::blocking::{Connection, Proxy};
 use zbus::message::Header;
 use zbus::names::BusName;
 use zbus::zvariant::{OwnedValue, Value};
 
-const APP_SERVICE: &str = "org.kryptopass.desktop";
-const APP_PATH: &str = "/Runner";
-const APP_INTERFACE: &str = "org.kryptopass.desktop.Runner";
+const ITEMS_INTERFACE: &str = "org.kryptopass.Vault.Items";
 const MATCH_PREFIX: &str = "kryptopass:";
 const TRIGGER: &str = "kp";
-const MAX_MATCHES: usize = 20;
-/// How long one list of candidates answers queries. KRunner asks on every
-/// keystroke; the app is asked at most once per session or per this period.
-const CANDIDATES_TTL: Duration = Duration::from_secs(30);
+const MAX_MATCHES: u32 = 20;
 
 /// Executables allowed to query the runner, separated by `:`. Packagers whose
 /// Plasma lives elsewhere set `KP_KRUNNER_CALLERS` when building.
@@ -53,18 +48,10 @@ type Match = (
     HashMap<String, OwnedValue>,
 );
 
-#[derive(Clone, Deserialize)]
-struct Candidate {
-    id: String,
-    title: String,
-}
-
 struct Runner {
     /// A second connection, so calls to the app and to the bus never block the
     /// served one.
     client: Connection,
-    /// Candidates of the current KRunner session, dropped on `Teardown`.
-    cached: Option<(Instant, Vec<Candidate>)>,
 }
 
 impl Runner {
@@ -105,36 +92,36 @@ impl Runner {
         allowed
     }
 
-    fn candidates(&mut self) -> &[Candidate] {
-        let fresh = self
-            .cached
-            .as_ref()
-            .is_some_and(|(fetched, _)| fetched.elapsed() < CANDIDATES_TTL);
-        if !fresh {
-            self.cached = Some((Instant::now(), self.fetch_candidates()));
+    fn items(&self) -> zbus::Result<Proxy<'static>> {
+        Proxy::new(&self.client, BUS_NAME, OBJECT_PATH, ITEMS_INTERFACE)
+    }
+
+    /// Items matching `term`; empty while the vault is locked or the app is
+    /// not running.
+    fn search(&self, term: &str) -> Vec<Item> {
+        let Ok(proxy) = self.items() else {
+            return Vec::new();
+        };
+        match proxy.call::<_, _, Vec<Item>>("Search", &(term, MAX_MATCHES)) {
+            Ok(items) => items,
+            Err(error) => {
+                eprintln!("kryptopass-krunner: search unavailable: {error}");
+                Vec::new()
+            }
         }
-        self.cached
-            .as_ref()
-            .map_or(&[], |(_, candidates)| candidates.as_slice())
     }
 
-    fn fetch_candidates(&self) -> Vec<Candidate> {
-        let Ok(proxy) = Proxy::new(&self.client, APP_SERVICE, APP_PATH, APP_INTERFACE) else {
-            return Vec::new();
+    /// Asks the owner to copy; it may wait for the user's approval, so it
+    /// runs apart from the served connection.
+    fn copy(&self, id: String, field: &'static str) {
+        let Ok(proxy) = self.items() else {
+            return;
         };
-        let Ok(json) = proxy.call::<_, _, String>("Candidates", &()) else {
-            return Vec::new();
-        };
-        serde_json::from_str(&json).unwrap_or_default()
-    }
-
-    fn copy(&self, id: &str, field: &str) -> bool {
-        let Ok(proxy) = Proxy::new(&self.client, APP_SERVICE, APP_PATH, APP_INTERFACE) else {
-            return false;
-        };
-        proxy
-            .call::<_, _, bool>("Copy", &(id, field))
-            .unwrap_or(false)
+        std::thread::spawn(move || {
+            if let Err(error) = proxy.call::<_, _, ()>("Copy", &(id.as_str(), field)) {
+                eprintln!("kryptopass-krunner: copy refused: {error}");
+            }
+        });
     }
 }
 
@@ -156,26 +143,21 @@ impl Runner {
         if !self.caller_allowed(&header) {
             return Vec::new();
         }
-        let needle = term.to_lowercase();
-        let mut matches = Vec::new();
-        for candidate in self.candidates() {
-            if !needle.is_empty() && !candidate.title.to_lowercase().contains(&needle) {
-                continue;
-            }
-            let exact = candidate.title.eq_ignore_ascii_case(&term);
-            matches.push((
-                format!("{MATCH_PREFIX}{}", candidate.id),
-                candidate.title.clone(),
-                "org.kryptopass.desktop".to_owned(),
-                if exact { 100 } else { 10 },
-                if exact { 1.0 } else { 0.8 },
-                subtext(),
-            ));
-            if matches.len() >= MAX_MATCHES {
-                break;
-            }
-        }
-        matches
+        self.search(&term)
+            .into_iter()
+            .filter(|item| !item.fields.is_empty())
+            .map(|item| {
+                let exact = item.title.eq_ignore_ascii_case(&term);
+                (
+                    format!("{MATCH_PREFIX}{}", item.id),
+                    item.title.clone(),
+                    "org.kryptopass.desktop".to_owned(),
+                    if exact { 100 } else { 10 },
+                    if exact { 1.0 } else { 0.8 },
+                    subtext(&item),
+                )
+            })
+            .collect()
     }
 
     #[zbus(name = "Run")]
@@ -196,21 +178,30 @@ impl Runner {
         if !self.caller_allowed(&header) {
             return;
         }
-        let _ = self.copy(id, field);
+        self.copy(id.to_owned(), field);
     }
 
     #[zbus(name = "Teardown")]
-    fn teardown(&mut self) {
-        self.cached = None;
-    }
+    fn teardown(&mut self) {}
 
     #[zbus(name = "SetActivationToken")]
     fn set_activation_token(&mut self, _token: String) {}
 }
 
-fn subtext() -> HashMap<String, OwnedValue> {
+/// `user · domain`, or the app name when the item has neither.
+fn subtext(item: &Item) -> HashMap<String, OwnedValue> {
+    let text = [item.user.as_str(), item.domain.as_str()]
+        .into_iter()
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join(" · ");
+    let text = if text.is_empty() {
+        "KryptoPass".to_owned()
+    } else {
+        text
+    };
     let mut properties = HashMap::new();
-    if let Ok(value) = OwnedValue::try_from(Value::from("KryptoPass")) {
+    if let Ok(value) = OwnedValue::try_from(Value::from(text)) {
         properties.insert("subtext".to_owned(), value);
     }
     properties
@@ -239,7 +230,6 @@ fn search_term(query: &str) -> Option<String> {
 fn main() -> anyhow::Result<()> {
     let runner = Runner {
         client: Connection::session()?,
-        cached: None,
     };
     let _connection = zbus::blocking::connection::Builder::session()?
         .name("org.kryptopass.krunner")?

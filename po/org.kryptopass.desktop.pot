@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-13 13:27-0400\n"
+"POT-Creation-Date: 2026-12-13 13:44-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -590,6 +590,68 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Pair Browser"
+msgstr ""
+
+#, kde-format
+msgctxt "@item requested field"
+msgid "password"
+msgstr ""
+
+#, kde-format
+msgctxt "@item requested field"
+msgid "username"
+msgstr ""
+
+#, kde-format
+msgctxt "@item requested field"
+msgid "verification code"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Access to the Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 program, %2 field, %3 item title"
+msgid "%1 wants the %2 of “%3”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 program"
+msgid "%1 wants to search the vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Titles, usernames, sites and folders; never passwords."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "%1 more request waiting"
+msgid_plural "%1 more requests waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Only This Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "This Program Until Locked"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Deny"
 msgstr ""
 
 #, kde-format
@@ -7787,7 +7849,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:164
 #: src/ui_adapters/secrets_controller/organize.rs:215
-#: src/ui_adapters/secrets_controller.rs:495
+#: src/ui_adapters/secrets_controller.rs:494
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8136,46 +8198,46 @@ msgstr ""
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:500
+#: src/ui_adapters/secrets_controller.rs:499
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:502
+#: src/ui_adapters/secrets_controller.rs:501
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:535
+#: src/ui_adapters/secrets_controller.rs:534
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:573
+#: src/ui_adapters/secrets_controller.rs:572
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:578
+#: src/ui_adapters/secrets_controller.rs:577
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:584
+#: src/ui_adapters/secrets_controller.rs:583
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:626
+#: src/ui_adapters/secrets_controller.rs:625
 msgid ""
 "The chosen item already has a link. Choose another one or remove its link "
 "first."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:630
+#: src/ui_adapters/secrets_controller.rs:629
 msgid ""
 "The linked item is no longer available. Choose another one or select No link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:634
+#: src/ui_adapters/secrets_controller.rs:633
 msgid "The item is not valid. Check its fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:637
+#: src/ui_adapters/secrets_controller.rs:636
 msgid ""
 "This item changed while you were editing it. Open it again so you do not "
 "lose those changes."
