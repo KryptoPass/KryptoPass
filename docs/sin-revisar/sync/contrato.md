@@ -121,9 +121,13 @@ condición 1 con los `recipients` que lleva.
 
 En este orden, en una sola transacción por lote:
 
-1. Bytes canónicos válidos, límites, hash anunciado y firma Ed25519.
-2. Autor de confianza: un dispositivo autorizado o el propio. La confianza es
-   explícita y no transitiva; un autor desconocido rechaza el lote.
+1. Bytes canónicos válidos, límites y hash anunciado.
+2. Firma Ed25519 si este dispositivo conoce la clave del autor (el propio, uno
+   autorizado o uno olvidado cuya clave pública se guardó). Un autor desconocido
+   no rechaza nada: el autor solo ordena la historia de Sync. Lo que protege el
+   contenido es su cifrado OpenPGP, y el lote llega por una sesión autenticada
+   con un dispositivo autorizado. Así, lo que editó un dispositivo ya retirado
+   llega también a los dispositivos que se vinculen después.
 3. El registro no tiene marca de borrado. Si la tiene, la versión se descarta
    sin guardarla; el lote se acepta igual, para que el emisor no la reenvíe.
 4. Padres presentes y del mismo `record_id`, sin ciclos. Los lotes llegan en
@@ -165,7 +169,7 @@ claro solo en el almacén local, para la lista. Nunca viajan en claro.
   | `recipients` | huellas de la última versión, solo para enrutarla |
   | `signature` | 64 B, Ed25519 sobre `"org.kryptopass.sync.deletion\0"`, formato `u16 = 1` y los campos anteriores |
 
-  Al recibirla, un dispositivo verifica la firma y la confianza del autor y
+  Al recibirla, un dispositivo comprueba la firma si conoce al autor (§4) y
   borra lo mismo en una transacción. La marca se conserva siempre: es lo que
   impide que un dispositivo que estuvo apagado resucite el registro con
   versiones viejas.
