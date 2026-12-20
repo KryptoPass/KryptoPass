@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-19 13:20-0400\n"
+"POT-Creation-Date: 2026-12-20 09:03-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2856,6 +2856,7 @@ msgctxt "@action:button"
 msgid "Add Subkey…"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:34
 #, kde-format
 msgid "Primary key"
 msgstr ""
@@ -6831,6 +6832,22 @@ msgstr ""
 msgid "You can also answer on your phone."
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:27
+msgid "Unlock the KryptoPass vault"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:29
+msgid "Unlock"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:31
+msgid "OK"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:33
+msgid "Key ID"
+msgstr ""
+
 #: src/keyring/online.rs:32
 msgid "You can configure up to 32 services or servers."
 msgstr ""
@@ -7869,7 +7886,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:164
 #: src/ui_adapters/secrets_controller/organize.rs:215
-#: src/ui_adapters/secrets_controller.rs:494
+#: src/ui_adapters/secrets_controller.rs:495
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8214,50 +8231,50 @@ msgstr ""
 msgid "Deleting folder…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:394
+#: src/ui_adapters/secrets_controller.rs:395
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:499
+#: src/ui_adapters/secrets_controller.rs:500
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:501
+#: src/ui_adapters/secrets_controller.rs:502
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:534
+#: src/ui_adapters/secrets_controller.rs:535
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:572
+#: src/ui_adapters/secrets_controller.rs:573
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:577
+#: src/ui_adapters/secrets_controller.rs:578
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:583
+#: src/ui_adapters/secrets_controller.rs:584
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:625
+#: src/ui_adapters/secrets_controller.rs:626
 msgid ""
 "The chosen item already has a link. Choose another one or remove its link "
 "first."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:629
+#: src/ui_adapters/secrets_controller.rs:630
 msgid ""
 "The linked item is no longer available. Choose another one or select No link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:633
+#: src/ui_adapters/secrets_controller.rs:634
 msgid "The item is not valid. Check its fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:636
+#: src/ui_adapters/secrets_controller.rs:637
 msgid ""
 "This item changed while you were editing it. Open it again so you do not "
 "lose those changes."
