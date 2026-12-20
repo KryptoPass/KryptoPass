@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 17:06-0400\n"
+"POT-Creation-Date: 2026-12-20 17:18-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -668,11 +668,6 @@ msgstr "Este permiso se recuerda para este programa."
 
 #, kde-format
 msgctxt "@info"
-msgid "Program"
-msgstr "Programa"
-
-#, kde-format
-msgctxt "@info"
 msgid "%1 more request waiting"
 msgid_plural "%1 more requests waiting"
 msgstr[0] "%1 petición más en espera"
@@ -685,11 +680,6 @@ msgstr "Rechazar"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Allow all until lock"
-msgstr "Permitir todas hasta bloquear"
-
-#, kde-format
-msgctxt "@action:button"
 msgid "Only this entry"
 msgstr "Solo esta entrada"
 
@@ -697,6 +687,11 @@ msgstr "Solo esta entrada"
 msgctxt "@action:button"
 msgid "Allow search"
 msgstr "Permitir búsqueda"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow all entries"
+msgstr "Permitir todas las entradas"
 
 #, kde-format
 msgctxt "@label:textbox"
@@ -8994,6 +8989,11 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Program"
+#~ msgstr "Programa"
 
 #, kde-format
 #~ msgctxt "@action:button"
