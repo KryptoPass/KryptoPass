@@ -12,12 +12,14 @@
 #include <KStandardShortcut>
 #include <QAction>
 #include <QApplication>
+#include <QDate>
 #include <QDesktopServices>
 #include <QIcon>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLibraryInfo>
+#include <QLocale>
 #include <QLocale>
 #include <QQuickWindow>
 #include <QRegularExpression>
@@ -174,6 +176,11 @@ QString translate_ui(const QString &source)
         message = message.subs(QStringLiteral("%%1").arg(index));
     }
     return message.toString();
+}
+
+QString natural_date(int year, int month, int day)
+{
+    return QLocale().toString(QDate(year, month, day), QStringLiteral("d MMM yyyy"));
 }
 
 QString desktop_actions()

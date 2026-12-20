@@ -51,6 +51,16 @@ impl kryptopass_i18n::Translator for KdeTranslator {
             None => message.source(),
         }
     }
+
+    fn format_date(&self, year: i32, month: u32, day: u32) -> String {
+        let Ok(month) = i32::try_from(month) else {
+            return format!("{year:04}-{month:02}-{day:02}");
+        };
+        let Ok(day) = i32::try_from(day) else {
+            return format!("{year:04}-{month:02}-{day:02}");
+        };
+        crate::ui_adapters::native_ffi::ffi::natural_date(year, month, day).to_string()
+    }
 }
 
 pub fn translate(source: &QString) -> QString {

@@ -4,6 +4,7 @@ namespace kryptopass::desktop::native
 {
 void initialize_desktop();
 QString translate_ui(const QString &source);
+QString natural_date(int year, int month, int day);
 QString desktop_actions();
 void set_action_enabled(const QString &id, bool enabled);
 void show_about_application_dialog();

@@ -41,6 +41,8 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         fn translate_ui(source: &QString) -> QString;
         #[namespace = "kryptopass::desktop::native"]
+        fn natural_date(year: i32, month: i32, day: i32) -> QString;
+        #[namespace = "kryptopass::desktop::native"]
         fn desktop_actions() -> QString;
         #[namespace = "kryptopass::desktop::native"]
         fn set_action_enabled(id: &QString, enabled: bool);
