@@ -8,7 +8,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
-use kryptopass_bus::{Action, Answer, Config, Device, Host, Service};
+use kryptopass_bus::{Action, Answer, Config, Device, Host, OwnProgram, Service};
 use zeroize::Zeroizing;
 
 static SERVICE: OnceLock<Mutex<Option<Service>>> = OnceLock::new();
@@ -29,21 +29,40 @@ fn slot() -> &'static Mutex<Option<Service>> {
     SERVICE.get_or_init(|| Mutex::new(None))
 }
 
-/// Our own clients, installed next to this binary: level 2 without asking.
-fn trusted_programs() -> Vec<PathBuf> {
-    let Some(directory) = std::env::current_exe()
+fn installed_bin_dir() -> Option<PathBuf> {
+    std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(PathBuf::from))
-    else {
+}
+
+/// Our own clients, installed next to this binary: level 2 without asking,
+/// with the friendly name the approval window shows.
+fn own_programs() -> Vec<OwnProgram> {
+    let Some(directory) = installed_bin_dir() else {
         return Vec::new();
     };
-    vec![directory.join("kryptopass-krunner"), directory.join("kp")]
+    vec![
+        OwnProgram {
+            path: directory.join("kryptopass-krunner"),
+            name: "KRunner".into(),
+        },
+        OwnProgram {
+            path: directory.join("kp"),
+            name: "KryptoPass CLI".into(),
+        },
+    ]
 }
 
 fn config() -> Config {
     let profile = kryptopass_backend::vault_access::profile_directory().ok();
+    let own_programs = own_programs();
+    let trusted = own_programs
+        .iter()
+        .map(|program| program.path.clone())
+        .collect();
     Config {
-        trusted: trusted_programs(),
+        trusted,
+        own_programs,
         grants_path: profile.map(|path| path.join("bus-grants-v1.json")),
     }
 }
@@ -97,6 +116,8 @@ pub fn pending_json() -> String {
                 "id": approval.id,
                 "kind": approval.kind,
                 "program": approval.program,
+                "program_name": approval.program_name,
+                "program_own": approval.program_own,
                 "item": approval.item,
                 "field": approval.field,
                 "since": approval.since,

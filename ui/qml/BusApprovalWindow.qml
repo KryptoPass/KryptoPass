@@ -17,19 +17,8 @@ Controls.ApplicationWindow {
     readonly property var current: pending.length > 0 ? pending[0] : null
     readonly property bool secret: current?.kind === "secret"
     readonly property string programPath: current?.program ?? ""
-    readonly property string programBase: programPath.substring(programPath.lastIndexOf("/") + 1)
-    readonly property bool ownProgram: programBase === "kryptopass-krunner" || programBase === "kp" || programBase === "plasmashell"
-    readonly property string programName: {
-        switch (programBase) {
-        case "kryptopass-krunner":
-            return "KRunner";
-        case "kp":
-            return "KryptoPass CLI";
-        case "plasmashell":
-            return "Plasma";
-        }
-        return programBase || programPath;
-    }
+    readonly property string programName: current?.program_name || programPath
+    readonly property bool ownProgram: !!current?.program_own
     readonly property string fieldLabel: {
         switch (current?.field) {
         case "password":
@@ -92,6 +81,7 @@ Controls.ApplicationWindow {
             Kirigami.Heading {
                 Layout.fillWidth: true
                 level: 3
+                textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 text: root.secret ? KI18n.i18nc("@info %1 program, %2 field, %3 item title", "%1 wants to copy the %2 of “%3”", root.programName, root.fieldLabel, root.current?.item ?? "") : KI18n.i18nc("@info %1 program", "%1 wants to search the vault", root.programName)
             }
@@ -115,6 +105,7 @@ Controls.ApplicationWindow {
             Controls.Label {
                 Layout.fillWidth: true
                 visible: !root.ownProgram && root.programPath.length > 0
+                textFormat: Text.PlainText
                 wrapMode: Text.WrapAnywhere
                 opacity: 0.55
                 font: Kirigami.Theme.smallFont
