@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 09:03-0400\n"
+"POT-Creation-Date: 2026-12-20 09:45-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6033,79 +6033,95 @@ msgctxt "@info application description"
 msgid "Organize credentials and secure notes with OpenPGP encryption"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:94
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:112
 msgid "%1 wants to sign a commit in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:95
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
 msgid "%1 wants to sign a commit"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:96
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
 msgid "%1 wants to sign a tag in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:97
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:115
 msgid "%1 wants to sign a tag"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:98
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
 msgid "%1 wants to sign data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:99
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
 msgid "%1 wants to sign data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:100
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
 msgid "%1 wants to decrypt data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:101
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
 msgid "%1 wants to decrypt data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:102
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
 msgid "%1 wants to encrypt data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:103
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
 msgid "%1 wants to encrypt data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:105
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
 msgid "Warning: %1 is trying to export your private key"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:108
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
 msgid "Warning: %1 is trying to delete your private key"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:111
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:129
 msgid "Warning: %1 is trying to change your key's passphrase"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:131
+msgid "%1 wants to push changes to %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:132
+msgid "%1 wants to push changes over SSH"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:133
+msgid "%1 wants to download from %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:134
+msgid "%1 wants to download over SSH"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:135
 msgid "%1 wants to authenticate over SSH to %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:136
 msgid "%1 wants to authenticate over SSH"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:139
 msgid "An application on %1 asks to use your key"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:142
 msgid "A remote application asks to use your key"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:144
 msgid "%1 asks to use your key in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:145
 msgid "%1 asks to use your key"
 msgstr ""
 
