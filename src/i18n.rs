@@ -17,6 +17,42 @@ pub fn set_up_catalogs() {
     }
     // The backend still produces texts for people; they go through this catalog.
     kryptopass_backend::i18n::set_translator(tr);
+    // Core crates that moved to kp-i18n translate through KI18n too.
+    kryptopass_i18n::set_translator(std::sync::Arc::new(KdeTranslator));
+}
+
+/// `kp-i18n` messages translated by KI18n: context, plural and arguments go
+/// to `KLocalizedString`, so KDE's own rules (KUIT, Transcript, the language
+/// list) apply as in C++ and QML.
+struct KdeTranslator;
+
+impl kryptopass_i18n::Translator for KdeTranslator {
+    fn translate(&self, message: &kryptopass_i18n::Message) -> String {
+        use kryptopass_i18n::Argument;
+        let text = message.text().to_owned();
+        let mut string = match (message.context(), message.plural_text()) {
+            (None, None) => KLocalizedString::ki18n(text),
+            (Some(context), None) => KLocalizedString::ki18nc(context.to_owned(), text),
+            (None, Some(plural)) => KLocalizedString::ki18np(text, plural.to_owned()),
+            (Some(context), Some(plural)) => {
+                KLocalizedString::ki18ncp(context.to_owned(), text, plural.to_owned())
+            }
+        };
+        for argument in message.arguments() {
+            let Some(current) = string.as_ref() else {
+                return message.source();
+            };
+            string = match argument {
+                Argument::Text(value) => current.subs_string(&QString::from(value.as_str())),
+                Argument::Integer(value) => current.subs_int(*value),
+                Argument::Unsigned(value) => current.subs_uint(*value),
+            };
+        }
+        match string.as_ref() {
+            Some(string) => string.to_qstring().to_string(),
+            None => message.source(),
+        }
+    }
 }
 
 pub fn translate(source: &QString) -> QString {

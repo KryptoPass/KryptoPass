@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 09:45-0400\n"
+"POT-Creation-Date: 2026-12-20 13:04-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1922,6 +1922,7 @@ msgstr ""
 msgid "Unnamed item"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:33
 #, kde-format
 msgctxt "@action:button"
 msgid "OK"
@@ -2856,7 +2857,6 @@ msgctxt "@action:button"
 msgid "Add Subkey…"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:34
 #, kde-format
 msgid "Primary key"
 msgstr ""
@@ -4281,6 +4281,7 @@ msgctxt "@info:progress"
 msgid "Unlocking…"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:62
 #, kde-format
 msgctxt "@action:button"
 msgid "Unlock"
@@ -6033,95 +6034,118 @@ msgctxt "@info application description"
 msgid "Organize credentials and secure notes with OpenPGP encryption"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:112
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
+msgctxt "@info"
 msgid "%1 wants to sign a commit in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:113
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
+msgctxt "@info"
 msgid "%1 wants to sign a commit"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
+msgctxt "@info"
 msgid "%1 wants to sign a tag in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:115
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
+msgctxt "@info"
 msgid "%1 wants to sign a tag"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
+msgctxt "@info"
 msgid "%1 wants to sign data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
+msgctxt "@info"
 msgid "%1 wants to sign data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
+msgctxt "@info"
 msgid "%1 wants to decrypt data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
+msgctxt "@info"
 msgid "%1 wants to decrypt data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
+msgctxt "@info"
 msgid "%1 wants to encrypt data in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:124
+msgctxt "@info"
 msgid "%1 wants to encrypt data"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
-msgid "Warning: %1 is trying to export your private key"
-msgstr ""
-
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
-msgid "Warning: %1 is trying to delete your private key"
+msgctxt "@info"
+msgid "%1 wants to export your private key"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:129
-msgid "Warning: %1 is trying to change your key's passphrase"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:131
-msgid "%1 wants to push changes to %2"
+msgctxt "@info"
+msgid "%1 wants to delete your private key"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:132
-msgid "%1 wants to push changes over SSH"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:133
-msgid "%1 wants to download from %2"
+msgctxt "@info"
+msgid "%1 wants to change your key's passphrase"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:134
-msgid "%1 wants to download over SSH"
+msgctxt "@info"
+msgid "%1 wants to push changes to %2"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:135
-msgid "%1 wants to authenticate over SSH to %2"
+msgctxt "@info"
+msgid "%1 wants to push changes over SSH"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:136
-msgid "%1 wants to authenticate over SSH"
+msgctxt "@info"
+msgid "%1 wants to download from %2"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:137
+msgctxt "@info"
+msgid "%1 wants to download over SSH"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:139
-msgid "An application on %1 asks to use your key"
+msgctxt "@info"
+msgid "%1 wants to authenticate over SSH to %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:142
-msgid "A remote application asks to use your key"
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:141
+msgctxt "@info"
+msgid "%1 wants to authenticate over SSH"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:144
+msgctxt "@info"
+msgid "An application on %1 asks to use your key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:147
+msgctxt "@info"
+msgid "A remote application asks to use your key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:149
+msgctxt "@info"
 msgid "%1 asks to use your key in %2"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:145
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:150
+msgctxt "@info"
 msgid "%1 asks to use your key"
 msgstr ""
 
@@ -6844,24 +6868,109 @@ msgid ""
 "and try again."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:23
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:25
+msgctxt "@info"
 msgid "You can also answer on your phone."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:27
-msgid "Unlock the KryptoPass vault"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:29
-msgid "Unlock"
-msgstr ""
-
 #: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:31
-msgid "OK"
+msgctxt "@label:textbox"
+msgid "Passphrase:"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:33
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:35
+msgctxt "@label"
 msgid "Key ID"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:36
+msgctxt "@label"
+msgid "Primary key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:28
+msgctxt "@title:window"
+msgid "Unlock vault"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:30
+msgctxt "@title:window"
+msgid "Sign commit"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:31
+msgctxt "@title:window"
+msgid "Sign tag"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:32
+msgctxt "@title:window"
+msgid "Sign data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:33
+msgctxt "@title:window"
+msgid "Decrypt data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:34
+msgctxt "@title:window"
+msgid "Encrypt data"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:35
+msgctxt "@title:window"
+msgid "Export private key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:36
+msgctxt "@title:window"
+msgid "Delete private key"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:37
+msgctxt "@title:window"
+msgid "Change passphrase"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:38
+msgctxt "@title:window"
+msgid "SSH authentication"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:39
+msgctxt "@title:window"
+msgid "Push changes"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:40
+msgctxt "@title:window"
+msgid "Download changes"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:41
+msgctxt "@title:window"
+msgid "Remote request"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:54
+msgctxt "@action:button"
+msgid "Sign"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:55
+msgctxt "@action:button"
+msgid "Decrypt"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:57
+msgctxt "@action:button"
+msgid "Export"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:60
+msgctxt "@action:button"
+msgid "Delete"
 msgstr ""
 
 #: src/keyring/online.rs:32

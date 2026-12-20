@@ -83,6 +83,7 @@ kryptopass-search = { package = "kp-search", path = "../kryptopass-core/crates/k
 kryptopass-openpgp = { package = "kp-openpgp", path = "../kryptopass-core/crates/kp-openpgp" }
 kryptopass-app = { package = "kp-app", path = "../kryptopass-core/crates/kp-app" }
 kryptopass-backend = { package = "kp-backend", path = "../kryptopass-core/crates/kp-backend" }
+kryptopass-i18n = { package = "kp-i18n", path = "../kryptopass-core/crates/kp-i18n" }
 kryptopass-process = { package = "kp-process", path = "../kryptopass-core/crates/kp-process" }
 kryptopass-store = { package = "kp-store", path = "../kryptopass-core/crates/kp-store" }
 kp-template = { path = "../kryptopass-core/crates/kp-template" }
