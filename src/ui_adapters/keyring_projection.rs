@@ -1,4 +1,5 @@
 use cxx_qt_lib::{QString, QStringList};
+use kryptopass_i18n::i18n;
 use kryptopass_openpgp::{
     CertificationInfo, Fingerprint, KeyInfo, SubkeyInfo, UserIdInfo, Validity,
 };
@@ -13,8 +14,8 @@ pub(super) fn key_summaries(keys: Vec<KeyInfo>) -> (QStringList, i32) {
             let identity = key
                 .user_ids
                 .first()
-                .map(|user_id| user_id.id.as_str())
-                .unwrap_or(crate::i18n::tr_noop("No identity"));
+                .map(|user_id| user_id.id.clone())
+                .unwrap_or_else(|| i18n!("No identity"));
 
             QString::from(format!("{identity}\n{}", key.fingerprint))
         })
@@ -42,7 +43,7 @@ fn key_record(key: &KeyInfo) -> Value {
 
     json!({
         "id": key.fingerprint.as_str(),
-        "title": identity.and_then(|uid| uid.name.as_deref()).filter(|name| !name.is_empty()).map(str::to_owned).unwrap_or_else(|| crate::i18n::tr(identity_title(identity))),
+        "title": identity_title(identity),
         "email": identity.and_then(|uid| uid.email.as_deref()).unwrap_or(""),
         "hasSecret": key.has_secret,
         "ownerTrust": owner_trust_code(key.owner_trust),
@@ -52,9 +53,9 @@ fn key_record(key: &KeyInfo) -> Value {
         "canEncrypt": can_encrypt,
         "canCertify": can_certify,
         "capabilities": capabilities(can_encrypt, can_sign, can_certify, can_authenticate),
-        "validity": crate::i18n::tr(validity_label),
+        "validity": validity_label,
         "validityCode": validity_code,
-        "status": crate::i18n::tr(status.label),
+        "status": status.label,
         "statusCode": status.code,
         "identities": identity_records(key),
         "subkeys": subkey_records(key),
@@ -93,38 +94,27 @@ fn preferred_identity(key: &KeyInfo) -> Option<&UserIdInfo> {
         .or_else(|| key.user_ids.first())
 }
 
-fn identity_title(identity: Option<&UserIdInfo>) -> &str {
+fn identity_title(identity: Option<&UserIdInfo>) -> String {
     identity
         .and_then(|user_id| user_id.name.as_deref())
         .filter(|name| !name.is_empty())
-        .unwrap_or(crate::i18n::tr_noop("No name"))
+        .map(str::to_owned)
+        .unwrap_or_else(|| i18n!("No name"))
 }
 
-fn validity_presentation(identity: Option<&UserIdInfo>) -> (&'static str, &'static str) {
+fn validity_presentation(identity: Option<&UserIdInfo>) -> (&'static str, String) {
     match identity {
-        Some(user_id) if user_id.revoked => ("revoked", crate::i18n::tr_noop("Revoked identity")),
-        Some(user_id) if user_id.invalid => ("invalid", crate::i18n::tr_noop("Invalid identity")),
+        Some(user_id) if user_id.revoked => ("revoked", i18n!("Revoked identity")),
+        Some(user_id) if user_id.invalid => ("invalid", i18n!("Invalid identity")),
         Some(user_id) => match user_id.validity {
-            Validity::Unknown => ("unknown", crate::i18n::tr_noop("Not verified")),
-            Validity::Undefined => ("undefined", crate::i18n::tr_noop("Not verified")),
-            Validity::Never => (
-                "never",
-                crate::i18n::tr_noop("Not valid according to GnuPG"),
-            ),
-            Validity::Marginal => (
-                "marginal",
-                crate::i18n::tr_noop("Marginal validity according to GnuPG"),
-            ),
-            Validity::Full => (
-                "full",
-                crate::i18n::tr_noop("Full validity according to GnuPG"),
-            ),
-            Validity::Ultimate => (
-                "ultimate",
-                crate::i18n::tr_noop("Ultimate validity according to GnuPG"),
-            ),
+            Validity::Unknown => ("unknown", i18n!("Not verified")),
+            Validity::Undefined => ("undefined", i18n!("Not verified")),
+            Validity::Never => ("never", i18n!("Not valid according to GnuPG")),
+            Validity::Marginal => ("marginal", i18n!("Marginal validity according to GnuPG")),
+            Validity::Full => ("full", i18n!("Full validity according to GnuPG")),
+            Validity::Ultimate => ("ultimate", i18n!("Ultimate validity according to GnuPG")),
         },
-        None => ("unknown", crate::i18n::tr_noop("Not verified")),
+        None => ("unknown", i18n!("Not verified")),
     }
 }
 
@@ -159,27 +149,27 @@ fn subkey_record(subkey: &SubkeyInfo, is_primary: bool) -> Value {
             subkey.can_certify,
             subkey.can_authenticate,
         ),
-        "status": crate::i18n::tr(status.label),
+        "status": status.label,
         "statusCode": status.code,
     })
 }
 
 fn capabilities(encrypt: bool, sign: bool, certify: bool, authenticate: bool) -> Vec<String> {
     [
-        (encrypt, crate::i18n::tr_noop("Encrypt")),
-        (sign, crate::i18n::tr_noop("Sign")),
-        (certify, crate::i18n::tr_noop("Certify")),
-        (authenticate, crate::i18n::tr_noop("Authenticate")),
+        (encrypt, i18n!("Encrypt")),
+        (sign, i18n!("Sign")),
+        (certify, i18n!("Certify")),
+        (authenticate, i18n!("Authenticate")),
     ]
     .into_iter()
     .filter(|(enabled, _)| *enabled)
-    .map(|(_, name)| crate::i18n::tr(name))
+    .map(|(_, name)| name)
     .collect()
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct StatusPresentation {
-    label: &'static str,
+    label: String,
     code: &'static str,
 }
 
@@ -191,27 +181,27 @@ fn status_presentation(
 ) -> StatusPresentation {
     if revoked {
         StatusPresentation {
-            label: crate::i18n::tr_noop("Revoked"),
+            label: i18n!("Revoked"),
             code: "revoked",
         }
     } else if expired {
         StatusPresentation {
-            label: crate::i18n::tr_noop("Expired"),
+            label: i18n!("Expired"),
             code: "expired",
         }
     } else if disabled {
         StatusPresentation {
-            label: crate::i18n::tr_noop("Disabled"),
+            label: i18n!("Disabled"),
             code: "disabled",
         }
     } else if invalid {
         StatusPresentation {
-            label: crate::i18n::tr_noop("Invalid"),
+            label: i18n!("Invalid"),
             code: "invalid",
         }
     } else {
         StatusPresentation {
-            label: crate::i18n::tr_noop("Valid"),
+            label: i18n!("Valid"),
             code: "valid",
         }
     }
@@ -237,7 +227,7 @@ fn identity_record(identity: &UserIdInfo, primary: bool) -> Value {
         "primary": primary,
         "revoked": identity.revoked,
         "invalid": identity.invalid,
-        "validity": crate::i18n::tr(label),
+        "validity": label,
         "validityCode": code,
     })
 }
@@ -270,19 +260,19 @@ fn signature_record(
         "identity": identity.id,
         "signer": signature.signer,
         "keyId": signature.signer_key_id,
-        "status": crate::i18n::tr(signature_status_label(signature)),
+        "status": signature_status_label(signature),
     }))
 }
 
-fn signature_status_label(signature: &CertificationInfo) -> &'static str {
+fn signature_status_label(signature: &CertificationInfo) -> String {
     if signature.revocation {
-        crate::i18n::tr_noop("Revocation recorded")
+        i18n!("Revocation recorded")
     } else if signature.expired {
-        crate::i18n::tr_noop("Expired")
+        i18n!("Expired")
     } else if signature.invalid {
-        crate::i18n::tr_noop("Invalid")
+        i18n!("Invalid")
     } else {
-        crate::i18n::tr_noop("Certification recorded")
+        i18n!("Certification recorded")
     }
 }
 

@@ -2,6 +2,7 @@
 //! the network settings and checked on request.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::PeersController {
     /// Save `server` as the signaling server. An empty field restores the official one.
@@ -16,10 +17,9 @@ impl qobject::PeersController {
             kryptopass_lan::SignalingServer::parse(&input)
         };
         let Ok(parsed) = parsed else {
-            self.as_mut()
-                .set_server_status(QString::from(crate::i18n::tr_noop(
-                    "Enter a server name such as signal.kryptopass.org, without a path.",
-                )));
+            self.as_mut().set_server_status(QString::from(i18n!(
+                "Enter a server name such as signal.kryptopass.org, without a path."
+            )));
             return;
         };
         let saved = peers_directory().and_then(|directory| {
@@ -29,10 +29,9 @@ impl qobject::PeersController {
         });
         if saved.is_err() {
             tracing::warn!("Signaling server not saved: network settings unavailable");
-            self.as_mut()
-                .set_server_status(QString::from(crate::i18n::tr_noop(
-                    "The server could not be saved. Nothing changed.",
-                )));
+            self.as_mut().set_server_status(QString::from(i18n!(
+                "The server could not be saved. Nothing changed."
+            )));
             return;
         }
         tracing::info!(
@@ -65,7 +64,7 @@ impl qobject::PeersController {
         };
         self.as_mut().set_server_checking(true);
         self.as_mut()
-            .set_server_status(QString::from(crate::i18n::tr_noop("Checking the server…")));
+            .set_server_status(QString::from(i18n!("Checking the server…")));
         let thread = self.qt_thread();
         std::thread::spawn(move || {
             let result = (|| {
@@ -89,19 +88,17 @@ impl qobject::PeersController {
     }
 }
 
-fn server_check_text(result: Option<kryptopass_lan::ServerCheck>) -> &'static str {
+fn server_check_text(result: Option<kryptopass_lan::ServerCheck>) -> String {
     use kryptopass_lan::TurnCheck;
     let Some(check) = result else {
-        return crate::i18n::tr_noop(
-            "Pair a device first: the check signs with this computer's identity.",
-        );
+        return i18n!("Pair a device first: the check signs with this computer's identity.");
     };
     match (check.relay, check.turn) {
-        (true, TurnCheck::Available) => crate::i18n::tr_noop("Server OK · TURN available"),
-        (true, TurnCheck::NotAuthorized) => crate::i18n::tr_noop(
-            "Server OK · TURN: this computer is not on the server's access list",
-        ),
-        (true, TurnCheck::Unavailable) => crate::i18n::tr_noop("Server OK · TURN unavailable"),
-        (false, _) => crate::i18n::tr_noop("The server does not answer"),
+        (true, TurnCheck::Available) => i18n!("Server OK · TURN available"),
+        (true, TurnCheck::NotAuthorized) => {
+            i18n!("Server OK · TURN: this computer is not on the server's access list")
+        }
+        (true, TurnCheck::Unavailable) => i18n!("Server OK · TURN unavailable"),
+        (false, _) => i18n!("The server does not answer"),
     }
 }

@@ -1,3 +1,4 @@
+use kryptopass_i18n::i18n;
 use std::pin::Pin;
 use std::sync::{
     Arc,
@@ -392,7 +393,7 @@ impl Default for SecretsControllerRust {
             editor_error_field: QString::default(),
             load_error: QString::default(),
             operation_error_active: false,
-            status: QString::from(crate::i18n::tr("Vault not loaded")),
+            status: QString::from(i18n!("Vault not loaded")),
             busy: false,
             detail_busy: false,
             editor_busy: false,
@@ -491,15 +492,14 @@ impl qobject::SecretsController {
             return;
         }
         let Some(id) = parse_secret_id(&id.to_string()) else {
-            self.as_mut()
-                .fail(crate::i18n::tr_noop("The selected item is not valid."));
+            self.as_mut().fail(i18n!("The selected item is not valid."));
             return;
         };
 
         self.as_mut().start_mutation(
-            crate::i18n::tr_noop("Updating item…"),
+            i18n!("Updating item…"),
             false,
-            crate::i18n::tr_noop("The item could not be updated."),
+            i18n!("The item could not be updated."),
             move || {
                 let mut session = open_session()?;
                 let before_revision = item_meta(&session, id)?.revision;
@@ -523,17 +523,18 @@ impl qobject::SecretsController {
 
     fn start_mutation<Work>(
         mut self: Pin<&mut Self>,
-        status: &'static str,
+        status: impl Into<String>,
         saving: bool,
-        failure_message: &'static str,
+        failure_message: impl Into<String>,
         work: Work,
     ) where
         Work: FnOnce() -> anyhow::Result<MutationResult> + Send + 'static,
     {
+        let status = status.into();
+        let failure_message = failure_message.into();
         if *self.locked() {
-            self.as_mut().fail(crate::i18n::tr_noop(
-                "Unlock the vault before modifying it.",
-            ));
+            self.as_mut()
+                .fail(i18n!("Unlock the vault before modifying it."));
             return;
         }
         if *self.busy() {
@@ -542,7 +543,7 @@ impl qobject::SecretsController {
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
         self.as_mut().set_saving(saving);
-        self.as_mut().set_status(QString::from(status));
+        self.as_mut().set_status(QString::from(status.as_str()));
 
         crate::qt::jobs::run_blocking(self.qt_thread(), work, move |mut controller, result| {
             controller.as_mut().set_busy(false);
@@ -570,19 +571,15 @@ impl qobject::SecretsController {
                             controller.as_mut().publish_snapshot(snapshot);
                             controller
                                 .as_mut()
-                                .set_status(QString::from(crate::i18n::tr_noop("Changes saved")));
+                                .set_status(QString::from(i18n!("Changes saved")));
                         }
                         Err(()) => {
-                            controller.as_mut().set_operation_error(QString::from(
-                                crate::i18n::tr_noop(
-                                    "Change saved; the list could not be updated. Reload it.",
-                                ),
-                            ));
-                            controller
-                                .as_mut()
-                                .set_status(QString::from(crate::i18n::tr_noop(
-                                    "Change saved; the list could not be updated.",
-                                )));
+                            controller.as_mut().set_operation_error(QString::from(i18n!(
+                                "Change saved; the list could not be updated. Reload it."
+                            )));
+                            controller.as_mut().set_status(QString::from(i18n!(
+                                "Change saved; the list could not be updated."
+                            )));
                         }
                     }
                     match result.signal {
@@ -622,19 +619,19 @@ impl qobject::SecretsController {
                     }
                     let vault_error = error.downcast_ref::<VaultError>();
                     let message = match vault_error {
-                        Some(VaultError::Link(SecretLinkError::Occupied)) => crate::i18n::tr_noop(
-                            "The chosen item already has a link. Choose another one or remove its link first.",
+                        Some(VaultError::Link(SecretLinkError::Occupied)) => i18n!(
+                            "The chosen item already has a link. Choose another one or remove its link first."
                         ),
                         Some(VaultError::Link(SecretLinkError::InvalidTarget)) => {
-                            crate::i18n::tr_noop(
-                                "The linked item is no longer available. Choose another one or select No link.",
+                            i18n!(
+                                "The linked item is no longer available. Choose another one or select No link."
                             )
                         }
                         Some(VaultError::Invalid(_)) => {
-                            crate::i18n::tr_noop("The item is not valid. Check its fields.")
+                            i18n!("The item is not valid. Check its fields.")
                         }
-                        Some(VaultError::StaleRevision) => crate::i18n::tr_noop(
-                            "This item changed while you were editing it. Open it again so you do not lose those changes.",
+                        Some(VaultError::StaleRevision) => i18n!(
+                            "This item changed while you were editing it. Open it again so you do not lose those changes."
                         ),
                         _ => failure_message,
                     };
@@ -729,9 +726,11 @@ impl qobject::SecretsController {
         self.set_error_message(QString::default());
     }
 
-    fn fail(mut self: Pin<&mut Self>, message: &'static str) {
-        self.as_mut().set_operation_error(QString::from(message));
-        self.as_mut().set_status(QString::from(message));
+    fn fail(mut self: Pin<&mut Self>, message: impl Into<String>) {
+        let message = message.into();
+        self.as_mut()
+            .set_operation_error(QString::from(message.as_str()));
+        self.as_mut().set_status(QString::from(message.as_str()));
         self.operation_failed();
     }
 
@@ -742,11 +741,13 @@ impl qobject::SecretsController {
         self.operation_failed();
     }
 
-    fn fail_detail(mut self: Pin<&mut Self>, message: &'static str) {
+    fn fail_detail(mut self: Pin<&mut Self>, message: impl Into<String>) {
+        let message = message.into();
         if !self.as_ref().rust().operation_error_active {
-            self.as_mut().set_error_message(QString::from(message));
+            self.as_mut()
+                .set_error_message(QString::from(message.as_str()));
         }
-        self.as_mut().set_status(QString::from(message));
+        self.as_mut().set_status(QString::from(message.as_str()));
         self.operation_failed();
     }
 

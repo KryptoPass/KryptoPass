@@ -5,6 +5,7 @@
 use super::*;
 use cxx_qt::CxxQtThread;
 use kryptopass_devices::SessionHandle;
+use kryptopass_i18n::i18n;
 use kryptopass_pairing::PairingOutcome;
 use kryptopass_peers::{HostTransport, PeerError};
 
@@ -193,7 +194,7 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
             object.as_mut().set_bootstrap(QString::from(code));
             object.show(
                 "waiting_peer",
-                crate::i18n::tr_noop("Scan the QR code from Android or copy the connection code."),
+                i18n!("Scan the QR code from Android or copy the connection code."),
             );
         }
         HostEvent::Sas(sas) => {
@@ -224,9 +225,7 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
             object.as_mut().set_bootstrap(QString::default());
             object.show(
                 "awaiting_sas",
-                crate::i18n::tr_noop(
-                    "Compare the seven emoji with Android and confirm on both screens.",
-                ),
+                i18n!("Compare the seven emoji with Android and confirm on both screens."),
             );
         }
     }
@@ -259,7 +258,7 @@ fn show_session_opened(
     object.as_mut().apply_devices_snapshot(&devices.snapshot());
     object.show(
         "connecting",
-        crate::i18n::tr_noop("Trust saved. Opening the authenticated session…"),
+        i18n!("Trust saved. Opening the authenticated session…"),
     );
 }
 
@@ -298,7 +297,7 @@ fn show_closed_session(mut object: Controller<'_>, ended: &Ended) {
         ) {
             object.show(
                 "authentication_error",
-                crate::i18n::tr_noop("The session did not pass the security check. The saved trust is kept, but the connection was stopped."),
+                i18n!("The session did not pass the security check. The saved trust is kept, but the connection was stopped."),
             );
         }
     }

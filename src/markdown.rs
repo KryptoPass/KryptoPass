@@ -4,6 +4,7 @@
 use comrak::{
     Arena, Options, create_formatter, html::ChildRendering, nodes::NodeValue, parse_document,
 };
+use kryptopass_i18n::i18n;
 use kryptopass_secure_memory::SensitiveText;
 use std::{
     collections::{BTreeSet, HashMap},
@@ -72,12 +73,10 @@ pub struct RenderedDocument {
 
 impl Document {
     /// Even an identical source starts a new revision with all spoilers hidden.
-    pub fn load(&mut self, source: &str) -> Result<(), &'static str> {
+    pub fn load(&mut self, source: &str) -> Result<(), String> {
         self.clear();
         if source.len() > MAX_SOURCE_BYTES {
-            return Err(crate::i18n::tr_noop(
-                "The Markdown document exceeds the 256 KiB limit.",
-            ));
+            return Err(i18n!("The Markdown document exceeds the 256 KiB limit."));
         }
         self.source.push_str(source);
         Ok(())
@@ -235,7 +234,7 @@ create_formatter!(QtFormatter<RenderState>, {
     },
     NodeValue::Image(_) => |context, entering| {
         if entering {
-            let omitted = crate::i18n::tr("[Image omitted]");
+            let omitted = i18n!("[Image omitted]");
             context.write_str(&omitted)?;
             // Alt text can contain spoiler descendants: never flatten it into the view.
             return Ok(ChildRendering::Skip);

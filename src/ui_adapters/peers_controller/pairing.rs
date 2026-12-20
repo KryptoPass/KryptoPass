@@ -2,6 +2,7 @@
 //! session worker starts, and the local decisions on a running one.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 mod worker;
 
@@ -45,7 +46,7 @@ impl qobject::PeersController {
         self.as_mut().clear_pairing_display();
         self.as_mut().show(
             "preparing_reconnect",
-            crate::i18n::tr_noop("Preparing the LAN reconnection with this device…"),
+            i18n!("Preparing the LAN reconnection with this device…"),
         );
 
         let thread = self.qt_thread();
@@ -59,19 +60,19 @@ impl qobject::PeersController {
                 let (code, text) = match result {
                     Ok(()) => (
                         "resume_ready",
-                        crate::i18n::tr_noop("LAN listener ready. Open KryptoPass on Android and choose Reconnect for this Desktop."),
+                        i18n!("LAN listener ready. Open KryptoPass on Android and choose Reconnect for this Desktop."),
                     ),
                     Err(kryptopass_peers::PeerError::Authentication) => (
                         "peer_not_authorized",
-                        crate::i18n::tr_noop("This device is no longer authorized on this computer."),
+                        i18n!("This device is no longer authorized on this computer."),
                     ),
                     Err(kryptopass_peers::PeerError::Link) => (
                         "lan_error",
-                        crate::i18n::tr_noop("The LAN listener could not be started. Check the network and try again."),
+                        i18n!("The LAN listener could not be started. Check the network and try again."),
                     ),
                     Err(_) => (
                         "profile_error",
-                        crate::i18n::tr_noop("The existing profile could not be opened. No new identity was created."),
+                        i18n!("The existing profile could not be opened. No new identity was created."),
                     ),
                 };
                 object.show(code, text);
@@ -124,7 +125,7 @@ impl qobject::PeersController {
         self.as_mut().clear_pairing_display();
         self.as_mut().show(
             "connecting",
-            crate::i18n::tr_noop("Opening the identity protected by the system keyring…"),
+            i18n!("Opening the identity protected by the system keyring…"),
         );
 
         let job = PairingJob {
@@ -158,27 +159,21 @@ impl qobject::PeersController {
         let Ok(directory) = peers_directory() else {
             self.show(
                 "network_policy_blocked",
-                crate::i18n::tr_noop(
-                    "The network policy file could not be located. No connection was started.",
-                ),
+                i18n!("The network policy file could not be located. No connection was started."),
             );
             return None;
         };
         let Ok(stored) = load_network_privacy_settings(&directory) else {
             self.show(
                 "network_policy_blocked",
-                crate::i18n::tr_noop(
-                    "The network privacy policy could not be read. No connection was started.",
-                ),
+                i18n!("The network privacy policy could not be read. No connection was started."),
             );
             return None;
         };
         if save_network_privacy_settings(&directory, &stored).is_err() {
             self.as_mut().show(
                 "network_policy_blocked",
-                crate::i18n::tr_noop(
-                    "The network policy could not be saved. No connection was started.",
-                ),
+                i18n!("The network policy could not be saved. No connection was started."),
             );
             return None;
         }
@@ -191,7 +186,7 @@ impl qobject::PeersController {
         if owner.is_none() {
             self.show(
                 "profile_error",
-                crate::i18n::tr_noop("The local recovery listener could not be started."),
+                i18n!("The local recovery listener could not be started."),
             );
         }
         owner
@@ -243,15 +238,17 @@ impl qobject::PeersController {
         if network.is_none() {
             self.show(
                 "network_error",
-                crate::i18n::tr_noop("The Internet connection server could not be prepared."),
+                i18n!("The Internet connection server could not be prepared."),
             );
         }
         network
     }
 
-    pub(super) fn show(mut self: Pin<&mut Self>, code: &str, text: &str) {
-        self.as_mut().set_status_code(QString::from(code));
-        self.as_mut().set_status(QString::from(text));
+    pub(super) fn show(mut self: Pin<&mut Self>, code: impl Into<String>, text: impl Into<String>) {
+        let code = code.into();
+        let text = text.into();
+        self.as_mut().set_status_code(QString::from(code.as_str()));
+        self.as_mut().set_status(QString::from(text.as_str()));
     }
 
     fn clear_pairing_display(mut self: Pin<&mut Self>) {
@@ -275,9 +272,9 @@ impl qobject::PeersController {
             }
         }
         self.as_mut().set_status(QString::from(if accepted {
-            crate::i18n::tr_noop("Waiting for the phone's confirmation…")
+            i18n!("Waiting for the phone's confirmation…")
         } else {
-            crate::i18n::tr_noop("Rejecting…")
+            i18n!("Rejecting…")
         }));
         self.as_mut().set_status_code(QString::from(if accepted {
             "confirming"
@@ -299,8 +296,8 @@ impl qobject::PeersController {
             self.as_mut().rust_mut().generation = generation;
             self.as_mut().set_busy(false);
             self.as_mut().set_status_code(QString::from("cancelled"));
-            self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "Operation canceled. The trust already saved is kept.",
+            self.as_mut().set_status(QString::from(i18n!(
+                "Operation canceled. The trust already saved is kept."
             )));
         }
         self.as_mut().set_awaiting(false);

@@ -1,6 +1,7 @@
 use crate::markdown::{Document, Theme, allowed_link};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QStringList};
+use kryptopass_i18n::i18n;
 use kryptopass_secure_memory::SensitiveText;
 use std::pin::Pin;
 
@@ -180,8 +181,8 @@ impl qobject::MarkdownDocument {
             }
             Err(_) => {
                 self.as_mut().clear();
-                self.set_error(QString::from(crate::i18n::tr_noop(
-                    "The Markdown document could not be prepared.",
+                self.set_error(QString::from(i18n!(
+                    "The Markdown document could not be prepared."
                 )));
             }
         }

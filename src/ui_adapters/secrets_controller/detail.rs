@@ -1,6 +1,7 @@
 //! The selected item: reading it, showing its fields and its QR code.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
     pub fn select_entry(mut self: Pin<&mut Self>, id: &QString) {
@@ -31,9 +32,8 @@ impl qobject::SecretsController {
         let Some(secret_id) = parse_secret_id(&id) else {
             self.as_mut().rust_mut().pending_selection = None;
             self.as_mut().set_detail_busy(false);
-            self.as_mut().fail_detail(crate::i18n::tr_noop(
-                "The selected item could not be opened.",
-            ));
+            self.as_mut()
+                .fail_detail(i18n!("The selected item could not be opened."));
             return;
         };
         self.as_mut().rust_mut().selected_entry = Some(secret_id);
@@ -110,13 +110,13 @@ impl qobject::SecretsController {
                                     .set_detail_json(QString::from(detail.as_str()));
                                 controller
                                     .as_mut()
-                                    .set_status(QString::from(crate::i18n::tr_noop("Item loaded")));
+                                    .set_status(QString::from(i18n!("Item loaded")));
                             }
                             Err(error) => {
                                 tracing::warn!(error = %format!("{error:#}"), "item detail projection failed");
-                                controller.as_mut().fail_detail(crate::i18n::tr_noop(
-                                    "The item's content could not be shown.",
-                                ));
+                                controller
+                                    .as_mut()
+                                    .fail_detail(i18n!("The item's content could not be shown."));
                             }
                         }
                     }
@@ -124,11 +124,9 @@ impl qobject::SecretsController {
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "item did not open");
                         let message = if is_unreadable(&error) {
-                            crate::i18n::tr_noop(
-                                "This item is encrypted for a key that is not on this device.",
-                            )
+                            i18n!("This item is encrypted for a key that is not on this device.")
                         } else {
-                            crate::i18n::tr_noop("The item's content could not be opened.")
+                            i18n!("The item's content could not be opened.")
                         };
                         controller.as_mut().fail_detail(message);
                     }
@@ -246,8 +244,8 @@ impl qobject::SecretsController {
                 self.as_mut().rust_mut().qr_source = Some(source);
                 self.publish_detail();
             }
-            Err(_) => self.as_mut().fail(crate::i18n::tr_noop(
-                "The QR code could not be generated. The content may exceed the code's capacity.",
+            Err(_) => self.as_mut().fail(i18n!(
+                "The QR code could not be generated. The content may exceed the code's capacity."
             )),
         }
     }

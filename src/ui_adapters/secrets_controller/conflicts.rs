@@ -1,6 +1,7 @@
 //! Reviewing and resolving a Sync conflict field by field.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
     /// Opens the merge of a conflicted item. Decrypting may ask for a passphrase.
@@ -9,16 +10,14 @@ impl qobject::SecretsController {
             return;
         }
         let Some(id) = parse_secret_id(&id.to_string()) else {
-            self.as_mut()
-                .fail(crate::i18n::tr_noop("The selected item is not valid."));
+            self.as_mut().fail(i18n!("The selected item is not valid."));
             return;
         };
         self.as_mut().close_conflict();
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-            "Opening both versions…",
-        )));
+        self.as_mut()
+            .set_status(QString::from(i18n!("Opening both versions…")));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || -> anyhow::Result<Option<Conflict>> {
@@ -32,22 +31,18 @@ impl qobject::SecretsController {
                         controller.as_mut().publish_conflict();
                         controller
                             .as_mut()
-                            .set_status(QString::from(crate::i18n::tr_noop(
-                                "Review the differences",
-                            )));
+                            .set_status(QString::from(i18n!("Review the differences")));
                     }
                     Ok(None) => controller
                         .as_mut()
-                        .fail(crate::i18n::tr_noop("This item no longer has conflicts.")),
+                        .fail(i18n!("This item no longer has conflicts.")),
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "conflict did not open");
                         let message = match error.downcast_ref::<VaultError>() {
-                            Some(VaultError::ConflictUnreadable) => crate::i18n::tr_noop(
-                                "One of the versions uses a key that is not on this device. Resolve it from a device that has it.",
+                            Some(VaultError::ConflictUnreadable) => i18n!(
+                                "One of the versions uses a key that is not on this device. Resolve it from a device that has it."
                             ),
-                            _ => crate::i18n::tr_noop(
-                                "The conflicting versions could not be opened.",
-                            ),
+                            _ => i18n!("The conflicting versions could not be opened."),
                         };
                         controller.as_mut().fail(message);
                     }
@@ -85,9 +80,8 @@ impl qobject::SecretsController {
         let Ok(picked) = serde_json::from_str::<std::collections::HashMap<String, String>>(
             &choices_json.to_string(),
         ) else {
-            self.as_mut().fail(crate::i18n::tr_noop(
-                "The combination selection is not valid.",
-            ));
+            self.as_mut()
+                .fail(i18n!("The combination selection is not valid."));
             return;
         };
         let choices = {
@@ -114,9 +108,9 @@ impl qobject::SecretsController {
         let operation = self.as_ref().rust().editor_operation;
         self.as_mut().set_conflict_json(QString::default());
         self.as_mut().start_mutation(
-            crate::i18n::tr_noop("Saving the combination…"),
+            i18n!("Saving the combination…"),
             true,
-            crate::i18n::tr_noop("The combination could not be saved. The conflict is still open."),
+            i18n!("The combination could not be saved. The conflict is still open."),
             move || {
                 let meta = open_session()?
                     .vault_mut()
@@ -148,9 +142,8 @@ impl qobject::SecretsController {
                 // no value from either version can reach the log.
                 tracing::warn!(stage = stage.as_str(), "conflict projection failed");
                 self.as_mut().rust_mut().conflict = None;
-                self.as_mut().fail(crate::i18n::tr_noop(
-                    "The conflicting versions could not be shown.",
-                ));
+                self.as_mut()
+                    .fail(i18n!("The conflicting versions could not be shown."));
             }
             None => {}
         }
@@ -225,11 +218,7 @@ pub(super) fn conflict_projection(
         &crate::vault_access::language(),
     );
     let yes_no = |value: bool| {
-        crate::i18n::tr(if value {
-            crate::i18n::tr_noop("Yes")
-        } else {
-            "No"
-        })
+        if value { i18n!("Yes") } else { i18n!("No") }
     };
     let value_of = |item: &Item, target: &DiffTarget| -> SensitiveText {
         let state = &item.meta.state;
@@ -241,7 +230,7 @@ pub(super) fn conflict_projection(
                 .into(),
             DiffTarget::Favorite => yes_no(state.favorite).into(),
             DiffTarget::Trashed => yes_no(state.trashed).into(),
-            DiffTarget::Icon => crate::i18n::tr("Chosen icon").into(),
+            DiffTarget::Icon => i18n!("Chosen icon").into(),
             DiffTarget::Field(field) => {
                 let mut text = SensitiveText::new();
                 let values = item
@@ -267,11 +256,11 @@ pub(super) fn conflict_projection(
     };
     let label_of = |target: &DiffTarget| -> SensitiveText {
         match target {
-            DiffTarget::Title => crate::i18n::tr("Name").into(),
-            DiffTarget::Folder => crate::i18n::tr("Folder").into(),
-            DiffTarget::Favorite => crate::i18n::tr("Favorite").into(),
-            DiffTarget::Trashed => crate::i18n::tr("In the trash").into(),
-            DiffTarget::Icon => crate::i18n::tr("Icon").into(),
+            DiffTarget::Title => i18n!("Name").into(),
+            DiffTarget::Folder => i18n!("Folder").into(),
+            DiffTarget::Favorite => i18n!("Favorite").into(),
+            DiffTarget::Trashed => i18n!("In the trash").into(),
+            DiffTarget::Icon => i18n!("Icon").into(),
             DiffTarget::Field(field) => form
                 .sections
                 .iter()

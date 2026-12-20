@@ -8,6 +8,7 @@ use kryptopass_devices::{
     ConnectionState, DeviceDirectory, DeviceDirectorySnapshot, KeyTransferPurpose,
     SessionCloseReason, SessionEvent, SessionFailure, SessionOptions,
 };
+use kryptopass_i18n::i18n;
 use kryptopass_identity::{DeviceId, PublicIdentity};
 use kryptopass_net::{
     NetworkPolicyError, NetworkPolicyGuard, NetworkPrivacyPolicy, NetworkUse, VpnStatus,
@@ -384,9 +385,7 @@ impl Default for PeersControllerRust {
             lan_interfaces: QStringList::default(),
             lan_interface_index: 0,
             lan_interface_names: Vec::new(),
-            status: QString::from(crate::i18n::tr_noop(
-                "Ready for a local test with the emulator.",
-            )),
+            status: QString::from(i18n!("Ready for a local test with the emulator.")),
             bootstrap: QString::default(),
             sas: QString::default(),
             peer: QString::default(),
@@ -470,59 +469,57 @@ impl PeersControllerRust {
     }
 }
 
-fn error_status(error: &kryptopass_peers::PeerError) -> &'static str {
+fn error_status(error: &kryptopass_peers::PeerError) -> String {
     use kryptopass_peers::PeerError;
     match error {
-        PeerError::Cancelled => crate::i18n::tr_noop("Operation canceled."),
+        PeerError::Cancelled => i18n!("Operation canceled."),
         PeerError::Expired => {
-            crate::i18n::tr_noop("The invitation or connection expired. Generate another code.")
+            i18n!("The invitation or connection expired. Generate another code.")
         }
-        PeerError::Rejected => crate::i18n::tr_noop("Pairing rejected. No trust was granted."),
-        PeerError::KeyStore => crate::i18n::tr_noop(
-            "The system keyring could not be accessed to open this computer's identity.",
-        ),
+        PeerError::Rejected => i18n!("Pairing rejected. No trust was granted."),
+        PeerError::KeyStore => {
+            i18n!("The system keyring could not be accessed to open this computer's identity.")
+        }
         PeerError::Profile => {
-            crate::i18n::tr_noop("This computer's pairing data could not be loaded.")
+            i18n!("This computer's pairing data could not be loaded.")
         }
-        PeerError::Session => crate::i18n::tr_noop(
-            "The trust was saved, but the active session could not be opened. You can reconnect.",
+        PeerError::Session => i18n!(
+            "The trust was saved, but the active session could not be opened. You can reconnect."
         ),
-        PeerError::Link => crate::i18n::tr_noop(
-            "The phone did not complete the network connection. Check its error and generate another invitation; no identities have been verified yet.",
+        PeerError::Link => i18n!(
+            "The phone did not complete the network connection. Check its error and generate another invitation; no identities have been verified yet."
         ),
-        PeerError::Authentication => crate::i18n::tr_noop(
-            "The cryptographic verification was not completed. The device was not authorized. Generate a new invitation.",
+        PeerError::Authentication => i18n!(
+            "The cryptographic verification was not completed. The device was not authorized. Generate a new invitation."
         ),
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnUnverifiable) => {
-            crate::i18n::tr_noop(
-                "It cannot be checked whether the Internet connection goes through a VPN on this system, so it was paused.",
+            i18n!(
+                "It cannot be checked whether the Internet connection goes through a VPN on this system, so it was paused."
             )
         }
-        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnInactive) => crate::i18n::tr_noop(
-            "You chose to use the Internet only through a VPN and no VPN is active now. Connect it to continue.",
+        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnInactive) => i18n!(
+            "You chose to use the Internet only through a VPN and no VPN is active now. Connect it to continue."
         ),
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::LanOffWithVpn) => {
-            crate::i18n::tr_noop(
-                "A VPN is connected and “Local network with VPN” is off, so the local network is not used.",
+            i18n!(
+                "A VPN is connected and “Local network with VPN” is off, so the local network is not used."
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RelayRequired) => {
-            crate::i18n::tr_noop(
-                "Hiding your IP address turns off the local network: everything goes through the relay server.",
+            i18n!(
+                "Hiding your IP address turns off the local network: everything goes through the relay server."
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::PolicyChanged) => {
-            crate::i18n::tr_noop(
-                "The privacy policy changed. The operation was closed without reusing its previous route.",
+            i18n!(
+                "The privacy policy changed. The operation was closed without reusing its previous route."
             )
         }
-        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteChanged) => crate::i18n::tr_noop(
-            "The network route changed. The operation was closed and not retried over another interface.",
+        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteChanged) => i18n!(
+            "The network route changed. The operation was closed and not retried over another interface."
         ),
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteSnapshotUnavailable) => {
-            crate::i18n::tr_noop(
-                "The system route could not be verified. The connection was blocked.",
-            )
+            i18n!("The system route could not be verified. The connection was blocked.")
         }
     }
 }
@@ -569,23 +566,23 @@ fn parse_device_id(value: &str) -> Option<DeviceId> {
         .then_some(DeviceId::from_bytes(bytes))
 }
 
-fn connection_status(state: ConnectionState) -> &'static str {
+fn connection_status(state: ConnectionState) -> String {
     match state {
         ConnectionState::Connecting => {
-            crate::i18n::tr_noop("Trust saved. Opening the authenticated session…")
+            i18n!("Trust saved. Opening the authenticated session…")
         }
         ConnectionState::Reconnecting => {
-            crate::i18n::tr_noop("Waiting to recover the connection with the authorized device…")
+            i18n!("Waiting to recover the connection with the authorized device…")
         }
         ConnectionState::Connected => {
-            crate::i18n::tr_noop("Device connected. Authenticated session active.")
+            i18n!("Device connected. Authenticated session active.")
         }
         ConnectionState::Disconnected => {
-            crate::i18n::tr_noop("Device disconnected. The saved trust is kept.")
+            i18n!("Device disconnected. The saved trust is kept.")
         }
-        ConnectionState::Failed => crate::i18n::tr_noop(
-            "The session was interrupted. The saved trust is kept; you can reconnect.",
-        ),
+        ConnectionState::Failed => {
+            i18n!("The session was interrupted. The saved trust is kept; you can reconnect.")
+        }
     }
 }
 

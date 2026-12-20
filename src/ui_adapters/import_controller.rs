@@ -2,6 +2,7 @@ use crate::import::{PreparedImport, catalog, presentation, receive_import, revie
 use crate::{backup::parse_selected_recipients, storage::paths as app_paths};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QUrl};
+use kryptopass_i18n::{i18n, i18np};
 use std::{path::PathBuf, pin::Pin};
 
 #[cxx_qt::bridge]
@@ -103,31 +104,26 @@ impl qobject::ImportController {
         }
         self.as_mut().reset();
         let Some(input) = local_path(input) else {
-            self.fail(crate::i18n::tr_noop(
-                "Select a local file from the chosen manager.",
-            ));
+            self.fail(i18n!("Select a local file from the chosen manager."));
             return;
         };
         let importer_id = importer_id.to_string();
         if importer_id.is_empty() {
-            self.fail(crate::i18n::tr_noop("Select an import integration."));
+            self.fail(i18n!("Select an import integration."));
             return;
         }
         let destination = match app_paths::database_path(crate::app_info::APP.desktop_file_id) {
             Ok(path) => path,
             Err(_) => {
-                self.fail(crate::i18n::tr_noop(
-                    "The current vault could not be accessed.",
-                ));
+                self.fail(i18n!("The current vault could not be accessed."));
                 return;
             }
         };
         self.as_mut().rust_mut().destination = Some(destination);
         let operation = self.as_ref().rust().review_operation;
         self.as_mut().set_busy(true);
-        self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-            "Reading and reviewing the export…",
-        )));
+        self.as_mut()
+            .set_status(QString::from(i18n!("Reading and reviewing the export…")));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || review_export(&input, &importer_id),
@@ -148,12 +144,12 @@ impl qobject::ImportController {
                         controller.as_mut().rust_mut().plan = Some(plan);
                         controller.as_mut().set_reviewed(has_items);
                         controller.set_status(QString::from(if has_items {
-                            crate::i18n::tr_noop("Review the result and choose the keys for the items that will be added.")
+                            i18n!("Review the result and choose the keys for the items that will be added.")
                         } else {
-                            crate::i18n::tr_noop("There are no compatible items to import.")
+                            i18n!("There are no compatible items to import.")
                         }));
                     }
-                    Err(error) => controller.fail(&presentation::review_error(&error)),
+                    Err(error) => controller.fail(presentation::review_error(&error)),
                 }
             },
         );
@@ -166,9 +162,7 @@ impl qobject::ImportController {
         let recipients = match parse_selected_recipients(&recipients_json.to_string()) {
             Ok(value) => value,
             Err(_) => {
-                self.fail(crate::i18n::tr_noop(
-                    "Select at least one valid key to protect your data.",
-                ));
+                self.fail(i18n!("Select at least one valid key to protect your data."));
                 return;
             }
         };
@@ -181,8 +175,8 @@ impl qobject::ImportController {
             != Some(&destination)
         {
             self.as_mut().reset();
-            self.fail(crate::i18n::tr_noop(
-                "The active vault changed. Check the file again before importing.",
+            self.fail(i18n!(
+                "The active vault changed. Check the file again before importing."
             ));
             return;
         }
@@ -192,8 +186,8 @@ impl qobject::ImportController {
         self.as_mut().set_reviewed(false);
         self.as_mut().set_busy(true);
         self.as_mut().set_error_message(QString::default());
-        self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-            "Encrypting and adding the items to the current vault…",
+        self.as_mut().set_status(QString::from(i18n!(
+            "Encrypting and adding the items to the current vault…"
         )));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
@@ -202,10 +196,10 @@ impl qobject::ImportController {
                 controller.as_mut().set_busy(false);
                 match result {
                     Ok(receipt) => {
-                        controller.as_mut().set_status(crate::i18n::trp("Import complete: %1 item added to the current vault.", "Import complete: %1 items added to the current vault.", receipt.items.len()));
+                        controller.as_mut().set_status(QString::from(i18np!("Import complete: %1 item added to the current vault.", "Import complete: %1 items added to the current vault.", receipt.items.len())));
                         controller.import_completed();
                     }
-                    Err(_) => controller.fail(crate::i18n::tr_noop("The batch could not be added. The previous data was kept. Check the keys, permissions and available space; review the file again to retry.")),
+                    Err(_) => controller.fail(i18n!("The batch could not be added. The previous data was kept. Check the keys, permissions and available space; review the file again to retry.")),
                 }
             },
         );
@@ -255,8 +249,10 @@ impl qobject::ImportController {
         }
     }
 
-    fn fail(mut self: Pin<&mut Self>, message: &str) {
-        self.as_mut().set_error_message(QString::from(message));
+    fn fail(mut self: Pin<&mut Self>, message: impl Into<String>) {
+        let message = message.into();
+        self.as_mut()
+            .set_error_message(QString::from(message.as_str()));
         self.set_status(QString::default());
     }
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 13:39-0400\n"
+"POT-Creation-Date: 2026-12-20 14:03-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,9 @@ msgstr ""
 msgid "KryptoPass is not running"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:147
-#: src/ui_adapters/secrets_controller/lifecycle.rs:210
-#: src/ui_adapters/secrets_controller/lifecycle.rs:373
+#: src/ui_adapters/secrets_controller/lifecycle.rs:142
+#: src/ui_adapters/secrets_controller/lifecycle.rs:204
+#: src/ui_adapters/secrets_controller/lifecycle.rs:363
 #, kde-format
 msgid "Vault locked"
 msgstr ""
@@ -807,7 +807,7 @@ msgctxt "@action:button"
 msgid "Delete Permanently"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:225
+#: src/ui_adapters/secrets_controller/organize.rs:223
 #, kde-format
 msgid "The item could not be deleted."
 msgstr ""
@@ -826,7 +826,7 @@ msgctxt "@action:inmenu"
 msgid "Delete Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:258
+#: src/ui_adapters/secrets_controller/organize.rs:256
 #, kde-format
 msgid "The folder could not be deleted."
 msgstr ""
@@ -3212,9 +3212,9 @@ msgstr ""
 msgid "Its UIDs changed since verification"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:108
-#: src/ui_adapters/keyring_projection.rs:109
-#: src/ui_adapters/keyring_projection.rs:127
+#: src/ui_adapters/keyring_projection.rs:110
+#: src/ui_adapters/keyring_projection.rs:111
+#: src/ui_adapters/keyring_projection.rs:117
 #, kde-format
 msgid "Not verified"
 msgstr ""
@@ -3698,7 +3698,7 @@ msgstr ""
 msgid "GnuPG error details"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:17
+#: src/ui_adapters/keyring_projection.rs:18
 #, kde-format
 msgid "No identity"
 msgstr ""
@@ -3824,7 +3824,7 @@ msgctxt "@item:inlistbox key material"
 msgid "Private only"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:100
+#: src/ui_adapters/keyring_projection.rs:102
 #, kde-format
 msgid "No name"
 msgstr ""
@@ -4459,7 +4459,7 @@ msgstr ""
 msgid "Wait for the current operation to finish before locking the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:69
+#: src/ui_adapters/secrets_controller/lifecycle.rs:68
 #, kde-format
 msgid "Wait for the current operation to finish before switching vaults."
 msgstr ""
@@ -4733,7 +4733,7 @@ msgctxt "@title:window"
 msgid "Move Item"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:184
+#: src/ui_adapters/secrets_controller/organize.rs:183
 #, kde-format
 msgid "The item could not be moved."
 msgstr ""
@@ -5321,7 +5321,7 @@ msgstr ""
 msgid "Images (*.png *.jpg *.jpeg *.webp)"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:185
+#: src/ui_adapters/secrets_controller/editor.rs:177
 #, kde-format
 msgid "The item could not be saved."
 msgstr ""
@@ -6493,7 +6493,7 @@ msgid "The expiration date exceeds the limit GnuPG can represent."
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-backend/src/keyring/errors.rs:101
-#: src/keyring/online.rs:57
+#: src/keyring/online.rs:56
 msgid "Enter a valid URL with a host and without credentials or spaces."
 msgstr ""
 
@@ -7004,11 +7004,11 @@ msgstr ""
 msgid "You can configure up to 32 services or servers."
 msgstr ""
 
-#: src/keyring/online.rs:72
+#: src/keyring/online.rs:70
 msgid "Enter the full OpenPGP fingerprint."
 msgstr ""
 
-#: src/keyring/online.rs:88
+#: src/keyring/online.rs:86
 msgid "The template contains an unknown placeholder."
 msgstr ""
 
@@ -7016,11 +7016,11 @@ msgstr ""
 msgid "The Markdown document exceeds the 256 KiB limit."
 msgstr ""
 
-#: src/markdown.rs:238
+#: src/markdown.rs:237
 msgid "[Image omitted]"
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:85
+#: src/ui_adapters/backup_controller.rs:86
 msgid "The backup destination is not a valid local path."
 msgstr ""
 
@@ -7032,62 +7032,62 @@ msgstr ""
 msgid "Encrypting and saving the backup…"
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:117
+#: src/ui_adapters/backup_controller.rs:116
 msgid ""
 "The backup could not be saved. Check that you can write to the chosen folder "
 "and that the selected keys are still available."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:130
+#: src/ui_adapters/backup_controller.rs:129
 msgid ""
 "The private folder could not be prepared for the restore. Check the "
 "permissions and available space in the KryptoPass data folder."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:141
+#: src/ui_adapters/backup_controller.rs:140
 msgid "Select valid local files to restore."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:148
+#: src/ui_adapters/backup_controller.rs:147
 msgid "Decrypting and checking the backup…"
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:212
+#: src/ui_adapters/backup_controller.rs:211
 msgid "File saved successfully."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:216
+#: src/ui_adapters/backup_controller.rs:213
 msgid ""
 "The file was saved, but it could not be confirmed that all changes reached "
 "the disk. Keep the original backup."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:225
+#: src/ui_adapters/backup_controller.rs:221
 msgid ""
 "The backup could not be read. Select an accessible backup file; it may have "
 "been moved or exceed the allowed size."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:228
+#: src/ui_adapters/backup_controller.rs:224
 msgid ""
 "The new vault could not be created. Check the available space and try the "
 "restore again."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:231
+#: src/ui_adapters/backup_controller.rs:227
 msgid ""
 "The backup could not be decrypted. You need the private key of someone with "
 "access to it. Check that it is imported and try again; if GnuPG asks for a "
 "passphrase, enter it in its window. The file may also be damaged."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:234
+#: src/ui_adapters/backup_controller.rs:230
 msgid ""
 "The decrypted file is not a compatible KryptoPass backup or is damaged. "
 "Select another backup or try a newer version of KryptoPass."
 msgstr ""
 
-#: src/ui_adapters/backup_controller.rs:237
+#: src/ui_adapters/backup_controller.rs:233
 msgid ""
 "The restore could not be completed. Check the available space and the "
 "permissions of the KryptoPass data folder."
@@ -7097,19 +7097,19 @@ msgstr ""
 msgid "KDE Contacts could not be opened. Check that KAddressBook is installed."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:118
+#: src/ui_adapters/contacts_controller.rs:117
 msgid "The selected contact is not valid."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:130
+#: src/ui_adapters/contacts_controller.rs:127
 msgid "Only a full OpenPGP fingerprint can be linked."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:146
+#: src/ui_adapters/contacts_controller.rs:142
 msgid "The list of available fingerprints could not be read."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:195
+#: src/ui_adapters/contacts_controller.rs:190
 msgid ""
 "Refresh KDE Contacts. No contacts are linked to the valid keys available."
 msgstr ""
@@ -7118,162 +7118,162 @@ msgstr ""
 msgid "Select a local file from the chosen manager."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:113
+#: src/ui_adapters/import_controller.rs:112
 msgid "Select an import integration."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:120
+#: src/ui_adapters/import_controller.rs:118
 msgid "The current vault could not be accessed."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:129
+#: src/ui_adapters/import_controller.rs:126
 msgid "Reading and reviewing the export…"
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:151
+#: src/ui_adapters/import_controller.rs:147
 msgid "Review the result and choose the keys for the items that will be added."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:153
+#: src/ui_adapters/import_controller.rs:149
 msgid "There are no compatible items to import."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:170
+#: src/ui_adapters/import_controller.rs:165
 msgid "Select at least one valid key to protect your data."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:185
+#: src/ui_adapters/import_controller.rs:179
 msgid "The active vault changed. Check the file again before importing."
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:196
+#: src/ui_adapters/import_controller.rs:190
 msgid "Encrypting and adding the items to the current vault…"
 msgstr ""
 
-#: src/ui_adapters/import_controller.rs:205
+#: src/ui_adapters/import_controller.rs:199
 msgid "Import complete: %1 item added to the current vault."
 msgid_plural "Import complete: %1 items added to the current vault."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui_adapters/import_controller.rs:208
+#: src/ui_adapters/import_controller.rs:202
 msgid ""
 "The batch could not be added. The previous data was kept. Check the keys, "
 "permissions and available space; review the file again to retry."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:78
+#: src/ui_adapters/item_issues.rs:79
 msgid "The item is not valid."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:92
+#: src/ui_adapters/item_issues.rs:93
 msgid "“%1”"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:93
+#: src/ui_adapters/item_issues.rs:94
 msgid "a field"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:95
+#: src/ui_adapters/item_issues.rs:96
 msgid "the added field #%1"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:97
+#: src/ui_adapters/item_issues.rs:98
 msgid "the value #%1"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:99
+#: src/ui_adapters/item_issues.rs:100
 msgid "the section “%1”"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:100
+#: src/ui_adapters/item_issues.rs:101
 msgid "a section"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:101
+#: src/ui_adapters/item_issues.rs:102
 msgid "the item"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:109
+#: src/ui_adapters/item_issues.rs:110
 msgid "%1 is missing."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:110
+#: src/ui_adapters/item_issues.rs:111
 msgid "%1 exceeds the maximum of %2 bytes."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:111
+#: src/ui_adapters/item_issues.rs:114
 msgid "%1 accepts at most %2 values."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:112
+#: src/ui_adapters/item_issues.rs:117
 msgid "%1 does not contain a valid web address."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:114
+#: src/ui_adapters/item_issues.rs:120
 msgid "%1 does not contain a valid email address."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:117
+#: src/ui_adapters/item_issues.rs:123
 msgid "%1 does not contain a valid phone number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:119
+#: src/ui_adapters/item_issues.rs:126
 msgid "%1 does not contain a valid number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:121
+#: src/ui_adapters/item_issues.rs:129
 msgid "%1 does not contain a valid date; use YYYY-MM-DD."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:125
+#: src/ui_adapters/item_issues.rs:132
 msgid "%1 does not contain a valid TOTP seed (Base32 or otpauth://)."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:129
+#: src/ui_adapters/item_issues.rs:135
 msgid "%1 does not contain a valid card number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:132
+#: src/ui_adapters/item_issues.rs:138
 msgid "%1 does not have the expected number of digits."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:135
+#: src/ui_adapters/item_issues.rs:141
 msgid "%1 has an option that does not exist."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:137
+#: src/ui_adapters/item_issues.rs:144
 msgid "%1 contains characters that are not allowed."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:139
+#: src/ui_adapters/item_issues.rs:147
 msgid "%1 does not contain a valid SSH key."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:141
+#: src/ui_adapters/item_issues.rs:150
 msgid "%1 does not contain a valid Wi-Fi password."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:144
+#: src/ui_adapters/item_issues.rs:153
 msgid "%1 appears more than once."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:146
+#: src/ui_adapters/item_issues.rs:156
 msgid "%1 does not have a valid value."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:148
-#: src/ui_adapters/keyring_controller.rs:280
+#: src/ui_adapters/keyring_controller.rs:149
+#: src/ui_adapters/keyring_controller.rs:279
 msgid ""
 "The organization of your identities could not be read. The file will not be "
 "overwritten."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:160
+#: src/ui_adapters/keyring_controller.rs:161
 msgid "GPG identities not loaded"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:193
+#: src/ui_adapters/keyring_controller.rs:194
 msgid "The selected SSH public key could not be exported."
 msgstr ""
 
@@ -7281,114 +7281,114 @@ msgstr ""
 msgid "Enable online services and select a configured server."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:296
+#: src/ui_adapters/keyring_controller.rs:294
 msgid "The online services settings could not be read."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:306
+#: src/ui_adapters/keyring_controller.rs:302
 msgid "The settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:320
+#: src/ui_adapters/keyring_controller.rs:315
 msgid "The settings could not be read."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:323
+#: src/ui_adapters/keyring_controller.rs:317
 msgid "Online services are disabled."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:328
+#: src/ui_adapters/keyring_controller.rs:322
 msgid "Select an online service."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:332
+#: src/ui_adapters/keyring_controller.rs:325
 msgid "The default KDE browser could not be opened."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:353
+#: src/ui_adapters/keyring_controller.rs:345
 msgid "Loading GPG keys…"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:373
-#: src/ui_adapters/keyring_controller.rs:503
+#: src/ui_adapters/keyring_controller.rs:365
+#: src/ui_adapters/keyring_controller.rs:489
 msgid "The organization of your identities could not be saved."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:385
+#: src/ui_adapters/keyring_controller.rs:377
 msgid "%1 GPG key loaded"
 msgid_plural "%1 GPG keys loaded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui_adapters/keyring_controller.rs:403
+#: src/ui_adapters/keyring_controller.rs:394
 msgid "Error loading GPG keys"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:420
+#: src/ui_adapters/keyring_controller.rs:410
 msgid "Waiting for the GPG agent…"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:429
+#: src/ui_adapters/keyring_controller.rs:418
 msgid ""
 "Test signature completed; if the agent already had the passphrase cached, no "
 "dialog appeared"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:434
+#: src/ui_adapters/keyring_controller.rs:423
 msgid "GPG agent test failed: %1"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:466
+#: src/ui_adapters/keyring_controller.rs:455
 msgid "Online lookups are disabled."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:474
+#: src/ui_adapters/keyring_controller.rs:463
 msgid "Running OpenPGP operation…"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:527
+#: src/ui_adapters/keyring_controller.rs:513
 msgid "The operation completed, but the key list could not be updated: %1"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:538
+#: src/ui_adapters/keyring_controller.rs:524
 msgid "The file was exported, but the date could not be saved in KryptoPass."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:550
+#: src/ui_adapters/keyring_controller.rs:536
 msgid "%1 Additionally, the key list could not be updated: %2"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:601
+#: src/ui_adapters/keyring_controller.rs:587
 msgid "The OpenPGP operation request exceeds the allowed size."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:607
+#: src/ui_adapters/keyring_controller.rs:591
 msgid "The OpenPGP operation request is not valid JSON."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:611
+#: src/ui_adapters/keyring_controller.rs:594
 msgid "The OpenPGP operation request does not have a valid format."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:624
-#: src/ui_adapters/keyring_controller.rs:629
-#: src/ui_adapters/keyring_controller.rs:653
+#: src/ui_adapters/keyring_controller.rs:605
+#: src/ui_adapters/keyring_controller.rs:608
+#: src/ui_adapters/keyring_controller.rs:627
 msgid "Select a valid local path for the operation."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:644
+#: src/ui_adapters/keyring_controller.rs:621
 msgid "Select a local file; remote URLs are not accepted."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:659
+#: src/ui_adapters/keyring_controller.rs:632
 msgid "The OpenPGP operation request could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:105
+#: src/ui_adapters/keyring_projection.rs:107
 msgid "Revoked identity"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:106
+#: src/ui_adapters/keyring_projection.rs:108
 msgid "Invalid identity"
 msgstr ""
 
@@ -7396,78 +7396,78 @@ msgstr ""
 msgid "Not valid according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:116
+#: src/ui_adapters/keyring_projection.rs:113
 msgid "Marginal validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:120
+#: src/ui_adapters/keyring_projection.rs:114
 msgid "Full validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:124
+#: src/ui_adapters/keyring_projection.rs:115
 msgid "Ultimate validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:169
+#: src/ui_adapters/keyring_projection.rs:159
 msgid "Encrypt"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:170
+#: src/ui_adapters/keyring_projection.rs:160
 msgid "Sign"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:171
+#: src/ui_adapters/keyring_projection.rs:161
 msgid "Certify"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:172
+#: src/ui_adapters/keyring_projection.rs:162
 msgid "Authenticate"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:194
+#: src/ui_adapters/keyring_projection.rs:184
 msgid "Revoked"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:199
-#: src/ui_adapters/keyring_projection.rs:281
+#: src/ui_adapters/keyring_projection.rs:189
+#: src/ui_adapters/keyring_projection.rs:271
 msgid "Expired"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:204
+#: src/ui_adapters/keyring_projection.rs:194
 msgid "Disabled"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:209
-#: src/ui_adapters/keyring_projection.rs:283
+#: src/ui_adapters/keyring_projection.rs:199
+#: src/ui_adapters/keyring_projection.rs:273
 msgid "Invalid"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:214
+#: src/ui_adapters/keyring_projection.rs:204
 msgid "Valid"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:279
+#: src/ui_adapters/keyring_projection.rs:269
 msgid "Revocation recorded"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:285
+#: src/ui_adapters/keyring_projection.rs:275
 msgid "Certification recorded"
 msgstr ""
 
-#: src/ui_adapters/markdown_document.rs:184
+#: src/ui_adapters/markdown_document.rs:185
 msgid "The Markdown document could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:34
+#: src/ui_adapters/peers_controller/devices.rs:35
 msgid "The pairing data could not be located."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:43
-#: src/ui_adapters/peers_controller/pairing.rs:194
+#: src/ui_adapters/peers_controller/devices.rs:44
+#: src/ui_adapters/peers_controller/pairing.rs:189
 msgid "The local recovery listener could not be started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:60
+#: src/ui_adapters/peers_controller/devices.rs:61
 msgid "Loading paired devices…"
 msgstr ""
 
@@ -7489,75 +7489,75 @@ msgstr ""
 msgid "Closing the session. The saved trust is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:275
+#: src/ui_adapters/peers_controller/devices.rs:274
 msgid "Wait for the connection operation to finish before renaming."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:282
+#: src/ui_adapters/peers_controller/devices.rs:280
 msgid "Select a paired device."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:294
-#: src/ui_adapters/peers_controller/devices.rs:326
+#: src/ui_adapters/peers_controller/devices.rs:290
+#: src/ui_adapters/peers_controller/devices.rs:320
 msgid "The device is no longer authorized."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:301
+#: src/ui_adapters/peers_controller/devices.rs:295
 msgid "The device profile could not be located."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:325
+#: src/ui_adapters/peers_controller/devices.rs:319
 msgid ""
 "Use up to 64 characters and 256 bytes, without control or line-break "
 "characters."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:327
+#: src/ui_adapters/peers_controller/devices.rs:321
 msgid "The name could not be saved. The identity and the trust are kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:372
+#: src/ui_adapters/peers_controller/devices.rs:366
 msgid ""
 "Wait for the synthetic vault operation to finish before changing the profile."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:378
+#: src/ui_adapters/peers_controller/devices.rs:372
 msgid "Cancel the pending pairing before deleting devices."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:403
+#: src/ui_adapters/peers_controller/devices.rs:397
 msgid "Closing the session and cleaning up the pairing profile…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:467
+#: src/ui_adapters/peers_controller/devices.rs:461
 msgid "Device forgotten on this computer. To pair it again, compare a new SAS."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:471
+#: src/ui_adapters/peers_controller/devices.rs:465
 msgid ""
 "Pairing profile deleted. Create an invitation to start from scratch. The "
 "vault and OpenPGP are kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:476
+#: src/ui_adapters/peers_controller/devices.rs:470
 msgid ""
 "The deletion was not completed. No other identity was created. You can retry "
 "the profile reset."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:510
+#: src/ui_adapters/peers_controller/devices.rs:504
 msgid "Checking…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:512
+#: src/ui_adapters/peers_controller/devices.rs:506
 msgid "Direct"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:639
+#: src/ui_adapters/peers_controller/devices.rs:633
 msgid "Device %1"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:126
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:127
 msgid "Reviewing the offered key…"
 msgstr ""
 
@@ -7569,138 +7569,138 @@ msgstr ""
 msgid "Key received and verified (SHA-256). Importing into GnuPG…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:164
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:163
 msgid ""
 "Key imported into GnuPG and checked with the challenge. The phone received "
 "the confirmation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:171
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:169
 msgid "Transfer rejected. Nothing was received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:179
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:176
 msgid "The phone canceled the transfer. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:186
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:183
 msgid ""
 "The transfer expired (5 minutes after the offer). What was received was "
 "discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:197
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:194
 msgid ""
 "The transfer did not respect the announced order or size. What was received "
 "was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:200
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:197
 msgid "The received key does not match the offer (SHA-256). It was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:204
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:201
 msgid "The phone interrupted the transfer. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:209
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:206
 msgid ""
 "The connection was lost before finishing. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:214
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:211
 msgid ""
 "The key could not be imported or checked. What was received was discarded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:321
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:318
 msgid "Accepted. Waiting for the phone's key…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:323
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:320
 msgid "You rejected the transfer. Nothing will be received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:345
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:342
 msgid ""
 "Your decision could not be sent: the session changed or the offer expired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:387
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:384
 msgid ""
 "Key imported. Checking that it decrypts the challenge; GnuPG may ask for its "
 "passphrase…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:389
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:386
 msgid "Importing the key into GnuPG…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:423
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:419
 msgid "Key imported and checked. Sending the confirmation to the phone…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:436
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:430
 msgid "The session changed before importing. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:97
+#: src/ui_adapters/peers_controller/key_transfer.rs:98
 msgid "The phone cannot receive your key. Update KryptoPass on Android."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:101
+#: src/ui_adapters/peers_controller/key_transfer.rs:102
 msgid ""
 "Your key could not be exported: the passphrase was canceled or the key is "
 "not available. No private material was sent."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:114
+#: src/ui_adapters/peers_controller/key_transfer.rs:115
 msgid "The phone or the session does not support the synthetic transfer."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:117
+#: src/ui_adapters/peers_controller/key_transfer.rs:118
 msgid "A transfer has already been started in this session."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:120
+#: src/ui_adapters/peers_controller/key_transfer.rs:121
 msgid ""
 "The local synthetic key could not be prepared. No private material was sent."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:123
+#: src/ui_adapters/peers_controller/key_transfer.rs:124
 msgid "The transfer expired. Start the test again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:126
+#: src/ui_adapters/peers_controller/key_transfer.rs:127
 msgid "The session or generation changed. Reconnect before trying again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:174
+#: src/ui_adapters/peers_controller/key_transfer.rs:175
 msgid "The synthetic transfer is only available in Desktop debug builds."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:188
+#: src/ui_adapters/peers_controller/key_transfer.rs:189
 msgid "Select an authorized, connected phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:196
+#: src/ui_adapters/peers_controller/key_transfer.rs:197
 msgid "The session changed. Reopen the confirmation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:217
+#: src/ui_adapters/peers_controller/key_transfer.rs:218
 msgid ""
 "The chosen key is not valid. Reopen the selection and check its fingerprint."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:242
+#: src/ui_adapters/peers_controller/key_transfer.rs:243
 msgid "The phone is no longer connected or cannot receive this key."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:249
+#: src/ui_adapters/peers_controller/key_transfer.rs:250
 msgid "The active session's owner could not be accessed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:327
+#: src/ui_adapters/peers_controller/key_transfer.rs:328
 msgid ""
 "The session changed before the transfer was activated. No private material "
 "will be sent."
@@ -7772,51 +7772,51 @@ msgstr ""
 msgid "virtual"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:114
+#: src/ui_adapters/peers_controller/network.rs:113
 msgid "%1 (not connected)"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:177
+#: src/ui_adapters/peers_controller/network.rs:174
 msgid "The LAN interface could not be saved. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:221
+#: src/ui_adapters/peers_controller/network.rs:218
 msgid "The network policy file could not be located. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:243
+#: src/ui_adapters/peers_controller/network.rs:240
 msgid "The network policy could not be saved. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:272
+#: src/ui_adapters/peers_controller/network.rs:269
 msgid ""
 "The network policy changed. The operation is being closed and its previous "
 "route will not be reused."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:48
+#: src/ui_adapters/peers_controller/pairing.rs:49
 msgid "Preparing the LAN reconnection with this device…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:62
+#: src/ui_adapters/peers_controller/pairing.rs:63
 msgid ""
 "LAN listener ready. Open KryptoPass on Android and choose Reconnect for this "
 "Desktop."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:66
+#: src/ui_adapters/peers_controller/pairing.rs:67
 msgid "This device is no longer authorized on this computer."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:70
+#: src/ui_adapters/peers_controller/pairing.rs:71
 msgid "The LAN listener could not be started. Check the network and try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:74
+#: src/ui_adapters/peers_controller/pairing.rs:75
 msgid "The existing profile could not be opened. No new identity was created."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:127
+#: src/ui_adapters/peers_controller/pairing.rs:128
 msgid "Opening the identity protected by the system keyring…"
 msgstr ""
 
@@ -7825,32 +7825,32 @@ msgid ""
 "The network policy file could not be located. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:171
+#: src/ui_adapters/peers_controller/pairing.rs:169
 msgid ""
 "The network privacy policy could not be read. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:180
+#: src/ui_adapters/peers_controller/pairing.rs:176
 msgid "The network policy could not be saved. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:246
+#: src/ui_adapters/peers_controller/pairing.rs:241
 msgid "The Internet connection server could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:278
+#: src/ui_adapters/peers_controller/pairing.rs:275
 msgid "Waiting for the phone's confirmation…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:280
+#: src/ui_adapters/peers_controller/pairing.rs:277
 msgid "Rejecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:303
+#: src/ui_adapters/peers_controller/pairing.rs:300
 msgid "Operation canceled. The trust already saved is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:196
+#: src/ui_adapters/peers_controller/pairing/worker.rs:197
 msgid "Scan the QR code from Android or copy the connection code."
 msgstr ""
 
@@ -7858,18 +7858,18 @@ msgstr ""
 msgid "Compare the seven emoji with Android and confirm on both screens."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:262
-#: src/ui_adapters/peers_controller.rs:575
+#: src/ui_adapters/peers_controller/pairing/worker.rs:261
+#: src/ui_adapters/peers_controller.rs:572
 msgid "Trust saved. Opening the authenticated session…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:301
+#: src/ui_adapters/peers_controller/pairing/worker.rs:300
 msgid ""
 "The session did not pass the security check. The saved trust is kept, but "
 "the connection was stopped."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/resume.rs:156
+#: src/ui_adapters/peers_controller/resume.rs:157
 msgid "The saved devices could not be loaded."
 msgstr ""
 
@@ -7877,98 +7877,98 @@ msgstr ""
 msgid "Ready for a local test with the emulator."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:476
+#: src/ui_adapters/peers_controller.rs:475
 msgid "Operation canceled."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:478
+#: src/ui_adapters/peers_controller.rs:477
 msgid "The invitation or connection expired. Generate another code."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:480
+#: src/ui_adapters/peers_controller.rs:479
 msgid "Pairing rejected. No trust was granted."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:482
+#: src/ui_adapters/peers_controller.rs:481
 msgid ""
 "The system keyring could not be accessed to open this computer's identity."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:485
+#: src/ui_adapters/peers_controller.rs:484
 msgid "This computer's pairing data could not be loaded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:488
+#: src/ui_adapters/peers_controller.rs:487
 msgid ""
 "The trust was saved, but the active session could not be opened. You can "
 "reconnect."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:491
+#: src/ui_adapters/peers_controller.rs:490
 msgid ""
 "The phone did not complete the network connection. Check its error and "
 "generate another invitation; no identities have been verified yet."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:494
+#: src/ui_adapters/peers_controller.rs:493
 msgid ""
 "The cryptographic verification was not completed. The device was not "
 "authorized. Generate a new invitation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:498
+#: src/ui_adapters/peers_controller.rs:497
 msgid ""
 "It cannot be checked whether the Internet connection goes through a VPN on "
 "this system, so it was paused."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:502
+#: src/ui_adapters/peers_controller.rs:501
 msgid ""
 "You chose to use the Internet only through a VPN and no VPN is active now. "
 "Connect it to continue."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:506
+#: src/ui_adapters/peers_controller.rs:505
 msgid ""
 "A VPN is connected and “Local network with VPN” is off, so the local network "
 "is not used."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:511
+#: src/ui_adapters/peers_controller.rs:510
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:516
+#: src/ui_adapters/peers_controller.rs:515
 msgid ""
 "The privacy policy changed. The operation was closed without reusing its "
 "previous route."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:520
+#: src/ui_adapters/peers_controller.rs:519
 msgid ""
 "The network route changed. The operation was closed and not retried over "
 "another interface."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:524
+#: src/ui_adapters/peers_controller.rs:522
 msgid "The system route could not be verified. The connection was blocked."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:578
+#: src/ui_adapters/peers_controller.rs:575
 msgid "Waiting to recover the connection with the authorized device…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:581
+#: src/ui_adapters/peers_controller.rs:578
 msgid "Device connected. Authenticated session active."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:584
+#: src/ui_adapters/peers_controller.rs:581
 msgid "Device disconnected. The saved trust is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:587
+#: src/ui_adapters/peers_controller.rs:584
 msgid ""
 "The session was interrupted. The saved trust is kept; you can reconnect."
 msgstr ""
@@ -7977,67 +7977,67 @@ msgstr ""
 msgid "Enter a server name such as signal.kryptopass.org, without a path."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:34
+#: src/ui_adapters/peers_controller/server.rs:33
 msgid "The server could not be saved. Nothing changed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:68
+#: src/ui_adapters/peers_controller/server.rs:67
 msgid "Checking the server…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:96
+#: src/ui_adapters/peers_controller/server.rs:94
 msgid "Pair a device first: the check signs with this computer's identity."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:100
+#: src/ui_adapters/peers_controller/server.rs:97
 msgid "Server OK · TURN available"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:102
+#: src/ui_adapters/peers_controller/server.rs:99
 msgid "Server OK · TURN: this computer is not on the server's access list"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:104
+#: src/ui_adapters/peers_controller/server.rs:101
 msgid "Server OK · TURN unavailable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:105
+#: src/ui_adapters/peers_controller/server.rs:102
 msgid "The server does not answer"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:6
+#: src/ui_adapters/peers_controller/vault_sync.rs:7
 msgid "This computer's Sync settings could not be accessed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:118
+#: src/ui_adapters/peers_controller/vault_sync.rs:120
 msgid ""
 "Sync enabled. If the phone does not have it enabled yet, enable it there: "
 "Devices → this Desktop → Sync my vault."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:120
+#: src/ui_adapters/peers_controller/vault_sync.rs:122
 msgid "Sync turned off. The vault did not change."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:180
+#: src/ui_adapters/peers_controller/vault_sync.rs:181
 msgid "Vault synced: %1 received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:220
+#: src/ui_adapters/peers_controller/vault_sync.rs:218
 msgid "Key sent: its items now sync with the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:262
+#: src/ui_adapters/peers_controller/vault_sync.rs:261
 msgid "Key unlocked. Syncing will continue in a few seconds."
 msgstr ""
 
-#: src/ui_adapters/search_controller.rs:213
+#: src/ui_adapters/search_controller.rs:214
 msgid "No folder"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
-#: src/ui_adapters/secrets_controller/organize.rs:164
-#: src/ui_adapters/secrets_controller/organize.rs:215
+#: src/ui_adapters/secrets_controller/organize.rs:163
+#: src/ui_adapters/secrets_controller/organize.rs:213
 #: src/ui_adapters/secrets_controller.rs:495
 msgid "The selected item is not valid."
 msgstr ""
@@ -8046,70 +8046,75 @@ msgstr ""
 msgid "Opening both versions…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:36
+#: src/ui_adapters/secrets_controller/conflicts.rs:34
 msgid "Review the differences"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:41
+#: src/ui_adapters/secrets_controller/conflicts.rs:38
 msgid "This item no longer has conflicts."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:46
+#: src/ui_adapters/secrets_controller/conflicts.rs:43
 msgid ""
 "One of the versions uses a key that is not on this device. Resolve it from a "
 "device that has it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:49
+#: src/ui_adapters/secrets_controller/conflicts.rs:45
 msgid "The conflicting versions could not be opened."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:89
+#: src/ui_adapters/secrets_controller/conflicts.rs:84
 msgid "The combination selection is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:117
+#: src/ui_adapters/secrets_controller/conflicts.rs:111
 msgid "Saving the combination…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:119
+#: src/ui_adapters/secrets_controller/conflicts.rs:113
 msgid "The combination could not be saved. The conflict is still open."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:152
+#: src/ui_adapters/secrets_controller/conflicts.rs:146
 msgid "The conflicting versions could not be shown."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:229
-#: src/ui_adapters/secrets_projection/expanded.rs:92
+#: src/ui_adapters/secrets_controller/conflicts.rs:221
+#: src/ui_adapters/secrets_projection/expanded.rs:93
 msgid "Yes"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:244
+#: src/ui_adapters/secrets_controller/conflicts.rs:221
+#: src/ui_adapters/secrets_projection/expanded.rs:95
+msgid "No"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/conflicts.rs:233
 msgid "Chosen icon"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:270
+#: src/ui_adapters/secrets_controller/conflicts.rs:259
 msgid "Name"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:271
+#: src/ui_adapters/secrets_controller/conflicts.rs:260
 msgid "Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:272
+#: src/ui_adapters/secrets_controller/conflicts.rs:261
 msgid "Favorite"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:273
+#: src/ui_adapters/secrets_controller/conflicts.rs:262
 msgid "In the trash"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:274
+#: src/ui_adapters/secrets_controller/conflicts.rs:263
 msgid "Icon"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/detail.rs:35
+#: src/ui_adapters/secrets_controller/detail.rs:36
 msgid "The selected item could not be opened."
 msgstr ""
 
@@ -8117,25 +8122,25 @@ msgstr ""
 msgid "Item loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/detail.rs:118
+#: src/ui_adapters/secrets_controller/detail.rs:119
 msgid "The item's content could not be shown."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/detail.rs:128
+#: src/ui_adapters/secrets_controller/detail.rs:127
 msgid "This item is encrypted for a key that is not on this device."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/detail.rs:131
+#: src/ui_adapters/secrets_controller/detail.rs:129
 msgid "The item's content could not be opened."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/detail.rs:250
+#: src/ui_adapters/secrets_controller/detail.rs:248
 msgid ""
 "The QR code could not be generated. The content may exceed the code's "
 "capacity."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:21
+#: src/ui_adapters/secrets_controller/editor.rs:22
 #: src/ui_adapters/secrets_controller/editor.rs:85
 msgid "The item could not be prepared for editing."
 msgstr ""
@@ -8145,7 +8150,7 @@ msgstr ""
 msgid "The item could not be opened for editing."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:44
+#: src/ui_adapters/secrets_controller/editor.rs:43
 msgid "Opening item…"
 msgstr ""
 
@@ -8153,74 +8158,74 @@ msgstr ""
 msgid "Item ready to edit"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:101
+#: src/ui_adapters/secrets_controller/editor.rs:100
 msgid "Unlock the vault before saving an item."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:112
+#: src/ui_adapters/secrets_controller/editor.rs:109
 msgid "There is no open draft to save."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:122
+#: src/ui_adapters/secrets_controller/editor.rs:119
 msgid "The draft exceeds the allowed size."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:129
+#: src/ui_adapters/secrets_controller/editor.rs:125
 msgid "The item draft is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:136
+#: src/ui_adapters/secrets_controller/editor.rs:132
 msgid "The draft no longer matches the open item."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:152
-#: src/ui_adapters/secrets_controller/editor.rs:161
+#: src/ui_adapters/secrets_controller/editor.rs:147
+#: src/ui_adapters/secrets_controller/editor.rs:155
 msgid "Import an SSH key before saving the item."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:173
+#: src/ui_adapters/secrets_controller/editor.rs:166
 msgid "Review the item's data and who has access."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:183
+#: src/ui_adapters/secrets_controller/editor.rs:175
 msgid "Saving item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:252
+#: src/ui_adapters/secrets_controller/editor.rs:243
 msgid "Choose a local image."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:273
+#: src/ui_adapters/secrets_controller/editor.rs:264
 msgid ""
 "That image cannot be used. Choose a static PNG, JPEG or WebP of up to 4 MB, "
 "with sides of up to 4096 pixels and at most 4 million pixels."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:290
+#: src/ui_adapters/secrets_controller/editor.rs:281
 msgid "Select a local SSH private key file."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:344
+#: src/ui_adapters/secrets_controller/editor.rs:335
 msgid ""
 "The SSH key could not be imported. Use a valid OpenSSH private key and check "
 "its passphrase."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:361
+#: src/ui_adapters/secrets_controller/editor.rs:352
 msgid "Select a local image with the authenticator's QR code."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:396
+#: src/ui_adapters/secrets_controller/editor.rs:387
 msgid "The TOTP settings could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:402
+#: src/ui_adapters/secrets_controller/editor.rs:393
 msgid ""
 "The authenticator could not be read. Choose a PNG or JPEG image of up to 8 "
 "MB with a single valid TOTP QR code."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/generator.rs:17
+#: src/ui_adapters/secrets_controller/generator.rs:18
 msgid "Unlock the vault before generating a password."
 msgstr ""
 
@@ -8229,17 +8234,17 @@ msgstr ""
 msgid "The password could not be generated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/history.rs:40
+#: src/ui_adapters/secrets_controller/history.rs:42
 msgid "That version of the item could not be opened."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/history.rs:169
+#: src/ui_adapters/secrets_controller/history.rs:173
 msgid ""
 "The activity file could not be generated. Check the available space and try "
 "again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/history.rs:253
+#: src/ui_adapters/secrets_controller/history.rs:258
 msgid ""
 "KryptoPass activity\n"
 "Previous versions, from the most recent to the oldest.\n"
@@ -8247,105 +8252,105 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/history.rs:265
+#: src/ui_adapters/secrets_controller/history.rs:270
 msgid "%1  Data edited\n"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:19
+#: src/ui_adapters/secrets_controller/lifecycle.rs:20
 msgid "Loading vault…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:48
+#: src/ui_adapters/secrets_controller/lifecycle.rs:49
 msgid "Vault loaded"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:55
-#: src/ui_adapters/secrets_controller/lifecycle.rs:59
+#: src/ui_adapters/secrets_controller/lifecycle.rs:58
 msgid "The vault could not be loaded."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:76
-#: src/ui_adapters/secrets_controller/lifecycle.rs:82
+#: src/ui_adapters/secrets_controller/lifecycle.rs:75
+#: src/ui_adapters/secrets_controller/lifecycle.rs:81
 msgid "Select an existing local vault file."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:99
+#: src/ui_adapters/secrets_controller/lifecycle.rs:98
 msgid "Validating the restored vault…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:116
+#: src/ui_adapters/secrets_controller/lifecycle.rs:113
 msgid "Restored vault ready. Unlock it to access its secrets."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:120
+#: src/ui_adapters/secrets_controller/lifecycle.rs:116
 msgid "Vault selected, but the preference could not be confirmed as saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:127
+#: src/ui_adapters/secrets_controller/lifecycle.rs:123
 msgid ""
 "The restored vault could not be opened. The active vault did not change."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:137
+#: src/ui_adapters/secrets_controller/lifecycle.rs:133
 msgid "Wait for saving to finish before locking the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:154
+#: src/ui_adapters/secrets_controller/lifecycle.rs:149
 msgid "Unlock the desktop session before accessing the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:160
+#: src/ui_adapters/secrets_controller/lifecycle.rs:155
 msgid "Wait for the operation to finish before accessing the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:175
+#: src/ui_adapters/secrets_controller/lifecycle.rs:170
 msgid "Checking your OpenPGP key…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:199
+#: src/ui_adapters/secrets_controller/lifecycle.rs:193
 msgid "Vault available. Its content opens when you select it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:203
+#: src/ui_adapters/secrets_controller/lifecycle.rs:197
 msgid ""
 "This computer has no private key for this vault. Import your key to unlock "
 "it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:217
+#: src/ui_adapters/secrets_controller/lifecycle.rs:211
 msgid "Your key could not be verified. The vault is still locked."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:239
+#: src/ui_adapters/secrets_controller/lifecycle.rs:233
 msgid "The initial settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:258
+#: src/ui_adapters/secrets_controller/lifecycle.rs:251
 msgid "The primary key preference could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:272
+#: src/ui_adapters/secrets_controller/lifecycle.rs:264
 msgid "The key chosen for the vault is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:282
+#: src/ui_adapters/secrets_controller/lifecycle.rs:273
 msgid "The vault's primary key could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:26
+#: src/ui_adapters/secrets_controller/organize.rs:27
 msgid "The folder's icon or color is not valid."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/organize.rs:38
 #: src/ui_adapters/secrets_controller/organize.rs:97
 #: src/ui_adapters/secrets_controller/organize.rs:126
-#: src/ui_adapters/secrets_controller/organize.rs:246
+#: src/ui_adapters/secrets_controller/organize.rs:244
 msgid "The selected folder is not valid."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/organize.rs:50
 #: src/ui_adapters/secrets_controller/organize.rs:141
-#: src/ui_adapters/secrets_controller/organize.rs:175
+#: src/ui_adapters/secrets_controller/organize.rs:174
 msgid "The destination folder is not valid."
 msgstr ""
 
@@ -8371,19 +8376,19 @@ msgid ""
 "descendants."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:182
+#: src/ui_adapters/secrets_controller/organize.rs:181
 msgid "Moving item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:223
+#: src/ui_adapters/secrets_controller/organize.rs:221
 msgid "Deleting item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:256
+#: src/ui_adapters/secrets_controller/organize.rs:254
 msgid "Deleting folder…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:395
+#: src/ui_adapters/secrets_controller.rs:396
 msgid "Vault not loaded"
 msgstr ""
 
@@ -8395,11 +8400,11 @@ msgstr ""
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:535
+#: src/ui_adapters/secrets_controller.rs:537
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:573
+#: src/ui_adapters/secrets_controller.rs:574
 msgid "Changes saved"
 msgstr ""
 
@@ -8407,26 +8412,26 @@ msgstr ""
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:584
+#: src/ui_adapters/secrets_controller.rs:581
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:626
+#: src/ui_adapters/secrets_controller.rs:623
 msgid ""
 "The chosen item already has a link. Choose another one or remove its link "
 "first."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:630
+#: src/ui_adapters/secrets_controller.rs:627
 msgid ""
 "The linked item is no longer available. Choose another one or select No link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:634
+#: src/ui_adapters/secrets_controller.rs:631
 msgid "The item is not valid. Check its fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:637
+#: src/ui_adapters/secrets_controller.rs:634
 msgid ""
 "This item changed while you were editing it. Open it again so you do not "
 "lose those changes."
@@ -8436,90 +8441,90 @@ msgstr ""
 msgid "Document type"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:419
-#: src/ui_adapters/secrets_projection/content.rs:429
+#: src/ui_adapters/secrets_projection/content.rs:417
+#: src/ui_adapters/secrets_projection/content.rs:427
 msgid "Document number"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:420
+#: src/ui_adapters/secrets_projection/content.rs:418
 msgid "Country"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:421
+#: src/ui_adapters/secrets_projection/content.rs:419
 msgid "Expiration"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/expanded.rs:121
+#: src/ui_adapters/secrets_projection/expanded.rs:122
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:226
-#: src/ui_adapters/secrets_projection.rs:266
+#: src/ui_adapters/secrets_projection.rs:227
+#: src/ui_adapters/secrets_projection.rs:267
 msgid "Text"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:258
+#: src/ui_adapters/secrets_projection.rs:259
 msgid "Pending to open"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:260
+#: src/ui_adapters/secrets_projection.rs:261
 msgid "Not readable on this device"
 msgstr ""
 
-#: src/ui_adapters/sensitive_clipboard.rs:82
+#: src/ui_adapters/sensitive_clipboard.rs:83
 msgid "The sensitive content could not be copied to the clipboard."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:171
+#: src/ui_adapters/synthetic_key_transfer.rs:172
 msgid ""
 "This is a key from your vault and it is not in GnuPG: it will be created "
 "when you import it."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:174
+#: src/ui_adapters/synthetic_key_transfer.rs:175
 msgid ""
 "This is a key from your vault. GnuPG only has its public part: the private "
 "part will be added."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:177
+#: src/ui_adapters/synthetic_key_transfer.rs:178
 msgid ""
 "This is a key from your vault and it is already in GnuPG: it will be merged "
 "(new identities, subkeys and signatures). Nothing is deleted."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:180
+#: src/ui_adapters/synthetic_key_transfer.rs:181
 msgid ""
 "This key is not the active vault's primary key and does not encrypt any of "
 "its items. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:183
+#: src/ui_adapters/synthetic_key_transfer.rs:184
 msgid ""
 "There is no active vault to compare with. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:186
+#: src/ui_adapters/synthetic_key_transfer.rs:187
 msgid ""
 "GnuPG could not be queried to review the key. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:240
+#: src/ui_adapters/synthetic_key_transfer.rs:241
 msgid "The key no longer belongs to the active vault. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:243
+#: src/ui_adapters/synthetic_key_transfer.rs:244
 msgid ""
 "The received block is not a single passphrase-protected private key with the "
 "offered fingerprint. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:246
+#: src/ui_adapters/synthetic_key_transfer.rs:247
 msgid ""
 "GnuPG could not import the key. Check GnuPG and try again from the phone."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:249
+#: src/ui_adapters/synthetic_key_transfer.rs:250
 msgid ""
 "The key was imported into GnuPG, but the challenge could not be decrypted "
 "(passphrase canceled or wrong?). The phone will not receive a confirmation."

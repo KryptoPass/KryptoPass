@@ -1,3 +1,4 @@
+use kryptopass_i18n::i18n;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 
@@ -81,16 +82,15 @@ impl qobject::BackupController {
             return;
         }
         let Some(path) = local_path(path) else {
-            self.as_mut().fail(crate::i18n::tr_noop(
-                "The backup destination is not a valid local path.",
-            ));
+            self.as_mut()
+                .fail(i18n!("The backup destination is not a valid local path."));
             return;
         };
         let recipients = match parse_selected_recipients(&recipients_json.to_string()) {
             Ok(recipients) => recipients,
             Err(_) => {
-                self.as_mut().fail(crate::i18n::tr_noop(
-                    "Select at least one valid key to protect the backup.",
+                self.as_mut().fail(i18n!(
+                    "Select at least one valid key to protect the backup."
                 ));
                 return;
             }
@@ -98,9 +98,8 @@ impl qobject::BackupController {
 
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-            "Encrypting and saving the backup…",
-        )));
+        self.as_mut()
+            .set_status(QString::from(i18n!("Encrypting and saving the backup…")));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || export_backup(&path, recipients, &GnuPgOpenPgp).map(|outcome| (outcome, path)),
@@ -114,7 +113,7 @@ impl qobject::BackupController {
                     }
                     Err(_) => controller
                         .as_mut()
-                        .fail(crate::i18n::tr_noop("The backup could not be saved. Check that you can write to the chosen folder and that the selected keys are still available.")),
+                        .fail(i18n!("The backup could not be saved. Check that you can write to the chosen folder and that the selected keys are still available.")),
                 }
             },
         );
@@ -127,7 +126,7 @@ impl qobject::BackupController {
         match app_paths::restored_vault_path(crate::app_info::APP.desktop_file_id) {
             Ok(path) => self.restore_backup(input, &path_to_url(&path)),
             Err(_) => self.as_mut().fail(
-                crate::i18n::tr_noop("The private folder could not be prepared for the restore. Check the permissions and available space in the KryptoPass data folder."),
+                i18n!("The private folder could not be prepared for the restore. Check the permissions and available space in the KryptoPass data folder."),
             ),
         }
     }
@@ -138,15 +137,14 @@ impl qobject::BackupController {
         }
         let (Some(input), Some(output)) = (local_path(input), local_path(output)) else {
             self.as_mut()
-                .fail(crate::i18n::tr_noop("Select valid local files to restore."));
+                .fail(i18n!("Select valid local files to restore."));
             return;
         };
 
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-            "Decrypting and checking the backup…",
-        )));
+        self.as_mut()
+            .set_status(QString::from(i18n!("Decrypting and checking the backup…")));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || restore_backup(&input, &output, &GnuPgOpenPgp).map(|outcome| (outcome, output)),
@@ -187,9 +185,11 @@ impl qobject::BackupController {
         }
     }
 
-    fn fail(mut self: Pin<&mut Self>, message: &'static str) {
-        self.as_mut().set_error_message(QString::from(message));
-        self.as_mut().set_status(QString::from(message));
+    fn fail(mut self: Pin<&mut Self>, message: impl Into<String>) {
+        let message = message.into();
+        self.as_mut()
+            .set_error_message(QString::from(message.as_str()));
+        self.as_mut().set_status(QString::from(message.as_str()));
         self.operation_failed();
     }
 }
@@ -208,33 +208,29 @@ fn path_to_url(path: &Path) -> QUrl {
 
 fn publish_status(outcome: BackupPublishOutcome) -> QString {
     match outcome {
-        BackupPublishOutcome::Durable => {
-            QString::from(crate::i18n::tr_noop("File saved successfully."))
-        }
-        BackupPublishOutcome::PublishedButDurabilityUnconfirmed => {
-            QString::from(crate::i18n::tr_noop(
-                "The file was saved, but it could not be confirmed that all changes reached the disk. Keep the original backup.",
-            ))
-        }
+        BackupPublishOutcome::Durable => QString::from(i18n!("File saved successfully.")),
+        BackupPublishOutcome::PublishedButDurabilityUnconfirmed => QString::from(i18n!(
+            "The file was saved, but it could not be confirmed that all changes reached the disk. Keep the original backup."
+        )),
     }
 }
 
-fn restore_error_message(error: &anyhow::Error) -> &'static str {
+fn restore_error_message(error: &anyhow::Error) -> String {
     match error.downcast_ref::<RestoreFailure>() {
-        Some(RestoreFailure::Input) => crate::i18n::tr_noop(
-            "The backup could not be read. Select an accessible backup file; it may have been moved or exceed the allowed size.",
+        Some(RestoreFailure::Input) => i18n!(
+            "The backup could not be read. Select an accessible backup file; it may have been moved or exceed the allowed size."
         ),
-        Some(RestoreFailure::Destination) => crate::i18n::tr_noop(
-            "The new vault could not be created. Check the available space and try the restore again.",
+        Some(RestoreFailure::Destination) => i18n!(
+            "The new vault could not be created. Check the available space and try the restore again."
         ),
-        Some(RestoreFailure::Decryption) => crate::i18n::tr_noop(
-            "The backup could not be decrypted. You need the private key of someone with access to it. Check that it is imported and try again; if GnuPG asks for a passphrase, enter it in its window. The file may also be damaged.",
+        Some(RestoreFailure::Decryption) => i18n!(
+            "The backup could not be decrypted. You need the private key of someone with access to it. Check that it is imported and try again; if GnuPG asks for a passphrase, enter it in its window. The file may also be damaged."
         ),
-        Some(RestoreFailure::InvalidBackup) => crate::i18n::tr_noop(
-            "The decrypted file is not a compatible KryptoPass backup or is damaged. Select another backup or try a newer version of KryptoPass.",
+        Some(RestoreFailure::InvalidBackup) => i18n!(
+            "The decrypted file is not a compatible KryptoPass backup or is damaged. Select another backup or try a newer version of KryptoPass."
         ),
-        None => crate::i18n::tr_noop(
-            "The restore could not be completed. Check the available space and the permissions of the KryptoPass data folder.",
+        None => i18n!(
+            "The restore could not be completed. Check the available space and the permissions of the KryptoPass data folder."
         ),
     }
 }

@@ -3,6 +3,7 @@
 use crate::search::{self, VaultSearchSession};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QStringList};
+use kryptopass_i18n::i18n;
 use kryptopass_search::{CatalogRecord, Limits, RecordKey, SearchError};
 use serde::Deserialize;
 use std::{collections::HashMap, pin::Pin, sync::Arc};
@@ -210,7 +211,7 @@ fn catalog(
                     folders
                         .get(&record.folder)
                         .cloned()
-                        .unwrap_or_else(|| crate::i18n::tr("No folder")),
+                        .unwrap_or_else(|| i18n!("No folder")),
                     kinds
                         .get(&record.kind)
                         .cloned()

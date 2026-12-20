@@ -1,6 +1,7 @@
 //! Earlier versions of an item and the activity report.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
     pub fn open_history_version(mut self: Pin<&mut Self>, index: i32) {
@@ -36,9 +37,9 @@ impl qobject::SecretsController {
                     Ok(item) => item,
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "item version did not open");
-                        controller.as_mut().fail_detail(crate::i18n::tr_noop(
-                            "That version of the item could not be opened.",
-                        ));
+                        controller
+                            .as_mut()
+                            .fail_detail(i18n!("That version of the item could not be opened."));
                         return;
                     }
                 };
@@ -165,8 +166,12 @@ impl qobject::SecretsController {
         }
         let report = activity_report(&self.as_ref().rust().detail_versions);
         match report.and_then(|report| write_activity_report(&report)) {
-            Ok(path) => self.activity_exported(&QUrl::from_local_file(&QString::from(path.to_string_lossy().as_ref()))),
-            Err(_) => self.fail(crate::i18n::tr_noop("The activity file could not be generated. Check the available space and try again.")),
+            Ok(path) => self.activity_exported(&QUrl::from_local_file(&QString::from(
+                path.to_string_lossy().as_ref(),
+            ))),
+            Err(_) => self.fail(i18n!(
+                "The activity file could not be generated. Check the available space and try again."
+            )),
         }
     }
 }
@@ -249,9 +254,9 @@ pub(super) fn activity_report(versions: &[EarlierVersion]) -> anyhow::Result<Str
     let zone = zone
         .as_ref()
         .ok_or_else(|| anyhow::anyhow!("local time zone unavailable"))?;
-    let mut report = String::from(crate::i18n::tr_noop(
-        "KryptoPass activity\nPrevious versions, from the most recent to the oldest.\nIt does not include passwords or credential values.\n\n",
-    ));
+    let mut report = i18n!(
+        "KryptoPass activity\nPrevious versions, from the most recent to the oldest.\nIt does not include passwords or credential values.\n\n"
+    );
     for EarlierVersion { at, .. } in versions {
         let date = i64::try_from(*at)
             .ok()
@@ -262,7 +267,7 @@ pub(super) fn activity_report(versions: &[EarlierVersion]) -> anyhow::Result<Str
                     .to_string()
             })
             .unwrap_or_else(|| format!("Unix {at}"));
-        report.push_str(&crate::i18n::trf("%1  Data edited\n", &[date]));
+        report.push_str(&i18n!("%1  Data edited\n", date));
     }
     Ok(report)
 }

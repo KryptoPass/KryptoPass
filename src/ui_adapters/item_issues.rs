@@ -5,6 +5,7 @@
 //! generic "check the fields" that mentions dates on a form with none. Only labels and limits
 //! go into the text, never values, so it is safe to show and to log.
 
+use kryptopass_i18n::{i18n, ki18n};
 use std::fmt;
 
 use kryptopass_core::vault::VaultError;
@@ -75,7 +76,7 @@ fn describe(issues: &ItemIssues, template: &str) -> String {
         }
     }
     if sentences.is_empty() {
-        return crate::i18n::tr_noop("The item is not valid.").to_owned();
+        return i18n!("The item is not valid.").to_owned();
     }
     sentences.join(" ")
 }
@@ -89,16 +90,16 @@ fn sentence(
     // «Sitio web» read the same way.
     let subject = match &issue.target {
         IssueTarget::Field(id) => field_label(id.as_str())
-            .map(|label| crate::i18n::trf("“%1”", &[label]))
-            .unwrap_or_else(|| crate::i18n::tr("a field")),
+            .map(|label| i18n!("“%1”", label))
+            .unwrap_or_else(|| i18n!("a field")),
         IssueTarget::Custom(index) => {
-            crate::i18n::trf("the added field #%1", &[(index + 1).to_string()])
+            i18n!("the added field #%1", (index + 1).to_string())
         }
-        IssueTarget::Value(index) => crate::i18n::trf("the value #%1", &[(index + 1).to_string()]),
+        IssueTarget::Value(index) => i18n!("the value #%1", (index + 1).to_string()),
         IssueTarget::Section(id) => section_title(id.as_str())
-            .map(|title| crate::i18n::trf("the section “%1”", &[title]))
-            .unwrap_or_else(|| crate::i18n::tr("a section")),
-        IssueTarget::Item => crate::i18n::tr("the item"),
+            .map(|title| i18n!("the section “%1”", title))
+            .unwrap_or_else(|| i18n!("a section")),
+        IssueTarget::Item => i18n!("the item"),
     };
     let limit = issue
         .limit
@@ -106,44 +107,55 @@ fn sentence(
         .unwrap_or_default();
     let arguments = [subject, limit];
     let text = match issue.code.as_str() {
-        "required" => crate::i18n::trf("%1 is missing.", &arguments),
-        "too-long" => crate::i18n::trf("%1 exceeds the maximum of %2 bytes.", &arguments),
-        "too-many" => crate::i18n::trf("%1 accepts at most %2 values.", &arguments),
-        "invalid-url" => crate::i18n::trf("%1 does not contain a valid web address.", &arguments),
-        "invalid-email" => {
-            crate::i18n::trf("%1 does not contain a valid email address.", &arguments)
-        }
-        "invalid-phone" => {
-            crate::i18n::trf("%1 does not contain a valid phone number.", &arguments)
-        }
-        "invalid-number" => crate::i18n::trf("%1 does not contain a valid number.", &arguments),
-        "invalid-date" => crate::i18n::trf(
-            "%1 does not contain a valid date; use YYYY-MM-DD.",
-            &arguments,
-        ),
-        "invalid-totp" => crate::i18n::trf(
-            "%1 does not contain a valid TOTP seed (Base32 or otpauth://).",
-            &arguments,
-        ),
-        "invalid-card-number" => {
-            crate::i18n::trf("%1 does not contain a valid card number.", &arguments)
-        }
-        "invalid-digits" => crate::i18n::trf(
-            "%1 does not have the expected number of digits.",
-            &arguments,
-        ),
-        "invalid-choice" => crate::i18n::trf("%1 has an option that does not exist.", &arguments),
-        "invalid-characters" => {
-            crate::i18n::trf("%1 contains characters that are not allowed.", &arguments)
-        }
-        "invalid-ssh-key" => crate::i18n::trf("%1 does not contain a valid SSH key.", &arguments),
-        "invalid-wifi-password" => {
-            crate::i18n::trf("%1 does not contain a valid Wi-Fi password.", &arguments)
-        }
-        "duplicate-field" | "duplicate-custom-id" => {
-            crate::i18n::trf("%1 appears more than once.", &arguments)
-        }
-        _ => crate::i18n::trf("%1 does not have a valid value.", &arguments),
+        "required" => ki18n!("%1 is missing.").args(&arguments).to_string(),
+        "too-long" => ki18n!("%1 exceeds the maximum of %2 bytes.")
+            .args(&arguments)
+            .to_string(),
+        "too-many" => ki18n!("%1 accepts at most %2 values.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-url" => ki18n!("%1 does not contain a valid web address.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-email" => ki18n!("%1 does not contain a valid email address.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-phone" => ki18n!("%1 does not contain a valid phone number.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-number" => ki18n!("%1 does not contain a valid number.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-date" => ki18n!("%1 does not contain a valid date; use YYYY-MM-DD.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-totp" => ki18n!("%1 does not contain a valid TOTP seed (Base32 or otpauth://).")
+            .args(&arguments)
+            .to_string(),
+        "invalid-card-number" => ki18n!("%1 does not contain a valid card number.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-digits" => ki18n!("%1 does not have the expected number of digits.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-choice" => ki18n!("%1 has an option that does not exist.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-characters" => ki18n!("%1 contains characters that are not allowed.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-ssh-key" => ki18n!("%1 does not contain a valid SSH key.")
+            .args(&arguments)
+            .to_string(),
+        "invalid-wifi-password" => ki18n!("%1 does not contain a valid Wi-Fi password.")
+            .args(&arguments)
+            .to_string(),
+        "duplicate-field" | "duplicate-custom-id" => ki18n!("%1 appears more than once.")
+            .args(&arguments)
+            .to_string(),
+        _ => ki18n!("%1 does not have a valid value.")
+            .args(&arguments)
+            .to_string(),
     };
     capitalized(text)
 }

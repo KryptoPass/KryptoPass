@@ -1,6 +1,7 @@
 //! Sending an OpenPGP identity to a paired device.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 /// Cancels a start that reached the session owner but could not be committed
 /// into the Qt controller state. The guard remains armed while queued work is
@@ -90,15 +91,15 @@ pub(super) fn synthetic_transfer_phase_code(
 fn synthetic_transfer_error_message(
     purpose: KeyTransferPurpose,
     error: kryptopass_devices::SyntheticTransferError,
-) -> &'static str {
+) -> String {
     use kryptopass_devices::SyntheticTransferError;
     match (purpose, error) {
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Unsupported) => {
-            crate::i18n::tr_noop("The phone cannot receive your key. Update KryptoPass on Android.")
+            i18n!("The phone cannot receive your key. Update KryptoPass on Android.")
         }
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Invalid) => {
-            crate::i18n::tr_noop(
-                "Your key could not be exported: the passphrase was canceled or the key is not available. No private material was sent.",
+            i18n!(
+                "Your key could not be exported: the passphrase was canceled or the key is not available. No private material was sent."
             )
         }
         (_, error) => synthetic_transfer_fallback_message(error),
@@ -107,24 +108,24 @@ fn synthetic_transfer_error_message(
 
 fn synthetic_transfer_fallback_message(
     error: kryptopass_devices::SyntheticTransferError,
-) -> &'static str {
+) -> String {
     use kryptopass_devices::SyntheticTransferError;
     match error {
-        SyntheticTransferError::Unsupported => crate::i18n::tr_noop(
-            "The phone or the session does not support the synthetic transfer.",
-        ),
+        SyntheticTransferError::Unsupported => {
+            i18n!("The phone or the session does not support the synthetic transfer.")
+        }
         SyntheticTransferError::Busy => {
-            crate::i18n::tr_noop("A transfer has already been started in this session.")
+            i18n!("A transfer has already been started in this session.")
         }
-        SyntheticTransferError::Invalid => crate::i18n::tr_noop(
-            "The local synthetic key could not be prepared. No private material was sent.",
-        ),
+        SyntheticTransferError::Invalid => {
+            i18n!("The local synthetic key could not be prepared. No private material was sent.")
+        }
         SyntheticTransferError::Expired => {
-            crate::i18n::tr_noop("The transfer expired. Start the test again.")
+            i18n!("The transfer expired. Start the test again.")
         }
-        SyntheticTransferError::WrongSession => crate::i18n::tr_noop(
-            "The session or generation changed. Reconnect before trying again.",
-        ),
+        SyntheticTransferError::WrongSession => {
+            i18n!("The session or generation changed. Reconnect before trying again.")
+        }
     }
 }
 
@@ -170,8 +171,8 @@ impl qobject::PeersController {
     ) {
         if !cfg!(debug_assertions) && matches!(purpose, KeyTransferPurpose::SyntheticFixture) {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "The synthetic transfer is only available in Desktop debug builds.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "The synthetic transfer is only available in Desktop debug builds."
                 )));
             return;
         }
@@ -184,16 +185,16 @@ impl qobject::PeersController {
         }
         let Some(peer) = parse_device_id(&device_id.to_string()) else {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "Select an authorized, connected phone.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "Select an authorized, connected phone."
                 )));
             return;
         };
         let Some(expected_generation) = connection_generation.to_string().parse::<u64>().ok()
         else {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "The session changed. Reopen the confirmation.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "The session changed. Reopen the confirmation."
                 )));
             return;
         };
@@ -213,8 +214,8 @@ impl qobject::PeersController {
         };
         if !valid_approval {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "The chosen key is not valid. Reopen the selection and check its fingerprint.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "The chosen key is not valid. Reopen the selection and check its fingerprint."
                 )));
             return;
         }
@@ -238,15 +239,15 @@ impl qobject::PeersController {
             });
         if !connected || !ready {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "The phone is no longer connected or cannot receive this key.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "The phone is no longer connected or cannot receive this key."
                 )));
             return;
         }
         let Some(owner) = self.rust().resume_owner.clone() else {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(crate::i18n::tr_noop(
-                    "The active session's owner could not be accessed.",
+                .set_synthetic_transfer_error(QString::from(i18n!(
+                    "The active session's owner could not be accessed."
                 )));
             return;
         };
@@ -324,7 +325,7 @@ impl qobject::PeersController {
                     object.as_mut().rust_mut().synthetic_transfer_preparing_peer = None;
                     object.as_mut().set_synthetic_transfer_preparing(false);
                     object.as_mut().set_synthetic_transfer_error(QString::from(
-                        crate::i18n::tr_noop("The session changed before the transfer was activated. No private material will be sent."),
+                        i18n!("The session changed before the transfer was activated. No private material will be sent."),
                     ));
                     return;
                 }

@@ -1,5 +1,6 @@
 //! Common metadata, sessions and typed content projections consumed by QML.
 
+use kryptopass_i18n::i18n;
 mod content;
 mod expanded;
 
@@ -223,7 +224,7 @@ pub(super) fn store_snapshot(
                 "title": state.title,
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
-                "format": crate::i18n::tr_noop("Text"),
+                "format": i18n!("Text"),
                 "iconSource": crate::infrastructure::entry_icons::source_for(display_icon),
                 "icon": state.icon,
                 "revision": item.revision,
@@ -254,16 +255,16 @@ pub(super) fn store_snapshot(
         json!({
             "id": item.id.0.to_string(),
             "folder": "",
-            "title": crate::i18n::tr(if ours {
-                crate::i18n::tr_noop("Pending to open")
+            "title": if ours {
+                i18n!("Pending to open")
             } else {
-                crate::i18n::tr_noop("Not readable on this device")
-            }),
+                i18n!("Not readable on this device")
+            },
             // "foreign": no recipient key is here. "pending": one is, but it is not open yet.
             "unreadableReason": if ours { "pending" } else { "foreign" },
             "relatedEntryId": "",
             "kind": "custom",
-            "format": crate::i18n::tr_noop("Text"),
+            "format": i18n!("Text"),
             "iconSource": "",
             "icon": null,
             "revision": 0,

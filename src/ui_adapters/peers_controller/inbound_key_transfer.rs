@@ -1,6 +1,7 @@
 //! Receiving an OpenPGP identity from a paired device, reviewed before import.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 /// Secret-free UI state of the phone → Desktop vault-identity transfer.
 pub(super) struct InboundTransferUi {
@@ -123,7 +124,7 @@ impl qobject::PeersController {
                     phase: "assessing",
                     received: 0,
                     total: inbound.total_size,
-                    message: String::from(crate::i18n::tr_noop("Reviewing the offered key…")),
+                    message: i18n!("Reviewing the offered key…"),
                     error: false,
                     decision_sent: false,
                     import_started: false,
@@ -144,47 +145,43 @@ impl qobject::PeersController {
                     InboundTransferPhase::AwaitingDecision => {}
                     InboundTransferPhase::Receiving => {
                         ui.phase = "receiving";
-                        ui.message =
-                            String::from(crate::i18n::tr_noop("Receiving the key from the phone…"));
+                        ui.message = i18n!("Receiving the key from the phone…");
                     }
                     InboundTransferPhase::Importing => {
                         if !ui.import_started {
                             ui.import_started = true;
                             ui.phase = "importing";
-                            ui.message = String::from(crate::i18n::tr_noop(
-                                "Key received and verified (SHA-256). Importing into GnuPG…",
-                            ));
+                            ui.message =
+                                i18n!("Key received and verified (SHA-256). Importing into GnuPG…");
                             start_import = true;
                         }
                     }
                     InboundTransferPhase::Complete => {
                         ui.phase = "complete";
                         ui.error = false;
-                        ui.message = String::from(crate::i18n::tr_noop(
-                            "Key imported into GnuPG and checked with the challenge. The phone received the confirmation.",
-                        ));
+                        ui.message = i18n!(
+                            "Key imported into GnuPG and checked with the challenge. The phone received the confirmation."
+                        );
                     }
                     InboundTransferPhase::Rejected => {
                         ui.phase = "rejected";
                         if ui.message.is_empty() || !ui.error {
-                            ui.message = String::from(crate::i18n::tr_noop(
-                                "Transfer rejected. Nothing was received.",
-                            ));
+                            ui.message = i18n!("Transfer rejected. Nothing was received.");
                         }
                     }
                     InboundTransferPhase::Cancelled => {
                         ui.phase = "cancelled";
                         ui.error = true;
-                        ui.message = String::from(crate::i18n::tr_noop(
-                            "The phone canceled the transfer. What was received was discarded.",
-                        ));
+                        ui.message = i18n!(
+                            "The phone canceled the transfer. What was received was discarded."
+                        );
                     }
                     InboundTransferPhase::Expired => {
                         ui.phase = "expired";
                         ui.error = true;
-                        ui.message = String::from(crate::i18n::tr_noop(
-                            "The transfer expired (5 minutes after the offer). What was received was discarded.",
-                        ));
+                        ui.message = i18n!(
+                            "The transfer expired (5 minutes after the offer). What was received was discarded."
+                        );
                     }
                     InboundTransferPhase::Failed => {
                         if previous != "failed" {
@@ -192,29 +189,29 @@ impl qobject::PeersController {
                             // A local import failure already set a precise message.
                             if !ui.error {
                                 ui.error = true;
-                                ui.message = String::from(match inbound.failure {
-                                    Some(InboundTransferFailure::Protocol) => crate::i18n::tr_noop(
-                                        "The transfer did not respect the announced order or size. What was received was discarded.",
+                                ui.message = match inbound.failure {
+                                    Some(InboundTransferFailure::Protocol) => i18n!(
+                                        "The transfer did not respect the announced order or size. What was received was discarded."
                                     ),
-                                    Some(InboundTransferFailure::Digest) => crate::i18n::tr_noop(
-                                        "The received key does not match the offer (SHA-256). It was discarded.",
+                                    Some(InboundTransferFailure::Digest) => i18n!(
+                                        "The received key does not match the offer (SHA-256). It was discarded."
                                     ),
                                     Some(InboundTransferFailure::Remote(_)) => {
-                                        crate::i18n::tr_noop(
-                                            "The phone interrupted the transfer. What was received was discarded.",
+                                        i18n!(
+                                            "The phone interrupted the transfer. What was received was discarded."
                                         )
                                     }
                                     Some(InboundTransferFailure::Disconnected) => {
-                                        crate::i18n::tr_noop(
-                                            "The connection was lost before finishing. What was received was discarded.",
+                                        i18n!(
+                                            "The connection was lost before finishing. What was received was discarded."
                                         )
                                     }
                                     Some(InboundTransferFailure::Local) | None => {
-                                        crate::i18n::tr_noop(
-                                            "The key could not be imported or checked. What was received was discarded.",
+                                        i18n!(
+                                            "The key could not be imported or checked. What was received was discarded."
                                         )
                                     }
-                                });
+                                };
                             }
                         }
                     }
@@ -317,11 +314,11 @@ impl qobject::PeersController {
         if let Some(ui) = self.as_mut().rust_mut().inbound_transfer.as_mut() {
             ui.decision_sent = true;
             ui.error = false;
-            ui.message = String::from(if accepted {
-                crate::i18n::tr_noop("Accepted. Waiting for the phone's key…")
+            ui.message = if accepted {
+                i18n!("Accepted. Waiting for the phone's key…")
             } else {
-                crate::i18n::tr_noop("You rejected the transfer. Nothing will be received.")
-            });
+                i18n!("You rejected the transfer. Nothing will be received.")
+            };
         }
         tracing::info!(accepted, "Inbound key transfer: local decision");
         self.as_mut().publish_inbound_key_transfer();
@@ -341,8 +338,8 @@ impl qobject::PeersController {
             let _ = thread.queue(move |mut object| {
                 object.as_mut().update_inbound(transfer_id, |ui| {
                     ui.error = true;
-                    ui.message = String::from(
-                        crate::i18n::tr_noop("Your decision could not be sent: the session changed or the offer expired."),
+                    ui.message = i18n!(
+                        "Your decision could not be sent: the session changed or the offer expired."
                     );
                 });
             });
@@ -383,11 +380,11 @@ impl qobject::PeersController {
                                 return;
                             }
                             ui.phase = stage;
-                            ui.message = String::from(if stage == "verifying" {
-                                crate::i18n::tr_noop("Key imported. Checking that it decrypts the challenge; GnuPG may ask for its passphrase…")
+                            ui.message = if stage == "verifying" {
+                                i18n!("Key imported. Checking that it decrypts the challenge; GnuPG may ask for its passphrase…")
                             } else {
-                                crate::i18n::tr_noop("Importing the key into GnuPG…")
-                            });
+                                i18n!("Importing the key into GnuPG…")
+                            };
                         });
                     });
                     },
@@ -419,9 +416,7 @@ impl qobject::PeersController {
                 object.as_mut().update_inbound(transfer_id, |ui| match outcome {
                     Some(Ok(())) => {
                         if ui.phase != "complete" {
-                            ui.message = String::from(
-                                crate::i18n::tr_noop("Key imported and checked. Sending the confirmation to the phone…"),
-                            );
+                            ui.message = i18n!("Key imported and checked. Sending the confirmation to the phone…");
                         }
                     }
                     Some(Err(Some(failure))) => {
@@ -432,9 +427,7 @@ impl qobject::PeersController {
                     Some(Err(None)) | None => {
                         ui.phase = "failed";
                         ui.error = true;
-                        ui.message = String::from(
-                            crate::i18n::tr_noop("The session changed before importing. Nothing was imported."),
-                        );
+                        ui.message = i18n!("The session changed before importing. Nothing was imported.");
                     }
                 });
             });
@@ -475,7 +468,7 @@ impl qobject::PeersController {
                     "transferId": hex_transfer_id(&ui.transfer_id),
                     "fingerprint": grouped_fingerprint(&fingerprint),
                     "assessment": assessment.map_or("pending", |value| value.code()),
-                    "assessmentMessage": assessment.map_or("", |value| value.message()),
+                    "assessmentMessage": assessment.map_or_else(String::new, |value| value.message()),
                     "phase": ui.phase,
                     "received": ui.received,
                     "total": ui.total,

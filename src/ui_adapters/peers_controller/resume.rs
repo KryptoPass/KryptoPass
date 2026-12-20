@@ -1,6 +1,7 @@
 //! The process-owned listener that keeps paired devices reconnecting while the app runs.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::PeersController {
     /// Starts the process-owned durable listener independently of the dialog.
@@ -152,8 +153,8 @@ impl qobject::PeersController {
         } else if state.profile_error && !self.rust().busy && !self.rust().maintenance_busy {
             self.as_mut()
                 .set_status_code(QString::from("profile_error"));
-            self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "The saved devices could not be loaded.",
+            self.as_mut().set_status(QString::from(i18n!(
+                "The saved devices could not be loaded."
             )));
         }
     }

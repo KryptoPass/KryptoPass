@@ -1,4 +1,8 @@
-use super::trf;
+use kryptopass_i18n::Message;
+
+fn trf(source: &'static str, arguments: &[String]) -> String {
+    Message::new(source).args(arguments).source()
+}
 
 #[test]
 fn numbered_arguments_follow_marker_order_and_repeat() {

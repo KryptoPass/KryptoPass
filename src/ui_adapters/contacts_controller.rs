@@ -1,3 +1,4 @@
+use kryptopass_i18n::i18n;
 use std::pin::Pin;
 
 use cxx_qt::{CxxQtType, casting::Upcast};
@@ -97,10 +98,9 @@ impl qobject::ContactsController {
     pub fn open_contacts(mut self: Pin<&mut Self>) {
         let opened = unsafe { native_ffi::open_contacts() };
         if !opened {
-            self.as_mut()
-                .set_error_message(QString::from(crate::i18n::tr_noop(
-                    "KDE Contacts could not be opened. Check that KAddressBook is installed.",
-                )));
+            self.as_mut().set_error_message(QString::from(i18n!(
+                "KDE Contacts could not be opened. Check that KAddressBook is installed."
+            )));
         }
     }
 
@@ -114,9 +114,7 @@ impl qobject::ContactsController {
     pub fn edit_contact(mut self: Pin<&mut Self>, uid: &QString) {
         if uid.is_empty() {
             self.as_mut()
-                .set_error_message(QString::from(crate::i18n::tr_noop(
-                    "The selected contact is not valid.",
-                )));
+                .set_error_message(QString::from(i18n!("The selected contact is not valid.")));
             return;
         }
         self.as_mut().begin_operation();
@@ -125,10 +123,9 @@ impl qobject::ContactsController {
 
     pub fn choose_contact_for_key(mut self: Pin<&mut Self>, fingerprint: &QString) {
         if !is_full_fingerprint(&String::from(fingerprint)) {
-            self.as_mut()
-                .set_error_message(QString::from(crate::i18n::tr_noop(
-                    "Only a full OpenPGP fingerprint can be linked.",
-                )));
+            self.as_mut().set_error_message(QString::from(i18n!(
+                "Only a full OpenPGP fingerprint can be linked."
+            )));
             return;
         }
         self.as_mut().begin_operation();
@@ -141,10 +138,9 @@ impl qobject::ContactsController {
         let fingerprints: Vec<String> = match serde_json::from_str(&fingerprints_json) {
             Ok(fingerprints) => fingerprints,
             Err(_) => {
-                self.as_mut()
-                    .set_error_message(QString::from(crate::i18n::tr_noop(
-                        "The list of available fingerprints could not be read.",
-                    )));
+                self.as_mut().set_error_message(QString::from(i18n!(
+                    "The list of available fingerprints could not be read."
+                )));
                 return;
             }
         };
@@ -190,10 +186,9 @@ impl qobject::ContactsController {
             }
         }
         if candidates.is_empty() {
-            self.as_mut()
-                .set_error_message(QString::from(crate::i18n::tr_noop(
-                    "Refresh KDE Contacts. No contacts are linked to the valid keys available.",
-                )));
+            self.as_mut().set_error_message(QString::from(i18n!(
+                "Refresh KDE Contacts. No contacts are linked to the valid keys available."
+            )));
             return;
         }
         self.as_mut().set_error_message(QString::default());

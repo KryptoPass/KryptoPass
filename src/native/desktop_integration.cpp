@@ -176,13 +176,6 @@ QString translate_ui(const QString &source)
     return message.toString();
 }
 
-QString translate_plural(const QString &singular, const QString &plural, int count)
-{
-    const auto singularBytes = singular.toUtf8();
-    const auto pluralBytes = plural.toUtf8();
-    return ki18np(singularBytes.constData(), pluralBytes.constData()).subs(count).toString();
-}
-
 QString desktop_actions()
 {
     QJsonObject object;

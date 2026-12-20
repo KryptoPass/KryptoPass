@@ -3,6 +3,7 @@
 //! automatically; nothing here picks a carrier.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 /// VPN state for QML: 0 no VPN needed, 1 unverifiable, 2 active, 3 inactive.
 fn vpn_status_code(policy: NetworkPrivacyPolicy) -> i32 {
@@ -17,23 +18,22 @@ fn vpn_status_code(policy: NetworkPrivacyPolicy) -> i32 {
 /// One line for the window: what LAN and the Internet will do right now,
 /// or the concrete reason one of them will not be used.
 fn network_summary(policy: NetworkPrivacyPolicy, lan_addresses: usize, chosen: bool) -> String {
-    use crate::i18n::{tr, trf};
     // Fresh guards: the summary must not pin a route generation.
     let lan = match NetworkPolicyGuard::new(policy).preflight(NetworkUse::Lan) {
-        Ok(()) if lan_addresses == 0 && chosen => tr("Chosen interface without address"),
-        Ok(()) if lan_addresses == 0 => tr("No local network"),
-        Ok(()) => trf("LAN on %1 addresses", &[lan_addresses.to_string()]),
-        Err(NetworkPolicyError::LanOffWithVpn) => tr("LAN off with VPN"),
-        Err(NetworkPolicyError::RelayRequired) => tr("LAN off (relay only)"),
-        Err(_) => tr("LAN unavailable"),
+        Ok(()) if lan_addresses == 0 && chosen => i18n!("Chosen interface without address"),
+        Ok(()) if lan_addresses == 0 => i18n!("No local network"),
+        Ok(()) => i18n!("LAN on %1 addresses", lan_addresses.to_string()),
+        Err(NetworkPolicyError::LanOffWithVpn) => i18n!("LAN off with VPN"),
+        Err(NetworkPolicyError::RelayRequired) => i18n!("LAN off (relay only)"),
+        Err(_) => i18n!("LAN unavailable"),
     };
     let guard = NetworkPolicyGuard::new(policy);
     let internet = match guard.preflight(NetworkUse::Internet) {
-        Ok(()) if guard.vpn_status() == VpnStatus::Active => tr("Internet through VPN"),
-        Ok(()) => tr("Internet"),
-        Err(NetworkPolicyError::VpnInactive) => tr("Internet paused: no VPN"),
-        Err(NetworkPolicyError::VpnUnverifiable) => tr("Internet paused: VPN not verifiable"),
-        Err(_) => tr("Internet unavailable"),
+        Ok(()) if guard.vpn_status() == VpnStatus::Active => i18n!("Internet through VPN"),
+        Ok(()) => i18n!("Internet"),
+        Err(NetworkPolicyError::VpnInactive) => i18n!("Internet paused: no VPN"),
+        Err(NetworkPolicyError::VpnUnverifiable) => i18n!("Internet paused: VPN not verifiable"),
+        Err(_) => i18n!("Internet unavailable"),
     };
     format!("{lan} · {internet}")
 }
@@ -53,7 +53,7 @@ impl qobject::PeersController {
                 self.as_mut()
                     .set_status_code(QString::from("network_policy_blocked"));
                 self.as_mut().set_status(QString::from(
-                    crate::i18n::tr_noop("The network privacy policy could not be read. Recovery connections are blocked until the settings are repaired."),
+                    i18n!("The network privacy policy could not be read. Recovery connections are blocked until the settings are repaired."),
                 ));
                 return;
             }
@@ -88,13 +88,13 @@ impl qobject::PeersController {
             .map(|interface| interface.name.clone())
             .collect();
         let mut display = QStringList::default();
-        display.append(QString::from(crate::i18n::tr("All")));
+        display.append(QString::from(i18n!("All")));
         for interface in &interfaces {
             use kryptopass_net::OfferInterfaceKind;
             let kind = match interface.kind {
-                OfferInterfaceKind::Hardware => crate::i18n::tr("network"),
-                OfferInterfaceKind::Tunnel => crate::i18n::tr("VPN"),
-                OfferInterfaceKind::Virtual => crate::i18n::tr("virtual"),
+                OfferInterfaceKind::Hardware => i18n!("network"),
+                OfferInterfaceKind::Tunnel => i18n!("VPN"),
+                OfferInterfaceKind::Virtual => i18n!("virtual"),
             };
             let addresses = interface
                 .addresses
@@ -110,10 +110,7 @@ impl qobject::PeersController {
         // Keep a saved interface that is gone now, so the choice is not lost.
         if let Some(saved) = settings.lan_interface.as_ref() {
             if !names.contains(saved) {
-                display.append(QString::from(crate::i18n::trf(
-                    "%1 (not connected)",
-                    std::slice::from_ref(saved),
-                )));
+                display.append(QString::from(i18n!("%1 (not connected)", saved.clone(),)));
                 names.push(saved.clone());
             }
         }
@@ -173,8 +170,8 @@ impl qobject::PeersController {
         let Ok(policy) = saved else {
             self.as_mut()
                 .set_status_code(QString::from("network_policy_blocked"));
-            self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "The LAN interface could not be saved. No changes were applied.",
+            self.as_mut().set_status(QString::from(i18n!(
+                "The LAN interface could not be saved. No changes were applied."
             )));
             return;
         };
@@ -217,8 +214,8 @@ impl qobject::PeersController {
             Err(()) => {
                 self.as_mut()
                     .set_status_code(QString::from("network_policy_blocked"));
-                self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                    "The network policy file could not be located. No changes were applied.",
+                self.as_mut().set_status(QString::from(i18n!(
+                    "The network policy file could not be located. No changes were applied."
                 )));
                 return;
             }
@@ -239,8 +236,8 @@ impl qobject::PeersController {
         {
             self.as_mut()
                 .set_status_code(QString::from("network_policy_blocked"));
-            self.as_mut().set_status(QString::from(crate::i18n::tr_noop(
-                "The network policy could not be saved. No changes were applied.",
+            self.as_mut().set_status(QString::from(i18n!(
+                "The network policy could not be saved. No changes were applied."
             )));
             return;
         }
@@ -269,7 +266,7 @@ impl qobject::PeersController {
             self.as_mut()
                 .set_status_code(QString::from("network_policy_changed"));
             self.as_mut().set_status(QString::from(
-                crate::i18n::tr_noop("The network policy changed. The operation is being closed and its previous route will not be reused."),
+                i18n!("The network policy changed. The operation is being closed and its previous route will not be reused."),
             ));
         }
     }

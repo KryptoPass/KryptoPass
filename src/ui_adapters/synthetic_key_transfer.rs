@@ -6,6 +6,7 @@
 //! normal GnuPG keyring; the real-key path reads only the approved fingerprint.
 
 use kryptopass_devices::{SyntheticKeyTransferSend, SyntheticTransferError};
+use kryptopass_i18n::i18n;
 
 #[cfg(debug_assertions)]
 pub(crate) fn fingerprint() -> String {
@@ -165,25 +166,25 @@ impl InboundAssessment {
         }
     }
 
-    pub(crate) const fn message(self) -> &'static str {
+    pub(crate) fn message(self) -> String {
         match self {
-            Self::New => crate::i18n::tr_noop(
-                "This is a key from your vault and it is not in GnuPG: it will be created when you import it.",
+            Self::New => i18n!(
+                "This is a key from your vault and it is not in GnuPG: it will be created when you import it."
             ),
-            Self::AddSecret => crate::i18n::tr_noop(
-                "This is a key from your vault. GnuPG only has its public part: the private part will be added.",
+            Self::AddSecret => i18n!(
+                "This is a key from your vault. GnuPG only has its public part: the private part will be added."
             ),
-            Self::Merge => crate::i18n::tr_noop(
-                "This is a key from your vault and it is already in GnuPG: it will be merged (new identities, subkeys and signatures). Nothing is deleted.",
+            Self::Merge => i18n!(
+                "This is a key from your vault and it is already in GnuPG: it will be merged (new identities, subkeys and signatures). Nothing is deleted."
             ),
-            Self::VaultMismatch => crate::i18n::tr_noop(
-                "This key is not the active vault's primary key and does not encrypt any of its items. It was rejected automatically.",
+            Self::VaultMismatch => i18n!(
+                "This key is not the active vault's primary key and does not encrypt any of its items. It was rejected automatically."
             ),
-            Self::NoVault => crate::i18n::tr_noop(
-                "There is no active vault to compare with. It was rejected automatically.",
-            ),
-            Self::Unavailable => crate::i18n::tr_noop(
-                "GnuPG could not be queried to review the key. It was rejected automatically.",
+            Self::NoVault => {
+                i18n!("There is no active vault to compare with. It was rejected automatically.")
+            }
+            Self::Unavailable => i18n!(
+                "GnuPG could not be queried to review the key. It was rejected automatically."
             ),
         }
     }
@@ -234,19 +235,19 @@ pub(crate) struct InboundImportFailure {
 }
 
 impl InboundImportFailure {
-    pub(crate) const fn message(self) -> &'static str {
+    pub(crate) fn message(self) -> String {
         match self.stage.as_bytes() {
-            b"vault" => crate::i18n::tr_noop(
-                "The key no longer belongs to the active vault. Nothing was imported.",
+            b"vault" => {
+                i18n!("The key no longer belongs to the active vault. Nothing was imported.")
+            }
+            b"validate" => i18n!(
+                "The received block is not a single passphrase-protected private key with the offered fingerprint. Nothing was imported."
             ),
-            b"validate" => crate::i18n::tr_noop(
-                "The received block is not a single passphrase-protected private key with the offered fingerprint. Nothing was imported.",
-            ),
-            b"import" => crate::i18n::tr_noop(
-                "GnuPG could not import the key. Check GnuPG and try again from the phone.",
-            ),
-            _ => crate::i18n::tr_noop(
-                "The key was imported into GnuPG, but the challenge could not be decrypted (passphrase canceled or wrong?). The phone will not receive a confirmation.",
+            b"import" => {
+                i18n!("GnuPG could not import the key. Check GnuPG and try again from the phone.")
+            }
+            _ => i18n!(
+                "The key was imported into GnuPG, but the challenge could not be decrypted (passphrase canceled or wrong?). The phone will not receive a confirmation."
             ),
         }
     }

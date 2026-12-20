@@ -62,50 +62,6 @@ pub fn translate(source: &QString) -> QString {
     crate::ui_adapters::native_ffi::ffi::translate_ui(source)
 }
 
-pub fn tr(source: &str) -> String {
-    translate(&QString::from(source)).to_string()
-}
-
-/// Marks a text that is translated later, where it is shown, and returns it
-/// unchanged.
-pub const fn tr_noop(source: &'static str) -> &'static str {
-    source
-}
-
-/// Substitutes numbered placeholders without interpreting argument contents.
-pub fn trf(source: &str, arguments: &[String]) -> String {
-    let translated = tr(source);
-    let mut output = String::new();
-    let mut remainder = translated.as_str();
-    while let Some(start) = remainder.find('%') {
-        output.push_str(&remainder[..start]);
-        remainder = &remainder[start + 1..];
-        let digits = remainder.bytes().take_while(u8::is_ascii_digit).count();
-        let argument = remainder[..digits]
-            .parse::<usize>()
-            .ok()
-            .and_then(|number| number.checked_sub(1))
-            .and_then(|index| arguments.get(index));
-        if let Some(argument) = argument {
-            output.push_str(argument);
-            remainder = &remainder[digits..];
-        } else {
-            output.push('%');
-        }
-    }
-    output.push_str(remainder);
-    output
-}
-
-/// The plural form for `count`; `%1` in either form is the count.
-pub fn trp(singular: &str, plural: &str, count: usize) -> QString {
-    crate::ui_adapters::native_ffi::ffi::translate_plural(
-        &QString::from(singular),
-        &QString::from(plural),
-        i32::try_from(count).unwrap_or(i32::MAX),
-    )
-}
-
 #[cfg(test)]
 #[path = "../tests/unit/i18n.rs"]
 mod tests;

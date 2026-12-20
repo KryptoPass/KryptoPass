@@ -5,6 +5,7 @@
 //! field. Saving starts from the content that was opened, so fields an editor
 //! does not show survive.
 
+use kryptopass_i18n::i18n;
 use std::sync::Arc;
 
 use anyhow::{Context, Result};
@@ -412,21 +413,18 @@ impl DraftContent {
                 if let Some(section) = section_for_custom(template) {
                     for document in std::mem::take(&mut draft.documents) {
                         for (label, value) in [
-                            (
-                                crate::i18n::tr_noop("Document type"),
-                                &document.document_type,
-                            ),
-                            (crate::i18n::tr_noop("Document number"), &document.number),
-                            (crate::i18n::tr_noop("Country"), &document.country),
-                            (crate::i18n::tr_noop("Expiration"), &document.expires),
+                            (i18n!("Document type"), &document.document_type),
+                            (i18n!("Document number"), &document.number),
+                            (i18n!("Country"), &document.country),
+                            (i18n!("Expiration"), &document.expires),
                         ] {
                             if !value.is_empty() {
                                 let mut custom = CustomValue::new(
                                     section.clone(),
-                                    crate::i18n::tr(label).into(),
+                                    label.clone().into(),
                                     value.clone(),
                                 );
-                                custom.concealed = label == crate::i18n::tr_noop("Document number");
+                                custom.concealed = label == i18n!("Document number");
                                 content.add_custom(custom);
                             }
                         }

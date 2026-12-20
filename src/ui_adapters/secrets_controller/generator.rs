@@ -1,6 +1,7 @@
 //! The password generator.
 
 use super::*;
+use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
     pub fn generate_password(
@@ -13,14 +14,13 @@ impl qobject::SecretsController {
         excluded: &QString,
     ) {
         if *self.locked() {
-            self.as_mut().fail(crate::i18n::tr_noop(
-                "Unlock the vault before generating a password.",
-            ));
+            self.as_mut()
+                .fail(i18n!("Unlock the vault before generating a password."));
             return;
         }
         let Ok(length) = usize::try_from(length) else {
             self.as_mut()
-                .fail(crate::i18n::tr_noop("The password could not be generated."));
+                .fail(i18n!("The password could not be generated."));
             return;
         };
         match generate_password_value(
@@ -37,7 +37,7 @@ impl qobject::SecretsController {
             }
             Err(_) => self
                 .as_mut()
-                .fail(crate::i18n::tr_noop("The password could not be generated.")),
+                .fail(i18n!("The password could not be generated.")),
         }
     }
 }

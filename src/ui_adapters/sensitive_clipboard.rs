@@ -1,3 +1,4 @@
+use kryptopass_i18n::i18n;
 use std::pin::Pin;
 
 use cxx_qt::CxxQtType;
@@ -78,8 +79,8 @@ impl qobject::SensitiveClipboard {
         let error = if copied {
             QString::default()
         } else {
-            QString::from(crate::i18n::tr_noop(
-                "The sensitive content could not be copied to the clipboard.",
+            QString::from(i18n!(
+                "The sensitive content could not be copied to the clipboard."
             ))
         };
         self.set_error_message(error);
