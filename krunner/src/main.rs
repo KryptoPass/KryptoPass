@@ -240,8 +240,8 @@ impl Runner {
                 format!("{MATCH_PREFIX}{}", item.id),
                 item.title.clone(),
                 "org.kryptopass.desktop".to_owned(),
-                if exact { 100 } else { 10 },
-                if exact { 1.0 } else { 0.8 },
+                100,
+                if exact { 1.0 } else { 0.9 },
                 result_properties(&item),
             ));
         }
