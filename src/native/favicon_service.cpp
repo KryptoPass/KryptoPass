@@ -270,15 +270,20 @@ void FaviconService::complete(const QString &host, const QImage &image, bool per
     pump();
 }
 
-QString FaviconService::cacheFile(const QString &host) const
+QString faviconCacheFile(const QString &cacheDirectory, const QString &cacheNamespace, const QString &host)
 {
-    if (cacheDirectory_.isEmpty())
+    if (cacheDirectory.isEmpty())
         return {};
     QCryptographicHash hash(QCryptographicHash::Sha256);
-    hash.addData(cacheNamespace_.toUtf8());
+    hash.addData(cacheNamespace.toUtf8());
     hash.addData(QByteArray(1, '\0'));
     hash.addData(host.toUtf8());
-    return cacheDirectory_ + QLatin1Char('/') + QString::fromLatin1(hash.result().toHex()) + QStringLiteral(".png");
+    return cacheDirectory + QLatin1Char('/') + QString::fromLatin1(hash.result().toHex()) + QStringLiteral(".png");
+}
+
+QString FaviconService::cacheFile(const QString &host) const
+{
+    return faviconCacheFile(cacheDirectory_, cacheNamespace_, host);
 }
 
 QImage FaviconService::readCache(const QString &host)

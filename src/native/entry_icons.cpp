@@ -3,6 +3,8 @@
 #include "favicon_service.h"
 
 #include <QCache>
+#include <QFile>
+#include <QFileInfo>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QQuickAsyncImageProvider>
@@ -10,6 +12,7 @@
 #include <QQuickTextureFactory>
 #include <QStandardPaths>
 #include <QThread>
+#include <cstring>
 
 namespace kryptopass::desktop::native
 {
@@ -188,5 +191,80 @@ void prefetch_favicons(const QStringList &hosts)
             },
             Qt::QueuedConnection);
     }
+}
+
+rust::Vec<std::uint8_t> rasterize_entry_icon(rust::Slice<const std::uint8_t> bytes)
+{
+    constexpr int kMaxBusDimension = 64;
+    QImage image = decodeEntryIcon(byteArray(bytes), true);
+    if (image.isNull())
+        return {};
+    if (image.width() > kMaxBusDimension || image.height() > kMaxBusDimension)
+        image = image.scaled(kMaxBusDimension, kMaxBusDimension, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    if (image.isNull() || image.width() <= 0 || image.height() <= 0 || image.width() > kMaxBusDimension || image.height() > kMaxBusDimension)
+        return {};
+    image = image.convertToFormat(QImage::Format_RGBA8888);
+    if (image.isNull())
+        return {};
+    const auto width = static_cast<quint32>(image.width());
+    const auto height = static_cast<quint32>(image.height());
+    QByteArray out;
+    out.resize(8 + image.width() * image.height() * 4);
+    out[0] = char(width & 0xff);
+    out[1] = char((width >> 8) & 0xff);
+    out[2] = char((width >> 16) & 0xff);
+    out[3] = char((width >> 24) & 0xff);
+    out[4] = char(height & 0xff);
+    out[5] = char((height >> 8) & 0xff);
+    out[6] = char((height >> 16) & 0xff);
+    out[7] = char((height >> 24) & 0xff);
+    const auto rowBytes = static_cast<size_t>(image.width()) * 4;
+    for (int y = 0; y < image.height(); ++y)
+        std::memcpy(out.data() + 8 + static_cast<qsizetype>(y * rowBytes), image.constScanLine(y), rowBytes);
+    return rustBytes(out);
+}
+
+namespace
+{
+QString cachedFaviconPath(rust::Str hostValue, rust::Str appIdValue)
+{
+    const auto host = QString::fromUtf8(hostValue.data(), static_cast<qsizetype>(hostValue.size()));
+    const auto appId = QString::fromUtf8(appIdValue.data(), static_cast<qsizetype>(appIdValue.size()));
+    const auto base = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    if (base.isEmpty())
+        return {};
+    return faviconCacheFile(base + QStringLiteral("/favicons"), appId, host);
+}
+}
+
+rust::Vec<std::uint8_t> cached_favicon_png(rust::Str hostValue, rust::Str appIdValue)
+{
+    constexpr qsizetype kMaxIconBytes = qsizetype(512) * 1024;
+    const auto path = cachedFaviconPath(hostValue, appIdValue);
+    if (path.isEmpty())
+        return {};
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    const auto bytes = file.read(kMaxIconBytes + 1);
+    if (bytes.isEmpty() || bytes.size() > kMaxIconBytes)
+        return {};
+    if (decodeEntryIcon(bytes, true).isNull())
+        return {};
+    return rustBytes(bytes);
+}
+
+std::uint64_t favicon_cache_stamp(rust::Str hostValue, rust::Str appIdValue)
+{
+    const auto path = cachedFaviconPath(hostValue, appIdValue);
+    if (path.isEmpty())
+        return 0;
+    const QFileInfo info(path);
+    if (!info.exists() || !info.isFile() || info.isSymLink())
+        return 0;
+    const auto modified = static_cast<std::uint64_t>(info.lastModified().toMSecsSinceEpoch());
+    const auto size = static_cast<std::uint64_t>(info.size());
+    const auto stamp = (((modified << 17) | (modified >> (64 - 17))) ^ size);
+    return stamp == 0 ? 1 : stamp;
 }
 }

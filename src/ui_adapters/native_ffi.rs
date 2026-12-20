@@ -1,6 +1,31 @@
-use crate::infrastructure::entry_icons::entry_icon_bytes;
+use crate::infrastructure::entry_icons::{IconRaster, entry_icon_bytes};
 
 // Shared native C++ functions used by the small Qt adapters.
+
+/// Canonical vault PNG to the bounded RGBA pixels sent over the vault bus.
+pub(crate) fn rasterize_icon_for_bus(png: &[u8]) -> Option<IconRaster> {
+    let bytes = ffi::rasterize_entry_icon(png);
+    if bytes.len() < 8 {
+        return None;
+    }
+    let width = u32::from_le_bytes(bytes[0..4].try_into().ok()?);
+    let height = u32::from_le_bytes(bytes[4..8].try_into().ok()?);
+    Some(IconRaster {
+        width,
+        height,
+        rgba: bytes[8..].to_vec(),
+    })
+}
+
+/// Reads a cached favicon PNG for `host`; never touches the network.
+pub(crate) fn cached_favicon_for_bus(host: &str) -> Vec<u8> {
+    ffi::cached_favicon_png(host, crate::app_info::APP.desktop_file_id)
+}
+
+/// Cheap mtime + size stamp of the cached favicon; zero when absent.
+pub(crate) fn cached_favicon_stamp_for_bus(host: &str) -> u64 {
+    ffi::favicon_cache_stamp(host, crate::app_info::APP.desktop_file_id)
+}
 
 #[cxx::bridge]
 pub(crate) mod ffi {
@@ -32,6 +57,12 @@ pub(crate) mod ffi {
         fn install_entry_icon_provider(engine: Pin<&mut QQmlEngine>, app_id: &QString);
         #[namespace = "kryptopass::desktop::native"]
         fn prefetch_favicons(hosts: &QStringList);
+        #[namespace = "kryptopass::desktop::native"]
+        fn rasterize_entry_icon(bytes: &[u8]) -> Vec<u8>;
+        #[namespace = "kryptopass::desktop::native"]
+        fn cached_favicon_png(host: &str, app_id: &str) -> Vec<u8>;
+        #[namespace = "kryptopass::desktop::native"]
+        fn favicon_cache_stamp(host: &str, app_id: &str) -> u64;
 
         type QString = cxx_qt_lib::QString;
         #[namespace = "kryptopass::desktop::native"]

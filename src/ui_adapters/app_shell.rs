@@ -149,6 +149,21 @@ pub mod qobject {
         #[cxx_name = "answerBusApproval"]
         fn answer_bus_approval(self: &Self, id: &QString, answer: &QString) -> bool;
 
+        /// Current level-2 and level-3 permissions, as JSON.
+        #[qinvokable]
+        #[cxx_name = "busGrants"]
+        fn bus_grants(self: &Self) -> QString;
+
+        /// Revokes a `reader`, `all` or `entry` permission.
+        #[qinvokable]
+        #[cxx_name = "revokeBusGrant"]
+        fn revoke_bus_grant(
+            self: &Self,
+            kind: &QString,
+            program: &QString,
+            item_id: &QString,
+        ) -> bool;
+
         /// Arguments of a later launch, forwarded by the single-instance service.
         #[qinvokable]
         #[cxx_name = "receiveActivation"]
@@ -350,6 +365,18 @@ impl qobject::ShellController {
 
     pub fn answer_bus_approval(&self, id: &QString, answer: &QString) -> bool {
         crate::vault_bus::answer(&id.to_string(), &answer.to_string())
+    }
+
+    pub fn bus_grants(&self) -> QString {
+        QString::from(crate::vault_bus::grants_json().as_str())
+    }
+
+    pub fn revoke_bus_grant(&self, kind: &QString, program: &QString, item_id: &QString) -> bool {
+        crate::vault_bus::revoke_grant(
+            &kind.to_string(),
+            &program.to_string(),
+            &item_id.to_string(),
+        )
     }
 
     pub fn show_about_application_dialog(self: Pin<&mut Self>) {

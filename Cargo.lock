@@ -2169,6 +2169,7 @@ dependencies = [
  "kp-i18n",
  "kp-identity",
  "kp-import",
+ "kp-krunner",
  "kp-lan",
  "kp-memsec",
  "kp-net",
@@ -2270,6 +2271,8 @@ dependencies = [
  "anyhow",
  "kp-bus",
  "kp-process",
+ "serde",
+ "serde_json",
  "zbus 5.19.0",
 ]
 

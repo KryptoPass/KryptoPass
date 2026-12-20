@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18-0400\n"
+"POT-Creation-Date: 2026-12-20 18:08-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -629,12 +629,22 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info"
-msgid "Secret permissions are forgotten when you lock the vault."
+msgid "Permissions are temporary and forgotten when you lock the vault."
 msgstr ""
 
 #, kde-format
 msgctxt "@info"
 msgid "This permission is remembered for this program."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Allow all entries"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Temporary until the vault locks. Leave it off to allow only “%1”."
 msgstr ""
 
 #, kde-format
@@ -646,22 +656,7 @@ msgstr[1] ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Deny"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Only this entry"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow search"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow all entries"
+msgid "Confirm"
 msgstr ""
 
 #, kde-format
@@ -4263,6 +4258,204 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, kde-format
+msgctxt "@item:inlistbox KRunner priority"
+msgid "Lowest (0)"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox KRunner priority"
+msgid "Low (30)"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox KRunner priority"
+msgid "Moderate (50)"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox KRunner priority"
+msgid "High (70)"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox KRunner priority"
+msgid "Highest (100)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "KRunner"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Type kp followed by the name of an item in KRunner. KryptoPass asks for "
+"approval before copying a secret unless you already allowed it until locking "
+"the vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Integration"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Enable KRunner integration"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "When off, KryptoPass ignores all KRunner searches and copy requests."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Result priority"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Category relevance in KRunner. Highest places KryptoPass above other result "
+"groups; lower values make it less intrusive."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Results"
+msgstr ""
+
+#, kde-format
+msgctxt "@label spinbox"
+msgid "Maximum results"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "How many matching items KRunner shows at once."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show all items when only kp is typed"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "When off, type at least part of an item name before results appear."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show username and website in results"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Uses only item metadata; secrets are never shown."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a notification after copying"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Confirms the copy or explains why it could not be done after KRunner closes."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Allowed actions"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy passwords"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Offer the password copy action for items that have one."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy usernames"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Offer the username copy action for items that have one."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy verification codes (TOTP)"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Offer the current TOTP code action for items configured with one."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Allowed programs"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Only these programs may search the vault through KRunner or ask KryptoPass "
+"to copy a field. Paths are matched against each process's real executable."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "The list is empty, so every KRunner request will be rejected."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a program path"
+msgid "Remove %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Program…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore Default Programs"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Reset"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore KRunner Defaults"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Resets the plugin state, results, actions and allowed programs."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Allowed Program"
+msgstr ""
+
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Product or service"
 msgstr ""
@@ -5472,6 +5665,77 @@ msgstr ""
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Clear copied secrets after"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "All entries until lock"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Programs allowed to copy secrets from every entry until you lock the vault. "
+"These permissions are temporary."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No program has this permission."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a program name"
+msgid "Revoke permission for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Individual entries until lock"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Programs allowed to copy secrets from one specific entry until you lock the "
+"vault. These permissions are temporary."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No individual entry permissions."
+msgstr ""
+
+#, kde-format
+msgctxt "@label %1 program, %2 entry"
+msgid "%1 · %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 program, %2 entry"
+msgid "Revoke %1 permission for %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Remembered search access"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Other programs you allowed to search the vault. KRunner and the KryptoPass "
+"CLI are trusted separately."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No other program has search access."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a program name"
+msgid "Revoke search access for %1"
 msgstr ""
 
 #, kde-format
@@ -7462,6 +7726,14 @@ msgstr ""
 
 #: src/ui_adapters/keyring_projection.rs:275
 msgid "Certification recorded"
+msgstr ""
+
+#: src/ui_adapters/krunner_settings.rs:202
+msgid "The KRunner settings could not be saved."
+msgstr ""
+
+#: src/ui_adapters/krunner_settings.rs:313
+msgid "Choose an existing program using an absolute path."
 msgstr ""
 
 #: src/ui_adapters/markdown_document.rs:185

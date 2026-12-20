@@ -46,9 +46,22 @@ busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vau
 `/Runner` ya no existe. El runner `org.kryptopass.krunner` (binario
 `kryptopass-krunner`, en `/runner`) implementa `org.kde.krunner1`, se activa
 con el prefijo `kp` y usa `org.kryptopass.Vault.Items`: `Search` para los
-resultados y `Copy` para copiar. Es un programa de confianza (nivel 2 sin
-preguntar), pero cada copia pasa por la aprobación de nivel 3 en la app. Solo
-acepta llamadas de KRunner y de plasmashell (`KP_KRUNNER_CALLERS`).
+resultados, `Icon` para el icono de cada entrada y `Copy` para copiar. Los
+iconos de tema viajan como nombre de icono y las imágenes o favicons como
+RGBA normalizado de 64×64 en la propiedad `icon-data` de KRunner. Es un
+programa de confianza (nivel 2 sin preguntar), pero cada copia pasa por la
+aprobación de nivel 3 en la app.
+
+Sus preferencias se editan en la sección «KRunner» de la configuración de
+KryptoPass y se guardan en `$XDG_CONFIG_HOME/org.kryptopass.desktop/krunner-v1.json`;
+el runner las relee en cada consulta. Incluyen encender o apagar la
+integración, la prioridad de categoría de KRunner (0, 30, 50, 70 o 100), el
+máximo de resultados, mostrar todos los elementos con solo `kp`, mostrar
+usuario y sitio en el subtexto, notificaciones al copiar, acciones de copia
+permitidas (contraseña, usuario y TOTP) y la lista blanca de programas
+autorizados. Por defecto la lista blanca es KRunner y plasmashell
+(`/usr/bin/krunner` y `/usr/bin/plasmashell`, o `KP_KRUNNER_CALLERS` al
+compilar); si queda vacía se rechazan todas las llamadas.
 
 ## Plasmoid de la bandeja
 

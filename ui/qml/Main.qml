@@ -29,6 +29,9 @@ Controls.ApplicationWindow {
                 backupWindow.openForRestoreFile(backup);
         }
     }
+    Backend.KRunnerSettingsController {
+        id: krunnerSettingsController
+    }
     Backend.PeersController {
         id: deviceController
     }
@@ -1551,6 +1554,7 @@ Controls.ApplicationWindow {
         id: settingsDialog
         shellController: shell
         clipboard: secureClipboard
+        krunnerSettings: krunnerSettingsController
     }
     Backend.ImportController {
         id: importController

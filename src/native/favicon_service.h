@@ -7,11 +7,15 @@
 #include <QNetworkAccessManager>
 #include <QObject>
 #include <QQueue>
+#include <QString>
 #include <QUrl>
 #include <functional>
 
 namespace kryptopass::desktop::native
 {
+// Shared cache path for a host's normalized favicon PNG; empty if no cache directory.
+QString faviconCacheFile(const QString &cacheDirectory, const QString &cacheNamespace, const QString &host);
+
 // Owned by the icon worker; all methods and completions run on that thread.
 class FaviconService final : public QObject
 {

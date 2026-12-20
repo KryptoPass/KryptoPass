@@ -11,6 +11,7 @@ KirigamiSettings.ConfigurationView {
 
     required property Backend.ShellController shellController
     required property Backend.SensitiveClipboard clipboard
+    required property Backend.KRunnerSettingsController krunnerSettings
 
     title: KI18n.i18nc("@title:window", "Configure %1", Application.displayName)
     modules: [
@@ -20,8 +21,8 @@ KirigamiSettings.ConfigurationView {
             icon.name: "preferences-system-symbolic"
             page: () => Qt.createComponent("org.kryptopass.desktop", "GeneralSettingsPage")
             initialProperties: () => ({
-                    shell: root.shellController
-                })
+                        shell: root.shellController
+                    })
         },
         KirigamiSettings.ConfigurationModule {
             moduleId: "security"
@@ -29,9 +30,19 @@ KirigamiSettings.ConfigurationView {
             icon.name: "security-high-symbolic"
             page: () => Qt.createComponent("org.kryptopass.desktop", "SecuritySettingsPage")
             initialProperties: () => ({
-                    shell: root.shellController,
-                    clipboard: root.clipboard
-                })
+                        shell: root.shellController,
+                        clipboard: root.clipboard
+                    })
+        },
+        KirigamiSettings.ConfigurationModule {
+            moduleId: "krunner"
+            visible: root.krunnerSettings.available
+            text: KI18n.i18nc("@title:tab settings module", "KRunner")
+            icon.name: "system-search"
+            page: () => Qt.createComponent("org.kryptopass.desktop", "KRunnerSettingsPage")
+            initialProperties: () => ({
+                        controller: root.krunnerSettings
+                    })
         }
     ]
 }

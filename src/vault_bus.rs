@@ -5,7 +5,7 @@
 //! QML. The lock state and the device list are pushed here as they change,
 //! and QML answers approvals through [`answer`].
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use kryptopass_bus::{Action, Answer, Config, Device, Host, OwnProgram, Service};
@@ -140,4 +140,68 @@ pub fn answer(id: &str, answer: &str) -> bool {
         .unwrap_or_else(PoisonError::into_inner)
         .as_ref()
         .is_some_and(|service| service.answer(id, answer))
+}
+
+fn program_name(own: &[OwnProgram], program: &str) -> String {
+    own.iter()
+        .find(|known| known.path == Path::new(program))
+        .map(|known| known.name.clone())
+        .or_else(|| {
+            Path::new(program)
+                .file_name()
+                .and_then(|name| name.to_str())
+                .filter(|name| !name.is_empty())
+                .map(str::to_owned)
+        })
+        .unwrap_or_else(|| program.to_owned())
+}
+
+/// Current D-Bus permissions as JSON for the settings window.
+pub fn grants_json() -> String {
+    let service = slot().lock().unwrap_or_else(PoisonError::into_inner);
+    let Some(service) = service.as_ref() else {
+        return r#"{"readers":[],"allEntries":[],"entries":[]}"#.to_owned();
+    };
+    let grants = service.grants();
+    let own = own_programs();
+    let program_json = |program: &String| {
+        serde_json::json!({
+            "program": program,
+            "name": program_name(&own, program),
+        })
+    };
+    let readers: Vec<_> = grants.readers.iter().map(program_json).collect();
+    let all_entries: Vec<_> = grants.all_entries.iter().map(program_json).collect();
+    let entries: Vec<_> = grants
+        .entries
+        .iter()
+        .map(|grant| {
+            serde_json::json!({
+                "program": grant.program,
+                "name": program_name(&own, &grant.program),
+                "itemId": grant.item_id,
+                "item": grant.item,
+            })
+        })
+        .collect();
+    serde_json::json!({
+        "readers": readers,
+        "allEntries": all_entries,
+        "entries": entries,
+    })
+    .to_string()
+}
+
+/// Revokes one permission: `reader`, `all` or `entry`.
+pub fn revoke_grant(kind: &str, program: &str, item_id: &str) -> bool {
+    let service = slot().lock().unwrap_or_else(PoisonError::into_inner);
+    let Some(service) = service.as_ref() else {
+        return false;
+    };
+    match kind {
+        "reader" => service.revoke_reader(program),
+        "all" => service.revoke_all_entries(program),
+        "entry" => service.revoke_entry(program, item_id),
+        _ => false,
+    }
 }

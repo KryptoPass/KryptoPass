@@ -45,6 +45,16 @@ Item            // resumen; nunca lleva secretos
   domain    texto   vacío si no hay
   folder    texto   ruta de la carpeta, "Trabajo/Bancos"
   fields    lista   campos que se pueden pedir: password, totp, note, number…
+  icon_key  texto   clave opaca del icono: "theme:…" o "raster:…"; vacío si no hay
+
+Icon            // icono normalizado de una entrada; nunca lleva secretos
+  key       texto   misma clave que Item.icon_key
+  kind      texto   theme | raster
+  name      texto   nombre de icono del tema cuando kind = theme; vacío si no
+  width     entero  ancho en píxeles (1..64) cuando kind = raster
+  height    entero  alto en píxeles (1..64) cuando kind = raster
+  row_stride entero ancho * 4
+  rgba      bytes   RGBA8888, width * height * 4 bytes, máximo 16 KiB
 
 Device
   id        texto   64 hex
@@ -90,6 +100,7 @@ Approval        // petición esperando respuesta en la ventana del dueño
 |---|---|---|---|
 | `Search(query, limit)` | texto, entero | lista de `Item` | 2 |
 | `Get(id)` | texto | `Item` | 2 |
+| `Icon(id)` | texto | `Icon` normalizado | 2 · icono de tema o RGBA acotado; nunca sale del bus como archivo |
 | `Copy(id, field)` | texto, texto | — | 3 · lo copia el dueño al portapapeles y lo borra a los N segundos |
 | `Read(id, field)` | texto, texto | descriptor de archivo | 3 · el valor llega por una tubería, nunca dentro del mensaje |
 | `Create(kind, values)` | texto, diccionario | id | 4 · después de la v1 |
@@ -124,7 +135,7 @@ mismo. Se aprueba solo en la ventana del dueño.
 | Cliente | Usa |
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
-| KRunner | `Items.Search` y `Copy` |
+| KRunner | `Items.Search`, `Items.Icon` y `Copy` |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
@@ -150,6 +161,9 @@ bóveda: programa, elemento, campo y hora; nunca el valor.
    `bus-grants-v1.json`, en el perfil. Una aprobación espera 2 minutos; al
    bloquear se rechazan las pendientes. El registro de entregas queda
    pendiente: va cifrado en la bóveda («Registro de accesos», P5); hasta
-   entonces el log solo dice programa y campo, sin elemento.
+   entonces el log solo dice programa y campo, sin elemento. KRunner recibe
+   además el icono de cada entrada con `Items.Icon` o con un nombre de tema en
+   `Item.icon_key`; los raster se normalizan a 64×64 RGBA8888 (máximo 16 KiB)
+   y se envían a KRunner como `icon-data`.
 3. La CLI `kp`.
 4. `kryptopassd` toma `org.kryptopass.Vault` y la app pasa a ser cliente.

@@ -8,6 +8,7 @@ pub mod import_controller;
 mod item_issues;
 pub mod keyring_controller;
 mod keyring_projection;
+pub mod krunner_settings;
 pub mod markdown_document;
 pub(crate) mod native_ffi;
 pub mod peers_controller;

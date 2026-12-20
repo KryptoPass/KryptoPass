@@ -37,6 +37,15 @@ fn main() {
     infrastructure::entry_icons::set_icon_normalizer(
         ui_adapters::native_ffi::ffi::normalize_entry_icon,
     );
+    infrastructure::entry_icons::set_icon_rasterizer(
+        ui_adapters::native_ffi::rasterize_icon_for_bus,
+    );
+    infrastructure::entry_icons::set_favicon_cache_reader(
+        ui_adapters::native_ffi::cached_favicon_for_bus,
+    );
+    infrastructure::entry_icons::set_favicon_cache_stamp(
+        ui_adapters::native_ffi::cached_favicon_stamp_for_bus,
+    );
     // Registers KAboutData, which sets the application identity in one place.
     ui_adapters::native_ffi::ffi::initialize_desktop();
     let options = launch::process();
