@@ -10,13 +10,13 @@ use cxx_qt::{CxxQtType, Threading, casting::Upcast};
 use cxx_qt_lib::{QDateTime, QObjectMutPtr, QString, QStringList, QTimeZone, QUrl};
 use kryptopass_app::{VaultSession, qr_payload};
 use kryptopass_core::vault::{
-    Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, ItemMeta, KeySettings,
-    NewFolder, NewItem, Recipients, VaultError,
+    Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, KeySettings, NewFolder,
+    NewItem, Recipients, VaultError,
 };
 use kryptopass_core::{
     DiffKind, DiffTarget, EntryIcon, EntryIconAsset, FieldValue, FolderAppearance, FolderId,
-    ItemContent, KeyFingerprint, RecipientSet, SecretId, SecretLinkError, Side, generate_totp,
-    inspect_ssh_key, parse_totp_input,
+    ItemContent, KeyFingerprint, RecipientSet, SecretId, Side, generate_totp, inspect_ssh_key,
+    parse_totp_input,
 };
 use kryptopass_secure_memory::{SensitiveBytes, SensitiveText};
 use uuid::Uuid;
@@ -33,16 +33,21 @@ mod editor;
 mod generator;
 mod history;
 mod lifecycle;
+mod mutation;
 mod organize;
 
 use super::item_issues;
 use super::secrets_projection::{
     DetailView, EarlierVersion, EntryDraft, OpenedEntry, SshKeyMaterial, StoreSnapshot,
     content_field, content_projection, draft_matches_session, earlier_versions, editor_projection,
-    field_text, kind_of, new_editor_projection, prepare_save, snapshot_revision, store_snapshot,
-    template_of,
+    field_text, kind_of, new_editor_projection, prepare_save, template_of,
 };
 use lifecycle::read_primary_key;
+use mutation::{
+    MutationFailure, MutationResult, MutationSignal, classify_failure, item_meta,
+    metadata_revision, parse_folder_id, parse_secret_id, read_store_snapshot,
+    snapshot_after_mutation, snapshot_of,
+};
 
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -455,20 +460,6 @@ struct EditorSession {
     revision: Option<u64>,
 }
 
-struct MutationResult {
-    snapshot: Result<StoreSnapshot, ()>,
-    signal: MutationSignal,
-    editor_operation: Option<u64>,
-}
-
-enum MutationSignal {
-    None,
-    EntrySaved(String),
-    FolderSaved(String),
-    EntryRemoved(SecretId),
-    MetadataChanged(SecretId, u64),
-}
-
 impl cxx_qt::Initialize for qobject::SecretsController {
     fn initialize(self: Pin<&mut Self>) {
         let base: Pin<&mut cxx_qt::QObject> = self.upcast_pin();
@@ -550,20 +541,13 @@ impl qobject::SecretsController {
             controller.as_mut().set_saving(false);
             match result {
                 Ok(result) => {
-                    if let MutationSignal::MetadataChanged(id, before_revision) = &result.signal {
-                        let next_revision = before_revision.checked_add(1);
-                        let stored_revision = result
-                            .snapshot
-                            .as_ref()
-                            .ok()
-                            .and_then(|snapshot| snapshot_revision(snapshot, *id));
+                    {
                         let mut state = controller.as_mut().rust_mut();
-                        if state.selected_entry == Some(*id)
-                            && state.selected_revision == Some(*before_revision)
-                            && next_revision.is_some()
-                            && stored_revision == next_revision
+                        let selected = state.selected_entry.zip(state.selected_revision);
+                        if let Some(next_revision) =
+                            metadata_revision(&result.signal, selected, &result.snapshot)
                         {
-                            state.selected_revision = next_revision;
+                            state.selected_revision = Some(next_revision);
                         }
                     }
                     match result.snapshot {
@@ -608,34 +592,17 @@ impl qobject::SecretsController {
                 }
                 Err(error) => {
                     tracing::warn!(error = %format!("{error:#}"), "vault change failed");
-                    if let Some(invalid) = error.downcast_ref::<item_issues::InvalidItem>() {
-                        controller.as_mut().set_editor_error_field(QString::from(
-                            invalid.field.as_deref().unwrap_or_default(),
-                        ));
-                        controller
-                            .as_mut()
-                            .fail_message(QString::from(invalid.message.as_str()));
-                        return;
+                    match classify_failure(&error, &failure_message) {
+                        MutationFailure::Field { field, message } => {
+                            controller
+                                .as_mut()
+                                .set_editor_error_field(QString::from(field.as_str()));
+                            controller
+                                .as_mut()
+                                .fail_message(QString::from(message.as_str()));
+                        }
+                        MutationFailure::Message(message) => controller.as_mut().fail(message),
                     }
-                    let vault_error = error.downcast_ref::<VaultError>();
-                    let message = match vault_error {
-                        Some(VaultError::Link(SecretLinkError::Occupied)) => i18n!(
-                            "The chosen item already has a link. Choose another one or remove its link first."
-                        ),
-                        Some(VaultError::Link(SecretLinkError::InvalidTarget)) => {
-                            i18n!(
-                                "The linked item is no longer available. Choose another one or select No link."
-                            )
-                        }
-                        Some(VaultError::Invalid(_)) => {
-                            i18n!("The item is not valid. Check its fields.")
-                        }
-                        Some(VaultError::StaleRevision) => i18n!(
-                            "This item changed while you were editing it. Open it again so you do not lose those changes."
-                        ),
-                        _ => failure_message,
-                    };
-                    controller.as_mut().fail(message);
                 }
             }
         });
@@ -897,35 +864,6 @@ impl qobject::SecretsController {
     }
 }
 
-fn item_meta(session: &VaultSession, id: SecretId) -> anyhow::Result<ItemMeta> {
-    session
-        .vault()
-        .list_items()?
-        .into_iter()
-        .find(|meta| meta.id == id)
-        .ok_or_else(|| anyhow::anyhow!("secret does not exist"))
-}
-
-fn snapshot_of(session: &VaultSession) -> anyhow::Result<StoreSnapshot> {
-    let vault = session.vault();
-    // Unknown keys never make an item look foreign: it then shows as pending.
-    let secret_keys = vault
-        .secret_keys()
-        .inspect_err(|error| tracing::warn!(error = %error, "secret keys unavailable for the list"))
-        .ok();
-    Ok(store_snapshot(
-        vault.list_folders()?,
-        vault.list_items()?,
-        vault.list_links()?,
-        vault.opaque_items()?,
-        secret_keys.as_ref(),
-    ))
-}
-
-fn read_store_snapshot() -> anyhow::Result<StoreSnapshot> {
-    snapshot_of(&open_session()?)
-}
-
 fn activate_store_snapshot(
     path: std::path::PathBuf,
 ) -> anyhow::Result<(StoreSnapshot, bool, Option<PrimaryKey>)> {
@@ -939,21 +877,9 @@ fn activate_store_snapshot(
     Ok((snapshot, durable, primary))
 }
 
-fn snapshot_after_mutation() -> Result<StoreSnapshot, ()> {
-    read_store_snapshot().map_err(|_| ())
-}
-
 fn unix_seconds() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_secs()
-}
-
-fn parse_secret_id(value: &str) -> Option<SecretId> {
-    Uuid::parse_str(value).ok().map(SecretId)
-}
-
-fn parse_folder_id(value: &str) -> Option<FolderId> {
-    Uuid::parse_str(value).ok().map(FolderId)
 }

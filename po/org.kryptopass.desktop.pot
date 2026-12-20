@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 14:03-0400\n"
+"POT-Creation-Date: 2026-12-20 15:34-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1922,7 +1922,7 @@ msgstr ""
 msgid "Unnamed item"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:33
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:24
 #, kde-format
 msgctxt "@action:button"
 msgid "OK"
@@ -6337,47 +6337,47 @@ msgid ""
 "The file could not be read. Check its location and permissions and try again."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:147
-msgid "Enter a name of 1 to 160 characters, without line breaks."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:173
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:223
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:23
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:76
 msgid "Your own identity is not assigned to another person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:197
-msgid "The identity is no longer in the keyring. Refresh the list."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:208
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:258
-msgid "The request exceeds the allowed size."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:228
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:29
 msgid "Select an existing person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:254
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:61
+msgid "The identity is not currently valid."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:69
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:28
+msgid "The request exceeds the allowed size."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:114
+msgid "Enter a name of 1 to 160 characters, without line breaks."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:125
+msgid "The identity is no longer in the keyring. Refresh the list."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:24
 msgid "The person no longer exists."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:297
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:351
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/uses.rs:25
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/uses.rs:90
 msgid "Select a key of this identity."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:314
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/uses.rs:42
 msgid "The key is not available for that use."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:321
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/uses.rs:49
 msgid "This identity already has 128 uses."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog.rs:384
-msgid "The identity is not currently valid."
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:23
@@ -6895,22 +6895,22 @@ msgid ""
 "and try again."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:25
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:16
 msgctxt "@info"
 msgid "You can also answer on your phone."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:31
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:22
 msgctxt "@label:textbox"
 msgid "Passphrase:"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:35
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:26
 msgctxt "@label"
 msgid "Key ID"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/proxy.rs:36
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:27
 msgctxt "@label"
 msgid "Primary key"
 msgstr ""
@@ -8038,7 +8038,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:163
 #: src/ui_adapters/secrets_controller/organize.rs:213
-#: src/ui_adapters/secrets_controller.rs:495
+#: src/ui_adapters/secrets_controller.rs:486
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8337,6 +8337,27 @@ msgstr ""
 msgid "The vault's primary key could not be saved."
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/mutation.rs:51
+msgid ""
+"The chosen item already has a link. Choose another one or remove its link "
+"first."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/mutation.rs:54
+msgid ""
+"The linked item is no longer available. Choose another one or select No link."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/mutation.rs:56
+msgid "The item is not valid. Check its fields."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/mutation.rs:58
+msgid ""
+"This item changed while you were editing it. Open it again so you do not "
+"lose those changes."
+msgstr ""
+
 #: src/ui_adapters/secrets_controller/organize.rs:27
 msgid "The folder's icon or color is not valid."
 msgstr ""
@@ -8388,53 +8409,32 @@ msgstr ""
 msgid "Deleting folder…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:396
+#: src/ui_adapters/secrets_controller.rs:401
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:500
+#: src/ui_adapters/secrets_controller.rs:491
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:502
+#: src/ui_adapters/secrets_controller.rs:493
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:537
+#: src/ui_adapters/secrets_controller.rs:528
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:574
+#: src/ui_adapters/secrets_controller.rs:558
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:578
+#: src/ui_adapters/secrets_controller.rs:562
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:581
+#: src/ui_adapters/secrets_controller.rs:565
 msgid "Change saved; the list could not be updated."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:623
-msgid ""
-"The chosen item already has a link. Choose another one or remove its link "
-"first."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:627
-msgid ""
-"The linked item is no longer available. Choose another one or select No link."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:631
-msgid "The item is not valid. Check its fields."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:634
-msgid ""
-"This item changed while you were editing it. Open it again so you do not "
-"lose those changes."
 msgstr ""
 
 #: src/ui_adapters/secrets_projection/content.rs:416
