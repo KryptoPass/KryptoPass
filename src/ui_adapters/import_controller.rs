@@ -153,7 +153,7 @@ impl qobject::ImportController {
                             crate::i18n::tr_noop("There are no compatible items to import.")
                         }));
                     }
-                    Err(error) => controller.fail(presentation::review_error(&error)),
+                    Err(error) => controller.fail(&presentation::review_error(&error)),
                 }
             },
         );

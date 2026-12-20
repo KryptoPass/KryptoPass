@@ -15,9 +15,7 @@ pub fn set_up_catalogs() {
     if cfg!(debug_assertions) {
         KLocalizedString::add_domain_locale_dir(&domain, &QString::from(env!("KP_LOCALE_DIR")));
     }
-    // The backend still produces texts for people; they go through this catalog.
-    kryptopass_backend::i18n::set_translator(tr);
-    // Core crates that moved to kp-i18n translate through KI18n too.
+    // Core crates on kp-i18n translate through KI18n too.
     kryptopass_i18n::set_translator(std::sync::Arc::new(KdeTranslator));
 }
 
@@ -68,7 +66,36 @@ pub fn tr(source: &str) -> String {
     translate(&QString::from(source)).to_string()
 }
 
-pub use kryptopass_backend::i18n::{tr_noop, trf};
+/// Marks a text that is translated later, where it is shown, and returns it
+/// unchanged.
+pub const fn tr_noop(source: &'static str) -> &'static str {
+    source
+}
+
+/// Substitutes numbered placeholders without interpreting argument contents.
+pub fn trf(source: &str, arguments: &[String]) -> String {
+    let translated = tr(source);
+    let mut output = String::new();
+    let mut remainder = translated.as_str();
+    while let Some(start) = remainder.find('%') {
+        output.push_str(&remainder[..start]);
+        remainder = &remainder[start + 1..];
+        let digits = remainder.bytes().take_while(u8::is_ascii_digit).count();
+        let argument = remainder[..digits]
+            .parse::<usize>()
+            .ok()
+            .and_then(|number| number.checked_sub(1))
+            .and_then(|index| arguments.get(index));
+        if let Some(argument) = argument {
+            output.push_str(argument);
+            remainder = &remainder[digits..];
+        } else {
+            output.push('%');
+        }
+    }
+    output.push_str(remainder);
+    output
+}
 
 /// The plural form for `count`; `%1` in either form is the count.
 pub fn trp(singular: &str, plural: &str, count: usize) -> QString {
