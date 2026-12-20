@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 15:34-0400\n"
+"POT-Creation-Date: 2026-12-20 17:06-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -614,7 +614,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info %1 program, %2 field, %3 item title"
-msgid "%1 wants the %2 of “%3”"
+msgid "%1 wants to copy the %2 of “%3”"
 msgstr ""
 
 #, kde-format
@@ -629,6 +629,21 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info"
+msgid "Secret permissions are forgotten when you lock the vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "This permission is remembered for this program."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Program"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
 msgid "%1 more request waiting"
 msgid_plural "%1 more requests waiting"
 msgstr[0] ""
@@ -636,22 +651,22 @@ msgstr[1] ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Allow"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Only This Item"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "This Program Until Locked"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
 msgid "Deny"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow all until lock"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Only this entry"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow search"
 msgstr ""
 
 #, kde-format

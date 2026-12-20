@@ -65,8 +65,8 @@ struct Runner {
     /// A second connection, so calls to the app and to the bus never block the
     /// served one.
     client: Connection,
-    /// Titles seen in the last searches, for the copy notification.
-    titles: HashMap<String, String>,
+    /// Items seen in the last searches: title and available fields for Run.
+    known: HashMap<String, Item>,
 }
 
 impl Runner {
@@ -226,24 +226,23 @@ impl Runner {
         if !self.caller_allowed(&header) {
             return Vec::new();
         }
-        if self.titles.len() > 256 {
-            self.titles.clear();
+        if self.known.len() > 256 {
+            self.known.clear();
         }
         let mut matches = Vec::new();
         for item in self.search(&term) {
             if item.fields.is_empty() {
                 continue;
             }
-            self.titles.insert(item.id.clone(), item.title.clone());
+            self.known.insert(item.id.clone(), item.clone());
             let exact = item.title.eq_ignore_ascii_case(&term);
-            let subtext = subtext(&item);
             matches.push((
                 format!("{MATCH_PREFIX}{}", item.id),
-                item.title,
+                item.title.clone(),
                 "org.kryptopass.desktop".to_owned(),
                 if exact { 100 } else { 10 },
                 if exact { 1.0 } else { 0.8 },
-                subtext,
+                result_properties(&item),
             ));
         }
         matches
@@ -254,9 +253,24 @@ impl Runner {
         let Some(id) = match_id.strip_prefix(MATCH_PREFIX) else {
             return;
         };
-        // KRunner sends an empty action for the default one (Enter): the password.
+        if !self.caller_allowed(&header) {
+            return;
+        }
+        let known = self.known.get(id);
+        let title = known
+            .map(|item| item.title.clone())
+            .unwrap_or_else(|| "KryptoPass".to_owned());
+        // KRunner sends an empty action for the default one (Enter): prefer
+        // the password, or the first field the item actually has.
         let action = if action_id.is_empty() {
-            "copy-password"
+            known
+                .and_then(|item| {
+                    ACTIONS
+                        .iter()
+                        .find(|(_, field, _, _)| item.fields.iter().any(|known| known == field))
+                        .map(|(id, _, _, _)| *id)
+                })
+                .unwrap_or("copy-password")
         } else {
             action_id.as_str()
         };
@@ -265,14 +279,10 @@ impl Runner {
             eprintln!("kryptopass-krunner: ignored unknown action");
             return;
         };
-        if !self.caller_allowed(&header) {
+        if known.is_some_and(|item| !item.fields.iter().any(|known| known == field)) {
+            eprintln!("kryptopass-krunner: ignored action {action} for an item without {field}");
             return;
         }
-        let title = self
-            .titles
-            .get(id)
-            .cloned()
-            .unwrap_or_else(|| "KryptoPass".to_owned());
         self.copy(id.to_owned(), field, title);
     }
 
@@ -281,6 +291,25 @@ impl Runner {
 
     #[zbus(name = "SetActivationToken")]
     fn set_activation_token(&mut self, _token: String) {}
+}
+
+/// KRunner action IDs that apply to this item's fields.
+fn available_actions(item: &Item) -> Vec<String> {
+    ACTIONS
+        .iter()
+        .filter(|(_, field, _, _)| item.fields.iter().any(|known| known == field))
+        .map(|(id, _, _, _)| (*id).to_owned())
+        .collect()
+}
+
+/// Subtext and the per-match KRunner action list.
+fn result_properties(item: &Item) -> HashMap<String, OwnedValue> {
+    let mut properties = subtext(item);
+    let actions = available_actions(item);
+    if let Ok(value) = OwnedValue::try_from(Value::from(actions)) {
+        properties.insert("actions".to_owned(), value);
+    }
+    properties
 }
 
 /// `user · domain`, or the app name when the item has neither.
@@ -325,7 +354,7 @@ fn search_term(query: &str) -> Option<String> {
 fn main() -> anyhow::Result<()> {
     let runner = Runner {
         client: Connection::session()?,
-        titles: HashMap::new(),
+        known: HashMap::new(),
     };
     let _connection = zbus::blocking::connection::Builder::session()?
         .name("org.kryptopass.krunner")?
