@@ -40,6 +40,7 @@ pub(crate) mod ffi {
         include!("cxx-qt-lib/core/qobjectmutptr.h");
         include!("native/sensitive_clipboard.h");
         include!("native/kde_contacts.h");
+        include!("native/krunner_settings.h");
         include!("native/online_services.h");
         include!("native/entry_icons.h");
         include!("native/desktop_integration.h");
@@ -131,6 +132,10 @@ pub(crate) mod ffi {
         fn idle_lock_seconds() -> i32;
         #[namespace = "kryptopass::desktop::native"]
         fn set_idle_lock_seconds(seconds: i32);
+        #[namespace = "kryptopass::desktop::native"]
+        fn krunner_copy_confirmation() -> QString;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_krunner_copy_confirmation(value: &QString);
 
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn copy_sensitive(text: &QString, auto_clear_seconds: i32) -> bool;

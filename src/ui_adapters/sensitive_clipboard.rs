@@ -69,6 +69,7 @@ impl qobject::SensitiveClipboard {
         }
 
         unsafe { native_ffi::set_auto_clear_seconds(seconds) };
+        crate::vault_bus::set_clipboard_seconds(seconds);
         self.as_mut().rust_mut().auto_clear_seconds = seconds;
         self.as_mut().auto_clear_seconds_changed();
     }

@@ -14,6 +14,7 @@ inline constexpr auto kCloseToTray = "CloseToTray";
 inline constexpr auto kSecurityGroup = "Security";
 inline constexpr auto kIdleLockSeconds = "IdleLockSeconds";
 inline constexpr auto kClipboardAutoClearSeconds = "ClipboardAutoClearSeconds";
+inline constexpr auto kKRunnerCopyConfirmation = "KRunnerCopyConfirmation";
 
 inline constexpr auto kOpenPgpGroup = "OpenPGP";
 // JSON owned by the Rust online-services model.

@@ -6,12 +6,16 @@
 //! and QML answers approvals through [`answer`].
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
-use kryptopass_bus::{Action, Answer, Config, Device, Host, OwnProgram, Service};
+use kryptopass_bus::{Action, Answer, Config, CopyConfirmation, Device, Host, OwnProgram, Service};
 use zeroize::Zeroizing;
 
 static SERVICE: OnceLock<Mutex<Option<Service>>> = OnceLock::new();
+/// Copy of the clipboard setting for the bus thread: KConfig objects belong to
+/// the thread that opened them.
+static CLIPBOARD_SECONDS: AtomicU32 = AtomicU32::new(0);
 
 struct UiHost;
 
@@ -23,7 +27,13 @@ impl Host for UiHost {
     fn copy_secret(&self, value: Zeroizing<String>) {
         crate::ui_adapters::native_ffi::ffi::queue_sensitive_copy(value.as_str());
     }
+
+    fn clipboard_seconds(&self) -> u32 {
+        CLIPBOARD_SECONDS.load(Ordering::Relaxed)
+    }
 }
+
+const KRUNNER_BINARY: &str = "kryptopass-krunner";
 
 fn slot() -> &'static Mutex<Option<Service>> {
     SERVICE.get_or_init(|| Mutex::new(None))
@@ -43,7 +53,7 @@ fn own_programs() -> Vec<OwnProgram> {
     };
     vec![
         OwnProgram {
-            path: directory.join("kryptopass-krunner"),
+            path: directory.join(KRUNNER_BINARY),
             name: "KRunner".into(),
         },
         OwnProgram {
@@ -67,6 +77,37 @@ fn config() -> Config {
     }
 }
 
+/// Seconds until a copied value is cleared; 0 if it is not.
+pub fn set_clipboard_seconds(seconds: i32) {
+    CLIPBOARD_SECONDS.store(u32::try_from(seconds).unwrap_or(0), Ordering::Relaxed);
+}
+
+/// `automatic`, `session` or anything else for each entry, the strictest.
+fn copy_confirmation(value: &str) -> CopyConfirmation {
+    match value {
+        "automatic" => CopyConfirmation::Automatic,
+        "session" => CopyConfirmation::Session,
+        _ => CopyConfirmation::EachEntry,
+    }
+}
+
+fn apply_krunner_confirmation(service: &Service, value: &str) {
+    if let Some(directory) = installed_bin_dir() {
+        service.set_copy_confirmation(&directory.join(KRUNNER_BINARY), copy_confirmation(value));
+    }
+}
+
+/// How often KRunner asks before copying; drops what it was already allowed.
+pub fn set_krunner_confirmation(value: &str) {
+    if let Some(service) = slot()
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .as_ref()
+    {
+        apply_krunner_confirmation(service, value);
+    }
+}
+
 /// Takes the bus name. A second owner (another instance with
 /// `--new-instance`) fails here and runs without it.
 pub fn start() {
@@ -74,9 +115,15 @@ pub fn start() {
     if service.is_some() {
         return;
     }
+    use crate::ui_adapters::native_ffi::ffi;
+    // SAFETY: called on the UI thread, which owns the application settings.
+    set_clipboard_seconds(unsafe { ffi::auto_clear_seconds() });
     let vault = Arc::new(kryptopass_backend::bus_vault::BusVault);
     match Service::start(Arc::new(UiHost), vault, config(), true) {
-        Ok(started) => *service = Some(started),
+        Ok(started) => {
+            apply_krunner_confirmation(&started, &String::from(&ffi::krunner_copy_confirmation()));
+            *service = Some(started);
+        }
         Err(error) => tracing::warn!(phase = "bus", %error, "vault bus not started"),
     }
 }
@@ -103,15 +150,15 @@ pub fn set_devices(devices: Vec<Device>) {
 
 /// Waiting approvals as JSON for QML, oldest first.
 pub fn pending_json() -> String {
-    let pending = slot()
-        .lock()
-        .unwrap_or_else(PoisonError::into_inner)
-        .as_ref()
-        .map(Service::pending)
-        .unwrap_or_default();
-    let list: Vec<serde_json::Value> = pending
+    let service = slot().lock().unwrap_or_else(PoisonError::into_inner);
+    let Some(service) = service.as_ref() else {
+        return "[]".to_owned();
+    };
+    let list: Vec<serde_json::Value> = service
+        .pending()
         .into_iter()
         .map(|approval| {
+            let confirmation = service.copy_confirmation(&approval.program);
             serde_json::json!({
                 "id": approval.id,
                 "kind": approval.kind,
@@ -121,6 +168,9 @@ pub fn pending_json() -> String {
                 "item": approval.item,
                 "field": approval.field,
                 "since": approval.since,
+                // Whether to offer every entry, and whether that is the main answer.
+                "all_entries": confirmation != Some(CopyConfirmation::EachEntry),
+                "prefer_all": confirmation == Some(CopyConfirmation::Session),
             })
         })
         .collect();

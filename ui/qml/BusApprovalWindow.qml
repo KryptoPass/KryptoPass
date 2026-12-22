@@ -14,22 +14,37 @@ Controls.ApplicationWindow {
 
     required property Backend.ShellController shellController
     property var pending: []
-    property bool allowAllEntry: false
     readonly property var current: pending.length > 0 ? pending[0] : null
+    readonly property string currentId: current?.id ?? ""
     readonly property bool secret: current?.kind === "secret"
     readonly property string programPath: current?.program ?? ""
     readonly property string programName: current?.program_name || programPath
     readonly property bool ownProgram: !!current?.program_own
-    readonly property string fieldLabel: {
-        switch (current?.field) {
-        case "password":
-            return KI18n.i18nc("@item requested field", "password");
+    readonly property bool offersAll: secret && !!current?.all_entries
+    readonly property bool prefersAll: offersAll && !!current?.prefer_all
+    // The answer that Enter gives: allow for our own programs, which the user has
+    // just used, and deny for any other.
+    readonly property string mainAnswer: {
+        if (!ownProgram)
+            return "deny";
+        if (!secret)
+            return "reader";
+        return prefersAll ? "program" : "item";
+    }
+    // Ignores the Enter that started the request and clicks meant for the
+    // window that was here before.
+    property bool ready: false
+    readonly property string question: {
+        const item = root.current?.item ?? "";
+        if (!root.secret)
+            return KI18n.i18nc("@info", "Search the vault");
+        switch (root.current?.field) {
         case "username":
-            return KI18n.i18nc("@item requested field", "username");
+            return KI18n.i18nc("@info %1 item title", "Copy the username of “%1”", item);
         case "totp":
-            return KI18n.i18nc("@item requested field", "verification code");
+            return KI18n.i18nc("@info %1 item title", "Copy the verification code of “%1”", item);
         }
-        return current?.field ?? "";
+        return KI18n.i18nc("@info %1 item title", "Copy the password of “%1”", item);
     }
 
     function refresh() {
@@ -40,9 +55,62 @@ Controls.ApplicationWindow {
         }
     }
     function answer(choice) {
-        if (root.current)
-            root.shellController.answerBusApproval(root.current.id, choice);
+        if (!root.current || (choice !== "deny" && !root.ready))
+            return;
+        root.ready = false;
+        root.shellController.answerBusApproval(root.current.id, choice);
         root.refresh();
+    }
+    function prepare() {
+        root.ready = false;
+        if (!root.visible || root.currentId.length === 0)
+            return;
+        readyTimer.restart();
+        const buttons = [denyButton, allButton, entryButton, readerButton];
+        buttons.find(button => button.choice === root.mainAnswer)?.forceActiveFocus();
+    }
+
+    component AnswerButton: Controls.Button {
+        id: answerButton
+
+        required property string choice
+
+        function activate(event) {
+            event.accepted = true;
+            // A key held down since before must not answer.
+            if (!event.isAutoRepeat && root.ready)
+                clicked();
+        }
+
+        // The accent marks only the recommended permission. Everything else is
+        // neutral, and denying is never shown as a danger.
+        readonly property bool recommended: choice === root.mainAnswer && choice !== "deny"
+        readonly property color fill: recommended ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+        readonly property color ink: recommended ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+
+        Kirigami.Theme.colorSet: Kirigami.Theme.Button
+        Kirigami.Theme.inherit: false
+        leftPadding: Kirigami.Units.largeSpacing
+        rightPadding: Kirigami.Units.largeSpacing
+        topPadding: Kirigami.Units.mediumSpacing
+        bottomPadding: Kirigami.Units.mediumSpacing
+        Accessible.name: text
+        contentItem: Controls.Label {
+            text: answerButton.Kirigami.MnemonicData.richTextLabel
+            textFormat: Text.StyledText
+            color: answerButton.ink
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+        background: Rectangle {
+            radius: Kirigami.Units.cornerRadius
+            color: Kirigami.ColorUtils.linearInterpolation(answerButton.fill, answerButton.ink, answerButton.down ? 0.2 : answerButton.hovered ? 0.1 : 0)
+            border.width: answerButton.activeFocus ? 2 : 1
+            border.color: answerButton.activeFocus && !answerButton.recommended ? Kirigami.Theme.focusColor : Kirigami.ColorUtils.linearInterpolation(answerButton.fill, answerButton.ink, answerButton.activeFocus ? 0.6 : 0.25)
+        }
+        onClicked: root.answer(choice)
+        Keys.onReturnPressed: event => activate(event)
+        Keys.onEnterPressed: event => activate(event)
     }
 
     transientParent: null
@@ -56,12 +124,14 @@ Controls.ApplicationWindow {
     y: screen.virtualY + Math.round((screen.height - height) / 2)
     visible: !!current
 
-    onCurrentChanged: allowAllEntry = false
+    onCurrentIdChanged: Qt.callLater(prepare)
+    onActiveChanged: {
+        if (active)
+            prepare();
+    }
     onVisibleChanged: {
-        if (!visible) {
-            allowAllEntry = false;
+        if (!visible)
             return;
-        }
         Qt.callLater(function () {
             root.raise();
             root.requestActivate();
@@ -71,6 +141,16 @@ Controls.ApplicationWindow {
     onClosing: function (event) {
         event.accepted = false;
         root.answer("deny");
+    }
+
+    Timer {
+        id: readyTimer
+        interval: 500
+        onTriggered: root.ready = true
+    }
+    Shortcut {
+        sequences: [StandardKey.Cancel]
+        onActivated: root.answer("deny")
     }
 
     ColumnLayout {
@@ -83,21 +163,11 @@ Controls.ApplicationWindow {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
 
-            Rectangle {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.large
-                Layout.preferredHeight: Kirigami.Units.iconSizes.large
+            Kirigami.Icon {
                 Layout.alignment: Qt.AlignTop
-                radius: width / 2
-                color: Kirigami.Theme.alternateBackgroundColor
-                border.width: 1
-                border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.18)
-
-                Kirigami.Icon {
-                    anchors.centerIn: parent
-                    source: root.secret ? "dialog-password" : "system-search"
-                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                    implicitHeight: Kirigami.Units.iconSizes.smallMedium
-                }
+                source: root.secret ? "dialog-password" : "system-search"
+                implicitWidth: Kirigami.Units.iconSizes.medium
+                implicitHeight: Kirigami.Units.iconSizes.medium
             }
 
             ColumnLayout {
@@ -109,80 +179,30 @@ Controls.ApplicationWindow {
                     level: 3
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    text: root.secret ? KI18n.i18nc("@info %1 program, %2 field, %3 item title", "%1 wants to copy the %2 of “%3”", root.programName, root.fieldLabel, root.current?.item ?? "") : KI18n.i18nc("@info %1 program", "%1 wants to search the vault", root.programName)
+                    text: root.question
                 }
-
                 Controls.Label {
                     Layout.fillWidth: true
-                    visible: !root.secret
+                    textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    opacity: 0.75
-                    text: KI18n.i18nc("@info", "Titles, usernames, sites and folders; never passwords.")
+                    text: root.secret ? KI18n.i18nc("@info %1 program", "%1 · until you lock the vault", root.programName) : KI18n.i18nc("@info %1 program", "%1 · always allowed from now on", root.programName)
                 }
-
-                Controls.Label {
-                    Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    opacity: 0.65
-                    font: Kirigami.Theme.smallFont
-                    text: root.secret ? KI18n.i18nc("@info", "Permissions are temporary and forgotten when you lock the vault.") : KI18n.i18nc("@info", "This permission is remembered for this program.")
-                }
-
+                // Another program's path helps to decide; ours is already known.
                 Controls.Label {
                     Layout.fillWidth: true
                     visible: !root.ownProgram && root.programPath.length > 0
                     textFormat: Text.PlainText
                     wrapMode: Text.WrapAnywhere
-                    opacity: 0.55
+                    color: Kirigami.Theme.disabledTextColor
                     font: Kirigami.Theme.smallFont
                     text: root.programPath
                 }
-            }
-        }
-
-        Rectangle {
-            Layout.fillWidth: true
-            visible: root.secret
-            implicitHeight: switchLayout.implicitHeight + Kirigami.Units.largeSpacing * 2
-            radius: Kirigami.Units.cornerRadius
-            color: Kirigami.Theme.alternateBackgroundColor
-            border.width: 1
-            border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.18)
-
-            RowLayout {
-                id: switchLayout
-                anchors.fill: parent
-                anchors.margins: Kirigami.Units.largeSpacing
-                spacing: Kirigami.Units.largeSpacing
-
-                ColumnLayout {
+                Controls.Label {
                     Layout.fillWidth: true
-                    spacing: Kirigami.Units.smallSpacing
-
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: KI18n.i18nc("@option:check", "Allow all entries")
-                        font.weight: Font.DemiBold
-                        wrapMode: Text.Wrap
-                    }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: KI18n.i18nc("@info %1 item title", "Temporary until the vault locks. Leave it off to allow only “%1”.", root.current?.item ?? "")
-                        wrapMode: Text.Wrap
-                        opacity: 0.7
-                        font: Kirigami.Theme.smallFont
-                    }
-                }
-
-                Controls.Switch {
-                    id: allowAllSwitch
-                    onToggled: root.allowAllEntry = checked
-                    Accessible.name: KI18n.i18nc("@option:check", "Allow all entries")
-                }
-                Binding {
-                    target: allowAllSwitch
-                    property: "checked"
-                    value: root.allowAllEntry
+                    wrapMode: Text.Wrap
+                    color: Kirigami.Theme.disabledTextColor
+                    font: Kirigami.Theme.smallFont
+                    text: root.secret ? KI18n.i18nc("@info", "Allowing an item includes its password, username and verification code.") : KI18n.i18nc("@info", "Titles, usernames, sites and folders; never passwords.")
                 }
             }
         }
@@ -190,32 +210,46 @@ Controls.ApplicationWindow {
         Controls.Label {
             Layout.fillWidth: true
             visible: root.pending.length > 1
-            opacity: 0.65
+            color: Kirigami.Theme.disabledTextColor
             font: Kirigami.Theme.smallFont
             text: KI18n.i18ncp("@info", "%1 more request waiting", "%1 more requests waiting", root.pending.length - 1)
         }
 
+        // Deny stays apart on the left. The recommended permission is always in
+        // the right corner; for a program that is not ours, the narrowest one.
         RowLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
-            Controls.Button {
-                icon.name: "dialog-cancel"
-                text: KI18n.i18nc("@action:button", "Reject")
-                onClicked: root.answer("deny")
+            AnswerButton {
+                id: denyButton
+                choice: "deny"
+                text: KI18n.i18nc("@action:button", "Deny")
             }
             Item {
                 Layout.fillWidth: true
             }
-            Controls.Button {
-                icon.name: "dialog-ok"
-                highlighted: true
-                text: KI18n.i18nc("@action:button", "Confirm")
-                onClicked: {
-                    if (!root.secret)
-                        root.answer("reader");
-                    else
-                        root.answer(root.allowAllEntry ? "program" : "item");
+            RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+                layoutDirection: root.prefersAll ? Qt.RightToLeft : Qt.LeftToRight
+
+                AnswerButton {
+                    id: allButton
+                    visible: root.offersAll
+                    choice: "program"
+                    text: KI18n.i18nc("@action:button", "Allow All Items")
+                }
+                AnswerButton {
+                    id: entryButton
+                    visible: root.secret
+                    choice: "item"
+                    text: KI18n.i18nc("@action:button", "Allow This Item")
+                }
+                AnswerButton {
+                    id: readerButton
+                    visible: !!root.current && !root.secret
+                    choice: "reader"
+                    text: KI18n.i18nc("@action:button", "Allow")
                 }
             }
         }
