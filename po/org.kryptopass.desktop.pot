@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-20 18:08-0400\n"
+"POT-Creation-Date: 2026-12-21 21:38-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,9 @@ msgstr ""
 msgid "KryptoPass is not running"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:142
-#: src/ui_adapters/secrets_controller/lifecycle.rs:204
-#: src/ui_adapters/secrets_controller/lifecycle.rs:363
+#: src/ui_adapters/secrets_controller/lifecycle.rs:143
+#: src/ui_adapters/secrets_controller/lifecycle.rs:212
+#: src/ui_adapters/secrets_controller/lifecycle.rs:371
 #, kde-format
 msgid "Vault locked"
 msgstr ""
@@ -899,24 +899,6 @@ msgid "Hide %1"
 msgstr ""
 
 #, kde-format
-msgid ""
-"The phone has no fingerprint registered. Register it in its settings to "
-"receive the key."
-msgstr ""
-
-#, kde-format
-msgid "The phone already stores the maximum number of keys."
-msgstr ""
-
-#, kde-format
-msgid "The phone cannot receive keys right now."
-msgstr ""
-
-#, kde-format
-msgid "Update KryptoPass on the phone to receive the key."
-msgstr ""
-
-#, kde-format
 msgctxt "@label device status suffix"
 msgid "· Paired"
 msgstr ""
@@ -984,8 +966,8 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"Choose one of your private keys and review the recipient before sending it. "
-"It stays protected by its passphrase."
+"Sends one of your private keys to this device. It stays protected by its "
+"passphrase."
 msgstr ""
 
 #, kde-format
@@ -995,36 +977,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Disconnect to Retry"
+msgid "Send Another Key…"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Choose Key to Send…"
-msgstr ""
-
-#, kde-format
-msgid "Connect this device to send the key."
-msgstr ""
-
-#, kde-format
-msgid ""
-"To prepare another transfer, disconnect and reconnect this device. The "
-"pairing is kept."
-msgstr ""
-
-#, kde-format
-msgid "Wait for the current operation to finish."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Preparing the key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Cancel Sending"
+msgid "Send Key and Sync…"
 msgstr ""
 
 #, kde-format
@@ -1085,53 +1043,111 @@ msgid "Cancel Transfer"
 msgstr ""
 
 #, kde-format
-msgctxt "@title:window"
-msgid "Choose Key to Send"
+msgid "The connection was lost before the phone confirmed the key."
 msgstr ""
 
 #, kde-format
-msgid "To: %1"
+msgctxt "@title device setup finished"
+msgid "%1 is ready"
 msgstr ""
 
 #, kde-format
-msgid "Choose which of your private keys to send to the phone."
+msgctxt "@title"
+msgid "Set up %1"
 msgstr ""
 
 #, kde-format
-msgid "Full fingerprint: %1"
+msgctxt "@label:listbox"
+msgid "Key"
 msgstr ""
 
 #, kde-format
-msgid ""
-"This key is not the active vault's main key. Sending it does not change the "
-"main key or give access to items encrypted only with it."
+msgid "GnuPG has no valid private key that can be sent."
 msgstr ""
 
 #, kde-format
-msgid ""
-"For now, the phone accepts a single imported key. It does not replace an "
-"existing one."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The connection or the chosen key is no longer available. Close and choose "
-"again before sending it."
-msgstr ""
-
-#, kde-format
-msgid ""
-"No private keys are available in GnuPG. Check your keys before sending them."
+msgctxt "@option:check"
+msgid "Sync the vault"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Refresh Keys"
+msgid "Details"
+msgstr ""
+
+#, kde-format
+msgid "Full fingerprint of your key"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Waiting for the connection…"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Review Transfer"
+msgid "Retry"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Sync the Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send and Sync"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Not Now"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reconnecting with the phone…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Enter the key's passphrase in the GnuPG window."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Accept it on %1."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "%1 is storing the key…"
+msgstr ""
+
+#, kde-format
+msgid "The phone has your key."
+msgstr ""
+
+#, kde-format
+msgid "Vault sync is on for this phone."
+msgstr ""
+
+#, kde-format
+msgid "The vault will sync when the phone reconnects."
+msgstr ""
+
+#, kde-format
+msgid "If Sync is off on the phone, turn it on there: Devices → this computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Done"
 msgstr ""
 
 #, kde-format
@@ -1321,8 +1337,7 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"Scan the QR code and choose Pair Device on Android. The connection code "
-"expires in 5 minutes."
+"On the phone, open Devices and choose Scan QR. The code expires in 5 minutes."
 msgstr ""
 
 #, kde-format
@@ -1392,6 +1407,25 @@ msgid ""
 msgstr ""
 
 #, kde-format
+msgid ""
+"The phone has no fingerprint registered. Register it in its settings to "
+"receive the key."
+msgstr ""
+
+#, kde-format
+msgid "The phone already stores the maximum number of keys."
+msgstr ""
+
+#, kde-format
+msgid "The phone cannot receive keys right now."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/key_transfer.rs:98
+#, kde-format
+msgid "This phone does not accept key transfers."
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button"
 msgid "Back to Devices"
 msgstr ""
@@ -1427,16 +1461,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete All Pairings…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reconnect Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Pair Device"
 msgstr ""
 
 #, kde-format
@@ -1593,6 +1617,11 @@ msgid ""
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Pair Device"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Delete All Pairings?"
 msgstr ""
@@ -1649,11 +1678,6 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Send Your OpenPGP Key to the Phone"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
 msgid "Confirm Sending the Test Key"
 msgstr ""
 
@@ -1662,31 +1686,11 @@ msgid "Recipient: %1"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Chosen key: %1\n"
-"Full fingerprint; compare it with the phone:"
-msgstr ""
-
-#, kde-format
 msgid "Full fingerprint of the synthetic OpenPGP identity:"
 msgstr ""
 
 #, kde-format
-msgid "Full fingerprint of your key"
-msgstr ""
-
-#, kde-format
 msgid "Full fingerprint of the test key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Only the chosen private key will be sent to this phone, after you accept it "
-"there. GnuPG will ask for its passphrase to export it, and it stays "
-"protected by it. It does not change the vault's main key or replace an "
-"existing identity on the phone. If vault sync is enabled with this phone, "
-"items that include this key will also sync with it. This confirmation "
-"authorizes a single transfer in this session."
 msgstr ""
 
 #, kde-format
@@ -1699,11 +1703,6 @@ msgstr ""
 msgid ""
 "The connection or the key changed. Close this confirmation and choose the "
 "key again."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Exporting your key with GnuPG; enter its passphrase if asked…"
 msgstr ""
 
 #, kde-format
@@ -1724,11 +1723,6 @@ msgstr ""
 #, kde-format
 msgctxt "@info:progress"
 msgid "Sending…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Retry"
 msgstr ""
 
 #, kde-format
@@ -3217,9 +3211,9 @@ msgstr ""
 msgid "Its UIDs changed since verification"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:110
-#: src/ui_adapters/keyring_projection.rs:111
-#: src/ui_adapters/keyring_projection.rs:117
+#: src/ui_adapters/keyring_projection.rs:92
+#: src/ui_adapters/keyring_projection.rs:93
+#: src/ui_adapters/keyring_projection.rs:99
 #, kde-format
 msgid "Not verified"
 msgstr ""
@@ -3703,7 +3697,6 @@ msgstr ""
 msgid "GnuPG error details"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:18
 #, kde-format
 msgid "No identity"
 msgstr ""
@@ -3829,7 +3822,7 @@ msgctxt "@item:inlistbox key material"
 msgid "Private only"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:102
+#: src/ui_adapters/keyring_projection.rs:84
 #, kde-format
 msgid "No name"
 msgstr ""
@@ -3986,6 +3979,10 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Link to KDE Contact…"
+msgstr ""
+
+#, kde-format
+msgid "Full fingerprint: %1"
 msgstr ""
 
 #, kde-format
@@ -4662,7 +4659,7 @@ msgstr ""
 msgid "Wait for the current operation to finish before locking the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:68
+#: src/ui_adapters/secrets_controller/lifecycle.rs:69
 #, kde-format
 msgid "Wait for the current operation to finish before switching vaults."
 msgstr ""
@@ -4701,10 +4698,6 @@ msgstr ""
 
 #, kde-format
 msgid "The backup folder could not be opened."
-msgstr ""
-
-#, kde-format
-msgid "The activity file was created, but the text editor could not be opened."
 msgstr ""
 
 #, kde-format
@@ -5001,15 +4994,6 @@ msgstr ""
 
 #, kde-format
 msgid "Markdown content of the secure note"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Additional notes"
-msgstr ""
-
-#, kde-format
-msgid "Markdown of the secure note's additional notes"
 msgstr ""
 
 #, kde-format
@@ -5342,102 +5326,12 @@ msgid "Edited on a removed device"
 msgstr ""
 
 #, kde-format
-msgctxt "@item activity event"
-msgid "Login created"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Login used"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Password updated"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Data edited"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Username copied"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Password copied"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Verification code copied"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Next verification code copied"
-msgstr ""
-
-#, kde-format
-msgctxt "@item activity event"
-msgid "Activity recorded"
-msgstr ""
-
-#, kde-format
-msgid "Date unavailable"
-msgstr ""
-
-#, kde-format
 msgid "This item type cannot be shown."
 msgstr ""
 
 #, kde-format
 msgctxt "@label recipient"
 msgid "Key unavailable"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Activity"
-msgstr ""
-
-#, kde-format
-msgid "Hide the %1 events"
-msgstr ""
-
-#, kde-format
-msgid "Show the %1 events"
-msgstr ""
-
-#, kde-format
-msgid "1 event"
-msgstr ""
-
-#, kde-format
-msgid "%1 events"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Only the Last 5"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show the Last %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show All Events…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Create and open a text file with the kept events"
 msgstr ""
 
 #, kde-format
@@ -5930,8 +5824,7 @@ msgid "The phone does not have this key, so it does not sync."
 msgstr ""
 
 #, kde-format
-msgid ""
-"It syncs. The phone could not be checked (disconnected or an older version)."
+msgid "It syncs. The phone's keys could not be checked."
 msgstr ""
 
 #, kde-format
@@ -5998,10 +5891,14 @@ msgid "Keys to Sync"
 msgstr ""
 
 #, kde-format
+msgid "To: %1"
+msgstr ""
+
+#, kde-format
 msgid ""
 "Items encrypted only with one of the checked keys are synced. Which keys the "
-"phone has could not be checked (disconnected or an older version): check "
-"only the ones it has, or it will not be able to open those items."
+"phone has could not be checked: check only the ones it has, or it will not "
+"be able to open those items."
 msgstr ""
 
 #, kde-format
@@ -6169,6 +6066,10 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Read QR Code from Image…"
+msgstr ""
+
+#, kde-format
+msgid "Date unavailable"
 msgstr ""
 
 #, kde-format
@@ -7367,23 +7268,23 @@ msgid ""
 "permissions of the KryptoPass data folder."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:102
+#: src/ui_adapters/contacts_controller.rs:99
 msgid "KDE Contacts could not be opened. Check that KAddressBook is installed."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:117
+#: src/ui_adapters/contacts_controller.rs:107
 msgid "The selected contact is not valid."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:127
+#: src/ui_adapters/contacts_controller.rs:117
 msgid "Only a full OpenPGP fingerprint can be linked."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:142
+#: src/ui_adapters/contacts_controller.rs:132
 msgid "The list of available fingerprints could not be read."
 msgstr ""
 
-#: src/ui_adapters/contacts_controller.rs:190
+#: src/ui_adapters/contacts_controller.rs:180
 msgid ""
 "Refresh KDE Contacts. No contacts are linked to the valid keys available."
 msgstr ""
@@ -7536,195 +7437,181 @@ msgstr ""
 msgid "%1 does not have a valid value."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:149
-#: src/ui_adapters/keyring_controller.rs:279
+#: src/ui_adapters/keyring_controller.rs:140
+#: src/ui_adapters/keyring_controller.rs:268
 msgid ""
 "The organization of your identities could not be read. The file will not be "
 "overwritten."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:161
+#: src/ui_adapters/keyring_controller.rs:152
 msgid "GPG identities not loaded"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:194
+#: src/ui_adapters/keyring_controller.rs:183
 msgid "The selected SSH public key could not be exported."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:216
+#: src/ui_adapters/keyring_controller.rs:205
 msgid "Enable online services and select a configured server."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:294
+#: src/ui_adapters/keyring_controller.rs:283
 msgid "The online services settings could not be read."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:302
+#: src/ui_adapters/keyring_controller.rs:291
 msgid "The settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:315
+#: src/ui_adapters/keyring_controller.rs:304
 msgid "The settings could not be read."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:317
+#: src/ui_adapters/keyring_controller.rs:306
 msgid "Online services are disabled."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:322
+#: src/ui_adapters/keyring_controller.rs:311
 msgid "Select an online service."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:325
+#: src/ui_adapters/keyring_controller.rs:314
 msgid "The default KDE browser could not be opened."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:345
+#: src/ui_adapters/keyring_controller.rs:334
 msgid "Loading GPG keys…"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:365
-#: src/ui_adapters/keyring_controller.rs:489
+#: src/ui_adapters/keyring_controller.rs:354
+#: src/ui_adapters/keyring_controller.rs:442
 msgid "The organization of your identities could not be saved."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:377
+#: src/ui_adapters/keyring_controller.rs:364
 msgid "%1 GPG key loaded"
 msgid_plural "%1 GPG keys loaded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui_adapters/keyring_controller.rs:394
+#: src/ui_adapters/keyring_controller.rs:377
 msgid "Error loading GPG keys"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:410
-msgid "Waiting for the GPG agent…"
-msgstr ""
-
-#: src/ui_adapters/keyring_controller.rs:418
-msgid ""
-"Test signature completed; if the agent already had the passphrase cached, no "
-"dialog appeared"
-msgstr ""
-
-#: src/ui_adapters/keyring_controller.rs:423
-msgid "GPG agent test failed: %1"
-msgstr ""
-
-#: src/ui_adapters/keyring_controller.rs:455
+#: src/ui_adapters/keyring_controller.rs:408
 msgid "Online lookups are disabled."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:463
+#: src/ui_adapters/keyring_controller.rs:416
 msgid "Running OpenPGP operation…"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:513
+#: src/ui_adapters/keyring_controller.rs:463
 msgid "The operation completed, but the key list could not be updated: %1"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:524
+#: src/ui_adapters/keyring_controller.rs:474
 msgid "The file was exported, but the date could not be saved in KryptoPass."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:536
+#: src/ui_adapters/keyring_controller.rs:486
 msgid "%1 Additionally, the key list could not be updated: %2"
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:587
+#: src/ui_adapters/keyring_controller.rs:537
 msgid "The OpenPGP operation request exceeds the allowed size."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:591
+#: src/ui_adapters/keyring_controller.rs:541
 msgid "The OpenPGP operation request is not valid JSON."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:594
+#: src/ui_adapters/keyring_controller.rs:544
 msgid "The OpenPGP operation request does not have a valid format."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:605
-#: src/ui_adapters/keyring_controller.rs:608
-#: src/ui_adapters/keyring_controller.rs:627
+#: src/ui_adapters/keyring_controller.rs:555
+#: src/ui_adapters/keyring_controller.rs:558
+#: src/ui_adapters/keyring_controller.rs:577
 msgid "Select a valid local path for the operation."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:621
+#: src/ui_adapters/keyring_controller.rs:571
 msgid "Select a local file; remote URLs are not accepted."
 msgstr ""
 
-#: src/ui_adapters/keyring_controller.rs:632
+#: src/ui_adapters/keyring_controller.rs:582
 msgid "The OpenPGP operation request could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:107
+#: src/ui_adapters/keyring_projection.rs:89
 msgid "Revoked identity"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:108
+#: src/ui_adapters/keyring_projection.rs:90
 msgid "Invalid identity"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:112
+#: src/ui_adapters/keyring_projection.rs:94
 msgid "Not valid according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:113
+#: src/ui_adapters/keyring_projection.rs:95
 msgid "Marginal validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:114
+#: src/ui_adapters/keyring_projection.rs:96
 msgid "Full validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:115
+#: src/ui_adapters/keyring_projection.rs:97
 msgid "Ultimate validity according to GnuPG"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:159
+#: src/ui_adapters/keyring_projection.rs:141
 msgid "Encrypt"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:160
+#: src/ui_adapters/keyring_projection.rs:142
 msgid "Sign"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:161
+#: src/ui_adapters/keyring_projection.rs:143
 msgid "Certify"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:162
+#: src/ui_adapters/keyring_projection.rs:144
 msgid "Authenticate"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:184
+#: src/ui_adapters/keyring_projection.rs:166
 msgid "Revoked"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:189
-#: src/ui_adapters/keyring_projection.rs:271
+#: src/ui_adapters/keyring_projection.rs:171
+#: src/ui_adapters/keyring_projection.rs:253
 msgid "Expired"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:194
+#: src/ui_adapters/keyring_projection.rs:176
 msgid "Disabled"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:199
-#: src/ui_adapters/keyring_projection.rs:273
+#: src/ui_adapters/keyring_projection.rs:181
+#: src/ui_adapters/keyring_projection.rs:255
 msgid "Invalid"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:204
+#: src/ui_adapters/keyring_projection.rs:186
 msgid "Valid"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:269
+#: src/ui_adapters/keyring_projection.rs:251
 msgid "Revocation recorded"
 msgstr ""
 
-#: src/ui_adapters/keyring_projection.rs:275
+#: src/ui_adapters/keyring_projection.rs:257
 msgid "Certification recorded"
 msgstr ""
 
@@ -7745,97 +7632,97 @@ msgid "The pairing data could not be located."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/devices.rs:44
-#: src/ui_adapters/peers_controller/pairing.rs:189
+#: src/ui_adapters/peers_controller/pairing.rs:192
 msgid "The local recovery listener could not be started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:61
+#: src/ui_adapters/peers_controller/devices.rs:62
 msgid "Loading paired devices…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:102
+#: src/ui_adapters/peers_controller/devices.rs:98
 msgid "The local names could not be loaded. The trust is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:119
+#: src/ui_adapters/peers_controller/devices.rs:115
 msgid "There are no authorized devices. Create an invitation to pair Android."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:121
+#: src/ui_adapters/peers_controller/devices.rs:117
 msgid ""
 "Devices recovered. Select one and choose Reconnect; you do not need to "
 "repeat the emoji."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:228
+#: src/ui_adapters/peers_controller/devices.rs:183
 msgid "Closing the session. The saved trust is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:274
+#: src/ui_adapters/peers_controller/devices.rs:228
 msgid "Wait for the connection operation to finish before renaming."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:280
+#: src/ui_adapters/peers_controller/devices.rs:234
 msgid "Select a paired device."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:290
-#: src/ui_adapters/peers_controller/devices.rs:320
+#: src/ui_adapters/peers_controller/devices.rs:244
+#: src/ui_adapters/peers_controller/devices.rs:274
 msgid "The device is no longer authorized."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:295
+#: src/ui_adapters/peers_controller/devices.rs:249
 msgid "The device profile could not be located."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:319
+#: src/ui_adapters/peers_controller/devices.rs:273
 msgid ""
 "Use up to 64 characters and 256 bytes, without control or line-break "
 "characters."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:321
+#: src/ui_adapters/peers_controller/devices.rs:275
 msgid "The name could not be saved. The identity and the trust are kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:366
+#: src/ui_adapters/peers_controller/devices.rs:320
 msgid ""
 "Wait for the synthetic vault operation to finish before changing the profile."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:372
+#: src/ui_adapters/peers_controller/devices.rs:326
 msgid "Cancel the pending pairing before deleting devices."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:397
+#: src/ui_adapters/peers_controller/devices.rs:351
 msgid "Closing the session and cleaning up the pairing profile…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:461
+#: src/ui_adapters/peers_controller/devices.rs:414
 msgid "Device forgotten on this computer. To pair it again, compare a new SAS."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:465
+#: src/ui_adapters/peers_controller/devices.rs:418
 msgid ""
 "Pairing profile deleted. Create an invitation to start from scratch. The "
 "vault and OpenPGP are kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:470
+#: src/ui_adapters/peers_controller/devices.rs:423
 msgid ""
 "The deletion was not completed. No other identity was created. You can retry "
 "the profile reset."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:504
+#: src/ui_adapters/peers_controller/devices.rs:457
 msgid "Checking…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:506
+#: src/ui_adapters/peers_controller/devices.rs:459
 msgid "Direct"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:633
+#: src/ui_adapters/peers_controller/devices.rs:581
 msgid "Device %1"
 msgstr ""
 
@@ -7926,10 +7813,6 @@ msgstr ""
 msgid "The session changed before importing. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:98
-msgid "The phone cannot receive your key. Update KryptoPass on Android."
-msgstr ""
-
 #: src/ui_adapters/peers_controller/key_transfer.rs:102
 msgid ""
 "Your key could not be exported: the passphrase was canceled or the key is "
@@ -7957,120 +7840,120 @@ msgstr ""
 msgid "The session or generation changed. Reconnect before trying again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:175
+#: src/ui_adapters/peers_controller/key_transfer.rs:180
 msgid "The synthetic transfer is only available in Desktop debug builds."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:189
+#: src/ui_adapters/peers_controller/key_transfer.rs:194
 msgid "Select an authorized, connected phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:197
+#: src/ui_adapters/peers_controller/key_transfer.rs:202
 msgid "The session changed. Reopen the confirmation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:218
+#: src/ui_adapters/peers_controller/key_transfer.rs:221
 msgid ""
 "The chosen key is not valid. Reopen the selection and check its fingerprint."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:243
+#: src/ui_adapters/peers_controller/key_transfer.rs:249
 msgid "The phone is no longer connected or cannot receive this key."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:250
+#: src/ui_adapters/peers_controller/key_transfer.rs:256
 msgid "The active session's owner could not be accessed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:328
+#: src/ui_adapters/peers_controller/key_transfer.rs:334
 msgid ""
 "The session changed before the transfer was activated. No private material "
 "will be sent."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:23
+#: src/ui_adapters/peers_controller/network.rs:13
 msgid "Chosen interface without address"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:24
+#: src/ui_adapters/peers_controller/network.rs:14
 msgid "No local network"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:25
+#: src/ui_adapters/peers_controller/network.rs:15
 msgid "LAN on %1 addresses"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:26
+#: src/ui_adapters/peers_controller/network.rs:16
 msgid "LAN off with VPN"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:27
+#: src/ui_adapters/peers_controller/network.rs:17
 msgid "LAN off (relay only)"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:28
+#: src/ui_adapters/peers_controller/network.rs:18
 msgid "LAN unavailable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:32
+#: src/ui_adapters/peers_controller/network.rs:22
 msgid "Internet through VPN"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:33
+#: src/ui_adapters/peers_controller/network.rs:23
 msgid "Internet"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:34
+#: src/ui_adapters/peers_controller/network.rs:24
 msgid "Internet paused: no VPN"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:35
+#: src/ui_adapters/peers_controller/network.rs:25
 msgid "Internet paused: VPN not verifiable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:36
+#: src/ui_adapters/peers_controller/network.rs:26
 msgid "Internet unavailable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:56
+#: src/ui_adapters/peers_controller/network.rs:46
 msgid ""
 "The network privacy policy could not be read. Recovery connections are "
 "blocked until the settings are repaired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:91
+#: src/ui_adapters/peers_controller/network.rs:79
 msgid "All"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:95
+#: src/ui_adapters/peers_controller/network.rs:83
 msgid "network"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:96
+#: src/ui_adapters/peers_controller/network.rs:84
 msgid "VPN"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:97
+#: src/ui_adapters/peers_controller/network.rs:85
 msgid "virtual"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:113
+#: src/ui_adapters/peers_controller/network.rs:101
 msgid "%1 (not connected)"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:174
+#: src/ui_adapters/peers_controller/network.rs:162
 msgid "The LAN interface could not be saved. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:218
+#: src/ui_adapters/peers_controller/network.rs:206
 msgid "The network policy file could not be located. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:240
+#: src/ui_adapters/peers_controller/network.rs:228
 msgid "The network policy could not be saved. No changes were applied."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:269
+#: src/ui_adapters/peers_controller/network.rs:256
 msgid ""
 "The network policy changed. The operation is being closed and its previous "
 "route will not be reused."
@@ -8098,54 +7981,54 @@ msgstr ""
 msgid "The existing profile could not be opened. No new identity was created."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:128
+#: src/ui_adapters/peers_controller/pairing.rs:130
 msgid "Opening the identity protected by the system keyring…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:162
+#: src/ui_adapters/peers_controller/pairing.rs:165
 msgid ""
 "The network policy file could not be located. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:169
+#: src/ui_adapters/peers_controller/pairing.rs:172
 msgid ""
 "The network privacy policy could not be read. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:176
+#: src/ui_adapters/peers_controller/pairing.rs:179
 msgid "The network policy could not be saved. No connection was started."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:241
+#: src/ui_adapters/peers_controller/pairing.rs:244
 msgid "The Internet connection server could not be prepared."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:275
+#: src/ui_adapters/peers_controller/pairing.rs:277
 msgid "Waiting for the phone's confirmation…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:277
+#: src/ui_adapters/peers_controller/pairing.rs:279
 msgid "Rejecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:300
+#: src/ui_adapters/peers_controller/pairing.rs:302
 msgid "Operation canceled. The trust already saved is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:197
+#: src/ui_adapters/peers_controller/pairing/worker.rs:204
 msgid "Scan the QR code from Android or copy the connection code."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:228
+#: src/ui_adapters/peers_controller/pairing/worker.rs:227
 msgid "Compare the seven emoji with Android and confirm on both screens."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:261
-#: src/ui_adapters/peers_controller.rs:572
+#: src/ui_adapters/peers_controller/pairing/worker.rs:260
+#: src/ui_adapters/peers_controller.rs:535
 msgid "Trust saved. Opening the authenticated session…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:300
+#: src/ui_adapters/peers_controller/pairing/worker.rs:299
 msgid ""
 "The session did not pass the security check. The saved trust is kept, but "
 "the connection was stopped."
@@ -8155,104 +8038,424 @@ msgstr ""
 msgid "The saved devices could not be loaded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:388
+#: src/ui_adapters/peers_controller.rs:350
 msgid "Ready for a local test with the emulator."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:475
+#: src/ui_adapters/peers_controller.rs:438
 msgid "Operation canceled."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:477
+#: src/ui_adapters/peers_controller.rs:440
 msgid "The invitation or connection expired. Generate another code."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:479
+#: src/ui_adapters/peers_controller.rs:442
 msgid "Pairing rejected. No trust was granted."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:481
+#: src/ui_adapters/peers_controller.rs:444
 msgid ""
 "The system keyring could not be accessed to open this computer's identity."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:484
+#: src/ui_adapters/peers_controller.rs:447
 msgid "This computer's pairing data could not be loaded."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:487
+#: src/ui_adapters/peers_controller.rs:450
 msgid ""
 "The trust was saved, but the active session could not be opened. You can "
 "reconnect."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:490
+#: src/ui_adapters/peers_controller.rs:453
 msgid ""
 "The phone did not complete the network connection. Check its error and "
 "generate another invitation; no identities have been verified yet."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:493
+#: src/ui_adapters/peers_controller.rs:456
 msgid ""
 "The cryptographic verification was not completed. The device was not "
 "authorized. Generate a new invitation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:497
+#: src/ui_adapters/peers_controller.rs:460
 msgid ""
 "It cannot be checked whether the Internet connection goes through a VPN on "
 "this system, so it was paused."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:501
+#: src/ui_adapters/peers_controller.rs:464
 msgid ""
 "You chose to use the Internet only through a VPN and no VPN is active now. "
 "Connect it to continue."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:505
+#: src/ui_adapters/peers_controller.rs:468
 msgid ""
 "A VPN is connected and “Local network with VPN” is off, so the local network "
 "is not used."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:510
+#: src/ui_adapters/peers_controller.rs:473
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:515
+#: src/ui_adapters/peers_controller.rs:478
 msgid ""
 "The privacy policy changed. The operation was closed without reusing its "
 "previous route."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:519
+#: src/ui_adapters/peers_controller.rs:482
 msgid ""
 "The network route changed. The operation was closed and not retried over "
 "another interface."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:522
+#: src/ui_adapters/peers_controller.rs:485
 msgid "The system route could not be verified. The connection was blocked."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:575
+#: src/ui_adapters/peers_controller.rs:538
 msgid "Waiting to recover the connection with the authorized device…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:578
+#: src/ui_adapters/peers_controller.rs:541
 msgid "Device connected. Authenticated session active."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:581
+#: src/ui_adapters/peers_controller.rs:544
 msgid "Device disconnected. The saved trust is kept."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:584
+#: src/ui_adapters/peers_controller.rs:547
 msgid ""
 "The session was interrupted. The saved trust is kept; you can reconnect."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:8
+msgctxt "@info emoji to compare"
+msgid "Dog"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:9
+msgctxt "@info emoji to compare"
+msgid "Cat"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:10
+msgctxt "@info emoji to compare"
+msgid "Lion"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:11
+msgctxt "@info emoji to compare"
+msgid "Horse"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:12
+msgctxt "@info emoji to compare"
+msgid "Unicorn"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:13
+msgctxt "@info emoji to compare"
+msgid "Pig"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:14
+msgctxt "@info emoji to compare"
+msgid "Elephant"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:15
+msgctxt "@info emoji to compare"
+msgid "Rabbit"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:16
+msgctxt "@info emoji to compare"
+msgid "Panda"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:17
+msgctxt "@info emoji to compare"
+msgid "Rooster"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:18
+msgctxt "@info emoji to compare"
+msgid "Penguin"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:19
+msgctxt "@info emoji to compare"
+msgid "Turtle"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:20
+msgctxt "@info emoji to compare"
+msgid "Fish"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:21
+msgctxt "@info emoji to compare"
+msgid "Octopus"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:22
+msgctxt "@info emoji to compare"
+msgid "Butterfly"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:23
+msgctxt "@info emoji to compare"
+msgid "Flower"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:24
+msgctxt "@info emoji to compare"
+msgid "Tree"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:25
+msgctxt "@info emoji to compare"
+msgid "Cactus"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:26
+msgctxt "@info emoji to compare"
+msgid "Mushroom"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:27
+msgctxt "@info emoji to compare"
+msgid "Globe"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:28
+msgctxt "@info emoji to compare"
+msgid "Moon"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:29
+msgctxt "@info emoji to compare"
+msgid "Cloud"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:30
+msgctxt "@info emoji to compare"
+msgid "Fire"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:31
+msgctxt "@info emoji to compare"
+msgid "Banana"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:32
+msgctxt "@info emoji to compare"
+msgid "Apple"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:33
+msgctxt "@info emoji to compare"
+msgid "Strawberry"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:34
+msgctxt "@info emoji to compare"
+msgid "Corn"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:35
+msgctxt "@info emoji to compare"
+msgid "Pizza"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:36
+msgctxt "@info emoji to compare"
+msgid "Cake"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:37
+msgctxt "@info emoji to compare"
+msgid "Heart"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:38
+msgctxt "@info emoji to compare"
+msgid "Smiley"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:39
+msgctxt "@info emoji to compare"
+msgid "Robot"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:40
+msgctxt "@info emoji to compare"
+msgid "Hat"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:41
+msgctxt "@info emoji to compare"
+msgid "Glasses"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:42
+msgctxt "@info emoji to compare"
+msgid "Spanner"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:43
+msgctxt "@info emoji to compare"
+msgid "Santa"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:44
+msgctxt "@info emoji to compare"
+msgid "Thumbs Up"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:45
+msgctxt "@info emoji to compare"
+msgid "Umbrella"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:46
+msgctxt "@info emoji to compare"
+msgid "Hourglass"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:47
+msgctxt "@info emoji to compare"
+msgid "Clock"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:48
+msgctxt "@info emoji to compare"
+msgid "Gift"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:49
+msgctxt "@info emoji to compare"
+msgid "Light Bulb"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:50
+msgctxt "@info emoji to compare"
+msgid "Book"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:51
+msgctxt "@info emoji to compare"
+msgid "Pencil"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:52
+msgctxt "@info emoji to compare"
+msgid "Paperclip"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:53
+msgctxt "@info emoji to compare"
+msgid "Scissors"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:54
+msgctxt "@info emoji to compare"
+msgid "Lock"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:55
+msgctxt "@info emoji to compare"
+msgid "Key"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:56
+msgctxt "@info emoji to compare"
+msgid "Hammer"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:57
+msgctxt "@info emoji to compare"
+msgid "Telephone"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:58
+msgctxt "@info emoji to compare"
+msgid "Flag"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:59
+msgctxt "@info emoji to compare"
+msgid "Train"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:60
+msgctxt "@info emoji to compare"
+msgid "Bicycle"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:61
+msgctxt "@info emoji to compare"
+msgid "Aeroplane"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:62
+msgctxt "@info emoji to compare"
+msgid "Rocket"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:63
+msgctxt "@info emoji to compare"
+msgid "Trophy"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:64
+msgctxt "@info emoji to compare"
+msgid "Ball"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:65
+msgctxt "@info emoji to compare"
+msgid "Guitar"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:66
+msgctxt "@info emoji to compare"
+msgid "Trumpet"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:67
+msgctxt "@info emoji to compare"
+msgid "Bell"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:68
+msgctxt "@info emoji to compare"
+msgid "Anchor"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:69
+msgctxt "@info emoji to compare"
+msgid "Headphones"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:70
+msgctxt "@info emoji to compare"
+msgid "Folder"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/sas_names.rs:71
+msgctxt "@info emoji to compare"
+msgid "Pin"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/server.rs:21
@@ -8263,27 +8466,27 @@ msgstr ""
 msgid "The server could not be saved. Nothing changed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:67
+#: src/ui_adapters/peers_controller/server.rs:66
 msgid "Checking the server…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:94
+#: src/ui_adapters/peers_controller/server.rs:93
 msgid "Pair a device first: the check signs with this computer's identity."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:97
+#: src/ui_adapters/peers_controller/server.rs:96
 msgid "Server OK · TURN available"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:99
+#: src/ui_adapters/peers_controller/server.rs:98
 msgid "Server OK · TURN: this computer is not on the server's access list"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:101
+#: src/ui_adapters/peers_controller/server.rs:100
 msgid "Server OK · TURN unavailable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:102
+#: src/ui_adapters/peers_controller/server.rs:101
 msgid "The server does not answer"
 msgstr ""
 
@@ -8301,15 +8504,15 @@ msgstr ""
 msgid "Sync turned off. The vault did not change."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:181
+#: src/ui_adapters/peers_controller/vault_sync.rs:179
 msgid "Vault synced: %1 received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:218
+#: src/ui_adapters/peers_controller/vault_sync.rs:250
 msgid "Key sent: its items now sync with the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:261
+#: src/ui_adapters/peers_controller/vault_sync.rs:305
 msgid "Key unlocked. Syncing will continue in a few seconds."
 msgstr ""
 
@@ -8320,7 +8523,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:163
 #: src/ui_adapters/secrets_controller/organize.rs:213
-#: src/ui_adapters/secrets_controller.rs:486
+#: src/ui_adapters/secrets_controller.rs:477
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8520,102 +8723,84 @@ msgstr ""
 msgid "That version of the item could not be opened."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/history.rs:173
-msgid ""
-"The activity file could not be generated. Check the available space and try "
-"again."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/history.rs:258
-msgid ""
-"KryptoPass activity\n"
-"Previous versions, from the most recent to the oldest.\n"
-"It does not include passwords or credential values.\n"
-"\n"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/history.rs:270
-msgid "%1  Data edited\n"
-msgstr ""
-
 #: src/ui_adapters/secrets_controller/lifecycle.rs:20
 msgid "Loading vault…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:49
+#: src/ui_adapters/secrets_controller/lifecycle.rs:50
 msgid "Vault loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:55
-#: src/ui_adapters/secrets_controller/lifecycle.rs:58
+#: src/ui_adapters/secrets_controller/lifecycle.rs:56
+#: src/ui_adapters/secrets_controller/lifecycle.rs:59
 msgid "The vault could not be loaded."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:75
-#: src/ui_adapters/secrets_controller/lifecycle.rs:81
+#: src/ui_adapters/secrets_controller/lifecycle.rs:76
+#: src/ui_adapters/secrets_controller/lifecycle.rs:82
 msgid "Select an existing local vault file."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:98
+#: src/ui_adapters/secrets_controller/lifecycle.rs:99
 msgid "Validating the restored vault…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:113
+#: src/ui_adapters/secrets_controller/lifecycle.rs:114
 msgid "Restored vault ready. Unlock it to access its secrets."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:116
+#: src/ui_adapters/secrets_controller/lifecycle.rs:117
 msgid "Vault selected, but the preference could not be confirmed as saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:123
+#: src/ui_adapters/secrets_controller/lifecycle.rs:124
 msgid ""
 "The restored vault could not be opened. The active vault did not change."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:133
+#: src/ui_adapters/secrets_controller/lifecycle.rs:134
 msgid "Wait for saving to finish before locking the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:149
+#: src/ui_adapters/secrets_controller/lifecycle.rs:150
 msgid "Unlock the desktop session before accessing the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:155
+#: src/ui_adapters/secrets_controller/lifecycle.rs:156
 msgid "Wait for the operation to finish before accessing the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:170
+#: src/ui_adapters/secrets_controller/lifecycle.rs:171
 msgid "Checking your OpenPGP key…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:193
+#: src/ui_adapters/secrets_controller/lifecycle.rs:201
 msgid "Vault available. Its content opens when you select it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:197
+#: src/ui_adapters/secrets_controller/lifecycle.rs:205
 msgid ""
 "This computer has no private key for this vault. Import your key to unlock "
 "it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:211
+#: src/ui_adapters/secrets_controller/lifecycle.rs:219
 msgid "Your key could not be verified. The vault is still locked."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:233
+#: src/ui_adapters/secrets_controller/lifecycle.rs:241
 msgid "The initial settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:251
+#: src/ui_adapters/secrets_controller/lifecycle.rs:259
 msgid "The primary key preference could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:264
+#: src/ui_adapters/secrets_controller/lifecycle.rs:272
 msgid "The key chosen for the vault is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:273
+#: src/ui_adapters/secrets_controller/lifecycle.rs:281
 msgid "The vault's primary key could not be saved."
 msgstr ""
 
@@ -8691,48 +8876,48 @@ msgstr ""
 msgid "Deleting folder…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:401
+#: src/ui_adapters/secrets_controller.rs:392
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:491
+#: src/ui_adapters/secrets_controller.rs:482
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:493
+#: src/ui_adapters/secrets_controller.rs:484
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:528
+#: src/ui_adapters/secrets_controller.rs:519
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:558
+#: src/ui_adapters/secrets_controller.rs:549
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:562
+#: src/ui_adapters/secrets_controller.rs:553
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:565
+#: src/ui_adapters/secrets_controller.rs:556
 msgid "Change saved; the list could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:416
+#: src/ui_adapters/secrets_projection/content.rs:407
 msgid "Document type"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:417
-#: src/ui_adapters/secrets_projection/content.rs:427
+#: src/ui_adapters/secrets_projection/content.rs:408
+#: src/ui_adapters/secrets_projection/content.rs:418
 msgid "Document number"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:418
+#: src/ui_adapters/secrets_projection/content.rs:409
 msgid "Country"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/content.rs:419
+#: src/ui_adapters/secrets_projection/content.rs:410
 msgid "Expiration"
 msgstr ""
 
@@ -8740,16 +8925,11 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:227
-#: src/ui_adapters/secrets_projection.rs:267
-msgid "Text"
-msgstr ""
-
-#: src/ui_adapters/secrets_projection.rs:259
+#: src/ui_adapters/secrets_projection.rs:254
 msgid "Pending to open"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:261
+#: src/ui_adapters/secrets_projection.rs:256
 msgid "Not readable on this device"
 msgstr ""
 
@@ -8757,56 +8937,56 @@ msgstr ""
 msgid "The sensitive content could not be copied to the clipboard."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:172
+#: src/ui_adapters/synthetic_key_transfer.rs:151
 msgid ""
 "This is a key from your vault and it is not in GnuPG: it will be created "
 "when you import it."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:175
+#: src/ui_adapters/synthetic_key_transfer.rs:154
 msgid ""
 "This is a key from your vault. GnuPG only has its public part: the private "
 "part will be added."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:178
+#: src/ui_adapters/synthetic_key_transfer.rs:157
 msgid ""
 "This is a key from your vault and it is already in GnuPG: it will be merged "
 "(new identities, subkeys and signatures). Nothing is deleted."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:181
+#: src/ui_adapters/synthetic_key_transfer.rs:160
 msgid ""
 "This key is not the active vault's primary key and does not encrypt any of "
 "its items. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:184
+#: src/ui_adapters/synthetic_key_transfer.rs:163
 msgid ""
 "There is no active vault to compare with. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:187
+#: src/ui_adapters/synthetic_key_transfer.rs:166
 msgid ""
 "GnuPG could not be queried to review the key. It was rejected automatically."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:241
+#: src/ui_adapters/synthetic_key_transfer.rs:220
 msgid "The key no longer belongs to the active vault. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:244
+#: src/ui_adapters/synthetic_key_transfer.rs:223
 msgid ""
 "The received block is not a single passphrase-protected private key with the "
 "offered fingerprint. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:247
+#: src/ui_adapters/synthetic_key_transfer.rs:226
 msgid ""
 "GnuPG could not import the key. Check GnuPG and try again from the phone."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:250
+#: src/ui_adapters/synthetic_key_transfer.rs:229
 msgid ""
 "The key was imported into GnuPG, but the challenge could not be decrypted "
 "(passphrase canceled or wrong?). The phone will not receive a confirmation."
