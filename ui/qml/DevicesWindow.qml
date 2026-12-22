@@ -29,6 +29,11 @@ Controls.ApplicationWindow {
     readonly property bool showingSetup: showingDetail && setupDeviceId === selectedDeviceId
     // This window asked for the invitation: the device that answers it goes to its setup.
     property bool pairingNew: false
+    // An invitation nobody answered ends after a few minutes; while this window shows it, a new
+    // one takes its place. One that ends sooner than this failed, and its error is shown instead.
+    property int renewableAfter: 30000
+    property double invitationShownAt: 0
+    property string lastStatusCode: ""
     // Shows the invitation on opening, once, when there is nothing else to show.
     property bool autoInvite: false
     // The device the test key was sent to.
@@ -239,7 +244,7 @@ Controls.ApplicationWindow {
     function hintForStatus(code) {
         switch (code) {
         case "waiting_peer":
-            return dialog.reconnectFlow ? KI18n.i18n("Scan the QR code and choose Reconnect on Android. The connection code expires in 5 minutes.") : KI18n.i18n("On the phone, open Devices and choose Scan QR. The code expires in 5 minutes.");
+            return dialog.reconnectFlow ? KI18n.i18n("Scan the QR code and choose Reconnect on Android. The connection code expires in 5 minutes.") : KI18n.i18n("On the phone, open Devices and choose Scan QR.");
         case "awaiting_sas":
             return KI18n.i18n("Compare the seven emoji and their names with Android. Confirm only if all of them match on both screens.");
         case "confirming":
@@ -293,6 +298,11 @@ Controls.ApplicationWindow {
             if (devices.length === 0)
                 startPairing();
         }
+    }
+
+    function renewInvitation() {
+        if (visible && pairingNew && !reconnectFlow)
+            startPairing();
     }
 
     function openSetup(deviceId) {
@@ -447,6 +457,13 @@ Controls.ApplicationWindow {
                 aliasDialog.close();
         }
         function onStatusCodeChanged() {
+            const previous = dialog.lastStatusCode;
+            const code = dialog.controller.statusCode;
+            dialog.lastStatusCode = code;
+            if (code === "waiting_peer")
+                dialog.invitationShownAt = Date.now();
+            else if (previous === "waiting_peer" && ["expired", "transport_error"].includes(code) && Date.now() - dialog.invitationShownAt >= dialog.renewableAfter)
+                Qt.callLater(dialog.renewInvitation);
             if (dialog.autoInvite)
                 Qt.callLater(dialog.inviteIfEmpty);
         }

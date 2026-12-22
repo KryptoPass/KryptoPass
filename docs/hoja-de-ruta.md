@@ -126,6 +126,75 @@ Plan de OpenPGP y núcleo compartido con Android en
 4. **Passkeys.**
 5. **El teléfono como control remoto** (idea): una sola cola de aprobaciones
    (gpg-agent y bus) en la ventana local y en el teléfono.
+6. **Vincular tocando un equipo detectado**, sin QR: revisión del protocolo de
+   emparejamiento, detallada abajo.
+
+### Revisión del protocolo: vincular sin QR
+
+Anotado el 2026-12-22. Propuesta sin implementar ni auditar.
+
+**Qué se quiere.** Dispositivos muestra los vinculados y, debajo, los equipos
+detectados en la red sin vincular. Tocar uno lleva directo a los siete emojis.
+El QR y el código manual se mantienen: sirven por Internet y sin mDNS.
+
+**Por qué hoy no se puede.** Los emojis son 42 bits derivados del hash final de
+Noise XX y las claves (`derive_sas` en `kp-pairing`), sin compromiso previo. Lo
+que lo hace seguro es el token de 32 bytes del QR, que entra en el prólogo de
+Noise y un intermediario no conoce. Sin token, alguien en la LAN abre una sesión
+con cada lado y, como elige sus claves viendo ya las del otro, prueba variantes
+sin conexión hasta que los emojis coincidan. Son unas 2^42 pruebas, un coste que
+no se puede dar por inalcanzable con GPU en los minutos que dura el intento.
+
+**Cambio propuesto.** Un modo nuevo, además de `Pairing` y `Reconnect`, con un
+compromiso tras el handshake y dentro del canal ya cifrado:
+
+1. Noise XX y pruebas de identidad como ahora, sin token. El modo va en el
+   prólogo y en el contexto firmado, para que no se confunda con el del QR.
+2. El anfitrión genera 32 bytes aleatorios `nR` y envía
+   `C = SHA-256(dominio || hash de Noise || nR)`.
+3. El que tocó responde con sus 32 bytes aleatorios `nI`, solo tras recibir `C`.
+4. El anfitrión revela `nR`; el otro comprueba `C` y aborta si no cuadra.
+5. Los emojis salen de HKDF sobre el contexto, `nI` y `nR`. Nadie los muestra
+   antes del paso 4.
+
+Así un intermediario queda fijado antes de conocer los emojis: acierta con
+probabilidad 2^-42 por intento y cada fallo lo ve la persona. Los dos lados
+siguen teniendo que confirmar.
+
+**Descubrimiento y señalización.**
+- La ruta de señalización lleva hoy el `session_id` que viaja en el QR. El modo
+  nuevo necesita una ruta propia que lo negocie al conectar.
+- Anuncio mDNS propio, distinto del de reconexión, solo con Dispositivos abierto.
+- El nombre anunciado no está autenticado: se limpia, se acorta y se muestra
+  como «detectado», nunca como de confianza.
+- Solo LAN; nunca por el relay. Respeta los interruptores de VPN y el permiso de
+  red local de Android 17.
+
+**Abusos que cubrir.**
+- Avisos no pedidos: solo con la ventana abierta, un intento a la vez, espera
+  creciente tras cada rechazo y tope de intentos por apertura.
+- Un intento sin QR no consume ni cancela la invitación del QR visible.
+- Sin degradación: un fallo del modo QR nunca pasa solo a este modo.
+- Dos equipos que se tocan a la vez: regla fija para decidir quién inicia.
+
+**Dónde toca.**
+- Core: `kp-protocol` (mensajes y orden), `kp-pairing` (modo, compromiso y
+  emojis), `kp-lan` (ruta y anuncio), `kp-peers` (escucha y límites), `kp-ffi`.
+- Desktop y Android: lista de detectados y confirmación. El teléfono también
+  anuncia y acepta, para vincular dos teléfonos.
+- Android: `LanDiscovery` solo busca hoy equipos ya vinculados, y la búsqueda
+  manual se quitó el 2026-12-22.
+
+**Decisiones abiertas.**
+- Subir `PAIRING_VERSION` o añadir solo el modo.
+- Aplicar también el compromiso al modo QR, por si alguien fotografía el código.
+
+**Para darlo por hecho.**
+- Vectores de prueba compartidos y pruebas adversarias en `kp-pairing`:
+  intermediario con dos sesiones, `C` que no cuadra, mensajes fuera de orden,
+  repetidos o de otra sesión, y cambio de modo.
+- Revisión de seguridad del emparejamiento (P0.2) antes de activarlo.
+- Prueba real PC con teléfono y teléfono con teléfono, con y sin VPN.
 
 Descartado por ahora: Secret Service, porque KWallet ya cumple ese papel en
 Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.

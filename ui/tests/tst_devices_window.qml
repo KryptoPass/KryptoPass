@@ -153,6 +153,32 @@ TestCase {
         compare(controller.invitations, 1);
     }
 
+    function test_an_unanswered_invitation_is_renewed_but_a_failed_one_is_not() {
+        const window = createWindow();
+        const controller = window.controller;
+        controller.statusCode = "idle";
+        tryCompare(controller, "invitations", 1);
+        // It failed at once: retrying by itself would loop.
+        controller.busy = false;
+        controller.statusCode = "transport_error";
+        wait(50);
+        compare(controller.invitations, 1);
+
+        window.renewableAfter = 0;
+        window.startPairing();
+        compare(controller.invitations, 2);
+        controller.busy = false;
+        controller.statusCode = "expired";
+        tryCompare(controller, "invitations", 3);
+        compare(controller.statusCode, "waiting_peer");
+
+        // Rejected emojis are a decision, not an expiry.
+        controller.busy = false;
+        controller.statusCode = "rejected";
+        wait(50);
+        compare(controller.invitations, 3);
+    }
+
     function test_paired_devices_are_listed_without_an_invitation() {
         const window = createWindow();
         // The controller reports "idle" before the list; the window waits for both.
