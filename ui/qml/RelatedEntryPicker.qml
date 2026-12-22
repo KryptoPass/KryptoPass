@@ -23,7 +23,7 @@ ColumnLayout {
         const choices = [
             {
                 id: "",
-                label: KI18n.i18nc("@item:inlistbox", "No link"),
+                label: KI18n.i18nc("@item:inlistbox", "None"),
                 unavailable: false
             }
         ];
@@ -161,14 +161,14 @@ ColumnLayout {
         Controls.Button {
             id: relatedEntryButton
             objectName: "relatedEntryButton"
-            text: root.relatedEntryId ? KI18n.i18nc("@action:button", "Change Link…") : KI18n.i18nc("@action:button", "Link Item…")
+            text: root.relatedEntryId ? KI18n.i18nc("@action:button", "Change Item…") : KI18n.i18nc("@action:button", "Link Item…")
             icon.name: "link"
             onClicked: root.openPicker()
         }
         Controls.Button {
             objectName: "unlinkRelatedEntryButton"
             visible: !!root.relatedEntryId
-            text: KI18n.i18nc("@action:button", "Unlink")
+            text: KI18n.i18nc("@action:button", "Remove Link")
             onClicked: root.selectRelatedEntry("")
         }
         Item {
@@ -178,7 +178,7 @@ ColumnLayout {
 
     Controls.Label {
         Layout.fillWidth: true
-        text: KI18n.i18n("Link a related item. Both items will show this relationship.")
+        text: KI18n.i18n("Both items will show the link.")
         textFormat: Text.PlainText
         wrapMode: Text.Wrap
         color: Kirigami.Theme.disabledTextColor

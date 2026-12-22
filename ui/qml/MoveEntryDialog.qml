@@ -56,7 +56,7 @@ Controls.Dialog {
             if (!moveDialog.pending || moveDialog.storeAdapter.controller.busy)
                 return;
             moveDialog.pending = false;
-            moveDialog.operationError = moveDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be moved.");
+            moveDialog.operationError = moveDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be moved. Try again.");
         }
     }
 
@@ -67,11 +67,6 @@ Controls.Dialog {
             visible: !!moveDialog.operationError
             type: Kirigami.MessageType.Error
             text: moveDialog.operationError
-        }
-        Controls.Label {
-            Layout.fillWidth: true
-            text: KI18n.i18n("Moving only changes the folder. Who has access stays the same.")
-            wrapMode: Text.Wrap
         }
         FolderPicker {
             id: destination

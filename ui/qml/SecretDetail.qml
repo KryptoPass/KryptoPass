@@ -45,7 +45,7 @@ ColumnLayout {
         case "paired":
             return version.deviceName ? KI18n.i18nc("@info where a version was edited; %1 is a device name", "Edited on %1", version.deviceName) : KI18n.i18nc("@info where a version was edited", "Edited on a paired device");
         }
-        return KI18n.i18nc("@info where a version was edited", "Edited on a removed device");
+        return KI18n.i18nc("@info where a version was edited", "Edited on another device");
     }
     function formatVersionTime(timestamp) {
         const date = new Date(Number(timestamp) * 1000);
@@ -124,7 +124,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: !!root.detail && !EntryTypes.find(root.detail.content?.kind)
         type: Kirigami.MessageType.Error
-        text: KI18n.i18n("This item type cannot be shown.")
+        text: KI18n.i18n("This version of KryptoPass cannot show this item.")
     }
 
     GridLayout {
@@ -224,13 +224,6 @@ ColumnLayout {
                         color: Kirigami.Theme.disabledTextColor
                         wrapMode: Text.Wrap
                     }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        visible: root.versions.length === 0
-                        text: KI18n.i18n("There are no previous versions yet. They are kept when you update this login's data.")
-                        color: Kirigami.Theme.disabledTextColor
-                        wrapMode: Text.Wrap
-                    }
                     Repeater {
                         model: root.versions
                         delegate: RowLayout {
@@ -256,7 +249,7 @@ ColumnLayout {
                             Controls.Button {
                                 id: versionOpenButton
                                 text: KI18n.i18nc("@action:button previous version", "View")
-                                Accessible.name: KI18n.i18n("View the previous version from %1", root.formatVersionTime(versionRow.modelData.at))
+                                Accessible.name: KI18n.i18n("View the version from %1", root.formatVersionTime(versionRow.modelData.at))
                                 onClicked: {
                                     root.versionReturnItem = versionOpenButton;
                                     root.versionOpenRequested(versionRow.modelData.index);

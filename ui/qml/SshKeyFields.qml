@@ -92,13 +92,13 @@ SecretFields {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18n("Import an OpenSSH private key file. If it is encrypted, enter its passphrase.")
+                text: KI18n.i18n("If the SSH key has a passphrase, enter it before choosing the file.")
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.Wrap
             }
             SecretInput {
                 Layout.fillWidth: true
-                label: KI18n.i18nc("@label:textbox", "Passphrase")
+                label: KI18n.i18nc("@label:textbox", "SSH key passphrase")
                 value: root.passphrase
                 concealed: true
                 onValueEdited: function (value) {
@@ -113,7 +113,7 @@ SecretFields {
             Controls.Label {
                 Layout.fillWidth: true
                 visible: !!root.importToken
-                text: KI18n.i18n("The selected key is ready to save.")
+                text: KI18n.i18n("Key ready to save")
                 color: Kirigami.Theme.positiveTextColor
                 wrapMode: Text.Wrap
             }
@@ -127,7 +127,7 @@ SecretFields {
                 spacing: Kirigami.Units.smallSpacing
                 Controls.Label {
                     Layout.fillWidth: true
-                    text: KI18n.i18nc("@title:group", "Public key data")
+                    text: KI18n.i18nc("@title:group", "Public key")
                     font.weight: Font.DemiBold
                 }
                 Controls.Label {
@@ -170,9 +170,9 @@ SecretFields {
         StringListEditor {
             objectName: "sshHostsEditor"
             Layout.fillWidth: true
-            label: KI18n.i18nc("@title:group", "Hosts")
-            inputLabel: KI18n.i18nc("@label:textbox", "Host")
-            addLabel: KI18n.i18nc("@action:button", "Add Host")
+            label: KI18n.i18nc("@title:group", "Servers")
+            inputLabel: KI18n.i18nc("@label:textbox", "Server")
+            addLabel: KI18n.i18nc("@action:button", "Add Server")
             values: root.hosts
             onValuesEdited: function (values) {
                 root.hosts = values;

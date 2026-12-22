@@ -32,7 +32,7 @@ Controls.Dialog {
         spacing: Kirigami.Units.largeSpacing
         Controls.Label {
             Layout.fillWidth: true
-            text: KI18n.i18n("Choose the parent folder. Subfolders and items will move too.")
+            text: KI18n.i18n("It will be moved with everything in it.")
             wrapMode: Text.Wrap
         }
         FolderPicker {
@@ -41,7 +41,7 @@ Controls.Dialog {
             enabled: !dialog.pending
             folderRows: dialog.storeAdapter.folderRows.filter(folder => dialog.storeAdapter.canMoveFolder(dialog.folderId, folder.id))
             selectedId: dialog.destinationId
-            emptyLabel: KI18n.i18nc("@item:inlistbox", "Top-level folders")
+            emptyLabel: KI18n.i18nc("@item:inlistbox", "No folder")
             accessibleLabel: KI18n.i18n("Destination folder")
             onFolderSelected: function (id) {
                 dialog.destinationId = id;

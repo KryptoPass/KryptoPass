@@ -19,7 +19,8 @@ Controls.Dialog {
     width: Math.min(440, parent.width - Kirigami.Units.gridUnit * 4)
     modal: true
     closePolicy: Controls.Popup.NoAutoClose
-    title: KI18n.i18nc("@action:inmenu", "Delete Folder")
+    readonly property string folderName: storeAdapter.folders.find(folder => folder.id === folderId)?.name || ""
+    title: KI18n.i18nc("@title:window", "Delete Folder?")
 
     function openFor(id) {
         if (pending || storeAdapter.controller.busy || !id || ["all", "favorites", "trash"].includes(id))
@@ -54,7 +55,7 @@ Controls.Dialog {
             if (!deleteFolderDialog.pending || deleteFolderDialog.storeAdapter.controller.busy)
                 return;
             deleteFolderDialog.pending = false;
-            deleteFolderDialog.operationError = deleteFolderDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The folder could not be deleted.");
+            deleteFolderDialog.operationError = deleteFolderDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The folder could not be deleted. Try again.");
         }
     }
 
@@ -68,19 +69,14 @@ Controls.Dialog {
         }
         Controls.Label {
             Layout.fillWidth: true
-            text: KI18n.i18n("Delete the folder “%1”?", deleteFolderDialog.storeAdapter.folders.find(folder => folder.id === deleteFolderDialog.folderId)?.name || "")
+            text: deleteContentsCheck.checked ? KI18n.i18n("“%1” will be deleted with everything in it, also from the trash and from synced devices. You will not be able to recover it.", deleteFolderDialog.folderName) : KI18n.i18n("“%1” will be deleted. Its contents will move to the parent folder.", deleteFolderDialog.folderName)
             textFormat: Text.PlainText
-            wrapMode: Text.Wrap
-        }
-        Controls.Label {
-            Layout.fillWidth: true
-            text: deleteContentsCheck.checked ? KI18n.i18n("The folder, its subfolders and all their items, including those in the trash, will be permanently deleted. This action cannot be undone.") : KI18n.i18n("Its items and subfolders will move to the parent folder.")
             wrapMode: Text.Wrap
         }
         Controls.CheckBox {
             id: deleteContentsCheck
             Layout.fillWidth: true
-            text: KI18n.i18nc("@option:check", "Also delete the items and subfolders")
+            text: KI18n.i18nc("@option:check", "Also delete its contents")
             enabled: !deleteFolderDialog.pending && !deleteFolderDialog.storeAdapter.controller.busy
         }
     }

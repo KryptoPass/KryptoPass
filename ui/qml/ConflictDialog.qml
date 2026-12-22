@@ -53,7 +53,7 @@ Controls.Dialog {
             Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
         }
         Controls.Button {
-            text: KI18n.i18nc("@action:button", "Save Combination")
+            text: KI18n.i18nc("@action:button", "Save Choice")
             enabled: root.complete && !root.storeAdapter.controller.busy
             Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.AcceptRole
         }
@@ -131,7 +131,7 @@ Controls.Dialog {
                                 if (row.modelData.concealed && !row.modelData.revealed)
                                     value = "••••••••";
                                 else if (!value)
-                                    value = KI18n.i18nc("@label field value", "(empty)");
+                                    value = KI18n.i18nc("@label field value", "Empty");
                                 return modelData.label + ": " + value;
                             }
                         }

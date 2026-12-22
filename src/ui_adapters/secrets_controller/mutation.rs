@@ -47,15 +47,15 @@ pub(super) fn classify_failure(error: &anyhow::Error, failure_message: &str) -> 
         };
     }
     let message = match error.downcast_ref::<VaultError>() {
-        Some(VaultError::Link(SecretLinkError::Occupied)) => i18n!(
-            "The chosen item already has a link. Choose another one or remove its link first."
-        ),
-        Some(VaultError::Link(SecretLinkError::InvalidTarget)) => {
-            i18n!("The linked item is no longer available. Choose another one or select No link.")
+        Some(VaultError::Link(SecretLinkError::Occupied)) => {
+            i18n!("That item is already linked to another. Choose a different one.")
         }
-        Some(VaultError::Invalid(_)) => i18n!("The item is not valid. Check its fields."),
+        Some(VaultError::Link(SecretLinkError::InvalidTarget)) => {
+            i18n!("The linked item is no longer available. Choose another one or remove the link.")
+        }
+        Some(VaultError::Invalid(_)) => i18n!("Could not save. Check the fields."),
         Some(VaultError::StaleRevision) => i18n!(
-            "This item changed while you were editing it. Open it again so you do not lose those changes."
+            "This item changed while you were editing it. Copy your changes and open it again."
         ),
         _ => failure_message.to_owned(),
     };

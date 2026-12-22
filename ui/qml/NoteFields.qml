@@ -41,8 +41,8 @@ SecretFields {
         objectNamePrefix: "markdown"
         Layout.fillWidth: true
         editorMinimumHeight: Kirigami.Units.gridUnit * 9
-        accessibleName: KI18n.i18n("Markdown content of the secure note")
-        placeholderText: KI18n.i18nc("@info:placeholder", "Write the content you want to store encrypted.")
+        accessibleName: KI18n.i18n("Note content")
+        placeholderText: KI18n.i18nc("@info:placeholder", "Write the note")
         onSourceTextEdited: text => root.value = text
     }
 }

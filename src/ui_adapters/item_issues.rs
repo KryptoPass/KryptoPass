@@ -76,7 +76,7 @@ fn describe(issues: &ItemIssues, template: &str) -> String {
         }
     }
     if sentences.is_empty() {
-        return i18n!("The item is not valid.").to_owned();
+        return i18n!("Could not save. Check the fields.").to_owned();
     }
     sentences.join(" ")
 }
@@ -108,40 +108,38 @@ fn sentence(
     let arguments = [subject, limit];
     let text = match issue.code.as_str() {
         "required" => ki18n!("%1 is missing.").args(&arguments).to_string(),
-        "too-long" => ki18n!("%1 exceeds the maximum of %2 bytes.")
+        "too-long" => ki18n!("%1 is over the maximum length.")
             .args(&arguments)
             .to_string(),
         "too-many" => ki18n!("%1 accepts at most %2 values.")
             .args(&arguments)
             .to_string(),
-        "invalid-url" => ki18n!("%1 does not contain a valid web address.")
+        "invalid-url" => ki18n!("Check %1: the web address is not valid.")
             .args(&arguments)
             .to_string(),
-        "invalid-email" => ki18n!("%1 does not contain a valid email address.")
+        "invalid-email" => ki18n!("%1 needs an email address, such as name@example.com.")
             .args(&arguments)
             .to_string(),
-        "invalid-phone" => ki18n!("%1 does not contain a valid phone number.")
+        "invalid-phone" => ki18n!("%1 needs a phone number.")
             .args(&arguments)
             .to_string(),
-        "invalid-number" => ki18n!("%1 does not contain a valid number.")
+        "invalid-number" => ki18n!("%1 needs a number.").args(&arguments).to_string(),
+        "invalid-date" => ki18n!("%1 needs a date, such as 2027-03-31.")
             .args(&arguments)
             .to_string(),
-        "invalid-date" => ki18n!("%1 does not contain a valid date; use YYYY-MM-DD.")
+        "invalid-totp" => ki18n!("%1 needs the setup key or an otpauth:// link.")
             .args(&arguments)
             .to_string(),
-        "invalid-totp" => ki18n!("%1 does not contain a valid TOTP seed (Base32 or otpauth://).")
+        "invalid-card-number" => ki18n!("%1 is not a valid card number. Check the digits.")
             .args(&arguments)
             .to_string(),
-        "invalid-card-number" => ki18n!("%1 does not contain a valid card number.")
+        "invalid-digits" => ki18n!("%1 does not have the right number of digits.")
             .args(&arguments)
             .to_string(),
-        "invalid-digits" => ki18n!("%1 does not have the expected number of digits.")
+        "invalid-choice" => ki18n!("%1 has an option that does not exist. Choose another one.")
             .args(&arguments)
             .to_string(),
-        "invalid-choice" => ki18n!("%1 has an option that does not exist.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-characters" => ki18n!("%1 contains characters that are not allowed.")
+        "invalid-characters" => ki18n!("%1 has characters that cannot be used.")
             .args(&arguments)
             .to_string(),
         "invalid-ssh-key" => ki18n!("%1 does not contain a valid SSH key.")
@@ -153,9 +151,7 @@ fn sentence(
         "duplicate-field" | "duplicate-custom-id" => ki18n!("%1 appears more than once.")
             .args(&arguments)
             .to_string(),
-        _ => ki18n!("%1 does not have a valid value.")
-            .args(&arguments)
-            .to_string(),
+        _ => ki18n!("Check %1.").args(&arguments).to_string(),
     };
     capitalized(text)
 }

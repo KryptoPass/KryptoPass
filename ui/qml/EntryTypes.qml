@@ -24,7 +24,7 @@ QtObject {
         },
         {
             id: "custom",
-            name: KI18n.i18nc("@item item type", "Custom Secret"),
+            name: KI18n.i18nc("@item item type", "Custom Item"),
             icon: "view-list-details",
             editor: customEditor,
             detail: customDetail
@@ -38,7 +38,7 @@ QtObject {
         },
         {
             id: "totp",
-            name: KI18n.i18nc("@item item type", "TOTP Authenticator"),
+            name: KI18n.i18nc("@item item type", "Verification Code"),
             icon: "view-barcode-qr",
             editor: totpEditor,
             detail: totpDetail

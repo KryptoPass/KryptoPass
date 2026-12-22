@@ -182,7 +182,7 @@ impl qobject::MarkdownDocument {
             Err(_) => {
                 self.as_mut().clear();
                 self.set_error(QString::from(i18n!(
-                    "The Markdown document could not be prepared."
+                    "The formatted text could not be shown."
                 )));
             }
         }

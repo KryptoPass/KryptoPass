@@ -21,8 +21,8 @@ SecretContentView {
             documentObjectName: "markdownDetailDocument"
             viewObjectName: "markdownDetailView"
             emptyObjectName: "markdownEmptyState"
-            emptyText: KI18n.i18n("This note has no content.")
-            accessibleLabel: KI18n.i18n("Markdown content of the secure note")
+            emptyText: KI18n.i18n("Empty note")
+            accessibleLabel: KI18n.i18n("Note content")
         }
     }
 }

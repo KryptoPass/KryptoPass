@@ -35,7 +35,7 @@ Controls.Dialog {
 
     function rejectGeneration(message) {
         generating = false;
-        operationError = message || KI18n.i18n("The password could not be generated. Check the options and try again.");
+        operationError = message || KI18n.i18n("The password could not be generated. Choose more character types or exclude fewer.");
     }
 
     function clearSensitiveState() {
@@ -57,7 +57,7 @@ Controls.Dialog {
 
         Controls.Label {
             Layout.fillWidth: true
-            text: KI18n.i18n("Choose the length and character classes. At least one character from each selected class will be included.")
+            text: KI18n.i18n("The password will have at least one character of each chosen type.")
             wrapMode: Text.Wrap
         }
 
@@ -110,22 +110,15 @@ Controls.Dialog {
         }
 
         Controls.Label {
-            text: KI18n.i18nc("@label:textbox", "Characters to exclude")
+            text: KI18n.i18nc("@label:textbox", "Excluded characters")
         }
         Controls.TextField {
             id: excludedField
             Layout.fillWidth: true
             Accessible.name: KI18n.i18n("Excluded characters")
-            placeholderText: KI18n.i18nc("@info:placeholder", "For example: 0O1l")
+            placeholderText: KI18n.i18nc("@info:placeholder", "0O1l")
         }
 
-        Controls.Label {
-            Layout.fillWidth: true
-            visible: generator.generating
-            text: KI18n.i18nc("@info:progress", "Generating with the system's cryptographic generator…")
-            color: Kirigami.Theme.disabledTextColor
-            wrapMode: Text.Wrap
-        }
     }
 
     footer: RowLayout {

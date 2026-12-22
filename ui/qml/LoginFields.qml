@@ -180,7 +180,7 @@ SecretFields {
             Layout.fillWidth: true
             spacing: 6
             Controls.Label {
-                text: KI18n.i18nc("@title:group", "Two-step authentication (TOTP)")
+                text: KI18n.i18nc("@title:group", "Two-step verification")
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -194,9 +194,9 @@ SecretFields {
                     text: root.totpInput
                     echoMode: root.totpVisible ? TextInput.Normal : TextInput.Password
                     passwordMaskDelay: 0
-                    placeholderText: KI18n.i18nc("@info:placeholder", "Base32 or otpauth:// (optional)")
-                    Accessible.name: KI18n.i18n("TOTP secret, hidden at first")
-                    Accessible.description: root.totpInvalid ? KI18n.i18n("The TOTP secret is not valid. %1", totpHint.text) : totpHint.text
+                    placeholderText: KI18n.i18nc("@info:placeholder", "Setup key or otpauth:// link")
+                    Accessible.name: KI18n.i18n("Setup key, hidden")
+                    Accessible.description: root.totpInvalid ? KI18n.i18n("Check the setup key. %1", totpHint.text) : totpHint.text
                     onTextEdited: root.totpInput = text
                     Controls.ToolButton {
                         id: totpRevealButton
@@ -204,7 +204,7 @@ SecretFields {
                         anchors.verticalCenter: parent.verticalCenter
                         width: height
                         height: parent.height
-                        text: root.totpVisible ? KI18n.i18nc("@action:button", "Hide TOTP Secret") : KI18n.i18nc("@action:button", "Show TOTP Secret")
+                        text: root.totpVisible ? KI18n.i18nc("@action:button", "Hide Setup Key") : KI18n.i18nc("@action:button", "Show Setup Key")
                         icon.name: root.totpVisible ? "view-hidden" : "view-visible"
                         display: Controls.AbstractButton.IconOnly
                         checkable: true
@@ -229,7 +229,7 @@ SecretFields {
             Controls.Label {
                 id: totpHint
                 Layout.fillWidth: true
-                text: KI18n.i18n("The secret is stored encrypted. Leave it empty to remove TOTP; it is not shown in the read view.")
+                text: KI18n.i18n("The website gives it to you when you turn on verification. Leave it empty to not use codes.")
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.Wrap
             }
@@ -246,7 +246,7 @@ SecretFields {
                 addLabel: KI18n.i18nc("@action:button", "Add Website")
                 maximumValues: 100
                 invalid: root.urlsInvalid
-                accessibleDescription: root.urlsInvalid ? KI18n.i18n("Check the web addresses. %1", urlsHint.text) : urlsHint.text
+                accessibleDescription: root.urlsInvalid ? KI18n.i18n("Check the websites. %1", urlsHint.text) : urlsHint.text
                 values: root.urls
                 onValuesEdited: function (values) {
                     root.urls = values;
@@ -255,7 +255,7 @@ SecretFields {
             Controls.Label {
                 id: urlsHint
                 Layout.fillWidth: true
-                text: KI18n.i18n("The first address is kept as the main site.")
+                text: KI18n.i18n("The first address is the main website.")
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.Wrap
             }
@@ -265,8 +265,8 @@ SecretFields {
     NotesEditor {
         id: notesEditor
         Layout.fillWidth: true
-        placeholderText: KI18n.i18nc("@info:placeholder", "Add optional context to recognize this item.")
-        accessibleName: KI18n.i18n("Login notes")
+        placeholderText: ""
+        accessibleName: KI18n.i18n("Notes")
         onSourceTextEdited: value => root.notes = value
     }
 }

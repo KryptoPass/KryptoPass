@@ -172,7 +172,7 @@ ColumnLayout {
                 checked: modelData.value === Desktop.FolderPalette.canonicalColor(picker.selectedColor)
                 text: ""
                 Accessible.name: modelData.name
-                Accessible.description: checked ? KI18n.i18n("Selected color") : KI18n.i18n("Select color")
+                Accessible.description: checked ? KI18n.i18n("Chosen color") : KI18n.i18n("Choose color")
                 focusPolicy: Qt.StrongFocus
                 onActiveFocusChanged: {
                     if (activeFocus)
@@ -252,7 +252,7 @@ ColumnLayout {
                 checked: modelData.value === picker.selectedIcon
                 text: ""
                 Accessible.name: modelData.name
-                Accessible.description: checked ? KI18n.i18n("Selected icon") : KI18n.i18n("Select icon")
+                Accessible.description: checked ? KI18n.i18n("Chosen icon") : KI18n.i18n("Choose icon")
                 focusPolicy: Qt.StrongFocus
                 onActiveFocusChanged: {
                     if (activeFocus)

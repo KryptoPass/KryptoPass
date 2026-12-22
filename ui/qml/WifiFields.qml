@@ -51,7 +51,7 @@ SecretFields {
 
         SecretInput {
             Layout.fillWidth: true
-            label: KI18n.i18nc("@label:textbox", "Network name (SSID)")
+            label: KI18n.i18nc("@label:textbox", "Network name")
             value: root.ssid
             onValueEdited: function (value) {
                 root.ssid = value;
@@ -99,7 +99,7 @@ SecretFields {
             label: KI18n.i18nc("@label:textbox", "Network password")
             value: root.password
             concealed: true
-            hint: root.security === "wpa3" ? KI18n.i18n("The connection QR code is available for open, WEP and WPA/WPA2 networks.") : root.security === "open" ? KI18n.i18n("Leave it empty for an open network.") : ""
+            hint: root.security === "wpa3" ? KI18n.i18n("WPA3 networks have no QR code to connect.") : root.security === "open" ? KI18n.i18n("Leave it empty for an open network.") : ""
             onValueEdited: function (value) {
                 root.password = value;
             }
@@ -107,7 +107,7 @@ SecretFields {
 
         Controls.CheckBox {
             text: KI18n.i18nc("@option:check", "Hidden network")
-            Accessible.name: KI18n.i18n("The Wi-Fi network is hidden")
+            Accessible.name: KI18n.i18n("Hidden network")
             checked: root.hidden
             onToggled: root.hidden = checked
         }

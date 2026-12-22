@@ -79,9 +79,7 @@ impl qobject::SensitiveClipboard {
         let error = if copied {
             QString::default()
         } else {
-            QString::from(i18n!(
-                "The sensitive content could not be copied to the clipboard."
-            ))
+            QString::from(i18n!("Could not copy. Try again."))
         };
         self.set_error_message(error);
         copied

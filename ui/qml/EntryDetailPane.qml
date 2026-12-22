@@ -169,7 +169,7 @@ Controls.Pane {
             Layout.fillHeight: true
             Layout.margins: Kirigami.Units.gridUnit * 2
             icon.name: "document-preview"
-            text: KI18n.i18nc("@info placeholder", "Select an item to see its details")
+            text: KI18n.i18nc("@info placeholder", "Choose an item from the list")
         }
 
         Controls.ScrollView {
@@ -239,7 +239,7 @@ Controls.Pane {
                         Layout.margins: Kirigami.Units.largeSpacing
                         visible: !!root.selected && root.storeAdapter.controller.locked
                         type: Kirigami.MessageType.Information
-                        text: KI18n.i18n("The vault is locked. Unlock it to open this item.")
+                        text: KI18n.i18n("Unlock the vault to see this item.")
                     }
 
                     Kirigami.InlineMessage {
@@ -247,7 +247,7 @@ Controls.Pane {
                         Layout.margins: Kirigami.Units.largeSpacing
                         visible: !root.selectedDetail && root.storeAdapter.controller.detailBusy
                         type: Kirigami.MessageType.Information
-                        text: KI18n.i18nc("@info:progress", "Decrypting the item's content…")
+                        text: KI18n.i18nc("@info:progress", "Opening item…")
                     }
 
                     Kirigami.InlineMessage {
@@ -255,7 +255,7 @@ Controls.Pane {
                         Layout.margins: Kirigami.Units.largeSpacing
                         visible: !!root.selected && root.selected.conflicted === true
                         type: Kirigami.MessageType.Warning
-                        text: KI18n.i18n("This item was edited on two devices at the same time. Until you choose what to keep, this computer's version is shown.")
+                        text: KI18n.i18n("This item was edited on two devices. You see this computer's version until you choose what to keep.")
                         actions: [
                             Kirigami.Action {
                                 text: KI18n.i18nc("@action:button", "Review Differences…")
@@ -273,7 +273,7 @@ Controls.Pane {
                         Layout.margins: Kirigami.Units.largeSpacing
                         visible: !!root.selected && root.selected.readable === false
                         type: root.selected?.unreadableReason === "foreign" ? Kirigami.MessageType.Information : Kirigami.MessageType.Warning
-                        text: root.selected?.unreadableReason === "foreign" ? KI18n.i18n("This item is encrypted for a key you do not have on this device. It is still stored and synced, and you can open it if you import that key.") : KI18n.i18n("This item is encrypted for a key on this device, but it could not be opened yet. It is retried when the key is unlocked; if it stays like this, it is a bug and is recorded in the log.")
+                        text: root.selected?.unreadableReason === "foreign" ? KI18n.i18n("This computer does not have this item's key. Import the key to open it.") : KI18n.i18n("This item could not be opened yet. KryptoPass will try again when its key is unlocked.")
                     }
 
                     ConflictDialog {
@@ -379,7 +379,7 @@ Controls.Pane {
                                 Layout.fillWidth: true
                                 visible: root.hasRelatedEntryReference && !root.relatedEntry
                                 type: Kirigami.MessageType.Warning
-                                text: KI18n.i18n("The linked item is not available. You can change or remove the link when you edit this item.")
+                                text: KI18n.i18n("The linked item is not available. Edit this item to choose another one.")
                             }
                         }
                     }
@@ -394,7 +394,6 @@ Controls.Pane {
         anchors.verticalCenterOffset: root.headerHeight / 2
         visible: !root.editing && !root.keysMode && !root.selected && !root.listEmpty
         icon.name: "view-list-details"
-        text: KI18n.i18nc("@title placeholder", "No item selected")
-        explanation: KI18n.i18n("Select an item from the list to see its content.")
+        text: KI18n.i18nc("@title placeholder", "Choose an item from the list")
     }
 }

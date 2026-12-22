@@ -50,7 +50,8 @@ Controls.Frame {
                 required property string modelData
                 required property int index
                 readonly property string webUrl: root.safeWebUrl(modelData)
-                readonly property string domain: webUrl ? webUrl.replace(/^https?:\/\//i, "").split(/[/?#]/)[0] : KI18n.i18n("Invalid link")
+                // The text goes first: the extractor loses it after a regular expression.
+                readonly property string domain: !webUrl ? KI18n.i18n("Invalid link") : webUrl.replace(/^https?:\/\//i, "").split(/[/?#]/)[0]
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
 
@@ -109,7 +110,7 @@ Controls.Frame {
         Controls.Label {
             Layout.fillWidth: true
             visible: root.websiteUrls.length === 0
-            text: KI18n.i18n("No websites saved.")
+            text: KI18n.i18n("No websites")
             wrapMode: Text.Wrap
         }
     }

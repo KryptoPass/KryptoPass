@@ -241,7 +241,7 @@ Controls.ApplicationWindow {
             return;
         }
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish before locking the vault."));
+            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
             return;
         }
         pendingSensitiveAction = "lock";
@@ -250,7 +250,7 @@ Controls.ApplicationWindow {
     }
     function requestActiveVault(path) {
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish before switching vaults."));
+            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
             return;
         }
         pendingSensitiveAction = "switch";
@@ -297,7 +297,7 @@ Controls.ApplicationWindow {
     function completeSensitiveTransition() {
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
             cancelSensitiveTransition();
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish before continuing."));
+            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
             return;
         }
         const action = pendingSensitiveAction;
@@ -346,7 +346,7 @@ Controls.ApplicationWindow {
     }
     function approveWindowClose() {
         if (sensitiveTransitionBlocked) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish before quitting."));
+            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
             return;
         }
         editor.closeAndClear();
@@ -458,12 +458,12 @@ Controls.ApplicationWindow {
         }
         if (root.sensitiveTransitionBlocked || passwordGenerator.generating) {
             close.accepted = false;
-            root.showCloseMessage(KI18n.i18n("Wait for the current operation to finish before quitting."));
+            root.showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
             return;
         }
         if (folderEditor.opened && folderEditor.dirty) {
             close.accepted = false;
-            root.showCloseMessage(KI18n.i18n("Save or discard the folder changes before quitting."));
+            root.showCloseMessage(KI18n.i18n("Save or discard the folder changes to quit."));
             return;
         }
         if (editor.waitingForEditor) {
@@ -540,7 +540,7 @@ Controls.ApplicationWindow {
             }
         }
         function onPassphraseKept() {
-            root.notify(KI18n.i18n("GnuPG still remembers the passphrase of one of your keys. KryptoPass will keep trying to clear it."), "error", 10000);
+            root.notify(KI18n.i18n("One of your keys is still unlocked in GnuPG. KryptoPass will try to lock it again."), "error", 10000);
         }
         function onClipboardRequested(value) {
             const copied = secureClipboard.copySensitive(value);

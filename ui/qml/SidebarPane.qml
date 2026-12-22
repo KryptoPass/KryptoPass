@@ -60,7 +60,7 @@ Controls.Pane {
                     topPadding: Kirigami.Units.smallSpacing
                     bottomPadding: Kirigami.Units.smallSpacing
                     readonly property string sectionTitle: root.keysMode ? KI18n.i18nc("@title sidebar section", "Keys") : KI18n.i18nc("@title sidebar section", "Folders")
-                    Accessible.name: KI18n.i18n("Switch section: %1", sectionTitle)
+                    Accessible.name: KI18n.i18n("Section: %1", sectionTitle)
                     onClicked: {
                         sectionToolTipTimer.stop();
                         sectionToolTip.close();
@@ -166,7 +166,7 @@ Controls.Pane {
             Kirigami.ListSectionHeader {
                 id: folderSectionHeader
                 anchors.fill: parent
-                text: rootFolderDrop.containsDrag ? KI18n.i18nc("@label drop target", "Move to top level") : KI18n.i18nc("@title", "My Folders")
+                text: rootFolderDrop.containsDrag ? KI18n.i18nc("@label drop target", "Move out of folder") : KI18n.i18nc("@title", "My Folders")
             }
             DropArea {
                 id: rootFolderDrop

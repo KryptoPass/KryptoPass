@@ -71,7 +71,7 @@ Controls.Button {
                 checkable: true
                 checked: modelData.id === picker.selectedId
                 Accessible.name: modelData.name
-                Accessible.description: checked ? KI18n.i18nc("@info folder", "Selected") : KI18n.i18n("Select folder")
+                Accessible.description: checked ? KI18n.i18nc("@info folder", "Chosen") : KI18n.i18n("Choose folder")
 
                 contentItem: Controls.Label {
                     leftPadding: folderMenuItem.mirrored ? 0 : folderMenuItem.indicator.width + Kirigami.Units.smallSpacing

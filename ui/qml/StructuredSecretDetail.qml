@@ -64,7 +64,7 @@ SecretContentView {
                     Controls.Label {
                         Layout.fillWidth: true
                         visible: !!root.fields?.totp?.issuer
-                        text: KI18n.i18n("Issuer: %1", root.fields?.totp?.issuer || "")
+                        text: KI18n.i18n("Service: %1", root.fields?.totp?.issuer || "")
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
                     }

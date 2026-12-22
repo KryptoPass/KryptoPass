@@ -23,8 +23,7 @@ impl qobject::SecretsController {
         let appearance = match FolderAppearance::new(icon, color) {
             Ok(appearance) => appearance,
             Err(_) => {
-                self.as_mut()
-                    .fail(i18n!("The folder's icon or color is not valid."));
+                self.as_mut().fail(i18n!("Choose another icon or color."));
                 return;
             }
         };
@@ -35,7 +34,7 @@ impl qobject::SecretsController {
                 Some(id) => Some(id),
                 None => {
                     self.as_mut()
-                        .fail(i18n!("The selected folder is not valid."));
+                        .fail(i18n!("The folder was not found. Reload the vault."));
                     return;
                 }
             }
@@ -46,17 +45,17 @@ impl qobject::SecretsController {
             match parse_folder_id(&parent_id) {
                 Some(id) => Some(id),
                 None => {
-                    self.as_mut()
-                        .fail(i18n!("The destination folder is not valid."));
+                    self.as_mut().fail(i18n!(
+                        "The destination folder was not found. Choose another one."
+                    ));
                     return;
                 }
             }
         };
 
         self.as_mut().start_mutation(
-            i18n!("Saving folder…"),
             false,
-            i18n!("The folder could not be saved."),
+            i18n!("The folder could not be saved. Try again."),
             move || {
                 let mut session = open_session()?;
                 let vault = session.vault_mut();
@@ -94,13 +93,12 @@ impl qobject::SecretsController {
         }
         let Some(id) = parse_folder_id(&id.to_string()) else {
             self.as_mut()
-                .fail(i18n!("The selected folder is not valid."));
+                .fail(i18n!("The folder was not found. Reload the vault."));
             return;
         };
         self.as_mut().start_mutation(
-            i18n!("Reordering folder…"),
             false,
-            i18n!("The folder's order could not be changed."),
+            i18n!("The folder could not be reordered. Try again."),
             move || {
                 step_folder(&mut open_session()?, id, direction)?;
                 Ok(MutationResult {
@@ -123,7 +121,7 @@ impl qobject::SecretsController {
         }
         let Some(id) = parse_folder_id(&id.to_string()) else {
             self.as_mut()
-                .fail(i18n!("The selected folder is not valid."));
+                .fail(i18n!("The folder was not found. Reload the vault."));
             return;
         };
         let optional_id = |value: &QString| -> anyhow::Result<Option<FolderId>> {
@@ -137,15 +135,18 @@ impl qobject::SecretsController {
             }
         };
         let (Ok(parent), Ok(before)) = (optional_id(parent_id), optional_id(before_id)) else {
-            self.as_mut()
-                .fail(i18n!("The destination folder is not valid."));
+            self.as_mut().fail(i18n!(
+                "The destination folder was not found. Choose another one."
+            ));
             return;
         };
         self.as_mut().start_mutation(
-            i18n!("Moving folder…"), false,
-            i18n!("The folder could not be moved. It cannot be placed inside itself or its descendants."),
+            false,
+            i18n!("The folder could not be moved. It cannot go inside itself or its subfolders."),
             move || {
-                open_session()?.vault_mut().move_folder(id, parent, before)?;
+                open_session()?
+                    .vault_mut()
+                    .move_folder(id, parent, before)?;
                 Ok(MutationResult {
                     snapshot: snapshot_after_mutation(),
                     signal: MutationSignal::None,
@@ -160,7 +161,8 @@ impl qobject::SecretsController {
             return;
         }
         let Some(id) = parse_secret_id(&id.to_string()) else {
-            self.as_mut().fail(i18n!("The selected item is not valid."));
+            self.as_mut()
+                .fail(i18n!("The item was not found. Reload the vault."));
             return;
         };
         let folder_id = folder_id.to_string();
@@ -170,17 +172,17 @@ impl qobject::SecretsController {
             match parse_folder_id(&folder_id) {
                 Some(id) => Some(id),
                 None => {
-                    self.as_mut()
-                        .fail(i18n!("The destination folder is not valid."));
+                    self.as_mut().fail(i18n!(
+                        "The destination folder was not found. Choose another one."
+                    ));
                     return;
                 }
             }
         };
 
         self.as_mut().start_mutation(
-            i18n!("Moving item…"),
             false,
-            i18n!("The item could not be moved."),
+            i18n!("The item could not be moved. Try again."),
             move || {
                 let mut session = open_session()?;
                 let before_revision = item_meta(&session, id)?.revision;
@@ -210,7 +212,8 @@ impl qobject::SecretsController {
             return;
         }
         let Some(id) = parse_secret_id(&id.to_string()) else {
-            self.as_mut().fail(i18n!("The selected item is not valid."));
+            self.as_mut()
+                .fail(i18n!("The item was not found. Reload the vault."));
             return;
         };
 
@@ -218,9 +221,8 @@ impl qobject::SecretsController {
         // for the mutation callback to remove its plaintext projection.
         self.as_mut().invalidate_selection();
         self.as_mut().start_mutation(
-            i18n!("Deleting item…"),
             false,
-            i18n!("The item could not be deleted."),
+            i18n!("The item could not be deleted. Try again."),
             move || {
                 let mut session = open_session()?;
                 let revision = item_meta(&session, id)?.revision;
@@ -241,7 +243,7 @@ impl qobject::SecretsController {
         }
         let Some(id) = parse_folder_id(&id.to_string()) else {
             self.as_mut()
-                .fail(i18n!("The selected folder is not valid."));
+                .fail(i18n!("The folder was not found. Reload the vault."));
             return;
         };
 
@@ -251,9 +253,8 @@ impl qobject::SecretsController {
             self.as_mut().invalidate_selection();
         }
         self.as_mut().start_mutation(
-            i18n!("Deleting folder…"),
             false,
-            i18n!("The folder could not be deleted."),
+            i18n!("The folder could not be deleted. Try again."),
             move || {
                 let mut session = open_session()?;
                 let affected_selection =

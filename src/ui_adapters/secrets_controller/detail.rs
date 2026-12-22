@@ -33,7 +33,7 @@ impl qobject::SecretsController {
             self.as_mut().rust_mut().pending_selection = None;
             self.as_mut().set_detail_busy(false);
             self.as_mut()
-                .fail_detail(i18n!("The selected item could not be opened."));
+                .fail_detail(i18n!("The item could not be opened. Try again."));
             return;
         };
         self.as_mut().rust_mut().selected_entry = Some(secret_id);
@@ -108,15 +108,12 @@ impl qobject::SecretsController {
                                 controller
                                     .as_mut()
                                     .set_detail_json(QString::from(detail.as_str()));
-                                controller
-                                    .as_mut()
-                                    .set_status(QString::from(i18n!("Item loaded")));
                             }
                             Err(error) => {
                                 tracing::warn!(error = %format!("{error:#}"), "item detail projection failed");
                                 controller
                                     .as_mut()
-                                    .fail_detail(i18n!("The item's content could not be shown."));
+                                    .fail_detail(i18n!("The item could not be opened. Try again."));
                             }
                         }
                     }
@@ -124,9 +121,11 @@ impl qobject::SecretsController {
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "item did not open");
                         let message = if is_unreadable(&error) {
-                            i18n!("This item is encrypted for a key that is not on this device.")
+                            i18n!(
+                                "This computer does not have this item's key. Import the key to open it."
+                            )
                         } else {
-                            i18n!("The item's content could not be opened.")
+                            i18n!("The item could not be opened. Try again.")
                         };
                         controller.as_mut().fail_detail(message);
                     }
@@ -245,7 +244,7 @@ impl qobject::SecretsController {
                 self.publish_detail();
             }
             Err(_) => self.as_mut().fail(i18n!(
-                "The QR code could not be generated. The content may exceed the code's capacity."
+                "Could not create the QR code. The content may be too long."
             )),
         }
     }

@@ -204,7 +204,7 @@ Controls.ItemDelegate {
     }
     Controls.ToolTip.visible: (folderDrop.containsDrag && folderDrop.validTarget) || (folderDraggingEnabled && hovered && !folderDrag.active && !hoverToolTipSuppressed)
     Controls.ToolTip.delay: folderDrop.containsDrag ? 0 : Kirigami.Units.toolTipDelay
-    Controls.ToolTip.text: folderDrop.containsDrag ? folderDrop.edge === "inside" ? KI18n.i18nc("@info:tooltip drop target", "Move into “%1”", text) : folderDrop.edge === "before" ? KI18n.i18nc("@info:tooltip drop target", "Place before “%1”", text) : KI18n.i18nc("@info:tooltip drop target", "Place after “%1” and its subfolders", text) : KI18n.i18nc("@info:tooltip", "Drag to move this folder with its children. Drop in the middle to nest it, or on an edge to reorder.")
+    Controls.ToolTip.text: folderDrop.containsDrag ? folderDrop.edge === "inside" ? KI18n.i18nc("@info:tooltip drop target", "Move into “%1”", text) : folderDrop.edge === "before" ? KI18n.i18nc("@info:tooltip drop target", "Place before “%1”", text) : KI18n.i18nc("@info:tooltip drop target", "Place after “%1” and its subfolders", text) : KI18n.i18nc("@info:tooltip", "Drag to move. Drop in the middle to put it inside another folder, or on an edge to reorder.")
 
     contentItem: RowLayout {
         FolderIcon {

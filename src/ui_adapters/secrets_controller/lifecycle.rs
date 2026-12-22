@@ -16,8 +16,6 @@ impl qobject::SecretsController {
         };
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut()
-            .set_status(QString::from(i18n!("Loading vault…")));
 
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
@@ -45,18 +43,15 @@ impl qobject::SecretsController {
                         controller.as_mut().apply_primary_key(primary);
                         controller.as_mut().publish_snapshot(snapshot);
                         controller.as_mut().set_load_error(QString::default());
-                        controller
-                            .as_mut()
-                            .set_status(QString::from(i18n!("Vault loaded")));
                     }
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "the vault did not load");
+                        controller.as_mut().set_load_error(QString::from(i18n!(
+                            "The vault could not be opened. Try again."
+                        )));
                         controller
                             .as_mut()
-                            .set_load_error(QString::from(i18n!("The vault could not be loaded.")));
-                        controller
-                            .as_mut()
-                            .fail(i18n!("The vault could not be loaded."));
+                            .fail(i18n!("The vault could not be opened. Try again."));
                     }
                 }
             },
@@ -65,21 +60,20 @@ impl qobject::SecretsController {
 
     pub fn set_active_vault(mut self: Pin<&mut Self>, path: &QUrl) {
         if *self.busy() || *self.saving() {
-            self.as_mut().fail(i18n!(
-                "Wait for the current operation to finish before switching vaults."
-            ));
+            self.as_mut()
+                .fail(i18n!("Wait for the current operation to finish."));
             return;
         }
 
         let Some(local_path) = path.to_local_file() else {
             self.as_mut()
-                .fail(i18n!("Select an existing local vault file."));
+                .fail(i18n!("Choose a vault file on this computer."));
             return;
         };
         let path = std::path::PathBuf::from(local_path.to_string());
         if !path.is_absolute() {
             self.as_mut()
-                .fail(i18n!("Select an existing local vault file."));
+                .fail(i18n!("Choose a vault file on this computer."));
             return;
         }
 
@@ -95,8 +89,6 @@ impl qobject::SecretsController {
         self.as_mut().vault_locked();
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut()
-            .set_status(QString::from(i18n!("Validating the restored vault…")));
 
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
@@ -110,18 +102,15 @@ impl qobject::SecretsController {
                     Ok((snapshot, durable, primary)) => {
                         controller.as_mut().apply_primary_key(primary);
                         controller.as_mut().publish_snapshot(snapshot);
-                        let status = if durable {
-                            i18n!("Restored vault ready. Unlock it to access its secrets.")
-                        } else {
-                            i18n!(
-                                "Vault selected, but the preference could not be confirmed as saved."
-                            )
-                        };
-                        controller.as_mut().set_status(QString::from(status));
+                        if !durable {
+                            tracing::warn!(
+                                "active vault chosen, but the choice may not survive a restart"
+                            );
+                        }
                         controller.as_mut().vault_activated();
                     }
                     Err(_) => controller.as_mut().fail(i18n!(
-                        "The restored vault could not be opened. The active vault did not change."
+                        "The restored vault could not be opened. Try another backup."
                     )),
                 }
             },
@@ -131,7 +120,7 @@ impl qobject::SecretsController {
     pub fn lock_vault(mut self: Pin<&mut Self>) {
         if *self.busy() || *self.saving() {
             self.as_mut()
-                .fail(i18n!("Wait for saving to finish before locking the vault."));
+                .fail(i18n!("Wait for the current operation to finish."));
             return;
         }
         self.as_mut().cancel_unlock();
@@ -139,22 +128,18 @@ impl qobject::SecretsController {
         self.as_mut().clear_error();
         self.as_mut().set_locked(true);
         crate::key_times::lock();
-        self.as_mut()
-            .set_status(QString::from(i18n!("Vault locked")));
         self.as_mut().vault_locked();
     }
 
     pub fn unlock_vault(mut self: Pin<&mut Self>) {
         if self.as_ref().rust().session_blocked {
-            self.as_mut().fail(i18n!(
-                "Unlock the desktop session before accessing the vault."
-            ));
+            self.as_mut()
+                .fail(i18n!("Unlock your computer session to open the vault."));
             return;
         }
         if *self.busy() || *self.saving() {
-            self.as_mut().fail(i18n!(
-                "Wait for the operation to finish before accessing the vault."
-            ));
+            self.as_mut()
+                .fail(i18n!("Wait for the current operation to finish."));
             return;
         }
         if !*self.locked() || *self.unlocking() {
@@ -167,8 +152,6 @@ impl qobject::SecretsController {
             state.unlock_operation
         };
         self.as_mut().set_unlocking(true);
-        self.as_mut()
-            .set_status(QString::from(i18n!("Checking your OpenPGP key…")));
         let primary = self.as_ref().rust().primary.clone();
         // The vault stays covered until GnuPG proves access; pinentry may ask here.
         crate::qt::jobs::run_blocking(
@@ -192,26 +175,20 @@ impl qobject::SecretsController {
                         // Before unlocking, so search starts with the whole list.
                         controller.as_mut().publish_snapshot(snapshot);
                         controller.as_mut().set_locked(false);
-                        controller.as_mut().set_status(QString::from(
-                            i18n!("Vault available. Its content opens when you select it."),
-                        ));
                     }
                     Err(error) if error.is::<NoUnlockKey>() => controller.as_mut().fail(
-                        i18n!("This computer has no private key for this vault. Import your key to unlock it."),
+                        i18n!("This computer does not have the key for this vault. Import it to unlock the vault."),
                     ),
                     // Dismissing the passphrase/approval prompt is not a failure:
                     // stay locked and quietly return to the locked status.
                     Err(error) if error.is::<crate::infrastructure::PromptDismissed>() => {
                         controller.as_mut().clear_error();
-                        controller.as_mut().set_status(QString::from(
-                            i18n!("Vault locked"),
-                        ));
                     }
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "vault unlock verification failed");
                         controller
                             .as_mut()
-                            .fail(i18n!("Your key could not be verified. The vault is still locked."));
+                            .fail(i18n!("The vault could not be unlocked. Try again."));
                     }
                 }
             },
@@ -230,7 +207,7 @@ impl qobject::SecretsController {
         };
         if app_paths::save_setup_state(crate::app_info::APP.desktop_file_id, &state).is_err() {
             self.as_mut()
-                .fail(i18n!("The initial settings could not be saved."));
+                .fail(i18n!("Could not save the settings. Try again."));
             return;
         }
         self.apply_setup_state(true);
@@ -244,12 +221,12 @@ impl qobject::SecretsController {
     pub(super) fn store_primary_key(mut self: Pin<&mut Self>, primary_key: &QString) -> bool {
         let Ok(key) = KeyFingerprint::parse(&primary_key.to_string()) else {
             self.as_mut()
-                .fail(i18n!("The key chosen for the vault is not valid."));
+                .fail(i18n!("That key cannot be used. Choose another one."));
             return false;
         };
         if write_primary_key(&key).is_err() {
             self.as_mut()
-                .fail(i18n!("The vault's primary key could not be saved."));
+                .fail(i18n!("Could not change the vault key. Try again."));
             return false;
         }
         self.apply_primary_key(Some(key));
@@ -293,8 +270,6 @@ impl qobject::SecretsController {
         self.as_mut().clear_sensitive_state_contents();
         unsafe { super::super::native_ffi::ffi::clear_owned() };
         self.as_mut().clear_error();
-        self.as_mut()
-            .set_status(QString::from(i18n!("Vault locked")));
         self.as_mut().vault_locked();
     }
 

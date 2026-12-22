@@ -251,9 +251,9 @@ pub(super) fn store_snapshot(
             "id": item.id.0.to_string(),
             "folder": "",
             "title": if ours {
-                i18n!("Pending to open")
+                i18n!("Not opened yet")
             } else {
-                i18n!("Not readable on this device")
+                i18n!("Key missing")
             },
             // "foreign": no recipient key is here. "pending": one is, but it is not open yet.
             "unreadableReason": if ours { "pending" } else { "foreign" },

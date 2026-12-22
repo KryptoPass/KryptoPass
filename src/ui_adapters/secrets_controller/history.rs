@@ -39,7 +39,7 @@ impl qobject::SecretsController {
                         tracing::warn!(error = %format!("{error:#}"), "item version did not open");
                         controller
                             .as_mut()
-                            .fail_detail(i18n!("That version of the item could not be opened."));
+                            .fail_detail(i18n!("That version could not be opened. Try again."));
                         return;
                     }
                 };

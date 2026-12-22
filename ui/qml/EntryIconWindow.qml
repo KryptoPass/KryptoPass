@@ -31,7 +31,7 @@ Controls.ApplicationWindow {
     height: Kirigami.Units.gridUnit * 26
     minimumWidth: Kirigami.Units.gridUnit * 18
     minimumHeight: Kirigami.Units.gridUnit * 16
-    title: KI18n.i18nc("@title:window", "Theme Icon")
+    title: KI18n.i18nc("@title:window", "Choose Icon")
 
     function openWith(iconName: string, titleText: string, kindText: string, kindIcon: string) {
         initialIcon = iconName;
@@ -151,7 +151,7 @@ Controls.ApplicationWindow {
                 onClicked: iconWindow.close()
             }
             Controls.Button {
-                text: KI18n.i18nc("@action:button", "OK")
+                text: KI18n.i18nc("@action:button", "Use Icon")
                 icon.name: "dialog-ok-apply"
                 enabled: iconWindow.canAccept
                 onClicked: iconWindow.accept()

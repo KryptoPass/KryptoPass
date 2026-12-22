@@ -19,7 +19,8 @@ Controls.Dialog {
     width: Math.min(420, parent.width - Kirigami.Units.gridUnit * 4)
     modal: true
     closePolicy: Controls.Popup.NoAutoClose
-    title: KI18n.i18nc("@action:button", "Delete Permanently")
+    readonly property string entryTitle: storeAdapter.entries.find(entry => entry.id === entryId)?.title || ""
+    title: KI18n.i18nc("@title:window", "Delete Item Permanently?")
 
     function openForSelected() {
         if (pending || storeAdapter.controller.busy || !storeAdapter.selected)
@@ -53,7 +54,7 @@ Controls.Dialog {
             if (!deleteEntryDialog.pending || deleteEntryDialog.storeAdapter.controller.busy)
                 return;
             deleteEntryDialog.pending = false;
-            deleteEntryDialog.operationError = deleteEntryDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be deleted.");
+            deleteEntryDialog.operationError = deleteEntryDialog.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be deleted. Try again.");
         }
     }
 
@@ -67,7 +68,7 @@ Controls.Dialog {
         }
         Controls.Label {
             Layout.fillWidth: true
-            text: KI18n.i18n("Permanently delete “%1”? This action cannot be undone.", deleteEntryDialog.storeAdapter.entries.find(entry => entry.id === deleteEntryDialog.entryId)?.title || "")
+            text: KI18n.i18n("“%1” will also be deleted from synced devices. You will not be able to recover it.", deleteEntryDialog.entryTitle)
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
         }

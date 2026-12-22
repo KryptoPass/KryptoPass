@@ -53,11 +53,11 @@ Controls.Pane {
         for (const label of fieldsHost.missingRequiredFields)
             missing.push(label);
         if (missing.length === 1)
-            return KI18n.i18n("Still missing: %1.", missing[0]);
+            return KI18n.i18n("Missing: %1.", missing[0]);
         if (missing.length > 1)
-            return KI18n.i18n("Still missing: %1 and %2.", missing[0], missing[1]);
+            return KI18n.i18n("Missing: %1 and %2.", missing[0], missing[1]);
         if (!recipientChooser.eligibleSelection)
-            return KI18n.i18n("Choose at least one valid key to encrypt the item.");
+            return KI18n.i18n("Choose who can open this item.");
         return "";
     }
 
@@ -174,7 +174,7 @@ Controls.Pane {
         if (kindIndex < 0) {
             waitingForEditor = false;
             pendingRelatedEntry = null;
-            saveError = KI18n.i18n("This item type cannot be edited.");
+            saveError = KI18n.i18n("This version of KryptoPass cannot edit this item.");
             return;
         }
         const relatedPrefill = !resultId ? pendingRelatedEntry : null;
@@ -200,10 +200,10 @@ Controls.Pane {
             const customIndex = kindField.model.findIndex(option => option.id === "custom");
             if (customIndex < 0) {
                 waitingForEditor = false;
-                saveError = KI18n.i18n("The linked item cannot be created.");
+                saveError = KI18n.i18n("The linked item could not be created. Try again.");
                 return;
             }
-            titleField.text = KI18n.i18nc("@label default title %1 is the original item", "Item linked to %1", relatedPrefill.title);
+            titleField.text = KI18n.i18nc("@label default title %1 is the original item", "Linked to %1", relatedPrefill.title);
             draftFolderId = relatedPrefill.folder;
             kindField.currentIndex = customIndex;
             fieldsHost.loadContent({
@@ -437,7 +437,7 @@ Controls.Pane {
             if (editor.savePending && !editor.storeAdapter.controller.saving) {
                 editor.savePending = false;
                 editor.invalidField = editor.storeAdapter.controller.editorErrorField || "";
-                editor.saveError = editor.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be saved.");
+                editor.saveError = editor.storeAdapter.controller.errorMessage || KI18n.i18n("The item could not be saved. Try again.");
                 if (editor.invalidField)
                     Qt.callLater(fieldsHost.focusInvalidField);
             } else if (editor.waitingForEditor && !editor.storeAdapter.controller.editorBusy) {
@@ -526,7 +526,7 @@ Controls.Pane {
                                     textRole: "name"
                                     valueRole: "id"
                                     Accessible.name: KI18n.i18n("Item type")
-                                    Accessible.description: editor.entryId ? KI18n.i18n("The type cannot be changed when editing an existing item.") : KI18n.i18n("Change the type to pick another form before entering the data.")
+                                    Accessible.description: editor.entryId ? KI18n.i18n("The type can only be chosen when creating the item.") : ""
                                     enabled: !editor.entryId && !editor.preparingSecretMaterial
                                     onActivated: {
                                         if (!editor.entryId && !editor.preparingSecretMaterial)
@@ -584,7 +584,7 @@ Controls.Pane {
                                     id: iconMenu
                                     y: iconButton.height
                                     Controls.MenuItem {
-                                        text: KI18n.i18nc("@action:inmenu", "Use Automatic Favicon")
+                                        text: KI18n.i18nc("@action:inmenu", "Use Automatic Icon")
                                         onTriggered: {
                                             editor.draftIcon = null;
                                             editor.draftIconSource = "";
@@ -599,7 +599,7 @@ Controls.Pane {
                                         }
                                     }
                                     Controls.MenuItem {
-                                        text: KI18n.i18nc("@action:inmenu", "Choose Theme Icon…")
+                                        text: KI18n.i18nc("@action:inmenu", "Choose Icon…")
                                         onTriggered: iconWindow.openWith(editor.draftIcon?.kind === "theme" ? editor.draftIcon.name : "", titleField.text.trim(), kindField.currentText, editor.storeAdapter.kindIcon(kindField.currentValue || "login"))
                                     }
                                 }
@@ -615,8 +615,8 @@ Controls.Pane {
                                     objectName: "entryNameField"
                                     Layout.fillWidth: true
                                     Accessible.name: KI18n.i18n("Item name")
-                                    Accessible.description: KI18n.i18n("Required. Identifies the item in the list.")
-                                    placeholderText: KI18n.i18nc("@info:placeholder", "For example: Personal email")
+                                    Accessible.description: KI18n.i18n("Required")
+                                    placeholderText: KI18n.i18nc("@info:placeholder", "Personal email")
                                     onTextEdited: editor.updateDirty()
                                 }
                             }
@@ -726,7 +726,7 @@ Controls.Pane {
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: KI18n.i18nc("@title:window", "Discard Changes")
+        title: KI18n.i18nc("@title:window", "Discard Changes?")
         standardButtons: Controls.Dialog.Discard | Controls.Dialog.Cancel
         onDiscarded: {
             discardDialog.close();
@@ -743,7 +743,7 @@ Controls.Pane {
         }
         Controls.Label {
             width: Math.min(editor.width - Kirigami.Units.largeSpacing * 4, Kirigami.Units.gridUnit * 28)
-            text: KI18n.i18n("There are unsaved changes. If you continue, they will be discarded.")
+            text: KI18n.i18n("Unsaved changes will be lost.")
             wrapMode: Text.Wrap
         }
     }

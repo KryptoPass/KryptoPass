@@ -76,7 +76,7 @@ impl Document {
     pub fn load(&mut self, source: &str) -> Result<(), String> {
         self.clear();
         if source.len() > MAX_SOURCE_BYTES {
-            return Err(i18n!("The Markdown document exceeds the 256 KiB limit."));
+            return Err(i18n!("The text is over the 256 KiB limit."));
         }
         self.source.push_str(source);
         Ok(())

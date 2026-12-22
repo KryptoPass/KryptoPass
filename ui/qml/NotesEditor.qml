@@ -43,7 +43,7 @@ ColumnLayout {
         Layout.fillWidth: true
         editorMinimumHeight: Kirigami.Units.gridUnit * 5
         accessibleName: KI18n.i18n("Item notes")
-        placeholderText: KI18n.i18nc("@info:placeholder", "Add optional context.")
+        placeholderText: ""
         onSourceTextEdited: value => root.sourceTextEdited(value)
     }
 }

@@ -133,12 +133,6 @@ SecretFields {
             font.weight: Font.DemiBold
             wrapMode: Text.Wrap
         }
-        Controls.Label {
-            Layout.fillWidth: true
-            text: KI18n.i18n("Add the data you need. Fields can repeat and be reordered.")
-            color: Kirigami.Theme.disabledTextColor
-            wrapMode: Text.Wrap
-        }
 
         ListModel {
             id: recordModel
@@ -231,8 +225,8 @@ SecretFields {
                             onToggled: root.updateRecord(recordFrame.index, "multiline", checked)
                         }
                         Controls.CheckBox {
-                            text: KI18n.i18nc("@option:check", "Hide in details")
-                            Accessible.name: KI18n.i18n("Hide %1 in details", recordFrame.key || KI18n.i18n("unnamed field"))
+                            text: KI18n.i18nc("@option:check", "Hide the value")
+                            Accessible.name: KI18n.i18n("Hide the value of %1", recordFrame.key || KI18n.i18n("unnamed field"))
                             checked: !!recordFrame.concealed
                             onToggled: root.updateRecord(recordFrame.index, "concealed", checked)
                         }

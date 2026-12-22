@@ -12,7 +12,7 @@ ColumnLayout {
     Accessible.name: root.label
 
     property string label: ""
-    property string addLabel: KI18n.i18nc("@action:button list entry", "Add Entry")
+    property string addLabel: KI18n.i18nc("@action:button list entry", "Add")
     property string inputLabel: label
     property string accessibleDescription: ""
     property bool invalid: false

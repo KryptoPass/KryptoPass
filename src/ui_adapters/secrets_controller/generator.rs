@@ -15,12 +15,13 @@ impl qobject::SecretsController {
     ) {
         if *self.locked() {
             self.as_mut()
-                .fail(i18n!("Unlock the vault before generating a password."));
+                .fail(i18n!("Unlock the vault to generate a password."));
             return;
         }
         let Ok(length) = usize::try_from(length) else {
-            self.as_mut()
-                .fail(i18n!("The password could not be generated."));
+            self.as_mut().fail(i18n!(
+                "The password could not be generated. Choose more character types or exclude fewer."
+            ));
             return;
         };
         match generate_password_value(
@@ -35,9 +36,9 @@ impl qobject::SecretsController {
                 let password = QString::from(password.as_str());
                 self.password_generated(&password);
             }
-            Err(_) => self
-                .as_mut()
-                .fail(i18n!("The password could not be generated.")),
+            Err(_) => self.as_mut().fail(i18n!(
+                "The password could not be generated. Choose more character types or exclude fewer."
+            )),
         }
     }
 }

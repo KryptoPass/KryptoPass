@@ -10,14 +10,13 @@ impl qobject::SecretsController {
             return;
         }
         let Some(id) = parse_secret_id(&id.to_string()) else {
-            self.as_mut().fail(i18n!("The selected item is not valid."));
+            self.as_mut()
+                .fail(i18n!("The item was not found. Reload the vault."));
             return;
         };
         self.as_mut().close_conflict();
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
-        self.as_mut()
-            .set_status(QString::from(i18n!("Opening both versions…")));
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || -> anyhow::Result<Option<Conflict>> {
@@ -29,20 +28,17 @@ impl qobject::SecretsController {
                     Ok(Some(conflict)) => {
                         controller.as_mut().rust_mut().conflict = Some(conflict);
                         controller.as_mut().publish_conflict();
-                        controller
-                            .as_mut()
-                            .set_status(QString::from(i18n!("Review the differences")));
                     }
                     Ok(None) => controller
                         .as_mut()
-                        .fail(i18n!("This item no longer has conflicts.")),
+                        .fail(i18n!("The differences were already resolved.")),
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "conflict did not open");
                         let message = match error.downcast_ref::<VaultError>() {
                             Some(VaultError::ConflictUnreadable) => i18n!(
-                                "One of the versions uses a key that is not on this device. Resolve it from a device that has it."
+                                "This computer does not have the key for one of the versions. Choose from a device that has it."
                             ),
-                            _ => i18n!("The conflicting versions could not be opened."),
+                            _ => i18n!("The two versions could not be opened. Try again."),
                         };
                         controller.as_mut().fail(message);
                     }
@@ -81,7 +77,7 @@ impl qobject::SecretsController {
             &choices_json.to_string(),
         ) else {
             self.as_mut()
-                .fail(i18n!("The combination selection is not valid."));
+                .fail(i18n!("Choose which version to keep for each field."));
             return;
         };
         let choices = {
@@ -108,9 +104,8 @@ impl qobject::SecretsController {
         let operation = self.as_ref().rust().editor_operation;
         self.as_mut().set_conflict_json(QString::default());
         self.as_mut().start_mutation(
-            i18n!("Saving the combination…"),
             true,
-            i18n!("The combination could not be saved. The conflict is still open."),
+            i18n!("Your choice could not be saved. Both versions are still stored."),
             move || {
                 let meta = open_session()?
                     .vault_mut()
@@ -143,7 +138,7 @@ impl qobject::SecretsController {
                 tracing::warn!(stage = stage.as_str(), "conflict projection failed");
                 self.as_mut().rust_mut().conflict = None;
                 self.as_mut()
-                    .fail(i18n!("The conflicting versions could not be shown."));
+                    .fail(i18n!("The two versions could not be opened. Try again."));
             }
             None => {}
         }

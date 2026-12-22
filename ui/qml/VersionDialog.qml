@@ -21,7 +21,7 @@ Controls.Dialog {
     readonly property var olderVersion: root.versionPosition >= 0 && root.versionPosition < root.versionCount - 1 ? root.versions[root.versionPosition + 1] : null
     readonly property var newerVersion: root.versionPosition > 0 ? root.versions[root.versionPosition - 1] : null
     readonly property bool titleChanged: !!root.versionDetail && root.versionDetail.title !== root.currentTitle
-    readonly property string dateText: root.formatTimestamp(root.versionDetail?.at) || KI18n.i18n("Date unavailable")
+    readonly property string dateText: root.formatTimestamp(root.versionDetail?.at) || KI18n.i18n("Unknown date")
 
     signal revealRequested
     signal copyRequested(string field)
@@ -67,14 +67,6 @@ Controls.Dialog {
             Layout.rightMargin: Kirigami.Units.largeSpacing
             Layout.topMargin: Kirigami.Units.smallSpacing
             text: KI18n.i18n("%1 · Version %2 of %3", root.dateText, root.versionPosition + 1, root.versionCount)
-            color: Kirigami.Theme.disabledTextColor
-            wrapMode: Text.Wrap
-        }
-        Controls.Label {
-            Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.largeSpacing
-            Layout.rightMargin: Kirigami.Units.largeSpacing
-            text: KI18n.i18n("Read only. Viewing or copying this data does not change the current one.")
             color: Kirigami.Theme.disabledTextColor
             wrapMode: Text.Wrap
         }
@@ -153,8 +145,8 @@ Controls.Dialog {
                     Layout.fillWidth: true
                     visible: !!root.versionDetail?.hasTotp
                     label: KI18n.i18nc("@label", "Verification code")
-                    value: KI18n.i18n("Verification settings saved")
-                    copyLabel: KI18n.i18nc("@action:button", "Copy Previous Settings")
+                    value: KI18n.i18n("Setup key saved")
+                    copyLabel: KI18n.i18nc("@action:button", "Copy Setup Key")
                     copyEnabled: !!root.versionDetail?.hasTotp
                     badge: root.changed("totp") ? KI18n.i18nc("@label badge", "Changed") : ""
                     onCopyRequested: root.copyRequested("totp")

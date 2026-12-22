@@ -13,7 +13,6 @@ QtObject {
     property string selectedId: ""
     property bool navigatingToEntry: false
     property bool sortDescending: false
-    readonly property string status: controller.status
     readonly property string errorMessage: controller.errorMessage
     readonly property bool busy: controller.busy || controller.detailBusy || controller.editorBusy || controller.saving
     readonly property var kindOptions: EntryTypes.options

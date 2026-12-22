@@ -21,8 +21,8 @@ ColumnLayout {
     property string objectNamePrefix: "markdown"
     property string sourceText: ""
     property bool previewMode: false
-    property string accessibleName: KI18n.i18n("Markdown source")
-    property string placeholderText: KI18n.i18nc("@info:placeholder", "Write the text you want to store encrypted.")
+    property string accessibleName: KI18n.i18n("Note text")
+    property string placeholderText: KI18n.i18nc("@info:placeholder", "Write here")
     property real editorMinimumHeight: Kirigami.Units.gridUnit * 9
     property bool synchronizingSource: false
     readonly property bool effectivelyVisible: {
@@ -134,9 +134,9 @@ ColumnLayout {
         {
             name: "spoiler",
             suffix: "SpoilerButton",
-            label: KI18n.i18nc("@action:button", "Insert Spoiler"),
+            label: KI18n.i18nc("@action:button", "Insert Hidden Text"),
             icon: "view-hidden",
-            tip: KI18n.i18nc("@action:button", "Insert Spoiler")
+            tip: KI18n.i18nc("@action:button", "Insert Hidden Text")
         },
         {
             name: "highlight",
@@ -411,7 +411,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
         Accessible.role: Accessible.PageTabList
-        Accessible.name: KI18n.i18n("Editing mode")
+        Accessible.name: KI18n.i18n("Editor view")
 
         Controls.ButtonGroup {
             id: previewModeGroup
@@ -429,7 +429,7 @@ ColumnLayout {
             activeFocusOnTab: !root.previewMode
             KeyNavigation.right: previewModeButton
             KeyNavigation.tab: !root.previewMode ? (root.firstToolbarItem() || sourceEditor) : null
-            Accessible.name: KI18n.i18n("Edit Markdown")
+            Accessible.name: KI18n.i18n("Edit the text")
             Accessible.role: Accessible.PageTab
             Accessible.checkable: true
             Accessible.checked: editModeButton.checked
@@ -447,7 +447,7 @@ ColumnLayout {
             activeFocusOnTab: root.previewMode
             KeyNavigation.left: editModeButton
             KeyNavigation.tab: !root.previewMode ? (root.firstToolbarItem() || sourceEditor) : null
-            Accessible.name: KI18n.i18n("Preview Markdown")
+            Accessible.name: KI18n.i18n("View formatted")
             Accessible.role: Accessible.PageTab
             Accessible.checkable: true
             Accessible.checked: previewModeButton.checked
@@ -546,7 +546,7 @@ ColumnLayout {
                 Controls.Label {
                     Layout.fillWidth: true
                     visible: root.sourceText.length === 0
-                    text: KI18n.i18n("There is no content to preview.")
+                    text: KI18n.i18n("Nothing to show")
                     color: Kirigami.Theme.disabledTextColor
                     wrapMode: Text.Wrap
                 }

@@ -187,8 +187,6 @@ pub(super) fn detail<'a>(
         has_qr: kind == "totp" || (!template.actions.is_empty() && !wpa3),
         totp,
         qr_source: view.qr_source,
-        qr_unavailable_reason: wpa3.then(|| {
-            i18n!("The connection QR code is available for open, WEP and WPA/WPA2 networks.")
-        }),
+        qr_unavailable_reason: wpa3.then(|| i18n!("WPA3 networks have no QR code to connect.")),
     })
 }

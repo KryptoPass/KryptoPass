@@ -53,7 +53,7 @@ SecretFields {
 
     Dialogs.FileDialog {
         id: qrFileDialog
-        title: KI18n.i18nc("@title:window", "Import TOTP QR Code")
+        title: KI18n.i18nc("@title:window", "Choose QR Code Image")
         nameFilters: [KI18n.i18n("PNG or JPEG images (*.png *.jpg *.jpeg)"), KI18n.i18n("All files (*)")]
         onVisibleChanged: root.externalModalRequested(visible)
         onAccepted: root.prepareTotpQrRequested(selectedFile)
@@ -69,7 +69,7 @@ SecretFields {
 
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18nc("@title:group", "TOTP secret or URI")
+                text: KI18n.i18nc("@title:group", "Setup key")
                 wrapMode: Text.Wrap
             }
             RowLayout {
@@ -82,12 +82,12 @@ SecretFields {
                     text: root.totpInput
                     echoMode: root.inputVisible ? TextInput.Normal : TextInput.Password
                     passwordMaskDelay: 0
-                    placeholderText: KI18n.i18nc("@info:placeholder", "Base32 or otpauth://")
-                    Accessible.name: KI18n.i18n("TOTP secret or URI, hidden at first")
+                    placeholderText: KI18n.i18nc("@info:placeholder", "Setup key or otpauth:// link")
+                    Accessible.name: KI18n.i18n("Setup key, hidden")
                     onTextEdited: root.totpInput = text
                 }
                 Controls.ToolButton {
-                    text: root.inputVisible ? KI18n.i18nc("@action:button", "Hide TOTP Secret") : KI18n.i18nc("@action:button", "Show TOTP Secret")
+                    text: root.inputVisible ? KI18n.i18nc("@action:button", "Hide Setup Key") : KI18n.i18nc("@action:button", "Show Setup Key")
                     icon.name: root.inputVisible ? "view-hidden" : "view-visible"
                     display: Controls.AbstractButton.IconOnly
                     checkable: true
@@ -100,12 +100,12 @@ SecretFields {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18n("Enter the full Base32 secret or an otpauth:// URI. You can also read it from a QR image.")
+                text: KI18n.i18n("The website gives it to you when you turn on two-step verification.")
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.Wrap
             }
             Controls.Button {
-                text: KI18n.i18nc("@action:button", "Read QR Code from Image…")
+                text: KI18n.i18nc("@action:button", "Read QR Image…")
                 icon.name: "view-barcode-qr"
                 onClicked: qrFileDialog.open()
             }

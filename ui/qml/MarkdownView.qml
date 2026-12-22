@@ -12,7 +12,7 @@ Controls.Control {
     property bool selectable: true
     property bool showBackground: true
     property color codeBackgroundColor: Kirigami.Theme.alternateBackgroundColor
-    property string accessibleLabel: KI18n.i18n("Markdown document")
+    property string accessibleLabel: KI18n.i18n("Formatted text")
     readonly property var spoilerActions: document?.spoilerActions || []
     readonly property var revealedActions: document?.revealedActions || []
     readonly property string selectedText: textView.selectedText
@@ -161,7 +161,7 @@ Controls.Control {
                         border.color: Kirigami.Theme.focusColor
                         radius: Kirigami.Units.cornerRadius
                     }
-                    Accessible.name: revealed ? KI18n.i18n("Hide spoiler %1", spoilerButton.index + 1) : KI18n.i18n("Show spoiler %1", spoilerButton.index + 1)
+                    Accessible.name: revealed ? KI18n.i18n("Hide hidden text %1", spoilerButton.index + 1) : KI18n.i18n("Show hidden text %1", spoilerButton.index + 1)
                     Controls.ToolTip.visible: hovered || visualFocus
                     Controls.ToolTip.text: spoilerButton.Accessible.name
                     onClicked: root.document.activateLink(spoilerButton.modelData)

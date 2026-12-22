@@ -17,8 +17,8 @@ Controls.Dialog {
     property bool preserveSelectionOnModelChange: false
     property bool selectionAllowed: true
     property string retainedSelectionId: ""
-    property string listAccessibleName: KI18n.i18n("Items available to link")
-    property string emptyText: KI18n.i18n("No items available. Items that already have a link do not appear here.")
+    property string listAccessibleName: KI18n.i18n("Items to link")
+    property string emptyText: KI18n.i18n("No items available. Each one can only be linked to one other.")
     property string noMatchesText: KI18n.i18n("No matches. Try another name, type or folder.")
     property string confirmText: KI18n.i18nc("@action:button", "Link")
     property string cancelText: KI18n.i18nc("@action:button", "Cancel")
@@ -116,7 +116,7 @@ Controls.Dialog {
                 Layout.minimumWidth: 0
                 spacing: 6
                 Controls.Label {
-                    text: KI18n.i18nc("@label:textbox", "Search item")
+                    text: KI18n.i18nc("@label:textbox", "Search")
                 }
                 Kirigami.SearchField {
                     id: relatedEntrySearch

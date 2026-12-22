@@ -166,7 +166,7 @@ Controls.ApplicationWindow {
             if (!folderEditor.pending || folderEditor.storeAdapter.controller.busy)
                 return;
             folderEditor.pending = false;
-            folderEditor.saveError = folderEditor.storeAdapter.controller.errorMessage || KI18n.i18n("The folder could not be saved.");
+            folderEditor.saveError = folderEditor.storeAdapter.controller.errorMessage || KI18n.i18n("The folder could not be saved. Try again.");
         }
     }
 
@@ -257,7 +257,7 @@ Controls.ApplicationWindow {
                         enabled: !folderEditor.pending && !folderEditor.storeAdapter.controller.busy
                         folderRows: folderEditor.storeAdapter.folderRows
                         selectedId: folderEditor.selectedParentId
-                        emptyLabel: KI18n.i18nc("@item:inlistbox", "Top-level folders")
+                        emptyLabel: KI18n.i18nc("@item:inlistbox", "No folder")
                         accessibleLabel: KI18n.i18n("Parent folder")
                         onFolderSelected: function (folderId) {
                             folderEditor.selectedParentId = folderId;
@@ -350,7 +350,7 @@ Controls.ApplicationWindow {
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: KI18n.i18nc("@title:window", "Discard Changes")
+        title: KI18n.i18nc("@title:window", "Discard Changes?")
         standardButtons: Controls.Dialog.Discard | Controls.Dialog.Cancel
         onDiscarded: {
             const action = folderEditor.sensitiveClearAction;
@@ -366,7 +366,7 @@ Controls.ApplicationWindow {
         }
         Controls.Label {
             width: Math.min(folderEditor.width - Kirigami.Units.largeSpacing * 4, Kirigami.Units.gridUnit * 28)
-            text: KI18n.i18n("There are unsaved changes. If you continue, they will be discarded.")
+            text: KI18n.i18n("Unsaved changes will be lost.")
             wrapMode: Text.Wrap
         }
     }
