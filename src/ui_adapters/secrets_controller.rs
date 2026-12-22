@@ -859,6 +859,10 @@ impl qobject::SecretsController {
             kryptopass_browser::set_locked(value, false);
             self.as_mut().rust_mut().locked = value;
             self.as_mut().locked_changed();
+            if value {
+                // After the change, so views keep their place for the unlock.
+                self.as_mut().publish_snapshot(StoreSnapshot::default());
+            }
             self.as_mut().refresh_browser_pairing();
         }
     }

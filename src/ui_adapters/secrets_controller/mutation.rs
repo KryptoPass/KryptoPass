@@ -82,12 +82,7 @@ pub(super) fn metadata_revision(
 }
 
 pub(super) fn item_meta(session: &VaultSession, id: SecretId) -> Result<ItemMeta> {
-    session
-        .vault()
-        .list_items()?
-        .into_iter()
-        .find(|meta| meta.id == id)
-        .ok_or_else(|| anyhow::anyhow!("secret does not exist"))
+    Ok(session.vault().item_meta(id)?)
 }
 
 pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {

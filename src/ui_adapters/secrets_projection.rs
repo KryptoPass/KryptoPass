@@ -18,7 +18,9 @@ use zeroize::{Zeroize, ZeroizeOnDrop};
 use content::{DetailContent, DraftContent, EditorContent};
 pub(super) use content::{field_text, kind_of, template_of, totp_uri};
 
-/// Serialized records for the two metadata-only list properties.
+/// Serialized records for the two metadata-only list properties. The default
+/// is what a locked vault shows: nothing.
+#[derive(Default)]
 pub(super) struct StoreSnapshot {
     pub(super) entries: Vec<String>,
     pub(super) folders: Vec<String>,

@@ -232,16 +232,23 @@ QtObject {
     }
 
     onSelectedIdChanged: controller.selectEntry(selectedId)
-    onVisibleEntriesChanged: {
-        if (navigatingToEntry)
+    /// A locked vault lists nothing: the scope and selection wait for the unlock.
+    function keepSelectionVisible() {
+        if (navigatingToEntry || controller.locked)
             return;
         if (!visibleEntries.some(entry => entry.id === selectedId))
             selectedId = visibleEntries.length ? visibleEntries[0].id : "";
     }
-    onFoldersChanged: {
-        synchronizeSearchCatalog();
+    function keepScopeValid() {
+        if (controller.locked)
+            return;
         if (!["all", "favorites", "trash"].includes(scope) && !folders.some(folder => folder.id === scope))
             selectScope("all");
+    }
+    onVisibleEntriesChanged: keepSelectionVisible()
+    onFoldersChanged: {
+        synchronizeSearchCatalog();
+        keepScopeValid();
     }
 
     readonly property Connections controllerConnections: Connections {
@@ -249,8 +256,12 @@ QtObject {
 
         function onLockedChanged() {
             store.searchController.poll();
-            if (store.controller.locked)
+            if (store.controller.locked) {
                 store.query = "";
+            } else {
+                store.keepScopeValid();
+                store.keepSelectionVisible();
+            }
         }
 
         function onEntrySaved(id) {

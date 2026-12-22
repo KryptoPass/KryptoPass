@@ -103,11 +103,10 @@ fn vault_owns_key(offered: &str) -> bool {
     {
         return true;
     }
-    session.vault().list_items().is_ok_and(|items| {
-        items
-            .iter()
-            .any(|item| item.state.recipients.as_slice().iter().any(matches))
-    })
+    session
+        .vault()
+        .recipient_keys()
+        .is_ok_and(|keys| keys.iter().any(matches))
 }
 
 /// Whether the active vault has any key to compare against.

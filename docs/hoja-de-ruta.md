@@ -1,6 +1,6 @@
 # Hoja de ruta hacia la v1.0
 
-Estado al 2026-12-19, común a Core, Desktop y Android. Ordenada por prioridad,
+Estado al 2026-12-21, común a Core, Desktop y Android. Ordenada por prioridad,
 de arriba abajo dentro de cada nivel. Lo anterior sin revisar sigue en
 [`sin-revisar/pendientes.md`](sin-revisar/pendientes.md).
 
@@ -18,11 +18,11 @@ comprueba en el código antes de anotarlo.
 3. **Pruebas profundas de Sync con el teléfono**: conflicto editado en los dos
    lados, borrado definitivo con un lado apagado, elementos no legibles,
    carpetas y Sync con la bóveda bloqueada.
-4. **Índice local cifrado**: hoy los títulos, carpetas y dominios están en
-   claro en el disco. Decidir entre cifrar la base entera, cifrar solo el
-   índice o no guardarlo.
-5. **Probar instalado**: reconexión al conectar y desconectar la VPN; KRunner y
-   las aprobaciones del bus.
+4. **Probar instalado**: desbloqueo, búsqueda y bloqueo con el índice cifrado;
+   reconexión al conectar y desconectar la VPN; KRunner y las aprobaciones del
+   bus.
+5. **Caché de favicons**: guarda en disco la imagen de cada sitio con un nombre
+   derivado del dominio sin sal, así que revela en qué sitios hay cuenta.
 6. **`unsafe` en Desktop con el mismo estándar que Core.**
 
 ## P1. Uso diario
@@ -129,6 +129,14 @@ Plan de OpenPGP y núcleo compartido con Android en
 
 Descartado por ahora: Secret Service, porque KWallet ya cumple ese papel en
 Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
+
+## Hecho el 2026-12-21
+
+- Índice de la bóveda cifrado con OpenPGP, un mensaje por clave propia
+  (`kp-index`): títulos, plantillas, iconos, carpetas y valores buscables ya no
+  están en claro, y desbloquear cuesta un descifrado por clave. Esquema 3 del
+  almacén; el 2 se actualiza al abrir. Bloqueada, la bóveda no lista nada.
+- Android restaura copias de Desktop con el esquema 3.
 
 ## Hecho el 2026-12-19
 

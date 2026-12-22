@@ -24,7 +24,8 @@ impl qobject::SecretsController {
             || {
                 let snapshot = load_store_snapshot()?;
                 let primary = read_primary_key(&open_session()?)?;
-                let setup = resolve_setup_state(&snapshot, primary.is_some())?;
+                let used = primary.is_some() || !open_session()?.vault().is_empty()?;
+                let setup = resolve_setup_state(used)?;
                 Ok((snapshot, setup, primary))
             },
             move |mut controller,
@@ -177,17 +178,24 @@ impl qobject::SecretsController {
         // The vault stays covered until GnuPG proves access; pinentry may ask here.
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
-            move || verify_vault_access(primary.as_ref()),
+            move || unlock_index(primary.as_ref()),
             move |mut controller, result| {
                 if controller.as_ref().rust().unlock_operation != operation {
+                    // Cancelled: nothing stays open, unless a later unlock is under way.
+                    if *controller.locked() && !*controller.unlocking() {
+                        crate::vault_access::close_index();
+                    }
                     return;
                 }
                 controller.as_mut().set_unlocking(false);
                 if controller.as_ref().rust().session_blocked {
+                    crate::vault_access::close_index();
                     return;
                 }
                 match result {
-                    Ok(()) => {
+                    Ok(snapshot) => {
+                        // Before unlocking, so search starts with the whole list.
+                        controller.as_mut().publish_snapshot(snapshot);
                         controller.as_mut().set_locked(false);
                         controller.as_mut().set_status(QString::from(
                             i18n!("Vault available. Its content opens when you select it."),
@@ -387,42 +395,72 @@ impl std::fmt::Display for NoUnlockKey {
 
 impl std::error::Error for NoUnlockKey {}
 
-/// Proves access with a fresh in-memory challenge for the vault's local secret keys.
+/// Proves access to the vault's local secret keys and opens its index.
 ///
-/// No entry is read, so a damaged credential or one encrypted only for an
-/// absent key cannot block the vault. When the primary key is usable here the
-/// challenge goes to it alone, so another cached key cannot skip a forgotten
-/// passphrase. Without one, an empty vault has nothing to guard.
-pub(super) fn verify_vault_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
+/// The index of the primary key is the proof when there is one, so unlocking
+/// decrypts once. A missing or damaged one falls back to a fresh in-memory
+/// challenge: no stored data can block the vault. When the primary key is
+/// usable here the proof is asked of it alone, so another cached key cannot
+/// skip a forgotten passphrase. Without one, an empty vault has nothing to
+/// guard.
+///
+/// Returns the list to show. On failure the names are wiped again.
+pub(super) fn unlock_index(primary: Option<&KeyFingerprint>) -> anyhow::Result<StoreSnapshot> {
+    crate::vault_access::open_index()?;
+    let unlocked = prove_access(primary).and_then(|()| {
+        // What arrived through Sync while locked becomes listable with the key open.
+        let indexed = crate::vault_access::open_background()
+            .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
+        if let Err(error) = indexed {
+            tracing::warn!(error = %format!("{error:#}"), "versions were not indexed after unlocking");
+        }
+        read_store_snapshot()
+    });
+    if unlocked.is_err() {
+        crate::vault_access::close_index();
+    }
+    unlocked
+}
+
+fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
     let crypto = GnuPgOpenPgp;
     let local = crypto.usable_secret_fingerprints()?;
-    let owned: Vec<KeyFingerprint> = match primary.filter(|key| local.contains(key)) {
-        Some(primary) => vec![primary.clone()],
-        None => {
-            let metadata = open_session()?.vault().list_items()?;
-            if metadata.is_empty() {
-                return Ok(());
+    let session = open_session()?;
+    let vault = session.vault();
+    if let Some(primary) = primary.filter(|key| local.contains(key)) {
+        if let Some(message) = vault.stored_index(primary)? {
+            match crypto.decrypt_unlock(&message, std::slice::from_ref(primary)) {
+                Ok(index) => return Ok(vault.accept_index(primary, index.as_slice())?),
+                Err(error) if error.is::<crate::infrastructure::PromptDismissed>() => {
+                    return Err(error);
+                }
+                Err(error) => {
+                    tracing::warn!(error = %format!("{error:#}"), "the index did not open; asking with a challenge");
+                }
             }
-            metadata
-                .iter()
-                .flat_map(|entry| entry.state.recipients.as_slice().iter())
-                .filter(|fingerprint| local.contains(fingerprint))
-                .cloned()
-                .collect()
         }
-    };
+        return answer_challenge(vec![primary.clone()]);
+    }
+    if vault.is_empty()? {
+        return Ok(());
+    }
+    answer_challenge(
+        vault
+            .recipient_keys()?
+            .into_iter()
+            .filter(|key| local.contains(key))
+            .collect(),
+    )
+}
+
+fn answer_challenge(owned: Vec<KeyFingerprint>) -> anyhow::Result<()> {
+    let crypto = GnuPgOpenPgp;
     let recipients = RecipientSet::new(owned).map_err(|_| NoUnlockKey)?;
     let mut challenge = Vec::with_capacity(32);
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     let ciphertext = crypto.encrypt(&challenge, &recipients)?;
     let plaintext = crypto.decrypt_unlock(&ciphertext, recipients.as_slice())?;
-    // What arrived through Sync while locked becomes listable with the key open.
-    let indexed = crate::vault_access::open_background()
-        .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
-    if let Err(error) = indexed {
-        tracing::warn!(error = %format!("{error:#}"), "versions were not indexed after unlocking");
-    }
     anyhow::ensure!(
         plaintext.as_slice() == challenge.as_slice(),
         "unlock challenge mismatch"
@@ -465,11 +503,9 @@ pub(super) fn load_store_snapshot() -> anyhow::Result<StoreSnapshot> {
 /// vault this version does not open, so the first run must be offered again.
 pub(super) const SETUP_VERSION: u32 = 2;
 
-/// Setup is pending on a fresh installation; a vault with data predates it.
-pub(super) fn resolve_setup_state(
-    snapshot: &StoreSnapshot,
-    has_primary: bool,
-) -> anyhow::Result<Option<app_paths::SetupState>> {
+/// Setup is pending on a fresh installation; a vault with data or a primary
+/// key (`used`) predates it.
+pub(super) fn resolve_setup_state(used: bool) -> anyhow::Result<Option<app_paths::SetupState>> {
     let app_id = crate::app_info::APP.desktop_file_id;
     match app_paths::setup_state(app_id) {
         Ok(Some(state)) if state.version >= SETUP_VERSION => return Ok(Some(state)),
@@ -482,7 +518,7 @@ pub(super) fn resolve_setup_state(
             }));
         }
     }
-    if snapshot.entries.is_empty() && snapshot.folders.is_empty() && !has_primary {
+    if !used {
         return Ok(None);
     }
     let state = app_paths::SetupState {

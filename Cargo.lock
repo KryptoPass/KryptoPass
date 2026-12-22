@@ -2034,6 +2034,7 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "tracing",
+ "url",
  "uuid",
 ]
 
@@ -2265,6 +2266,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "kp-index"
+version = "0.1.0"
+dependencies = [
+ "kp-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "kp-krunner"
 version = "0.1.0"
 dependencies = [
@@ -2434,6 +2447,7 @@ dependencies = [
  "anyhow",
  "kp-core",
  "kp-identity",
+ "kp-index",
  "kp-process",
  "kp-sync",
  "kp-template",
