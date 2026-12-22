@@ -10,11 +10,15 @@ pub struct AppInfo {
     pub organization_domain: &'static str,
     pub desktop_file_id: &'static str,
     pub description: &'static str,
+    // Only the native side reads these (KAboutData); both mirrors share one generator.
+    #[allow(dead_code)]
     pub license: &'static str,
+    #[allow(dead_code)]
     pub authors: &'static str,
+    #[allow(dead_code)]
     pub copyright: &'static str,
+    #[allow(dead_code)]
     pub homepage: &'static str,
-    // Only the native side reads it (KAboutData bug address); both mirrors share one generator.
     #[allow(dead_code)]
     pub repository: &'static str,
 }

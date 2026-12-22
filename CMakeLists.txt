@@ -28,7 +28,7 @@ list(GET KRYPTOPASS_IDENTITY 3 KRYPTOPASS_VERSION)
 list(GET KRYPTOPASS_IDENTITY 4 KRYPTOPASS_LICENSE)
 list(GET KRYPTOPASS_IDENTITY 5 KRYPTOPASS_DEVELOPER_NAME)
 
-option(KRYPTOPASS_SYSTEM_TRAY "Build the legacy StatusNotifierItem fallback" OFF)
+option(KRYPTOPASS_SYSTEM_TRAY "Build the StatusNotifierItem fallback" OFF)
 option(KRYPTOPASS_KRUNNER "Build the KRunner integration" ON)
 set(KRYPTOPASS_CARGO_FEATURE_LIST "")
 if(KRYPTOPASS_SYSTEM_TRAY)
@@ -51,7 +51,7 @@ set(KRYPTOPASS_CARGO_TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/cargo CACHE PATH
 set(KRYPTOPASS_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/${KRYPTOPASS_BINARY})
 # KRunner runner, built only when the integration is enabled.
 set(KRYPTOPASS_KRUNNER_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/kryptopass-krunner)
-# Pinentry for gpg-agent that lets a paired phone answer (docs/aprobacion-desde-telefono.md).
+# Pinentry for gpg-agent that lets a paired phone answer (docs/sin-revisar/aprobacion-desde-telefono.md).
 set(KRYPTOPASS_PINENTRY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/kryptopass-pinentry)
 # Crates without UI, in the sibling kryptopass-core checkout; the pinentry is built from there.
 set(KRYPTOPASS_CORE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../kryptopass-core CACHE PATH
@@ -82,7 +82,6 @@ if(KRYPTOPASS_KRUNNER)
 endif()
 
 # Launchers resolve the absolute path, so a prefix outside PATH still starts.
-# The TURN broker comes from the signaling server saved in the app settings.
 set(KRYPTOPASS_LAUNCH_COMMAND ${KDE_INSTALL_FULL_BINDIR}/${KRYPTOPASS_BINARY})
 file(READ packaging/gen/${KRYPTOPASS_APP_ID}.desktop KRYPTOPASS_DESKTOP_ENTRY)
 string(REGEX REPLACE "\nExec=${KRYPTOPASS_BINARY}( |\n)" "\nExec=${KRYPTOPASS_LAUNCH_COMMAND}\\1"

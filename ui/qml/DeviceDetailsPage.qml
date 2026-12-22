@@ -20,7 +20,7 @@ Controls.ScrollView {
     readonly property var syncKeyRows: keyList.syncKeyRows
     readonly property bool vaultSyncOn: host.controller.vaultSyncPeers.indexOf(deviceId) >= 0
     readonly property bool transferPending: (modelData.isActive && host.controller.syntheticTransferPreparing) || ["waiting_acceptance", "sending", "waiting_receipt"].includes(syntheticTransferPhase)
-    readonly property bool canSend: connection === "connected" && keyTransferVersion >= 2 && syntheticTransferPhase === "ready" && !host.controller.syntheticTransferPreparing && !host.controller.syncBusy && !host.controller.busy && !host.controller.maintenanceBusy
+    readonly property bool canSend: connection === "connected" && keyTransferVersion >= 1 && syntheticTransferPhase === "ready" && !host.controller.syntheticTransferPreparing && !host.controller.syncBusy && !host.controller.busy && !host.controller.maintenanceBusy
     readonly property bool transferEnded: ["complete", "rejected", "cancelled", "expired", "failed", "uncertain"].includes(syntheticTransferPhase)
     readonly property bool canRecoverTransfer: !transferPending && !host.controller.busy && !host.controller.syncBusy && !host.controller.maintenanceBusy && host.controller.statusCode !== "closing" && ((connection === "connected" && transferEnded) || connection === "disconnected" || connection === "failed")
     property bool technicalOpen: false
@@ -234,7 +234,7 @@ Controls.ScrollView {
                 Controls.Label {
                     Layout.fillWidth: true
                     visible: !deviceRow.canSend && !deviceRow.transferPending
-                    text: deviceRow.connection !== "connected" ? KI18n.i18n("Connect this device to send the key.") : deviceRow.transferEnded ? KI18n.i18n("To prepare another transfer, disconnect and reconnect this device. The pairing is kept.") : deviceRow.keyTransferVersion < 2 ? deviceRow.keyTransferUnavailableText : deviceRow.syntheticTransferPhase === "ready" ? KI18n.i18n("Wait for the current operation to finish.") : deviceRow.host.keyTransferLabel(deviceRow.syntheticTransferPhase)
+                    text: deviceRow.connection !== "connected" ? KI18n.i18n("Connect this device to send the key.") : deviceRow.transferEnded ? KI18n.i18n("To prepare another transfer, disconnect and reconnect this device. The pairing is kept.") : deviceRow.keyTransferVersion < 1 ? deviceRow.keyTransferUnavailableText : deviceRow.syntheticTransferPhase === "ready" ? KI18n.i18n("Wait for the current operation to finish.") : deviceRow.host.keyTransferLabel(deviceRow.syntheticTransferPhase)
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor

@@ -5,16 +5,6 @@
 use super::*;
 use kryptopass_i18n::i18n;
 
-/// VPN state for QML: 0 no VPN needed, 1 unverifiable, 2 active, 3 inactive.
-fn vpn_status_code(policy: NetworkPrivacyPolicy) -> i32 {
-    match NetworkPolicyGuard::new(policy).vpn_status() {
-        VpnStatus::NotRequired => 0,
-        VpnStatus::Unverifiable => 1,
-        VpnStatus::Active => 2,
-        VpnStatus::Inactive => 3,
-    }
-}
-
 /// One line for the window: what LAN and the Internet will do right now,
 /// or the concrete reason one of them will not be used.
 fn network_summary(policy: NetworkPrivacyPolicy, lan_addresses: usize, chosen: bool) -> String {
@@ -77,10 +67,8 @@ impl qobject::PeersController {
         self.as_mut().set_relay_only(settings.policy.relay_only);
         self.as_mut()
             .set_signaling_server(QString::from(settings.server.host()));
-        self.as_mut()
-            .set_relay_origin(QString::from(settings.server.relay_origin().as_str()));
-        self.as_mut()
-            .set_vpn_status(vpn_status_code(settings.policy));
+        self.as_mut().rust_mut().relay_origin =
+            QString::from(settings.server.relay_origin().as_str());
 
         let interfaces = kryptopass_net::offer_interfaces().unwrap_or_default();
         let mut names: Vec<String> = interfaces
@@ -256,7 +244,6 @@ impl qobject::PeersController {
         self.as_mut().set_vpn_only(policy.vpn_only);
         self.as_mut().set_lan_with_vpn(policy.lan_with_vpn);
         self.as_mut().set_relay_only(policy.relay_only);
-        self.as_mut().set_vpn_status(vpn_status_code(policy));
         self.as_mut()
             .refresh_network_summary(policy, lan_interface.as_deref());
         if let Some(owner) = self.rust().resume_owner.as_ref() {

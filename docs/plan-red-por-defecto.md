@@ -100,7 +100,7 @@ en Kotlin (`NetworkPrivacyPolicy.kt`, `VpnCandidateCheck.kt`) se mueve allí.
 
 ### 2. Un único formato de QR
 
-`kp2:` + base64url de un mensaje protobuf `PairingOffer`, que sustituye a los
+`kp1:` + base64url de un mensaje protobuf `PairingOffer`, que sustituye a los
 cinco formatos actuales. Se borran sin compatibilidad: se vuelve a emparejar.
 
 Contenido del mensaje:

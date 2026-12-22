@@ -15,7 +15,7 @@ Controls.Dialog {
     readonly property var keys: host.keyStore.entries.filter(key => key.hasSecret)
     readonly property var selectedKey: keys.find(key => String(key.id) === selectedFingerprint) || null
     readonly property var device: host.devices.find(candidate => String(candidate.deviceId) === deviceId) || ({})
-    readonly property bool sessionCurrent: device.connection === "connected" && String(device.connectionGeneration) === connectionGeneration && String(device.syntheticTransferPhase) === "ready" && Number(device.keyTransferVersion || 0) >= 2
+    readonly property bool sessionCurrent: device.connection === "connected" && String(device.connectionGeneration) === connectionGeneration && String(device.syntheticTransferPhase) === "ready" && Number(device.keyTransferVersion || 0) >= 1
     readonly property bool keyCurrent: selectedKey !== null && host.canTransferKey(selectedKey)
     readonly property bool canContinue: selectedKey !== null && sessionCurrent && keyCurrent && !host.keyStore.controller.busy && !host.controller.busy && !host.controller.syncBusy && !host.controller.maintenanceBusy && !host.controller.syntheticTransferPreparing
     signal keyChosen(string fingerprint, string title)

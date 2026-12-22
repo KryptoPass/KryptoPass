@@ -40,8 +40,7 @@ impl qobject::PeersController {
         );
         self.as_mut()
             .set_signaling_server(QString::from(parsed.host()));
-        self.as_mut()
-            .set_relay_origin(QString::from(parsed.relay_origin().as_str()));
+        self.as_mut().rust_mut().relay_origin = QString::from(parsed.relay_origin().as_str());
         self.as_mut().set_server_status(QString::default());
         if let Some(owner) = self.rust().resume_owner.as_ref() {
             owner.refresh_network_policy();

@@ -1,5 +1,4 @@
-use super::{key_records, key_summaries};
-use cxx_qt_lib::QStringList;
+use super::key_records;
 use kryptopass_openpgp::{
     CertificationInfo, Fingerprint, KeyInfo, SubkeyInfo, UserIdInfo, Validity,
 };
@@ -80,10 +79,6 @@ fn record_values(keys: &[KeyInfo]) -> Result<Value, serde_json::Error> {
         .map(|record| serde_json::from_str(&record.to_string()))
         .collect::<Result<Vec<Value>, _>>()?;
     Ok(Value::Array(records))
-}
-
-fn strings(values: &QStringList) -> Vec<String> {
-    values.iter().map(ToString::to_string).collect()
 }
 
 #[test]
@@ -326,31 +321,4 @@ fn records_keep_status_precedence_capability_order_and_optional_fields()
     );
 
     Ok(())
-}
-
-#[test]
-fn summaries_use_the_first_identity_and_keep_key_order() {
-    let mut first = key("C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1");
-    let mut first_identity = user_id("First identity");
-    first_identity.revoked = true;
-    let mut preferred_identity = user_id("Preferred identity");
-    preferred_identity.name = Some("Preferred Name".into());
-    first.user_ids = vec![first_identity, preferred_identity];
-
-    let second = key("C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2");
-
-    let mut third = key("C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3");
-    third.user_ids.push(user_id("Third identity"));
-
-    let (summaries, key_count) = key_summaries(vec![first, second, third]);
-
-    assert_eq!(key_count, 3);
-    assert_eq!(
-        strings(&summaries),
-        [
-            "First identity\nC1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1",
-            "No identity\nC2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2C2",
-            "Third identity\nC3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3C3",
-        ]
-    );
 }

@@ -1,7 +1,7 @@
 # Experimentos
 
 Prototipos que compilan en el workspace pero no forman parte de la app.
-Ningún crate de `crates/` depende de ellos, y no entran en `default-members`.
+Ningún crate de la app depende de ellos, y no entran en `default-members`.
 Se compilan con `cargo check -p <crate>`.
 
 ## kp-login-analysis

@@ -161,6 +161,7 @@ Controls.Dialog {
                 }
 
                 SecretTextSection {
+                    objectName: "markdownVersionNotes"
                     Layout.fillWidth: true
                     visible: !!root.versionDetail?.notes
                     heading: KI18n.i18nc("@title:group", "Notes")

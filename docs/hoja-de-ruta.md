@@ -134,9 +134,9 @@ Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
 
 - Índice de la bóveda cifrado con OpenPGP, un mensaje por clave propia
   (`kp-index`): títulos, plantillas, iconos, carpetas y valores buscables ya no
-  están en claro, y desbloquear cuesta un descifrado por clave. Esquema 3 del
-  almacén; el 2 se actualiza al abrir. Bloqueada, la bóveda no lista nada.
-- Android restaura copias de Desktop con el esquema 3.
+  están en claro, y desbloquear cuesta un descifrado por clave. Esquema 1 del
+  almacén. Bloqueada, la bóveda no lista nada.
+- Android restaura copias de Desktop.
 
 ## Hecho el 2026-12-19
 

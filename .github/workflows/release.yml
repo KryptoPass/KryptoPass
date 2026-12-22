@@ -67,8 +67,7 @@ jobs:
         run: |
           cmake -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX=/usr \
-            -DKRYPTOPASS_TURN_BROKER_ORIGIN=https://signal.kryptopass.org
+            -DCMAKE_INSTALL_PREFIX=/usr
           cmake --build build
           DESTDIR="$PWD/stage" cmake --install build
           install -Dm644 COPYING "stage/usr/share/licenses/org.kryptopass.desktop/COPYING"

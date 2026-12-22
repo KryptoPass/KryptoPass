@@ -499,16 +499,15 @@ pub(super) fn load_store_snapshot() -> anyhow::Result<StoreSnapshot> {
     Ok(snapshot)
 }
 
-/// Bumped when the vault format changes: a mark from before it belongs to a
-/// vault this version does not open, so the first run must be offered again.
-pub(super) const SETUP_VERSION: u32 = 2;
+/// Version of the first-run mark.
+pub(super) const SETUP_VERSION: u32 = 1;
 
-/// Setup is pending on a fresh installation; a vault with data or a primary
-/// key (`used`) predates it.
+/// Setup is pending on a fresh installation; a vault that already has data or a
+/// primary key (`used`) counts as set up and gets the mark.
 pub(super) fn resolve_setup_state(used: bool) -> anyhow::Result<Option<app_paths::SetupState>> {
     let app_id = crate::app_info::APP.desktop_file_id;
     match app_paths::setup_state(app_id) {
-        Ok(Some(state)) if state.version >= SETUP_VERSION => return Ok(Some(state)),
+        Ok(Some(state)) if state.version == SETUP_VERSION => return Ok(Some(state)),
         Ok(_) => {}
         // A damaged preference must not lock the user out of the vault.
         Err(error) => {

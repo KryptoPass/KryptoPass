@@ -46,14 +46,6 @@ pub(crate) fn prepare(
     Err(SyntheticTransferError::Unsupported)
 }
 
-/// Fingerprint of the primary key of the active vault, the identity the phone
-/// needs to open the same records. Empty when no vault or key is configured.
-pub(crate) fn vault_identity_fingerprint() -> String {
-    vault_primary_key()
-        .map(|fingerprint| fingerprint.as_str().to_owned())
-        .unwrap_or_default()
-}
-
 /// Exports only the exact private identity approved locally, without changing
 /// the vault's primary key. GnuPG prompts for its passphrase before release.
 pub(crate) fn prepare_selected_identity(
@@ -118,18 +110,6 @@ fn vault_exists() -> bool {
         Some(path) => path.exists(),
         None => paths::database_path(app_id).is_ok_and(|path| path.exists()),
     }
-}
-
-fn vault_primary_key() -> Option<kryptopass_core::KeyFingerprint> {
-    crate::vault_access::open_session()
-        .ok()?
-        .vault()
-        .default_recipients()
-        .ok()
-        .flatten()?
-        .as_slice()
-        .first()
-        .cloned()
 }
 
 /// What accepting an inbound vault identity from the phone would do.

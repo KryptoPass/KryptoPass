@@ -55,17 +55,12 @@ pub mod qobject {
         #[qml_element]
         #[qproperty(bool, busy, READ, NOTIFY)]
         #[qproperty(bool, awaiting, READ, NOTIFY)]
-        #[qproperty(bool, can_reconnect, cxx_name = "canReconnect", READ, NOTIFY)]
-        #[qproperty(QStringList, device_ids, cxx_name = "deviceIds", READ, NOTIFY)]
-        #[qproperty(i32, selected_index, cxx_name = "selectedIndex", READ, NOTIFY)]
         #[qproperty(bool, emulator_mode, cxx_name = "emulatorMode", READ, NOTIFY)]
         #[qproperty(bool, debug_build, cxx_name = "debugBuild", READ, NOTIFY)]
         #[qproperty(bool, vpn_only, cxx_name = "vpnOnly", READ, NOTIFY)]
         #[qproperty(bool, lan_with_vpn, cxx_name = "lanWithVpn", READ, NOTIFY)]
         #[qproperty(bool, relay_only, cxx_name = "relayOnly", READ, NOTIFY)]
         #[qproperty(QString, network_summary, cxx_name = "networkSummary", READ, NOTIFY)]
-        #[qproperty(i32, vpn_status, cxx_name = "vpnStatus", READ, NOTIFY)]
-        #[qproperty(QString, relay_origin, cxx_name = "relayOrigin", READ, NOTIFY)]
         #[qproperty(QString, signaling_server, cxx_name = "signalingServer", READ, NOTIFY)]
         #[qproperty(QString, server_status, cxx_name = "serverStatus", READ, NOTIFY)]
         #[qproperty(bool, server_checking, cxx_name = "serverChecking", READ, NOTIFY)]
@@ -73,8 +68,6 @@ pub mod qobject {
         #[qproperty(i32, lan_interface_index, cxx_name = "lanInterfaceIndex", READ, NOTIFY)]
         #[qproperty(QString, status, READ, NOTIFY)]
         #[qproperty(QString, bootstrap, READ, NOTIFY)]
-        #[qproperty(QString, sas, READ, NOTIFY)]
-        #[qproperty(QString, peer, READ, NOTIFY)]
         #[qproperty(QString, devices_snapshot, cxx_name = "devicesSnapshot", READ, NOTIFY)]
         #[qproperty(QString, bootstrap_qr, cxx_name = "bootstrapQr", READ, NOTIFY)]
         #[qproperty(QString, sas_emojis, cxx_name = "sasEmojis", READ, NOTIFY)]
@@ -85,18 +78,6 @@ pub mod qobject {
         #[qproperty(QString, alias_error, cxx_name = "aliasError", READ, NOTIFY)]
         #[qproperty(bool, maintenance_busy, cxx_name = "maintenanceBusy", READ, NOTIFY)]
         #[qproperty(bool, sync_busy, cxx_name = "syncBusy", READ, NOTIFY)]
-        #[qproperty(QString, sync_peer_id, cxx_name = "syncPeerId", READ, NOTIFY)]
-        #[qproperty(QString, sync_status, cxx_name = "syncStatus", READ, NOTIFY)]
-        #[qproperty(QString, sync_error, cxx_name = "syncError", READ, NOTIFY)]
-        #[qproperty(
-            i32,
-            sync_local_revision_count,
-            cxx_name = "syncLocalRevisionCount",
-            READ,
-            NOTIFY
-        )]
-        #[qproperty(QStringList, sync_entries, cxx_name = "syncEntries", READ, NOTIFY)]
-        #[qproperty(bool, sync_configured, cxx_name = "syncConfigured", READ, NOTIFY)]
         #[qproperty(
             QString,
             synthetic_transfer_fingerprint,
@@ -135,13 +116,6 @@ pub mod qobject {
             NOTIFY
         )]
         #[qproperty(bool, vault_sync_failed, cxx_name = "vaultSyncFailed", READ, NOTIFY)]
-        #[qproperty(
-            QString,
-            vault_key_fingerprint,
-            cxx_name = "vaultKeyFingerprint",
-            READ,
-            NOTIFY
-        )]
         #[qproperty(
             bool,
             synthetic_transfer_preparing,
@@ -210,9 +184,6 @@ pub mod qobject {
         fn decide(self: Pin<&mut Self>, accepted: bool);
         #[qinvokable]
         fn cancel(self: Pin<&mut Self>);
-        #[qinvokable]
-        #[cxx_name = "disconnectDevice"]
-        fn disconnect_device(self: Pin<&mut Self>);
         #[qinvokable]
         #[cxx_name = "disconnectPeer"]
         fn disconnect_peer(self: Pin<&mut Self>, device_id: QString);
@@ -285,8 +256,6 @@ pub mod qobject {
 pub struct PeersControllerRust {
     busy: bool,
     awaiting: bool,
-    can_reconnect: bool,
-    device_ids: QStringList,
     selected_index: i32,
     emulator_mode: bool,
     debug_build: bool,
@@ -294,7 +263,6 @@ pub struct PeersControllerRust {
     lan_with_vpn: bool,
     relay_only: bool,
     network_summary: QString,
-    vpn_status: i32,
     relay_origin: QString,
     signaling_server: QString,
     server_status: QString,
@@ -305,8 +273,6 @@ pub struct PeersControllerRust {
     lan_interface_names: Vec<String>,
     status: QString,
     bootstrap: QString,
-    sas: QString,
-    peer: QString,
     devices_snapshot: QString,
     bootstrap_qr: QString,
     sas_emojis: QString,
@@ -317,14 +283,7 @@ pub struct PeersControllerRust {
     alias_error: QString,
     maintenance_busy: bool,
     sync_busy: bool,
-    sync_peer_id: QString,
-    sync_status: QString,
-    sync_error: QString,
-    sync_local_revision_count: i32,
-    sync_entries: QStringList,
-    sync_configured: bool,
     synthetic_transfer_fingerprint: QString,
-    vault_key_fingerprint: QString,
     vault_sync_peers: QStringList,
     vault_sync_keys: QString,
     vault_mirror_active: bool,
@@ -364,8 +323,6 @@ impl Default for PeersControllerRust {
         Self {
             busy: false,
             awaiting: false,
-            can_reconnect: false,
-            device_ids: QStringList::default(),
             selected_index: -1,
             emulator_mode: false,
             debug_build: cfg!(debug_assertions),
@@ -373,7 +330,6 @@ impl Default for PeersControllerRust {
             lan_with_vpn: true,
             relay_only: false,
             network_summary: QString::default(),
-            vpn_status: 0,
             relay_origin: QString::from(
                 kryptopass_lan::SignalingServer::default()
                     .relay_origin()
@@ -387,8 +343,6 @@ impl Default for PeersControllerRust {
             lan_interface_names: Vec::new(),
             status: QString::from(i18n!("Ready for a local test with the emulator.")),
             bootstrap: QString::default(),
-            sas: QString::default(),
-            peer: QString::default(),
             devices_snapshot: QString::from("{\"revision\":0,\"devices\":[]}"),
             bootstrap_qr: QString::default(),
             sas_emojis: QString::from("[]"),
@@ -399,14 +353,7 @@ impl Default for PeersControllerRust {
             alias_error: QString::default(),
             maintenance_busy: false,
             sync_busy: false,
-            sync_peer_id: QString::default(),
-            sync_status: QString::default(),
-            sync_error: QString::default(),
-            sync_local_revision_count: 0,
-            sync_entries: QStringList::default(),
-            sync_configured: false,
             synthetic_transfer_fingerprint: QString::default(),
-            vault_key_fingerprint: QString::default(),
             vault_sync_peers: QStringList::default(),
             vault_sync_keys: QString::default(),
             vault_mirror_active: false,
@@ -620,13 +567,6 @@ notifying_property!(
     QString
 );
 notifying_property!(set_relay_only, relay_only, relay_only_changed, bool);
-notifying_property!(set_vpn_status, vpn_status, vpn_status_changed, i32);
-notifying_property!(
-    set_relay_origin,
-    relay_origin,
-    relay_origin_changed,
-    QString
-);
 notifying_property!(
     set_signaling_server,
     signaling_server,
@@ -657,20 +597,7 @@ notifying_property!(
     lan_interface_index_changed,
     i32
 );
-notifying_property!(set_device_ids, device_ids, device_ids_changed, QStringList);
-notifying_property!(
-    set_selected_index,
-    selected_index,
-    selected_index_changed,
-    i32
-);
 notifying_property!(set_awaiting, awaiting, awaiting_changed, bool);
-notifying_property!(
-    set_can_reconnect,
-    can_reconnect,
-    can_reconnect_changed,
-    bool
-);
 notifying_property!(set_status, status, status_changed, QString);
 notifying_property!(
     set_bootstrap_qr,
@@ -694,8 +621,6 @@ notifying_property!(
 );
 notifying_property!(set_alias_busy, alias_busy, alias_busy_changed, bool);
 notifying_property!(set_alias_error, alias_error, alias_error_changed, QString);
-notifying_property!(set_sas, sas, sas_changed, QString);
-notifying_property!(set_peer, peer, peer_changed, QString);
 notifying_property!(
     set_devices_snapshot,
     devices_snapshot,
@@ -730,32 +655,6 @@ notifying_property!(
     set_maintenance_busy,
     maintenance_busy,
     maintenance_busy_changed,
-    bool
-);
-notifying_property!(
-    set_sync_peer_id,
-    sync_peer_id,
-    sync_peer_id_changed,
-    QString
-);
-notifying_property!(set_sync_status, sync_status, sync_status_changed, QString);
-notifying_property!(set_sync_error, sync_error, sync_error_changed, QString);
-notifying_property!(
-    set_sync_local_revision_count,
-    sync_local_revision_count,
-    sync_local_revision_count_changed,
-    i32
-);
-notifying_property!(
-    set_sync_entries,
-    sync_entries,
-    sync_entries_changed,
-    QStringList
-);
-notifying_property!(
-    set_sync_configured,
-    sync_configured,
-    sync_configured_changed,
     bool
 );
 notifying_property!(
@@ -798,12 +697,6 @@ notifying_property!(
     set_vault_sync_message,
     vault_sync_message,
     vault_sync_message_changed,
-    QString
-);
-notifying_property!(
-    set_vault_key_fingerprint,
-    vault_key_fingerprint,
-    vault_key_fingerprint_changed,
     QString
 );
 notifying_property!(

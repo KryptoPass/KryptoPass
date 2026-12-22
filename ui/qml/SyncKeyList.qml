@@ -16,7 +16,7 @@ ColumnLayout {
     // The device as projected for QML (connection, vaultKeys...).
     required property var device
     readonly property var syncedKeys: host.vaultSyncKeyIds(deviceId)
-    // Keys the phone declared for this connection; null while unknown (offline or older app).
+    // Keys the phone declared for this connection; null while unknown.
     readonly property var phoneKeys: device.vaultKeys || null
     spacing: Kirigami.Units.smallSpacing
     // One row per key that matters for Sync with this device, with what is true of it and
@@ -47,7 +47,7 @@ ColumnLayout {
                 text = KI18n.i18n("The phone does not have this key, so it does not sync.");
             } else if (inSet) {
                 state = "active";
-                text = onPhone === null ? KI18n.i18n("It syncs. The phone could not be checked (disconnected or an older version).") : KI18n.i18n("It syncs.");
+                text = onPhone === null ? KI18n.i18n("It syncs. The phone's keys could not be checked.") : KI18n.i18n("It syncs.");
             } else if (onPhone) {
                 state = onDesktop ? "available" : "idle";
                 text = onDesktop ? KI18n.i18n("The phone has it, but it does not sync.") : KI18n.i18n("Only the phone has it; Desktop does not have its private key.");

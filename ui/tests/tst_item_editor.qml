@@ -33,8 +33,7 @@ TestCase {
     function fields(kind, session) {
         if (kind === "note")
             return {
-                value: session + " private note",
-                notes: session + " note context"
+                value: session + " private note"
             };
         return {
             username: session + "@example.invalid",
@@ -48,8 +47,7 @@ TestCase {
     function emptyFields(kind) {
         if (kind === "note")
             return {
-                value: "",
-                notes: ""
+                value: ""
             };
         return {
             username: "",

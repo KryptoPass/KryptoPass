@@ -7,7 +7,7 @@ use std::pin::Pin;
 use super::native_ffi::ffi as native_ffi;
 use crate::keyring::online::{OnlineSettings, service_url};
 
-use super::keyring_projection::{key_records, key_summaries};
+use super::keyring_projection::key_records;
 
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -28,8 +28,6 @@ pub mod qobject {
         #[qproperty(QString, status, READ, NOTIFY)]
         #[qproperty(bool, busy)]
         #[qproperty(bool, operation_busy, cxx_name = "operationBusy", READ, NOTIFY)]
-        #[qproperty(QStringList, key_summaries, cxx_name = "keySummaries")]
-        #[qproperty(i32, key_count, cxx_name = "keyCount")]
         #[qproperty(QStringList, key_records, cxx_name = "keyRecords", READ, NOTIFY)]
         #[qproperty(QString, load_error, cxx_name = "loadError", READ, NOTIFY)]
         #[qproperty(QString, operation_error, cxx_name = "operationError", READ, NOTIFY)]
@@ -82,11 +80,6 @@ pub mod qobject {
         #[cxx_name = "refreshKeys"]
         fn refresh_keys(self: Pin<&mut Self>);
 
-        /// Runs the system-agent signing probe without blocking Qt.
-        #[qinvokable]
-        #[cxx_name = "testAgentPrompt"]
-        fn test_agent_prompt(self: Pin<&mut Self>);
-
         /// Executes a typed keyring operation without blocking Qt.
         #[qinvokable]
         #[cxx_name = "runOperation"]
@@ -125,8 +118,6 @@ pub struct KeyringControllerRust {
     status: QString,
     busy: bool,
     operation_busy: bool,
-    key_summaries: QStringList,
-    key_count: i32,
     key_records: QStringList,
     load_error: QString,
     operation_error: QString,
@@ -161,8 +152,6 @@ impl Default for KeyringControllerRust {
             status: QString::from(i18n!("GPG identities not loaded")),
             busy: false,
             operation_busy: false,
-            key_summaries: QStringList::default(),
-            key_count: 0,
             key_records: QStringList::default(),
             load_error: QString::default(),
             operation_error: QString::default(),
@@ -370,13 +359,11 @@ impl qobject::KeyringController {
                     Ok(keys) => {
                         controller.as_mut().rust_mut().key_records = key_records(&keys);
                         controller.as_mut().key_records_changed();
-                        let (summaries, count) = key_summaries(keys);
-                        controller.as_mut().set_key_summaries(summaries);
-                        controller.as_mut().set_key_count(count);
+                        let count = keys.len();
                         controller.as_mut().set_status(QString::from(i18np!(
                             "%1 GPG key loaded",
                             "%1 GPG keys loaded",
-                            count as usize
+                            count
                         )));
                     }
                     Err(error) => {
@@ -387,45 +374,11 @@ impl qobject::KeyringController {
                         controller.as_mut().key_records_changed();
                         controller
                             .as_mut()
-                            .set_key_summaries(QStringList::default());
-                        controller.as_mut().set_key_count(0);
-                        controller
-                            .as_mut()
                             .set_status(QString::from(i18n!("Error loading GPG keys")));
                     }
                 }
 
                 controller.set_busy(false);
-            },
-        );
-    }
-
-    pub fn test_agent_prompt(mut self: Pin<&mut Self>) {
-        if *self.busy() {
-            return;
-        }
-
-        self.as_mut().set_busy(true);
-        self.as_mut()
-            .set_status(QString::from(i18n!("Waiting for the GPG agent…")));
-
-        crate::qt::jobs::run_blocking(
-            self.qt_thread(),
-            crate::keyring::commands::probe_agent,
-            |controller, result| {
-                let status = match result {
-                    Ok(()) => i18n!(
-                        "Test signature completed; if the agent already had the passphrase cached, no dialog appeared"
-                    ),
-                    Err(error) => {
-                        return controller_done(
-                            controller,
-                            i18n!("GPG agent test failed: %1", error.to_string()),
-                        );
-                    }
-                };
-
-                controller_done(controller, status.to_owned());
             },
         );
     }
@@ -494,9 +447,6 @@ impl qobject::KeyringController {
                         controller.as_mut().rust_mut().keys = keys.clone();
                         controller.as_mut().rust_mut().key_records = key_records(&keys);
                         controller.as_mut().key_records_changed();
-                        let (summaries, count) = key_summaries(keys);
-                        controller.as_mut().set_key_summaries(summaries);
-                        controller.as_mut().set_key_count(count);
                         None
                     }
                     Err(error) => Some(error.to_string()),
@@ -631,9 +581,4 @@ fn normalize_operation_request(request_json: &str) -> Result<(String, String), S
     let request_json = serde_json::to_string(&request)
         .map_err(|_| i18n!("The OpenPGP operation request could not be prepared.").to_owned())?;
     Ok((request_json, action))
-}
-
-fn controller_done(mut controller: Pin<&mut qobject::KeyringController>, status: String) {
-    controller.as_mut().set_status(QString::from(status));
-    controller.set_busy(false);
 }

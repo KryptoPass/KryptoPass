@@ -84,11 +84,9 @@ struct TotpProjection {
     digits: u8,
 }
 
-/// An item's earlier versions as the history list shows them. Usage events are
-/// no longer recorded, so `events` stays empty.
+/// An item's earlier versions as the history list shows them.
 #[derive(serde::Serialize, Default)]
 pub(super) struct HistoryProjection {
-    events: Vec<serde_json::Value>,
     versions: Vec<VersionMetadataProjection>,
 }
 
@@ -157,7 +155,6 @@ pub(super) fn earlier_versions(
 
 fn history_projection(versions: &[EarlierVersion]) -> HistoryProjection {
     HistoryProjection {
-        events: Vec::new(),
         versions: versions
             .iter()
             .enumerate()
@@ -226,7 +223,6 @@ pub(super) fn store_snapshot(
                 "title": state.title,
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
-                "format": i18n!("Text"),
                 "iconSource": crate::infrastructure::entry_icons::source_for(display_icon),
                 "icon": state.icon,
                 "revision": item.revision,
@@ -235,9 +231,6 @@ pub(super) fn store_snapshot(
                 "trashed": state.trashed,
                 "conflicted": item.conflicted,
                 "readable": true,
-                "value": "",
-                "notes": "",
-                "details": {},
             })
             .to_string()
         })
@@ -266,7 +259,6 @@ pub(super) fn store_snapshot(
             "unreadableReason": if ours { "pending" } else { "foreign" },
             "relatedEntryId": "",
             "kind": "custom",
-            "format": i18n!("Text"),
             "iconSource": "",
             "icon": null,
             "revision": 0,
@@ -275,9 +267,6 @@ pub(super) fn store_snapshot(
             "trashed": false,
             "conflicted": false,
             "readable": false,
-            "value": "",
-            "notes": "",
-            "details": {},
         })
         .to_string()
     }));

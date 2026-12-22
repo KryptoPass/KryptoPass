@@ -213,14 +213,6 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
             object
                 .as_mut()
                 .set_sas_emojis(QString::from(serde_json::Value::from(emojis).to_string()));
-            let display = sas
-                .emojis
-                .iter()
-                .enumerate()
-                .map(|(index, entry)| format!("{}. {}  {}", index + 1, entry.emoji, entry.name))
-                .collect::<Vec<_>>()
-                .join("\n");
-            object.as_mut().set_sas(QString::from(display));
             object.as_mut().set_awaiting(true);
             object.as_mut().set_bootstrap(QString::default());
             object.show(

@@ -100,12 +100,17 @@ test:
 
 # Contratos de formularios y detalles por tipo, con QML real y sin abrir la bóveda.
 [group('Pruebas')]
-test-items: check
+test-items: check _qml-test-runner
     python3 ui/tests/run_item_types.py
 
 # Igual que test-items sin compilar: exige tipos frescos (clippy/check previo).
-_test-items:
+_test-items: _qml-test-runner
     python3 ui/tests/run_item_types.py
+
+# qmltestrunner con el contexto de KI18n, en su propio directorio de build.
+_qml-test-runner:
+    cmake -S native-tests -B {{ quote(target_dir / "qml-test-runner") }}
+    cmake --build {{ quote(target_dir / "qml-test-runner") }} --target qml_test_runner --parallel 2
 
 # Ciclo de favicons con transporte simulado, sin acceso a internet.
 [group('Pruebas')]
@@ -194,7 +199,7 @@ devices-profile profile: build
 #
 
 # Aparta los datos de la app para arrancarla como recién instalada; no borra nada.
-# No toca GnuPG, el llavero del sistema, kryptopass-signal ni el toolchain Qt.
+# No toca GnuPG, el llavero del sistema, kryptopass-relay ni el toolchain Qt.
 [group('Datos y perfiles')]
 dev-reset:
     #!/usr/bin/env bash
@@ -332,7 +337,7 @@ browser-fork extension_dir:
 browser-install-dev *args: browser-build
     python3 tools/browser_integration.py install --proxy {{ quote(target_dir / "debug/kryptopass-browser-proxy") }} {{ args }}
 
-# Construye el pinentry de aprobaciones (docs/aprobacion-desde-telefono.md).
+# Construye el pinentry de aprobaciones (docs/sin-revisar/aprobacion-desde-telefono.md).
 [group('Integraciones')]
 pinentry-build:
     cargo build --manifest-path {{ quote(core_dir / "Cargo.toml") }} --target-dir {{ quote(target_dir) }} -p kp-pinentry --bin kryptopass-pinentry

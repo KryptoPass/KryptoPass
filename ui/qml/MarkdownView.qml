@@ -25,9 +25,6 @@ Controls.Control {
     implicitHeight: body.implicitHeight + topPadding + bottomPadding
     implicitWidth: Kirigami.Units.gridUnit * 30
 
-    function copySelection() {
-        textView.copy();
-    }
     function clearSelection() {
         textView.deselect();
     }

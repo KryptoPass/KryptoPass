@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run pure QML contracts against the module produced by `just check`.
 
-The CXX-Qt plugin is linked into the application and cannot be loaded by
-qmltestrunner. The Rust bridge is verified separately by application checks.
+The CXX-Qt plugin is linked into the application and cannot be loaded by the
+test runner (native-tests/qml_test_runner.cpp). The Rust bridge is verified
+separately by application checks.
 """
 
 import os
@@ -13,9 +14,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "packaging"))
-from metadata import cargo_target_directory, qt_tool
+from metadata import cargo_target_directory
 
 MODULE_PATH = Path("org/kryptopass/desktop")
 
@@ -56,7 +57,9 @@ def prepare_module(destination: Path) -> None:
 
 def main() -> int:
     try:
-        runner = qt_tool("qmltestrunner")
+        runner = cargo_target_directory() / "qml-test-runner" / "qml_test_runner"
+        if not runner.is_file():
+            raise FileNotFoundError(f"Missing {runner}; run `just test-items`")
         environment = os.environ.copy()
         environment.update(
             QT_QPA_PLATFORM="offscreen",

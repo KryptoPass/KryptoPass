@@ -300,7 +300,6 @@ Controls.Pane {
                             root.storeAdapter.controller.copyHistoryUrl(index);
                         }
                         onVersionRevealRequested: root.storeAdapter.controller.toggleHistoryPassword()
-                        onActivityExportRequested: root.storeAdapter.controller.exportActivity()
                         onCopyFieldRequested: function (field) {
                             root.storeAdapter.controller.copyField(field);
                         }

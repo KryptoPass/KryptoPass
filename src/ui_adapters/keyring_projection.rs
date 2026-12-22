@@ -6,24 +6,6 @@ use kryptopass_openpgp::{
 use serde_json::{Value, json};
 use std::time::UNIX_EPOCH;
 
-pub(super) fn key_summaries(keys: Vec<KeyInfo>) -> (QStringList, i32) {
-    let key_count = i32::try_from(keys.len()).unwrap_or(i32::MAX);
-    let summaries = keys
-        .into_iter()
-        .map(|key| {
-            let identity = key
-                .user_ids
-                .first()
-                .map(|user_id| user_id.id.clone())
-                .unwrap_or_else(|| i18n!("No identity"));
-
-            QString::from(format!("{identity}\n{}", key.fingerprint))
-        })
-        .collect();
-
-    (summaries, key_count)
-}
-
 // Serialize only public display metadata across the QML boundary.
 pub(super) fn key_records(keys: &[KeyInfo]) -> QStringList {
     keys.iter()

@@ -63,8 +63,6 @@ impl qobject::PeersController {
         std::thread::spawn(move || {
             let _completed = WorkerCompletion(worker_completed);
             let transfer_fingerprint = crate::ui_adapters::synthetic_key_transfer::fingerprint();
-            let vault_fingerprint =
-                crate::ui_adapters::synthetic_key_transfer::vault_identity_fingerprint();
             let result = (|| {
                 if *cancelled.borrow() {
                     return Err(kryptopass_peers::PeerError::Cancelled);
@@ -91,9 +89,6 @@ impl qobject::PeersController {
                 object.as_mut().set_synthetic_transfer_fingerprint(
                     QString::from(transfer_fingerprint),
                 );
-                object
-                    .as_mut()
-                    .set_vault_key_fingerprint(QString::from(vault_fingerprint));
                 match result {
                     Ok(loaded) => {
                         let (ready, aliases) = loaded.map_or_else(|| (None, Ok(BTreeMap::new())), |(ready, aliases)| (Some(ready), aliases));
@@ -151,24 +146,7 @@ impl qobject::PeersController {
         if selection_moved_during_transfer {
             self.as_mut().cancel_synthetic_key_transfer_operation();
         }
-        self.as_mut()
-            .set_selected_index(if selected.is_some() { index } else { -1 });
-        self.as_mut().set_can_reconnect(selected.is_some());
-        self.as_mut()
-            .set_peer(selected.map_or_else(QString::default, |peer| {
-                QString::from(peer.device_id.to_string())
-            }));
-        let sync_peer_id = selected.map_or_else(QString::default, |peer| {
-            QString::from(peer.device_id.to_string())
-        });
-        if self.rust().sync_peer_id != sync_peer_id {
-            self.as_mut().set_sync_peer_id(sync_peer_id);
-            self.as_mut().set_sync_configured(false);
-            self.as_mut().set_sync_status(QString::default());
-            self.as_mut().set_sync_error(QString::default());
-            self.as_mut().set_sync_local_revision_count(0);
-            self.as_mut().set_sync_entries(QStringList::default());
-        }
+        self.as_mut().rust_mut().selected_index = if selected.is_some() { index } else { -1 };
     }
 
     pub(super) fn replace_trusted_devices(
@@ -179,34 +157,10 @@ impl qobject::PeersController {
         let index = preferred
             .and_then(|id| peers.iter().position(|peer| peer.device_id == id))
             .or_else(|| (peers.len() == 1).then_some(0));
-        let selected = index.and_then(|index| peers.get(index)).copied();
-        let ids = peers
-            .iter()
-            .map(|peer| QString::from(peer.device_id.to_string()))
-            .collect();
         self.as_mut().rust_mut().known_peers = peers;
-        self.as_mut().set_device_ids(ids);
-        self.as_mut().set_selected_index(
-            index
-                .and_then(|index| i32::try_from(index).ok())
-                .unwrap_or(-1),
-        );
-        self.as_mut().set_can_reconnect(selected.is_some());
-        self.as_mut()
-            .set_peer(selected.map_or_else(QString::default, |peer| {
-                QString::from(peer.device_id.to_string())
-            }));
-        let sync_peer_id = selected.map_or_else(QString::default, |peer| {
-            QString::from(peer.device_id.to_string())
-        });
-        if self.rust().sync_peer_id != sync_peer_id {
-            self.as_mut().set_sync_peer_id(sync_peer_id);
-            self.as_mut().set_sync_configured(false);
-            self.as_mut().set_sync_status(QString::default());
-            self.as_mut().set_sync_error(QString::default());
-            self.as_mut().set_sync_local_revision_count(0);
-            self.as_mut().set_sync_entries(QStringList::default());
-        }
+        self.as_mut().rust_mut().selected_index = index
+            .and_then(|index| i32::try_from(index).ok())
+            .unwrap_or(-1);
         // The vault mirror only runs for phones listed here, so read the Sync selection as
         // soon as the peers are known instead of waiting for the devices window to open.
         self.as_mut().refresh_vault_sync_peers();
@@ -260,7 +214,6 @@ impl qobject::PeersController {
             self.as_mut().cancel();
         }
         self.as_mut().set_bootstrap(QString::default());
-        self.as_mut().set_sas(QString::default());
         self.as_mut().set_sas_emojis(QString::from("[]"));
     }
 
@@ -397,7 +350,6 @@ impl qobject::PeersController {
             "Closing the session and cleaning up the pairing profile…"
         )));
         self.as_mut().set_bootstrap(QString::default());
-        self.as_mut().set_sas(QString::default());
         self.as_mut().set_sas_emojis(QString::from("[]"));
         let thread = self.qt_thread();
         std::thread::spawn(move || {
@@ -513,10 +465,6 @@ impl qobject::PeersController {
                     .get(&device.identity.device_id)
                     .filter(|(generation, _)| *generation == device.connection_generation)
                     .map(|(_, progress)| *progress);
-                let synthetic_transfer_id = synthetic_progress
-                    .and_then(|progress| progress.transfer_id)
-                    .map(|id| hex_transfer_id(&id))
-                    .unwrap_or_default();
                 // Keys the phone declared for this connection; null while unknown.
                 let vault_keys = self
                     .rust()
@@ -540,7 +488,6 @@ impl qobject::PeersController {
                     "deviceId": id,
                     "connectionGeneration": device.connection_generation.to_string(),
                     "syntheticTransferPhase": synthetic_progress.map_or("unsupported", |progress| key_transfer::synthetic_transfer_phase_code(progress.phase)),
-                    "syntheticTransferId": synthetic_transfer_id,
                     "keyTransferVersion": synthetic_progress.map_or(0, |progress| progress.version),
                     "keyTransferUnavailableReason": synthetic_progress.map_or(0, |progress| progress.peer_unavailable_reason),
                     "alias": alias,

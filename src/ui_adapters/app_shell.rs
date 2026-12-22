@@ -18,14 +18,6 @@ pub mod qobject {
         /// Application metadata, shortcuts, and desktop-shell actions exposed to QML.
         #[qobject]
         #[qml_element]
-        /// Fixed at Default from Cargo.toml; no invokable mutates it.
-        #[qproperty(QString, app_version, cxx_name = "appVersion", READ, CONSTANT)]
-        #[qproperty(QString, app_name, cxx_name = "appName", READ, CONSTANT)]
-        #[qproperty(QString, app_description, cxx_name = "appDescription", READ, CONSTANT)]
-        #[qproperty(QString, app_license, cxx_name = "appLicense", READ, CONSTANT)]
-        #[qproperty(QString, app_authors, cxx_name = "appAuthors", READ, CONSTANT)]
-        #[qproperty(QString, app_copyright, cxx_name = "appCopyright", READ, CONSTANT)]
-        #[qproperty(QString, app_homepage, cxx_name = "appHomepage", READ, CONSTANT)]
         /// Bundled application logo, available even when the icon theme lacks it.
         #[qproperty(QUrl, app_logo, cxx_name = "appLogo", READ, CONSTANT)]
         #[qproperty(QString, actions_json, cxx_name = "actionsJson", READ, NOTIFY)]
@@ -183,13 +175,6 @@ pub mod qobject {
 }
 
 pub struct ShellControllerRust {
-    app_version: QString,
-    app_name: QString,
-    app_description: QString,
-    app_license: QString,
-    app_authors: QString,
-    app_copyright: QString,
-    app_homepage: QString,
     app_logo: QUrl,
     actions_json: QString,
     idle_lock_seconds: i32,
@@ -208,15 +193,6 @@ pub struct ShellControllerRust {
 impl Default for ShellControllerRust {
     fn default() -> Self {
         Self {
-            app_version: QString::from(crate::app_info::APP.version),
-            app_name: QString::from(crate::app_info::APP.display_name),
-            app_description: crate::i18n::translate(&QString::from(
-                crate::app_info::APP.description,
-            )),
-            app_license: QString::from(crate::app_info::APP.license),
-            app_authors: QString::from(crate::app_info::APP.authors),
-            app_copyright: QString::from(crate::app_info::APP.copyright),
-            app_homepage: QString::from(crate::app_info::APP.homepage),
             app_logo: QUrl::from(
                 format!(
                     "qrc:/{}/icon.svg",

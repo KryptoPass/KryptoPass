@@ -12,7 +12,6 @@ EntryPickerDialog {
     property var folders: []
     readonly property var request: requestJson ? JSON.parse(requestJson) : null
     readonly property var candidates: request ? request.candidates : []
-    readonly property string selectedEntryId: pendingId
     property bool decisionMade: false
     property string displayedToken: ""
     readonly property var selectedCandidate: candidates.find(candidate => candidate.id === pendingId)

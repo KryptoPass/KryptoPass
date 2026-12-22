@@ -7,7 +7,7 @@ use std::sync::{
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use cxx_qt::{CxxQtType, Threading, casting::Upcast};
-use cxx_qt_lib::{QDateTime, QObjectMutPtr, QString, QStringList, QTimeZone, QUrl};
+use cxx_qt_lib::{QObjectMutPtr, QString, QStringList, QUrl};
 use kryptopass_app::{VaultSession, qr_payload};
 use kryptopass_core::vault::{
     Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, KeySettings, NewFolder,
@@ -201,17 +201,11 @@ pub mod qobject {
         #[cxx_name = "toggleHistoryPassword"]
         fn toggle_history_password(self: Pin<&mut Self>);
         #[qinvokable]
-        #[cxx_name = "exportActivity"]
-        fn export_activity(self: Pin<&mut Self>);
-        #[qinvokable]
         #[cxx_name = "refreshTotp"]
         fn refresh_totp(self: Pin<&mut Self>);
         #[qinvokable]
         #[cxx_name = "copyTotp"]
         fn copy_totp(self: Pin<&mut Self>, next: bool);
-        #[qinvokable]
-        #[cxx_name = "confirmCopy"]
-        fn confirm_copy(self: Pin<&mut Self>, copied: bool);
         #[qinvokable]
         #[cxx_name = "saveFolder"]
         fn save_folder(
@@ -294,9 +288,6 @@ pub mod qobject {
         #[qsignal]
         #[cxx_name = "clipboardRequested"]
         fn clipboard_requested(self: Pin<&mut Self>, value: &QString);
-        #[qsignal]
-        #[cxx_name = "activityExported"]
-        fn activity_exported(self: Pin<&mut Self>, path: &QUrl);
         #[qsignal]
         #[cxx_name = "passwordGenerated"]
         fn password_generated(self: Pin<&mut Self>, value: &QString);

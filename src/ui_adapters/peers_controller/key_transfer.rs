@@ -95,7 +95,7 @@ fn synthetic_transfer_error_message(
     use kryptopass_devices::SyntheticTransferError;
     match (purpose, error) {
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Unsupported) => {
-            i18n!("The phone cannot receive your key. Update KryptoPass on Android.")
+            i18n!("This phone does not accept key transfers.")
         }
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Invalid) => {
             i18n!(
@@ -199,18 +199,16 @@ impl qobject::PeersController {
             return;
         };
         let approved_fingerprint = approved_fingerprint.to_string();
-        let (valid_approval, minimum_version) = match purpose {
-            KeyTransferPurpose::SyntheticFixture => (
+        let valid_approval = match purpose {
+            KeyTransferPurpose::SyntheticFixture => {
                 !approved_fingerprint.is_empty()
                     && approved_fingerprint
-                        == self.rust().synthetic_transfer_fingerprint.to_string(),
-                1,
-            ),
-            KeyTransferPurpose::VaultIdentity => (
+                        == self.rust().synthetic_transfer_fingerprint.to_string()
+            }
+            KeyTransferPurpose::VaultIdentity => {
                 kryptopass_core::KeyFingerprint::parse(&approved_fingerprint)
-                    .is_ok_and(|fingerprint| fingerprint.as_str().len() == 40),
-                2,
-            ),
+                    .is_ok_and(|fingerprint| fingerprint.as_str().len() == 40)
+            }
         };
         if !valid_approval {
             self.as_mut()
@@ -235,7 +233,6 @@ impl qobject::PeersController {
             .is_some_and(|(generation, progress)| {
                 *generation == expected_generation
                     && progress.phase == kryptopass_devices::SyntheticTransferPhase::Ready
-                    && progress.version >= minimum_version
             });
         if !connected || !ready {
             self.as_mut()

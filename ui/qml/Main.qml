@@ -543,13 +543,8 @@ Controls.ApplicationWindow {
         }
         function onClipboardRequested(value) {
             const copied = secureClipboard.copySensitive(value);
-            store.controller.confirmCopy(copied);
             if (copied)
                 root.notify(KI18n.i18n("Copied to clipboard"), "success");
-        }
-        function onActivityExported(path) {
-            if (!Qt.openUrlExternally(path))
-                root.notify(KI18n.i18n("The activity file was created, but the text editor could not be opened."), "warning");
         }
         function onPasswordGenerated(value) {
             if (root.pendingOperation !== "generate")

@@ -24,17 +24,5 @@ SecretContentView {
             emptyText: KI18n.i18n("This note has no content.")
             accessibleLabel: KI18n.i18n("Markdown content of the secure note")
         }
-
-        SecretTextSection {
-            objectName: "markdownNotesSection"
-            Layout.fillWidth: true
-            visible: value.length > 0
-            heading: KI18n.i18nc("@title:group", "Additional notes")
-            value: root.fields?.notes || ""
-            documentKey: root.entryId
-            documentObjectName: "markdownNotesDetailDocument"
-            viewObjectName: "markdownNotesDetailView"
-            accessibleLabel: KI18n.i18n("Markdown of the secure note's additional notes")
-        }
     }
 }

@@ -23,9 +23,6 @@ QtObject {
     function dateText(seconds) {
         return wording.dateText(seconds) || KI18n.i18n("Not recorded");
     }
-    function purposeText(purpose) {
-        return wording.roleTitle(purpose);
-    }
     property string query: ""
     property string selectedId: ""
     property bool contactsOverviewVisible: false

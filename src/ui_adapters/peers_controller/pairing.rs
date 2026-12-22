@@ -17,7 +17,7 @@ impl qobject::PeersController {
         if !*self.emulator_mode() {
             self.as_mut().start_durable_reconnect();
         } else {
-            // The emulator's TCP harness still uses the explicit legacy flow.
+            // The emulator's TCP harness has no recovery listener; the reconnection starts here.
             self.start(true);
         }
     }
@@ -253,7 +253,6 @@ impl qobject::PeersController {
 
     fn clear_pairing_display(mut self: Pin<&mut Self>) {
         self.as_mut().set_bootstrap(QString::default());
-        self.as_mut().set_sas(QString::default());
         self.as_mut().set_sas_emojis(QString::from("[]"));
     }
 
@@ -302,7 +301,6 @@ impl qobject::PeersController {
         }
         self.as_mut().set_awaiting(false);
         self.as_mut().set_bootstrap(QString::default());
-        self.as_mut().set_sas(QString::default());
         self.as_mut().set_sas_emojis(QString::from("[]"));
     }
 

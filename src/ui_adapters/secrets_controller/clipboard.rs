@@ -119,9 +119,6 @@ impl qobject::SecretsController {
         self.as_mut().request_copy(value);
     }
 
-    /// Usage events are no longer recorded, so a finished copy changes nothing.
-    pub fn confirm_copy(self: Pin<&mut Self>, _copied: bool) {}
-
     pub(super) fn can_copy_login_value(self: Pin<&Self>) -> bool {
         let state = self.rust();
         !*self.locked()

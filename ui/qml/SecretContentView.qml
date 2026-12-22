@@ -18,5 +18,4 @@ Item {
     signal versionOpenRequested(int index)
     signal versionCloseRequested
     signal versionCopyRequested(string field)
-    signal activityExportRequested
 }

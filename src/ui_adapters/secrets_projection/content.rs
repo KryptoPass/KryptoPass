@@ -121,8 +121,7 @@ macro_rules! draft {
 
 draft!(LoginDraft { username: SensitiveText, password: SensitiveText, urls: Vec<SensitiveText>, totp_input: SensitiveText, notes: SensitiveText });
 draft!(NoteDraft {
-    value: SensitiveText,
-    notes: SensitiveText
+    value: SensitiveText
 });
 draft!(TotpDraft {
     totp_input: SensitiveText,
@@ -294,15 +293,7 @@ impl DraftContent {
                 put(&mut content, template, NOTES, take(&mut draft.notes));
             }
             Self::Note(draft) => {
-                // A note is its body; text in the old separate field joins it.
-                let mut body = take(&mut draft.value);
-                if !draft.notes.is_empty() {
-                    if !body.is_empty() {
-                        body.push_str("\n\n");
-                    }
-                    body.push_str(&draft.notes);
-                }
-                put(&mut content, template, "body", body);
+                put(&mut content, template, "body", take(&mut draft.value));
             }
             Self::Totp(draft) => {
                 anyhow::ensure!(
@@ -557,7 +548,6 @@ pub(super) struct LoginEditor<'a> {
 #[derive(Serialize)]
 pub(super) struct NoteEditor<'a> {
     value: &'a str,
-    notes: &'a str,
 }
 
 #[derive(Serialize)]
@@ -654,7 +644,6 @@ impl<'a> EditorContent<'a> {
             }),
             "note" => Self::Note(NoteEditor {
                 value: text(content, "body"),
-                notes: "",
             }),
             "card" => {
                 let (year, month) = text(content, "expiry").split_once('-').unwrap_or(("", ""));
@@ -815,7 +804,6 @@ impl<'a> DetailContent<'a> {
             }
             "note" => Self::Note(NoteEditor {
                 value: text(content, "body"),
-                notes: "",
             }),
             "card" => Self::Card(expanded()?),
             "identity" => Self::Identity(expanded()?),

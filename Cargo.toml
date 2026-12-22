@@ -53,7 +53,7 @@ path = "src/main.rs"
 # The KRunner integration is optional but on by default.
 default = ["krunner"]
 # Optional KDE StatusNotifierItem fallback for desktops without Plasma applets.
-# Plasma sessions use the bundled plasmoid; enabling this restores the SNI.
+# Plasma sessions use the bundled plasmoid; enabling this adds the SNI.
 system-tray = []
 # Builds and installs the KRunner runner (CMake); the app itself serves it
 # through org.kryptopass.Vault.Items either way.
@@ -63,18 +63,13 @@ krunner = []
 anyhow = "1"
 # KDE Frameworks bindings for CXX-Qt; see third_party/cxx-kde-frameworks/KRYPTOPASS.md.
 cxx-kde-frameworks = { path = "third_party/cxx-kde-frameworks" }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "blocking"] }
 url = "2"
 libc = "0.2"
-getrandom = "0.3"
-rusqlite = { version = "0.41", default-features = false }
 serde = { version = "1", features = ["derive"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 comrak = { version = "0.48", default-features = false }
 zeroize = "1"
 serde_json = "1"
-sha2 = "0.10"
-sha1 = "0.10"
 cxx = "1.0"
 cxx-qt = "0.10"
 cxx-qt-lib = { version = "0.10", features = ["qt_full"] }
@@ -84,19 +79,14 @@ kryptopass-openpgp = { package = "kp-openpgp", path = "../kryptopass-core/crates
 kryptopass-app = { package = "kp-app", path = "../kryptopass-core/crates/kp-app" }
 kryptopass-backend = { package = "kp-backend", path = "../kryptopass-core/crates/kp-backend" }
 kryptopass-i18n = { package = "kp-i18n", path = "../kryptopass-core/crates/kp-i18n" }
-kryptopass-process = { package = "kp-process", path = "../kryptopass-core/crates/kp-process" }
-kryptopass-store = { package = "kp-store", path = "../kryptopass-core/crates/kp-store" }
 kp-template = { path = "../kryptopass-core/crates/kp-template" }
 kryptopass-generator = { package = "kp-generator", path = "../kryptopass-core/crates/kp-generator" }
 kryptopass-secure-memory = { package = "kp-memsec", path = "../kryptopass-core/crates/kp-memsec" }
-kryptopass-import = { package = "kp-import", path = "../kryptopass-core/crates/kp-import" }
 tracing = "0.1"
-tracing-log = "0.2"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 base64 = "0.22"
 kryptopass-browser = { package = "kp-browser", path = "../kryptopass-core/crates/kp-browser" }
-kryptopass-approval = { package = "kp-approval", path = "../kryptopass-core/crates/kp-approval" }
 kryptopass-peers = { package = "kp-peers", path = "../kryptopass-core/crates/kp-peers" }
 kryptopass-identity = { package = "kp-identity", path = "../kryptopass-core/crates/kp-identity" }
 kryptopass-pairing = { package = "kp-pairing", path = "../kryptopass-core/crates/kp-pairing" }
@@ -112,7 +102,6 @@ image = { version = "=0.25.6", default-features = false, features = ["png", "jpe
 
 [dev-dependencies]
 kryptopass-identity = { package = "kp-identity", path = "../kryptopass-core/crates/kp-identity", features = ["test-support"] }
-ssh-key = { version = "0.6.7", features = ["crypto", "encryption"] }
 
 [build-dependencies]
 cxx-qt-build = { version = "0.10", features = ["link_qt_object_files"] }

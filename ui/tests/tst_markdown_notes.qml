@@ -448,24 +448,17 @@ TestCase {
     function test_note_load_and_clear_roundtrip_discards_undo_history() {
         const note = createNote();
         const source = "# Recuperación\nMañana 🌙";
-        const notesSource = "**Contexto privado**";
         note.loadFields({
-            value: source,
-            notes: notesSource
+            value: source
         });
 
         const valueEditor = child(note, "markdownEditor");
-        const notesEditor = child(note, "markdownNotesEditor");
         const sourceEditor = child(valueEditor, "markdownSourceEditor");
-        const notesSourceEditor = child(notesEditor, "markdownNotesSourceEditor");
         const undoButton = child(valueEditor, "markdownUndoButton");
         const document = child(valueEditor, "markdownPreviewDocument");
-        const notesDocument = child(notesEditor, "markdownNotesPreviewDocument");
         compare(sourceEditor.text, source);
-        compare(notesSourceEditor.text, notesSource);
         compare(note.currentFields(), {
-            value: source,
-            notes: notesSource
+            value: source
         });
         verify(!undoButton.enabled, "Loading a source must start a fresh undo history");
 
@@ -481,16 +474,12 @@ TestCase {
         verify(sourceEditor.canUndo, "Deleting a draft must leave an undo record until the session is cleared");
 
         const previousClearCount = document.clearCount;
-        const previousNotesClearCount = notesDocument.clearCount;
         note.clearFields();
         compare(sourceEditor.text, "");
-        compare(notesSourceEditor.text, "");
         compare(note.currentFields(), {
-            value: "",
-            notes: ""
+            value: ""
         });
         verify(document.clearCount > previousClearCount, "Clearing a note must clear its disposable Markdown document");
-        verify(notesDocument.clearCount > previousNotesClearCount, "Clearing a note must clear its notes Markdown document too");
         verify(!undoButton.enabled, "Clearing a note must discard undo history");
         verify(!sourceEditor.canUndo && !sourceEditor.canRedo, "Clear must remove both undo and redo records, including restoration of deleted text");
         keyClick(Qt.Key_Z, Qt.ControlModifier);
@@ -505,8 +494,7 @@ TestCase {
         verify(sourceEditor.canUndo, "The identical-empty-source case must have a pending undo before reload");
 
         note.loadFields({
-            value: "",
-            notes: ""
+            value: ""
         });
         verify(!sourceEditor.canUndo && !sourceEditor.canRedo, "Reloading an identical empty source must start a fresh native undo history");
         keyClick(Qt.Key_Z, Qt.ControlModifier);
@@ -519,8 +507,7 @@ TestCase {
         const note = createNote();
         const source = "Mañana, 🌙 café";
         note.loadFields({
-            value: source,
-            notes: ""
+            value: source
         });
         const valueEditor = child(note, "markdownEditor");
         const sourceEditor = child(valueEditor, "markdownSourceEditor");
@@ -553,8 +540,7 @@ TestCase {
     function test_inline_format_at_unicode_cursor_inserts_markers_without_selection() {
         const note = createNote();
         note.loadFields({
-            value: "🌙 café",
-            notes: ""
+            value: "🌙 café"
         });
         const valueEditor = child(note, "markdownEditor");
         const sourceEditor = child(valueEditor, "markdownSourceEditor");
@@ -572,8 +558,7 @@ TestCase {
         const note = createNote();
         const source = "uno\ndos\n三";
         note.loadFields({
-            value: source,
-            notes: ""
+            value: source
         });
         const valueEditor = child(note, "markdownEditor");
         const sourceEditor = child(valueEditor, "markdownSourceEditor");
@@ -593,8 +578,7 @@ TestCase {
         const note = createNote();
         const source = "one\ntwo\nthree";
         note.loadFields({
-            value: source,
-            notes: ""
+            value: source
         });
         const editor = child(note, "markdownEditor");
         const sourceEditor = child(editor, "markdownSourceEditor");
@@ -610,8 +594,7 @@ TestCase {
         const note = createNote();
         const source = "before\nselected words\nafter";
         note.loadFields({
-            value: source,
-            notes: ""
+            value: source
         });
         const editor = child(note, "markdownEditor");
         const sourceEditor = child(editor, "markdownSourceEditor");
@@ -624,45 +607,33 @@ TestCase {
         compare(sourceEditor.text, source, "The code block insertion is one undoable operation");
     }
 
-    function test_markdown_shortcuts_follow_the_focused_field() {
+    function test_markdown_shortcut_formats_the_focused_field() {
         const note = createNote();
         note.loadFields({
-            value: "main text",
-            notes: "notes text"
+            value: "main text"
         });
         const valueEditor = child(note, "markdownEditor");
-        const notesEditor = child(note, "markdownNotesEditor");
         const valueSource = child(valueEditor, "markdownSourceEditor");
-        const notesSource = child(notesEditor, "markdownNotesSourceEditor");
 
         valueSource.select(0, 4);
         valueSource.forceActiveFocus();
         tryVerify(() => valueSource.activeFocus);
         keyClick(Qt.Key_B, Qt.ControlModifier);
         tryCompare(valueSource, "text", "**main** text");
-        compare(notesSource.text, "notes text", "A shortcut in the content field must not format the notes field");
 
-        notesSource.select(0, 5);
-        notesSource.forceActiveFocus();
-        tryVerify(() => notesSource.activeFocus);
-        keyClick(Qt.Key_B, Qt.ControlModifier);
-        tryCompare(notesSource, "text", "**notes** text");
-        compare(valueSource.text, "**main** text", "The same shortcut in notes must leave the content field unchanged");
         compare(note.currentFields(), {
-            value: "**main** text",
-            notes: "**notes** text"
+            value: "**main** text"
         });
     }
 
     function test_toolbar_buttons_are_tab_reachable_and_keyboard_activatable() {
         const note = createNote();
         note.loadFields({
-            value: "bold text",
-            notes: ""
+            value: "bold text"
         });
         const editor = child(note, "markdownEditor");
         const sourceEditor = child(editor, "markdownSourceEditor");
-        const modeButton = child(editor, "markdownModeButton");
+        const modeButton = child(editor, "markdownEditModeButton");
         const boldButton = child(editor, "markdownBoldButton");
         sourceEditor.select(0, 4);
 
@@ -680,8 +651,7 @@ TestCase {
         const note = createNote();
         const source = "||same secret source||";
         note.loadFields({
-            value: source,
-            notes: ""
+            value: source
         });
         const editor = child(note, "markdownEditor");
         const document = child(editor, "markdownPreviewDocument");
@@ -695,8 +665,7 @@ TestCase {
         const loadsBeforeReset = document.loadCount;
         const clearsBeforeReset = document.clearCount;
         note.loadFields({
-            value: source,
-            notes: "updated context"
+            value: source
         });
         tryCompare(editor, "previewMode", false);
         verify(document.clearCount > clearsBeforeReset, "Loading even identical source must clear the previous rendered projection");
@@ -711,8 +680,7 @@ TestCase {
     function test_clearing_before_preview_debounce_prevents_document_repopulation() {
         const note = createNote();
         note.loadFields({
-            value: "pending preview source",
-            notes: ""
+            value: "pending preview source"
         });
         const editor = child(note, "markdownEditor");
         const document = child(editor, "markdownPreviewDocument");
@@ -727,8 +695,7 @@ TestCase {
         compare(document.loadCount, 0, "A preview queued before clearing must not reload after the debounce interval");
         compare(document.html, "");
         compare(note.currentFields(), {
-            value: "",
-            notes: ""
+            value: ""
         });
         compare(editor.sourceText, "");
         verify(!editor.previewMode);
@@ -736,66 +703,42 @@ TestCase {
 
     function test_note_detail_reloads_fields_and_entry_id_and_clears_when_hidden() {
         const firstValue = "# First entry\n||first private value||";
-        const firstNotes = "*first private context*";
         const detail = createNoteDetail({
-            value: firstValue,
-            notes: firstNotes
+            value: firstValue
         }, "entry-one");
         const valueDocument = child(detail, "markdownDetailDocument");
-        const notesDocument = child(detail, "markdownNotesDetailDocument");
 
         tryVerify(() => valueDocument.loadCount > 0, 3000);
-        tryVerify(() => notesDocument.loadCount > 0, 3000);
         compare(valueDocument.lastLoadedSource, firstValue);
-        compare(notesDocument.lastLoadedSource, firstNotes);
         compare(detail.entryId, "entry-one");
 
         const firstValueLoads = valueDocument.loadCount;
-        const firstNotesLoads = notesDocument.loadCount;
         const valueClears = valueDocument.clearCount;
-        const notesClears = notesDocument.clearCount;
         detail.entryId = "entry-two";
         tryVerify(() => valueDocument.loadCount > firstValueLoads, 3000);
-        tryVerify(() => notesDocument.loadCount > firstNotesLoads, 3000);
         verify(valueDocument.clearCount > valueClears);
-        verify(notesDocument.clearCount > notesClears);
         compare(valueDocument.lastLoadedSource, firstValue);
-        compare(notesDocument.lastLoadedSource, firstNotes);
 
         const secondValue = "## Changed fields\n[second](https://example.invalid)";
-        const secondNotes = "Second **context**";
         const valueLoadsBeforeFields = valueDocument.loadCount;
-        const notesLoadsBeforeFields = notesDocument.loadCount;
         const valueClearsBeforeFields = valueDocument.clearCount;
-        const notesClearsBeforeFields = notesDocument.clearCount;
         detail.fields = {
-            value: secondValue,
-            notes: secondNotes
+            value: secondValue
         };
         tryVerify(() => valueDocument.loadCount > valueLoadsBeforeFields, 3000);
-        tryVerify(() => notesDocument.loadCount > notesLoadsBeforeFields, 3000);
         verify(valueDocument.clearCount > valueClearsBeforeFields);
-        verify(notesDocument.clearCount > notesClearsBeforeFields);
         compare(valueDocument.lastLoadedSource, secondValue);
-        compare(notesDocument.lastLoadedSource, secondNotes);
 
         const valueLoadsBeforeHide = valueDocument.loadCount;
-        const notesLoadsBeforeHide = notesDocument.loadCount;
         const valueClearsBeforeHide = valueDocument.clearCount;
-        const notesClearsBeforeHide = notesDocument.clearCount;
         detail.visible = false;
         verify(valueDocument.clearCount > valueClearsBeforeHide);
-        verify(notesDocument.clearCount > notesClearsBeforeHide);
         compare(valueDocument.html, "");
-        compare(notesDocument.html, "");
         wait(500);
         compare(valueDocument.loadCount, valueLoadsBeforeHide, "Hidden details must not repopulate their Markdown documents");
-        compare(notesDocument.loadCount, notesLoadsBeforeHide, "Hidden note context must not repopulate its Markdown document");
 
         detail.visible = true;
         tryVerify(() => valueDocument.loadCount > valueLoadsBeforeHide, 3000);
-        tryVerify(() => notesDocument.loadCount > notesLoadsBeforeHide, 3000);
         compare(valueDocument.lastLoadedSource, secondValue);
-        compare(notesDocument.lastLoadedSource, secondNotes);
     }
 }

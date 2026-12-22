@@ -44,8 +44,7 @@ TestCase {
             };
         case "note":
             return {
-                value: "Private note content",
-                notes: "Additional context"
+                value: "Private note content"
             };
         case "custom":
             return {
@@ -140,8 +139,7 @@ TestCase {
             };
         case "note":
             return {
-                value: "",
-                notes: ""
+                value: ""
             };
         case "custom":
             return {
@@ -216,12 +214,6 @@ TestCase {
                 remainingSeconds: 15
             };
             fields.history = {
-                events: [
-                    {
-                        at: 1700000000,
-                        kind: "create"
-                    }
-                ],
                 versions: [
                     {
                         index: 0,
@@ -393,7 +385,6 @@ TestCase {
         assertSignalForwarded(panel, "versionOpenRequested", [3]);
         assertSignalForwarded(panel, "versionCloseRequested", []);
         assertSignalForwarded(panel, "versionCopyRequested", ["password"]);
-        assertSignalForwarded(panel, "activityExportRequested", []);
     }
 
     function test_detail_transitions_discard_previous_type_fields() {

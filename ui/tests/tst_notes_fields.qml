@@ -17,6 +17,11 @@ TestCase {
     }
 
     Component {
+        id: versionDialogComponent
+        VersionDialog {}
+    }
+
+    Component {
         id: spyComponent
         SignalSpy {}
     }
@@ -26,7 +31,8 @@ TestCase {
     }
 
     function typeRows() {
-        return EntryTypes.options.map(option => ({
+        // A secure note is its body and has no separate notes field.
+        return EntryTypes.options.filter(option => option.id !== "note").map(option => ({
                     tag: option.id,
                     option: option
                 }));
@@ -250,8 +256,8 @@ TestCase {
         verify(detail !== null);
         const section = child(detail, "markdownNotesSection");
         verify(section instanceof SecretTextSection);
-        const document = child(section, row.option.id === "note" ? "markdownNotesDetailDocument" : "markdownSectionDocument");
-        const view = child(section, row.option.id === "note" ? "markdownNotesDetailView" : "markdownSectionView");
+        const document = child(section, "markdownSectionDocument");
+        const view = child(section, "markdownSectionView");
         verify(view instanceof MarkdownView);
         compare(view.document, document);
         tryVerify(() => document.loadCount > 0, 3000);
@@ -319,22 +325,9 @@ TestCase {
         verify(!section.visible);
     }
 
-    function test_login_history_notes_reload_same_source_for_each_version_and_entry() {
-        const detail = createTemporaryObject(EntryTypes.find("login").detail, testCase, {
-            width: 1000,
-            fields: {
-                notes: "Current context"
-            },
-            entryId: "first-entry"
-        });
-        verify(detail !== null);
-        const section = child(detail, "markdownVersionNotesSection");
-        verify(section instanceof SecretTextSection);
-        const document = child(section, "markdownSectionDocument");
-        const view = child(section, "markdownSectionView");
-        verify(view instanceof MarkdownView);
-        compare(view.document, document);
-        compare(document.loadCount, 0, "Closed history must not project version notes");
+    function test_previous_version_notes_reload_same_source_for_each_version() {
+        const dialog = createTemporaryObject(versionDialogComponent, testCase);
+        verify(dialog !== null);
         const source = "## Histórico\n||contexto anterior||";
         const version = {
             index: 0,
@@ -342,13 +335,19 @@ TestCase {
             notes: source
         };
 
-        detail.versionDetail = version;
+        dialog.versionDetail = version;
+        tryCompare(dialog, "opened", true);
+        const section = child(dialog.contentItem, "markdownVersionNotes");
+        const document = child(section, "markdownSectionDocument");
+        const view = child(section, "markdownSectionView");
+        verify(view instanceof MarkdownView);
+        compare(view.document, document);
         tryVerify(() => document.loadCount > 0, 3000);
         compare(document.lastLoadedSource, source);
         seedRevealedSpoiler(document);
         const firstLoads = document.loadCount;
         const firstClears = document.clearCount;
-        detail.versionDetail = Object.assign({}, version, {
+        dialog.versionDetail = Object.assign({}, version, {
             index: 1
         });
         tryVerify(() => document.loadCount > firstLoads, 3000);
@@ -357,42 +356,18 @@ TestCase {
         compareCleared(document);
 
         seedRevealedSpoiler(document);
-        const versionLoads = document.loadCount;
-        const versionClears = document.clearCount;
-        detail.entryId = "second-entry";
-        tryVerify(() => document.loadCount > versionLoads, 3000);
-        verify(document.clearCount > versionClears);
-        compareCleared(document);
-
-        seedRevealedSpoiler(document);
-        const loadsBeforeHide = document.loadCount;
-        const clearsBeforeHide = document.clearCount;
-        detail.visible = false;
-        tryVerify(() => document.clearCount > clearsBeforeHide);
-        compareCleared(document);
-        wait(180);
-        compare(document.loadCount, loadsBeforeHide);
-        detail.visible = true;
-        tryVerify(() => document.loadCount > loadsBeforeHide, 3000);
-        seedRevealedSpoiler(document);
-
-        detail.versionDetail = Object.assign({}, version, {
+        dialog.versionDetail = Object.assign({}, version, {
             notes: ""
         });
         tryCompare(section, "visible", false);
         compareCleared(document);
-        const loadsWithoutNotes = document.loadCount;
-        detail.versionDetail = null;
-        compareCleared(document);
-        wait(180);
-        compare(document.loadCount, loadsWithoutNotes);
-        detail.versionDetail = version;
-        tryVerify(() => document.loadCount > loadsWithoutNotes, 3000);
-        compare(document.lastLoadedSource, source);
-        compareCleared(document);
+
+        dialog.versionDetail = version;
+        tryCompare(section, "visible", true);
         seedRevealedSpoiler(document);
         const clearsBeforeClose = document.clearCount;
-        detail.versionDetail = null;
+        dialog.versionDetail = null;
+        tryCompare(dialog, "opened", false);
         tryVerify(() => document.clearCount > clearsBeforeClose);
         compareCleared(document);
     }

@@ -28,7 +28,6 @@ Rectangle {
     property string errorText: ""
     readonly property var ownKeys: keyStore.entries.filter(key => key.statusCode === "valid" && key.canEncrypt && key.hasSecret)
     readonly property var importedKey: importedFingerprint ? (keyStore.entries.find(key => key.id.toUpperCase() === importedFingerprint.toUpperCase()) || null) : null
-    readonly property bool importedKeyReady: !!importedKey && importedKey.hasSecret && importedKey.statusCode === "valid" && importedKey.canEncrypt && !importedKey.needsOwnTrust
     readonly property bool busy: creating || importing || keyStore.controller.operationBusy
 
     onStepChanged: {

@@ -1,4 +1,4 @@
-//! Earlier versions of an item and the activity report.
+//! Earlier versions of an item.
 
 use super::*;
 use kryptopass_i18n::i18n;
@@ -159,21 +159,6 @@ impl qobject::SecretsController {
         }
         self.clipboard_requested(&QString::from(value.as_str()));
     }
-
-    pub fn export_activity(self: Pin<&mut Self>) {
-        if !self.as_ref().can_copy_login_value() {
-            return;
-        }
-        let report = activity_report(&self.as_ref().rust().detail_versions);
-        match report.and_then(|report| write_activity_report(&report)) {
-            Ok(path) => self.activity_exported(&QUrl::from_local_file(&QString::from(
-                path.to_string_lossy().as_ref(),
-            ))),
-            Err(_) => self.fail(i18n!(
-                "The activity file could not be generated. Check the available space and try again."
-            )),
-        }
-    }
 }
 
 fn version_projection(
@@ -223,51 +208,4 @@ fn version_projection(
         has_totp: !field_text(content, "totp").is_empty(),
         changed_fields,
     })
-}
-
-pub(super) fn write_activity_report(report: &str) -> anyhow::Result<std::path::PathBuf> {
-    use std::io::Write;
-    let path = std::env::temp_dir().join(format!("kryptopass-actividad-{}.txt", Uuid::new_v4()));
-    let mut options = std::fs::OpenOptions::new();
-    options.write(true).create_new(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options
-            .mode(0o600)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
-    }
-    let mut file = options.open(&path)?;
-    if let Err(error) = file
-        .write_all(report.as_bytes())
-        .and_then(|()| file.sync_all())
-    {
-        drop(file);
-        let _ = std::fs::remove_file(&path);
-        return Err(error.into());
-    }
-    Ok(path)
-}
-
-pub(super) fn activity_report(versions: &[EarlierVersion]) -> anyhow::Result<String> {
-    let zone = QTimeZone::system_time_zone();
-    let zone = zone
-        .as_ref()
-        .ok_or_else(|| anyhow::anyhow!("local time zone unavailable"))?;
-    let mut report = i18n!(
-        "KryptoPass activity\nPrevious versions, from the most recent to the oldest.\nIt does not include passwords or credential values.\n\n"
-    );
-    for EarlierVersion { at, .. } in versions {
-        let date = i64::try_from(*at)
-            .ok()
-            .map(|timestamp| QDateTime::from_secs_since_epoch(timestamp, zone))
-            .filter(QDateTime::is_valid)
-            .map(|date| {
-                date.format_enum(cxx_qt_lib::DateFormat::ISODate)
-                    .to_string()
-            })
-            .unwrap_or_else(|| format!("Unix {at}"));
-        report.push_str(&i18n!("%1  Data edited\n", date));
-    }
-    Ok(report)
 }

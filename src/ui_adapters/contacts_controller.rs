@@ -46,9 +46,6 @@ pub mod qobject {
         #[cxx_name = "openContacts"]
         fn open_contacts(self: Pin<&mut Self>);
         #[qinvokable]
-        #[cxx_name = "newContact"]
-        fn new_contact(self: Pin<&mut Self>);
-        #[qinvokable]
         #[cxx_name = "editContact"]
         fn edit_contact(self: Pin<&mut Self>, uid: &QString);
         #[qinvokable]
@@ -102,13 +99,6 @@ impl qobject::ContactsController {
                 "KDE Contacts could not be opened. Check that KAddressBook is installed."
             )));
         }
-    }
-
-    pub fn new_contact(mut self: Pin<&mut Self>) {
-        self.as_mut().begin_operation();
-        unsafe {
-            native_ffi::open_contact_editor(receiver_ptr(self.as_mut()), &QString::default())
-        };
     }
 
     pub fn edit_contact(mut self: Pin<&mut Self>, uid: &QString) {

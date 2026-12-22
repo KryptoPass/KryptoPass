@@ -12,7 +12,7 @@ Controls.Dialog {
     property string recipient: ""
     // Upper-case fingerprints ticked in the list.
     property var chosen: []
-    // Fingerprints the phone declared holding, or null while unknown (offline or an older app).
+    // Fingerprints the phone declared holding, or null while unknown.
     property var phoneKeys: null
     readonly property var localKeys: host.keyStore.entries.filter(key => key.hasSecret && key.statusCode === "valid" && /^[A-Fa-f0-9]{40}$/.test(String(key.id)))
     readonly property var keys: phoneKeys === null ? localKeys : localKeys.filter(key => phoneKeys.indexOf(String(key.id).toUpperCase()) >= 0)
@@ -55,7 +55,7 @@ Controls.Dialog {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: picker.phoneKeys === null ? KI18n.i18n("Items encrypted only with one of the checked keys are synced. Which keys the phone has could not be checked (disconnected or an older version): check only the ones it has, or it will not be able to open those items.") : KI18n.i18n("Items encrypted only with one of the checked keys are synced. Only keys that both this computer and the phone have are shown.")
+                text: picker.phoneKeys === null ? KI18n.i18n("Items encrypted only with one of the checked keys are synced. Which keys the phone has could not be checked: check only the ones it has, or it will not be able to open those items.") : KI18n.i18n("Items encrypted only with one of the checked keys are synced. Only keys that both this computer and the phone have are shown.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor

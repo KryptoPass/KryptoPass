@@ -109,12 +109,6 @@ ColumnLayout {
         changeValues(() => valueModel.move(index, target, 1));
     }
 
-    function clearValues() {
-        if (valueModel.count === 0)
-            return;
-        changeValues(() => valueModel.clear());
-    }
-
     onValuesChanged: {
         if (!editingValues)
             syncFromValues();

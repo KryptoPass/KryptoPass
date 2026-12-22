@@ -1,7 +1,7 @@
 //! Translation at the boundary between backend messages and Qt presentation.
 //!
-//! Source texts are English msgids that KI18n looks up at run time. `tr`, `trf`,
-//! `trp` and `tr_noop` are the names `Messages.sh` extracts.
+//! Source texts are English msgids that KI18n looks up at run time. Rust marks them
+//! with the `kp-i18n` macros, which `Messages.sh` extracts.
 use cxx_kde_frameworks::ki18n::KLocalizedString;
 use cxx_qt_lib::{QByteArray, QString};
 

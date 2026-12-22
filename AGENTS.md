@@ -129,7 +129,7 @@ algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
   identidad existente; el token del proveedor solo vive en el servidor y la lista
   de uso TURN la provisiona el operador. Relay-only es una prueba explícita sin
   fallback directo.
-- Ajustes de red, en `network-settings-v3.json`: «Solo por VPN» (apagado),
+- Ajustes de red, en `network-settings-v1.json`: «Solo por VPN» (apagado),
   «Red local con VPN» (encendido), el servidor de señalización (relay + broker
   TURN en el mismo host, por defecto `signal.kryptopass.org`) y, en Avanzado,
   la interfaz LAN («Todas» o una). LAN e Internet se eligen solos; relay-only
