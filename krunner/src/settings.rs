@@ -76,6 +76,10 @@ pub struct KRunnerSettings {
     pub category_relevance: i32,
     pub max_results: u32,
     pub show_all_on_empty_query: bool,
+    /// Folder names match too.
+    pub search_folders: bool,
+    /// Names of the item types match too.
+    pub search_kinds: bool,
     pub show_details: bool,
     pub notify_on_copy: bool,
     pub actions: RunActions,
@@ -90,6 +94,8 @@ impl Default for KRunnerSettings {
             category_relevance: DEFAULT_CATEGORY_RELEVANCE,
             max_results: DEFAULT_MAX_RESULTS,
             show_all_on_empty_query: true,
+            search_folders: false,
+            search_kinds: false,
             show_details: true,
             notify_on_copy: true,
             actions: RunActions::default(),

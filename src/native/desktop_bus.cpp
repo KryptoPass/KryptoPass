@@ -10,9 +10,11 @@
 #include <QDBusReply>
 #include <QGuiApplication>
 #include <QPointer>
+#include <QTimer>
 #include <QWindow>
 
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 
 namespace
@@ -21,6 +23,22 @@ namespace
 constexpr auto kMainWindowProperty = "kryptopassMainWindowStateSaverInstalled";
 QPointer<KDBusService> service;
 QPointer<QObject> vaultActionReceiver;
+
+// How long a token given over the bus waits for the window it is meant for.
+constexpr auto kActivationTokenLifetime = std::chrono::seconds(5);
+
+// Qt reads the token from this variable, once, when a window is next activated.
+// Copies that need no approval open no window, so an unused token is dropped.
+void offerActivationToken(const QString &token)
+{
+    constexpr auto variable = "XDG_ACTIVATION_TOKEN";
+    const QByteArray value = token.toUtf8();
+    qputenv(variable, value);
+    QTimer::singleShot(kActivationTokenLifetime, qApp, [value] {
+        if (qgetenv(variable) == value)
+            qunsetenv(variable);
+    });
+}
 
 void raiseMainWindow()
 {
@@ -94,6 +112,10 @@ void dispatch_bus_action(rust::Str action, rust::Str argument) noexcept
     QMetaObject::invokeMethod(
         app,
         [name, text] {
+            if (name == QLatin1String("activationToken")) {
+                offerActivationToken(text);
+                return;
+            }
             if (vaultActionReceiver)
                 QMetaObject::invokeMethod(vaultActionReceiver, "receiveBusAction", Qt::QueuedConnection, Q_ARG(QString, name), Q_ARG(QString, text));
         },

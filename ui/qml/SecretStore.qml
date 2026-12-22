@@ -17,10 +17,6 @@ QtObject {
     readonly property string errorMessage: controller.errorMessage
     readonly property bool busy: controller.busy || controller.detailBusy || controller.editorBusy || controller.saving
     readonly property var kindOptions: EntryTypes.options
-    readonly property var searchKindRecords: kindOptions.map(option => JSON.stringify({
-            id: option.id,
-            name: option.name
-        }))
     readonly property var entries: parseRecords(controller.entryRecords)
     readonly property var folders: parseRecords(controller.folderRecords)
     readonly property var selected: visibleEntries.find(entry => entry.id === selectedId) || null
@@ -59,10 +55,6 @@ QtObject {
         });
     }
 
-    function synchronizeSearchCatalog() {
-        searchController.setCatalog(controller.entryRecords, controller.folderRecords, searchKindRecords);
-    }
-
     readonly property Timer searchPoll: Timer {
         interval: 80
         repeat: true
@@ -70,12 +62,6 @@ QtObject {
         onTriggered: store.searchController.poll()
     }
 
-    Component.onCompleted: {
-        synchronizeSearchCatalog();
-    }
-
-    onSearchKindRecordsChanged: synchronizeSearchCatalog()
-    onEntriesChanged: synchronizeSearchCatalog()
     readonly property var folderRows: {
         const rows = [];
         const visited = Object.create(null);
@@ -246,10 +232,7 @@ QtObject {
             selectScope("all");
     }
     onVisibleEntriesChanged: keepSelectionVisible()
-    onFoldersChanged: {
-        synchronizeSearchCatalog();
-        keepScopeValid();
-    }
+    onFoldersChanged: keepScopeValid()
 
     readonly property Connections controllerConnections: Connections {
         target: store.controller

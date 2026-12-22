@@ -16,7 +16,7 @@ use std::path::Path;
 
 use kp_krunner::icons::{CachedIcon, IconCache};
 use kp_krunner::settings::{self, KRunnerSettings};
-use kryptopass_bus::{BUS_NAME, Icon, Item, OBJECT_PATH};
+use kryptopass_bus::{BUS_NAME, Icon, Item, OBJECT_PATH, SearchOptions};
 use kryptopass_process::{Procfs, identify, is_still, runs_one_of};
 use zbus::blocking::{Connection, Proxy};
 use zbus::message::Header;
@@ -24,10 +24,18 @@ use zbus::names::BusName;
 use zbus::zvariant::{OwnedValue, Value};
 
 const ITEMS_INTERFACE: &str = "org.kryptopass.Vault.Items";
+const SESSION_INTERFACE: &str = "org.kryptopass.Vault.Session";
+const WINDOW_INTERFACE: &str = "org.kryptopass.Vault.Window";
+const LOCKED_ERROR: &str = "org.kryptopass.Error.Locked";
 const NOTIFY_DEST: &str = "org.freedesktop.Notifications";
 const NOTIFY_PATH: &str = "/org/freedesktop/Notifications";
 const NOTIFY_INTERFACE: &str = "org.freedesktop.Notifications";
 const MATCH_PREFIX: &str = "kryptopass:";
+/// The result offered while the vault is locked; it opens the unlock screen.
+const UNLOCK_MATCH: &str = "unlock";
+const UNLOCK_TITLE: &str = "Desbloquear KryptoPass";
+const UNLOCK_SUBTEXT: &str = "La bóveda está bloqueada";
+const UNLOCK_ICON: &str = "object-locked";
 const TRIGGER: &str = "kp";
 
 /// The actions offered for every match: id, field copied, tooltip and icon.
@@ -64,6 +72,8 @@ struct Runner {
     known: HashMap<String, Item>,
     /// Rasters already fetched, keyed by the owner's opaque icon key.
     icons: IconCache,
+    /// Focus token KRunner sends just before Run, for the window it causes.
+    activation_token: Option<String>,
 }
 
 impl Runner {
@@ -113,11 +123,16 @@ impl Runner {
         Proxy::new(&self.client, BUS_NAME, OBJECT_PATH, ITEMS_INTERFACE)
     }
 
-    /// Items matching `term`; empty while the vault is locked or the app is
-    /// not running.
-    fn search(&self, term: &str, limit: u32) -> Result<Vec<Item>, zbus::Error> {
+    /// Items with something to copy that match `term`, best first.
+    fn search(&self, term: &str, settings: &KRunnerSettings) -> Result<Vec<Item>, zbus::Error> {
         let proxy = self.items()?;
-        proxy.call::<_, _, Vec<Item>>("Search", &(term, limit))
+        let options = SearchOptions {
+            limit: settings.max_results,
+            copyable: true,
+            folders: settings.search_folders,
+            kinds: settings.search_kinds,
+        };
+        proxy.call::<_, _, Vec<Item>>("Search", &(term, options))
     }
 
     fn fetch_icon(&self, id: &str) -> Option<CachedIcon> {
@@ -158,14 +173,32 @@ impl Runner {
         icon.match_icon(FALLBACK)
     }
 
+    /// Asks the owner to show its unlock screen.
+    fn request_unlock(&mut self) {
+        let token = self.activation_token.take();
+        let client = self.client.clone();
+        std::thread::spawn(move || {
+            offer_activation_token(&client, token);
+            let shown = Proxy::new(&client, BUS_NAME, OBJECT_PATH, SESSION_INTERFACE)
+                .and_then(|proxy| proxy.call::<_, _, ()>("RequestUnlock", &()));
+            match shown {
+                Ok(()) => eprintln!("kryptopass-krunner: unlock screen requested"),
+                Err(error) => eprintln!("kryptopass-krunner: unlock not requested: {error}"),
+            }
+        });
+    }
+
     /// Asks the owner to copy; it may wait for the user's approval, so it
     /// runs apart from the served connection and reports the outcome with a
     /// desktop notification when enabled.
-    fn copy(&self, id: String, field: &'static str, title: String, notify_result: bool) {
+    fn copy(&mut self, id: String, field: &'static str, title: String, notify_result: bool) {
+        let token = self.activation_token.take();
+        let client = self.client.clone();
         let Ok(proxy) = self.items() else {
             return;
         };
         std::thread::spawn(move || {
+            offer_activation_token(&client, token);
             let message = match proxy.call::<_, _, ()>("Copy", &(id.as_str(), field)) {
                 Ok(()) => copied_message(field, &title),
                 Err(error) => {
@@ -178,6 +211,44 @@ impl Runner {
             }
         });
     }
+}
+
+/// Hands KRunner's focus token to the owner before the call that may open a
+/// window there. Without it Wayland may leave that window in the background.
+fn offer_activation_token(client: &Connection, token: Option<String>) {
+    let Some(token) = token else {
+        eprintln!("kryptopass-krunner: no activation token from KRunner");
+        return;
+    };
+    let sent = Proxy::new(client, BUS_NAME, OBJECT_PATH, WINDOW_INTERFACE)
+        .and_then(|proxy| proxy.call::<_, _, ()>("SetActivationToken", &(token,)));
+    if let Err(error) = sent {
+        eprintln!("kryptopass-krunner: activation token not delivered: {error}");
+    }
+}
+
+fn is_locked(error: &zbus::Error) -> bool {
+    matches!(error, zbus::Error::MethodError(name, _, _) if name.as_str() == LOCKED_ERROR)
+}
+
+/// The single result shown while the vault is locked.
+fn unlock_match(category_relevance: i32) -> Match {
+    let mut properties = HashMap::new();
+    if let Ok(value) = OwnedValue::try_from(Value::from(UNLOCK_SUBTEXT)) {
+        properties.insert("subtext".to_owned(), value);
+    }
+    // An empty list hides the copy actions.
+    if let Ok(value) = OwnedValue::try_from(Value::from(Vec::<String>::new())) {
+        properties.insert("actions".to_owned(), value);
+    }
+    (
+        UNLOCK_MATCH.to_owned(),
+        UNLOCK_TITLE.to_owned(),
+        UNLOCK_ICON.to_owned(),
+        category_relevance,
+        1.0,
+        properties,
+    )
 }
 
 /// Shows a desktop notification so the result is visible after KRunner hides.
@@ -230,7 +301,7 @@ fn failure_message(error: &zbus::Error, field: &str, title: &str) -> String {
     let (phrase, _) = field_noun(field);
     if let zbus::Error::MethodError(name, _, _) = error {
         match name.as_str() {
-            "org.kryptopass.Error.Locked" => {
+            LOCKED_ERROR => {
                 return "La bóveda de KryptoPass está bloqueada; desbloquéala para copiar."
                     .to_owned();
             }
@@ -278,33 +349,32 @@ impl Runner {
         if self.known.len() > 256 {
             self.known.clear();
         }
-        let limit = settings.max_results;
-        let items = match self.search(&term, limit) {
+        let items = match self.search(term, &settings) {
             Ok(items) => items,
             Err(error) => {
                 eprintln!("kryptopass-krunner: search unavailable: {error}");
                 self.known.clear();
                 self.icons.clear();
+                if is_locked(&error) {
+                    return vec![unlock_match(settings.category_relevance)];
+                }
                 return Vec::new();
             }
         };
+        let labels = row_labels(&items, settings.show_details);
         let mut matches = Vec::new();
-        for item in items {
-            if item.fields.is_empty() {
-                continue;
-            }
-            if matches.len() >= limit as usize {
-                break;
-            }
+        for (position, (item, label)) in items.into_iter().zip(labels).enumerate() {
             let (icon_name, icon_data) = self.match_icon(&item);
             self.known.insert(item.id.clone(), item.clone());
-            let exact = item.title.eq_ignore_ascii_case(&term);
+            // KRunner sorts by relevance: a descending one keeps the owner's
+            // order. At most 50 results, so it stays above 0.5.
+            let relevance = 1.0 - position as f64 * 0.01;
             matches.push((
                 format!("{MATCH_PREFIX}{}", item.id),
-                item.title.clone(),
+                label,
                 icon_name,
                 settings.category_relevance,
-                if exact { 1.0 } else { 0.9 },
+                relevance,
                 result_properties(&item, &settings, icon_data),
             ));
         }
@@ -319,12 +389,16 @@ impl Runner {
             self.icons.clear();
             return;
         }
-        let Some(id) = match_id.strip_prefix(MATCH_PREFIX) else {
-            return;
-        };
         if !self.caller_allowed(&header, &settings) {
             return;
         }
+        if match_id == UNLOCK_MATCH {
+            self.request_unlock();
+            return;
+        }
+        let Some(id) = match_id.strip_prefix(MATCH_PREFIX) else {
+            return;
+        };
         let known = self.known.get(id);
         let title = known
             .map(|item| item.title.clone())
@@ -364,7 +438,9 @@ impl Runner {
     fn teardown(&mut self) {}
 
     #[zbus(name = "SetActivationToken")]
-    fn set_activation_token(&mut self, _token: String) {}
+    fn set_activation_token(&mut self, token: String) {
+        self.activation_token = Some(token).filter(|token| !token.is_empty());
+    }
 }
 
 /// Whether the action that copies `field` is enabled in the settings.
@@ -400,10 +476,42 @@ fn result_properties(
     properties
 }
 
-/// `user · domain`, or just the app name when details are hidden or absent.
+/// The text of each row. KRunner shows the subtext only on the selected row,
+/// so the user goes here; rows still equal add the address and the folder.
+fn row_labels(items: &[Item], show_details: bool) -> Vec<String> {
+    let mut labels: Vec<String> = items.iter().map(|item| item.title.clone()).collect();
+    if !show_details {
+        return labels;
+    }
+    for (label, item) in labels.iter_mut().zip(items) {
+        append_detail(label, &item.user);
+    }
+    let details: [fn(&Item) -> &str; 2] = [|item| &item.domain, |item| &item.folder];
+    for detail in details {
+        let mut seen: HashMap<String, usize> = HashMap::new();
+        for label in &labels {
+            *seen.entry(label.clone()).or_default() += 1;
+        }
+        for (label, item) in labels.iter_mut().zip(items) {
+            if seen.get(label.as_str()).is_some_and(|count| *count > 1) {
+                append_detail(label, detail(item));
+            }
+        }
+    }
+    labels
+}
+
+fn append_detail(label: &mut String, detail: &str) {
+    if !detail.is_empty() && label != detail {
+        label.push_str(" · ");
+        label.push_str(detail);
+    }
+}
+
+/// `domain · folder`, or just the app name when details are hidden or absent.
 fn subtext(item: &Item, show_details: bool) -> HashMap<String, OwnedValue> {
     let text = if show_details {
-        [item.user.as_str(), item.domain.as_str()]
+        [item.domain.as_str(), item.folder.as_str()]
             .into_iter()
             .filter(|part| !part.is_empty())
             .collect::<Vec<_>>()
@@ -423,24 +531,21 @@ fn subtext(item: &Item, show_details: bool) -> HashMap<String, OwnedValue> {
     properties
 }
 
-/// Strips the `kp` trigger; `None` tells KRunner to ignore the query.
-fn search_term(query: &str) -> Option<String> {
+/// The text to search, without the `kp` trigger; `None` for an empty query.
+///
+/// The `.desktop` regex makes KRunner send only queries that start with `kp`,
+/// except when it was opened for this runner alone (`krunner --runner
+/// kryptopass`). There the trigger is not needed, so other text is searched as is.
+fn search_term(query: &str) -> Option<&str> {
     let query = query.trim();
-    if query.len() < TRIGGER.len() {
+    if query.is_empty() {
         return None;
     }
-    let head = query.get(..TRIGGER.len())?;
-    if !head.eq_ignore_ascii_case(TRIGGER) {
-        return None;
+    let (head, rest) = query.split_once(char::is_whitespace).unwrap_or((query, ""));
+    if head.eq_ignore_ascii_case(TRIGGER) {
+        return Some(rest.trim());
     }
-    let rest = &query[TRIGGER.len()..];
-    if rest.is_empty() {
-        return Some(String::new());
-    }
-    if !rest.chars().next()?.is_whitespace() {
-        return None;
-    }
-    Some(rest.trim().to_owned())
+    Some(query)
 }
 
 fn main() -> anyhow::Result<()> {
@@ -448,6 +553,7 @@ fn main() -> anyhow::Result<()> {
         client: Connection::session()?,
         known: HashMap::new(),
         icons: IconCache::default(),
+        activation_token: None,
     };
     let _connection = zbus::blocking::connection::Builder::session()?
         .name("org.kryptopass.krunner")?

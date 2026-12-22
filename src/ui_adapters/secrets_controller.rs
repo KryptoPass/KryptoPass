@@ -623,8 +623,9 @@ impl qobject::SecretsController {
         }
         if self.folder_records() != &folders {
             self.as_mut().rust_mut().folder_records = folders;
-            self.folder_records_changed();
+            self.as_mut().folder_records_changed();
         }
+        crate::search::refresh_in_background("list");
     }
 
     fn set_detail_json(mut self: Pin<&mut Self>, value: QString) {

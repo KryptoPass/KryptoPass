@@ -25,6 +25,8 @@ pub mod qobject {
         #[qproperty(bool, enabled, READ, NOTIFY)]
         #[qproperty(i32, category_relevance, cxx_name = "categoryRelevance", READ, NOTIFY)]
         #[qproperty(i32, max_results, cxx_name = "maxResults", READ, NOTIFY)]
+        #[qproperty(bool, search_folders, cxx_name = "searchFolders", READ, NOTIFY)]
+        #[qproperty(bool, search_kinds, cxx_name = "searchKinds", READ, NOTIFY)]
         #[qproperty(
             bool,
             show_all_on_empty_query,
@@ -62,6 +64,14 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "setShowAllOnEmptyQuery"]
         fn update_show_all_on_empty_query(self: Pin<&mut Self>, enabled: bool);
+
+        #[qinvokable]
+        #[cxx_name = "setSearchFolders"]
+        fn update_search_folders(self: Pin<&mut Self>, enabled: bool);
+
+        #[qinvokable]
+        #[cxx_name = "setSearchKinds"]
+        fn update_search_kinds(self: Pin<&mut Self>, enabled: bool);
 
         #[qinvokable]
         #[cxx_name = "setShowDetails"]
@@ -107,6 +117,8 @@ pub struct KRunnerSettingsControllerRust {
     category_relevance: i32,
     max_results: i32,
     show_all_on_empty_query: bool,
+    search_folders: bool,
+    search_kinds: bool,
     show_details: bool,
     notify_on_copy: bool,
     copy_password: bool,
@@ -125,6 +137,8 @@ impl Default for KRunnerSettingsControllerRust {
             category_relevance: settings.category_relevance,
             max_results: i32::try_from(settings.max_results).unwrap_or(i32::MAX),
             show_all_on_empty_query: settings.show_all_on_empty_query,
+            search_folders: settings.search_folders,
+            search_kinds: settings.search_kinds,
             show_details: settings.show_details,
             notify_on_copy: settings.notify_on_copy,
             copy_password: settings.actions.copy_password,
@@ -143,6 +157,8 @@ impl KRunnerSettingsControllerRust {
             category_relevance: self.category_relevance,
             max_results: u32::try_from(self.max_results).unwrap_or(settings::MIN_RESULTS),
             show_all_on_empty_query: self.show_all_on_empty_query,
+            search_folders: self.search_folders,
+            search_kinds: self.search_kinds,
             show_details: self.show_details,
             notify_on_copy: self.notify_on_copy,
             actions: RunActions {
@@ -172,6 +188,8 @@ impl qobject::KRunnerSettingsController {
         self.as_mut().rust_mut().max_results =
             i32::try_from(settings.max_results).unwrap_or(i32::MAX);
         self.as_mut().rust_mut().show_all_on_empty_query = settings.show_all_on_empty_query;
+        self.as_mut().rust_mut().search_folders = settings.search_folders;
+        self.as_mut().rust_mut().search_kinds = settings.search_kinds;
         self.as_mut().rust_mut().show_details = settings.show_details;
         self.as_mut().rust_mut().notify_on_copy = settings.notify_on_copy;
         self.as_mut().rust_mut().copy_password = settings.actions.copy_password;
@@ -182,6 +200,8 @@ impl qobject::KRunnerSettingsController {
         self.as_mut().category_relevance_changed();
         self.as_mut().max_results_changed();
         self.as_mut().show_all_on_empty_query_changed();
+        self.as_mut().search_folders_changed();
+        self.as_mut().search_kinds_changed();
         self.as_mut().show_details_changed();
         self.as_mut().notify_on_copy_changed();
         self.as_mut().copy_password_changed();
@@ -259,6 +279,24 @@ impl qobject::KRunnerSettingsController {
         }
         self.as_mut().rust_mut().show_all_on_empty_query = enabled;
         self.as_mut().show_all_on_empty_query_changed();
+        self.as_mut().persist();
+    }
+
+    pub fn update_search_folders(mut self: Pin<&mut Self>, enabled: bool) {
+        if *self.search_folders() == enabled {
+            return;
+        }
+        self.as_mut().rust_mut().search_folders = enabled;
+        self.as_mut().search_folders_changed();
+        self.as_mut().persist();
+    }
+
+    pub fn update_search_kinds(mut self: Pin<&mut Self>, enabled: bool) {
+        if *self.search_kinds() == enabled {
+            return;
+        }
+        self.as_mut().rust_mut().search_kinds = enabled;
+        self.as_mut().search_kinds_changed();
         self.as_mut().persist();
     }
 

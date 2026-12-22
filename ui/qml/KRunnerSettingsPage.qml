@@ -97,6 +97,20 @@ FormCard.FormCardPage {
         }
         FormCard.FormDelegateSeparator {}
         FormCard.FormSwitchDelegate {
+            text: KI18n.i18nc("@option:check", "Search by folder")
+            description: KI18n.i18nc("@info", "Also finds the items inside folders whose name matches.")
+            checked: root.controller.searchFolders
+            onToggled: root.controller.setSearchFolders(checked)
+        }
+        FormCard.FormDelegateSeparator {}
+        FormCard.FormSwitchDelegate {
+            text: KI18n.i18nc("@option:check", "Search by item type")
+            description: KI18n.i18nc("@info", "Also finds every item of a matching type, such as Login.")
+            checked: root.controller.searchKinds
+            onToggled: root.controller.setSearchKinds(checked)
+        }
+        FormCard.FormDelegateSeparator {}
+        FormCard.FormSwitchDelegate {
             text: KI18n.i18nc("@option:check", "Show username and website in results")
             description: KI18n.i18nc("@info", "Uses only item metadata; secrets are never shown.")
             checked: root.controller.showDetails

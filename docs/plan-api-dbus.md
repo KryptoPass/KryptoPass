@@ -91,6 +91,7 @@ Approval        // petición esperando respuesta en la ventana del dueño
 | `Show()` | — | 0 |
 | `NewItem()` | — | 0 |
 | `Search(query)` | texto | 0 · abre la ventana con la búsqueda escrita |
+| `SetActivationToken(token)` | texto | 0 · token XDG para que la ventana que provoque la siguiente llamada reciba el foco en Wayland |
 | `Configure()` | — | 0 |
 | `ShowDevices()` | — | 0 |
 
@@ -98,7 +99,7 @@ Approval        // petición esperando respuesta en la ventana del dueño
 
 | Método | Parámetros | Devuelve | Nivel |
 |---|---|---|---|
-| `Search(query, limit)` | texto, entero | lista de `Item` | 2 |
+| `Search(query, options)` | texto, diccionario | lista de `Item`, mejores primero | 2 · opciones en [Búsqueda](#búsqueda) |
 | `Get(id)` | texto | `Item` | 2 |
 | `Icon(id)` | texto | `Icon` normalizado | 2 · icono de tema o RGBA acotado; nunca sale del bus como archivo |
 | `Copy(id, field)` | texto, texto | — | 3 · lo copia el dueño al portapapeles y lo borra a los N segundos |
@@ -130,12 +131,41 @@ mismo. Se aprueba solo en la ventana del dueño.
 `Locked`, `Denied`, `NotFound`, `Busy`, `InvalidArgument`
 (`org.kryptopass.Error.*`). Ninguno lleva datos de la bóveda.
 
+## Búsqueda
+
+`Items.Search` y la ventana consultan el mismo índice, `VaultSearch`
+(`kp-backend/src/search`), que lee él mismo la lista de la bóveda: al
+desbloquear, cuando la ventana publica cambios y antes de cada consulta del
+bus. El orden es: título, campos que la plantilla marca con `search="index"`
+(usuario, web…; el cuerpo de las notas no está marcado), carpeta y tipo.
+Carpeta y tipo solo cuentan por el inicio de una palabra. Cada palabra de la
+consulta puede estar en un sitio distinto. Al bloquear se borra entero,
+títulos incluidos.
+
+El orden es siempre el mismo para la misma consulta: los empates se resuelven
+por título, usuario, web e identificador, sin contar mayúsculas ni acentos.
+Editar una entrada no la mueve, salvo que cambie uno de esos datos, y usarla
+tampoco.
+
+Opciones de `Items.Search` (`a{sv}`). Una clave que falta toma su valor por
+defecto y una desconocida se ignora:
+
+| Clave | Tipo | Por defecto | Efecto |
+|---|---|---|---|
+| `limit` | `u` | 50 | máximo de resultados, de 1 a 50 |
+| `copyable` | `b` | no | descarta, antes del límite, lo que no tiene campos que copiar |
+| `folders` | `b` | no | busca también por carpeta |
+| `kinds` | `b` | no | busca también por tipo de elemento |
+
+La ventana busca siempre por carpeta y tipo. KRunner lo decide en sus ajustes,
+con ambos desactivados por defecto.
+
 ## Quién usa qué
 
 | Cliente | Usa |
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
-| KRunner | `Items.Search`, `Items.Icon` y `Copy` |
+| KRunner | `Items.Search`, `Items.Icon`, `Copy`, `Session.RequestUnlock` y `Window.SetActivationToken` |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 

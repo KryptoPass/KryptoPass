@@ -74,7 +74,7 @@ pub fn start() {
     if service.is_some() {
         return;
     }
-    let vault = Arc::new(kryptopass_backend::bus_vault::BusVault::new());
+    let vault = Arc::new(kryptopass_backend::bus_vault::BusVault);
     match Service::start(Arc::new(UiHost), vault, config(), true) {
         Ok(started) => *service = Some(started),
         Err(error) => tracing::warn!(phase = "bus", %error, "vault bus not started"),

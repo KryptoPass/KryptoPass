@@ -50,7 +50,8 @@ resultados, `Icon` para el icono de cada entrada y `Copy` para copiar. Los
 iconos de tema viajan como nombre de icono y las imágenes o favicons como
 RGBA normalizado de 64×64 en la propiedad `icon-data` de KRunner. Es un
 programa de confianza (nivel 2 sin preguntar), pero cada copia pasa por la
-aprobación de nivel 3 en la app.
+aprobación de nivel 3 en la app. Con la bóveda bloqueada ofrece un único
+resultado que abre la pantalla de desbloqueo.
 
 Sus preferencias se editan en la sección «KRunner» de la configuración de
 KryptoPass y se guardan en `$XDG_CONFIG_HOME/org.kryptopass.desktop/krunner-v1.json`;
