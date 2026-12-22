@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 07:53-0400\n"
+"POT-Creation-Date: 2026-12-22 08:40-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,6 @@ msgstr ""
 msgid "KryptoPass is not running"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:143
-#: src/ui_adapters/secrets_controller/lifecycle.rs:207
-#: src/ui_adapters/secrets_controller/lifecycle.rs:297
 #, kde-format
 msgid "Vault locked"
 msgstr ""
@@ -714,7 +711,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Save Combination"
+msgid "Save Choice"
 msgstr ""
 
 #, kde-format
@@ -739,16 +736,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@label field value"
-msgid "(empty)"
+msgid "Empty"
 msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
 msgid "Custom fields"
-msgstr ""
-
-#, kde-format
-msgid "Add the data you need. Fields can repeat and be reordered."
 msgstr ""
 
 #, kde-format
@@ -795,11 +788,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@option:check"
-msgid "Hide in details"
+msgid "Hide the value"
 msgstr ""
 
 #, kde-format
-msgid "Hide %1 in details"
+msgid "Hide the value of %1"
 msgstr ""
 
 #, kde-format
@@ -808,17 +801,19 @@ msgid "Add Field"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Delete Permanently"
+msgctxt "@title:window"
+msgid "Delete Item Permanently?"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:223
+#: src/ui_adapters/secrets_controller/organize.rs:225
 #, kde-format
-msgid "The item could not be deleted."
+msgid "The item could not be deleted. Try again."
 msgstr ""
 
 #, kde-format
-msgid "Permanently delete “%1”? This action cannot be undone."
+msgid ""
+"“%1” will also be deleted from synced devices. You will not be able to "
+"recover it."
 msgstr ""
 
 #, kde-format
@@ -827,32 +822,38 @@ msgid "Deleting…"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Delete Folder"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:256
-#, kde-format
-msgid "The folder could not be deleted."
+msgctxt "@action:button"
+msgid "Delete Permanently"
 msgstr ""
 
 #, kde-format
-msgid "Delete the folder “%1”?"
+msgctxt "@title:window"
+msgid "Delete Folder?"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/organize.rs:257
+#, kde-format
+msgid "The folder could not be deleted. Try again."
 msgstr ""
 
 #, kde-format
 msgid ""
-"The folder, its subfolders and all their items, including those in the "
-"trash, will be permanently deleted. This action cannot be undone."
+"“%1” will be deleted with everything in it, also from the trash and from "
+"synced devices. You will not be able to recover it."
 msgstr ""
 
 #, kde-format
-msgid "Its items and subfolders will move to the parent folder."
+msgid "“%1” will be deleted. Its contents will move to the parent folder."
 msgstr ""
 
 #, kde-format
 msgctxt "@option:check"
-msgid "Also delete the items and subfolders"
+msgid "Also delete its contents"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Delete Folder"
 msgstr ""
 
 #, kde-format
@@ -899,11 +900,6 @@ msgid "Hide %1"
 msgstr ""
 
 #, kde-format
-msgctxt "@label device status suffix"
-msgid "· Paired"
-msgstr ""
-
-#, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr ""
@@ -918,40 +914,23 @@ msgid "Sync the vault with this device"
 msgstr ""
 
 #, kde-format
-msgid "On · syncs while the vault is unlocked."
-msgstr ""
-
-#, kde-format
-msgid "On · waiting for the device to connect."
+msgid "Waiting for the phone to connect"
 msgstr ""
 
 #, kde-format
 msgid ""
-"Shares this vault's items. The phone needs its OpenPGP key and Sync turned "
-"on."
+"Keeps items up to date on this computer and the phone. The phone needs your "
+"key and sync turned on."
 msgstr ""
 
 #, kde-format
 msgid ""
-"The phone has %1's key, but it does not sync. Until you add it, only items "
-"with keys that do sync open there, even if that key has access to them."
+"The phone has %1's key, but it is not syncing. Its new items will not reach "
+"the phone."
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Sync %1's Key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"The Desktop vault is locked. Changes keep arriving encrypted and can be seen "
-"once you unlock it."
-msgstr ""
-
-#, kde-format
-msgid ""
-"Sync continues, but Desktop cannot open what arrives encrypted for %1's key "
-"until you unlock it."
+msgid "Unlock %1's key to see the items that use it."
 msgstr ""
 
 #, kde-format
@@ -961,12 +940,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title"
-msgid "OpenPGP key"
+msgid "Send a Key"
 msgstr ""
 
 #, kde-format
 msgid ""
-"Sends one of your private keys to this device. It stays protected by its "
+"Copies one of your private keys to this device, still protected by its "
 "passphrase."
 msgstr ""
 
@@ -977,12 +956,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Send Another Key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Send Key and Sync…"
+msgid "Send Key…"
 msgstr ""
 
 #, kde-format
@@ -998,12 +972,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy Identifier"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Disconnecting keeps the pairing. Forgetting removes this device's permission "
-"on this computer."
 msgstr ""
 
 #, kde-format
@@ -1043,7 +1011,8 @@ msgid "Cancel Transfer"
 msgstr ""
 
 #, kde-format
-msgid "The connection was lost before the phone confirmed the key."
+msgid ""
+"Connection lost. Check whether the phone has the key before sending it again."
 msgstr ""
 
 #, kde-format
@@ -1058,11 +1027,15 @@ msgstr ""
 
 #, kde-format
 msgctxt "@label:listbox"
-msgid "Key"
+msgid "Private key"
 msgstr ""
 
 #, kde-format
-msgid "GnuPG has no valid private key that can be sent."
+msgid "A copy goes to %1, still protected by its passphrase."
+msgstr ""
+
+#, kde-format
+msgid "There is no key that can be sent. Create or import one in Keys."
 msgstr ""
 
 #, kde-format
@@ -1072,11 +1045,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Details"
+msgid "Key Fingerprint"
 msgstr ""
 
 #, kde-format
-msgid "Full fingerprint of your key"
+msgid "Key fingerprint"
 msgstr ""
 
 #, kde-format
@@ -1121,7 +1094,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Accept it on %1."
+msgid "Accept the key on %1."
 msgstr ""
 
 #, kde-format
@@ -1134,7 +1107,7 @@ msgid "The phone has your key."
 msgstr ""
 
 #, kde-format
-msgid "Vault sync is on for this phone."
+msgid "Sync is on on this computer."
 msgstr ""
 
 #, kde-format
@@ -1142,7 +1115,8 @@ msgid "The vault will sync when the phone reconnects."
 msgstr ""
 
 #, kde-format
-msgid "If Sync is off on the phone, turn it on there: Devices → this computer."
+msgid ""
+"If it is off on the phone, turn it on in Linked devices > this computer."
 msgstr ""
 
 #, kde-format
@@ -1161,52 +1135,27 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Reviewing the offered key…"
+msgid "Checking the key…"
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Waiting for your decision"
+msgctxt "@info:progress"
+msgid "Receiving the key…"
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Receiving (%1 of %2 bytes)"
+msgctxt "@info:progress"
+msgid "Importing the key into GnuPG…"
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Importing into GnuPG"
+msgctxt "@info:progress"
+msgid "Checking the key… GnuPG may ask for its passphrase."
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Checking the challenge"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Complete"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Rejected"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Canceled by the phone"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key status"
-msgid "Expired"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Error"
+msgctxt "@info:progress"
+msgid "Confirming to the phone…"
 msgstr ""
 
 #, kde-format
@@ -1221,12 +1170,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info connection status"
-msgid "Connecting"
+msgid "Connecting…"
 msgstr ""
 
 #, kde-format
 msgctxt "@info connection status"
-msgid "Reconnecting"
+msgid "Reconnecting…"
 msgstr ""
 
 #, kde-format
@@ -1239,34 +1188,34 @@ msgctxt "@info connection status"
 msgid "Disconnected"
 msgstr ""
 
+#: src/ui_adapters/peers_controller/key_transfer.rs:98
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Ready to send the chosen key"
+msgid "This phone cannot receive keys."
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "This device cannot receive the key"
+msgctxt "@info:progress"
+msgid "Sending the key…"
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Waiting for you to accept on the phone"
+msgid "The phone rejected the key and did not store it."
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Sending your key"
+msgid "The phone canceled and did not store the key."
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "Waiting for the phone to store it"
+msgid "Time ran out. The phone did not store the key."
 msgstr ""
 
 #, kde-format
-msgctxt "@info key transfer status"
-msgid "The phone stored your key and checked that it can decrypt"
+msgid "The phone may have stored the key. Check there before sending it again."
+msgstr ""
+
+#, kde-format
+msgid "The key could not be sent. The phone did not store it."
 msgstr ""
 
 #, kde-format
@@ -1296,132 +1245,58 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info key transfer status"
-msgid "Android rejected the offer"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Transfer canceled"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "The transfer expired"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Connection lost; the result is uncertain"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "The transfer failed"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
 msgid "This session does not support the test"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Checking route…"
+msgid "Checking the connection…"
+msgstr ""
+
+#, kde-format
+msgid "On your phone, open KryptoPass and scan this QR code."
 msgstr ""
 
 #, kde-format
 msgid ""
-"Scan the QR code and choose Reconnect on Android. The connection code "
-"expires in 5 minutes."
+"Your phone should show these seven emojis in the same order. Confirm on both "
+"only if all match."
 msgstr ""
 
 #, kde-format
-msgid "On the phone, open Devices and choose Scan QR."
+msgid "Waiting for you to confirm on your phone…"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Compare the seven emoji and their names with Android. Confirm only if all of "
-"them match on both screens."
+msgid "Select “Pair Device” to get a new one."
 msgstr ""
 
 #, kde-format
-msgid "The other screen is confirming the comparison."
+msgid "Close KryptoPass, open it again and retry."
 msgstr ""
 
 #, kde-format
-msgid "Trying to recover the authenticated session with this device."
+msgid "Unlock it and try again."
 msgstr ""
 
 #, kde-format
-msgid "Closing the link. The device stays paired."
+msgid "The device was not paired."
 msgstr ""
 
 #, kde-format
-msgid "The invitation expired. Create a new one to try again."
+msgid "Check the network on both devices and try again."
 msgstr ""
 
 #, kde-format
-msgid ""
-"The saved trust was not changed. Check the profile and reload the devices."
+msgid "To receive the key, add a fingerprint in the phone's Android settings."
 msgstr ""
 
 #, kde-format
-msgid ""
-"Reload the devices. If the problem continues, check the application log."
-msgstr ""
-
-#, kde-format
-msgid "Check that the system keyring is available and try again."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The device was not authenticated. Trust was not extended; create a new code "
-"to retry."
-msgstr ""
-
-#, kde-format
-msgid "The pairing was rejected and no trust was granted."
-msgstr ""
-
-#, kde-format
-msgid "The operation was canceled. The trust already saved is kept."
-msgstr ""
-
-#, kde-format
-msgid "Check that both devices have a network connection and try again."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The session is disconnected. The saved trust is kept; you can reconnect the "
-"device."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The authenticated session is active. Closing this window does not disconnect "
-"it."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The phone has no fingerprint registered. Register it in its settings to "
-"receive the key."
-msgstr ""
-
-#, kde-format
-msgid "The phone already stores the maximum number of keys."
+msgid "The phone cannot store more keys. Remove one there first."
 msgstr ""
 
 #, kde-format
 msgid "The phone cannot receive keys right now."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/key_transfer.rs:98
-#, kde-format
-msgid "This phone does not accept key transfers."
 msgstr ""
 
 #, kde-format
@@ -1431,15 +1306,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title"
-msgid "Your devices"
-msgstr ""
-
-#, kde-format
-msgid "Device connection and options"
-msgstr ""
-
-#, kde-format
-msgid "Pair and connect your devices"
+msgid "Devices"
 msgstr ""
 
 #, kde-format
@@ -1454,16 +1321,16 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Refresh Devices and Networks"
+msgid "Refresh"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Delete All Pairings…"
+msgid "Unpair All Devices…"
 msgstr ""
 
 #, kde-format
-msgid "Local pairing QR code"
+msgid "Pairing QR code"
 msgstr ""
 
 #, kde-format
@@ -1477,11 +1344,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Use a Code Instead of QR"
+msgid "Show Code"
 msgstr ""
 
 #, kde-format
-msgid "One-time invitation code"
+msgid "Single-use pairing code"
 msgstr ""
 
 #, kde-format
@@ -1491,21 +1358,21 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title"
-msgid "Compare the seven items"
+msgid "Compare the Emojis"
 msgstr ""
 
 #, kde-format
 msgctxt "@info SAS emoji position and emoji"
-msgid "Item %1: %2"
+msgid "Emoji %1: %2"
 msgstr ""
 
 #, kde-format
-msgid "If a single emoji or name does not match, reject the pairing."
+msgid "If even one is different, select “They Do Not Match”."
 msgstr ""
 
 #, kde-format
 msgid ""
-"The full comparison could not be shown. Reject the pairing and try again."
+"The emojis could not be shown. Select “They Do Not Match” and pair again."
 msgstr ""
 
 #, kde-format
@@ -1535,11 +1402,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Signaling server"
+msgid "Connection server"
 msgstr ""
 
 #, kde-format
-msgid "Signaling server"
+msgid "Connection server"
 msgstr ""
 
 #, kde-format
@@ -1554,11 +1421,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@label:listbox"
-msgid "LAN interface:"
+msgid "Local network adapter:"
 msgstr ""
 
 #, kde-format
-msgid "LAN interface"
+msgid "Local network adapter"
 msgstr ""
 
 #, kde-format
@@ -1578,16 +1445,16 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Authorized devices"
+msgid "Paired Devices"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Loading authorized devices…"
+msgid "Loading devices…"
 msgstr ""
 
 #, kde-format
-msgid "More actions for %1"
+msgid "More actions for “%1”"
 msgstr ""
 
 #, kde-format
@@ -1597,7 +1464,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "View Details and Options"
+msgid "View Details"
 msgstr ""
 
 #, kde-format
@@ -1611,8 +1478,7 @@ msgid "No paired devices"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Pair KryptoPass for Android to keep a secure connection with this computer."
+msgid "Pair your phone to sync your vault or send it a key."
 msgstr ""
 
 #, kde-format
@@ -1622,7 +1488,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Delete All Pairings?"
+msgid "Unpair All Devices?"
 msgstr ""
 
 #, kde-format
@@ -1632,21 +1498,19 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"The connection will close, and this pairing profile's private identity, its "
-"authorizations and local names will be deleted. The vault and the OpenPGP "
-"keys are kept. To pair again, compare a new SAS."
+"The names you gave them will be lost, and your phones keep what they already "
+"received. To pair again, first forget this computer on each one."
 msgstr ""
 
 #, kde-format
 msgid ""
-"The connection will close, and the authorization and local name of “%1” will "
-"be removed on this computer. Also forget this computer on Android before "
-"pairing them again. The vault and OpenPGP are kept."
+"“%1” will no longer connect or sync, but it keeps what it already received. "
+"To pair it again, first forget this computer on it."
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Delete All Pairings"
+msgid "Unpair All"
 msgstr ""
 
 #, kde-format
@@ -1660,19 +1524,17 @@ msgid "One Connection at a Time"
 msgstr ""
 
 #, kde-format
-msgid ""
-"You are now connected to %1. To connect another device, open this connection "
-"and press Disconnect. Your devices stay paired."
+msgid "Disconnect “%1” to connect another device."
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button dismiss"
-msgid "Back"
+msgid "Cancel"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "View Current Connection"
+msgid "View Connection"
 msgstr ""
 
 #, kde-format
@@ -1731,7 +1593,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Receive Your OpenPGP Key from the Phone"
+msgid "Receive Key from Phone"
 msgstr ""
 
 #, kde-format
@@ -1739,19 +1601,13 @@ msgid "From: %1"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Full fingerprint of the offered key. Compare it with the one the phone shows:"
-msgstr ""
-
-#, kde-format
-msgid "Full fingerprint of the offered key"
+msgid "Accept only if this fingerprint matches the one on the phone."
 msgstr ""
 
 #, kde-format
 msgid ""
-"Only the passphrase-protected private key with this fingerprint will be "
-"accepted. After importing it, GnuPG may ask for its passphrase to check that "
-"it works."
+"The private key will be added to GnuPG on this computer. You may be asked "
+"for its passphrase."
 msgstr ""
 
 #, kde-format
@@ -1761,15 +1617,20 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Device Name"
+msgid "Rename Device"
 msgstr ""
 
 #, kde-format
-msgid "Local device name"
+msgctxt "@label:textbox"
+msgid "Name"
 msgstr ""
 
 #, kde-format
-msgid "It is stored only on this computer."
+msgid "Device name"
+msgstr ""
+
+#, kde-format
+msgid "Only saved on this computer."
 msgstr ""
 
 #, kde-format
@@ -1833,7 +1694,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info placeholder"
-msgid "Select an item to see its details"
+msgid "Choose an item from the list"
 msgstr ""
 
 #, kde-format
@@ -1842,18 +1703,18 @@ msgid "%1 · %2"
 msgstr ""
 
 #, kde-format
-msgid "The vault is locked. Unlock it to open this item."
+msgid "Unlock the vault to see this item."
 msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Decrypting the item's content…"
+msgid "Opening item…"
 msgstr ""
 
 #, kde-format
 msgid ""
-"This item was edited on two devices at the same time. Until you choose what "
-"to keep, this computer's version is shown."
+"This item was edited on two devices. You see this computer's version until "
+"you choose what to keep."
 msgstr ""
 
 #, kde-format
@@ -1861,17 +1722,15 @@ msgctxt "@action:button"
 msgid "Review Differences…"
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/detail.rs:125
 #, kde-format
-msgid ""
-"This item is encrypted for a key you do not have on this device. It is still "
-"stored and synced, and you can open it if you import that key."
+msgid "This computer does not have this item's key. Import the key to open it."
 msgstr ""
 
 #, kde-format
 msgid ""
-"This item is encrypted for a key on this device, but it could not be opened "
-"yet. It is retried when the key is unlocked; if it stays like this, it is a "
-"bug and is recorded in the log."
+"This item could not be opened yet. KryptoPass will try again when its key is "
+"unlocked."
 msgstr ""
 
 #, kde-format
@@ -1898,33 +1757,26 @@ msgid "View in Trash"
 msgstr ""
 
 #, kde-format
-msgid ""
-"The linked item is not available. You can change or remove the link when you "
-"edit this item."
+msgid "The linked item is not available. Edit this item to choose another one."
 msgstr ""
 
 #, kde-format
 msgctxt "@title placeholder"
-msgid "No item selected"
-msgstr ""
-
-#, kde-format
-msgid "Select an item from the list to see its content."
+msgid "Choose an item from the list"
 msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Theme Icon"
+msgid "Choose Icon"
 msgstr ""
 
 #, kde-format
 msgid "Unnamed item"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:24
 #, kde-format
 msgctxt "@action:button"
-msgid "OK"
+msgid "Use Icon"
 msgstr ""
 
 #, kde-format
@@ -1947,20 +1799,20 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Change sort order by name"
+msgid "Change sort order"
 msgstr ""
 
 #, kde-format
-msgid "Search is not available for this query."
+msgid "That text cannot be searched. Try another one."
 msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Preparing the user search…"
+msgid "Preparing the search…"
 msgstr ""
 
 #, kde-format
-msgid "The user search is incomplete."
+msgid "Some results may be missing."
 msgstr ""
 
 #, kde-format
@@ -1995,17 +1847,17 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Updating items…"
+msgid "Loading items…"
 msgstr ""
 
 #, kde-format
 msgctxt "@title placeholder"
-msgid "The vault could not be loaded"
+msgid "The vault could not be opened"
 msgstr ""
 
 #, kde-format
 msgctxt "@title placeholder"
-msgid "Empty folder"
+msgid "No items here"
 msgstr ""
 
 #, kde-format
@@ -2032,15 +1884,7 @@ msgid "Keys from the local GnuPG keyring will appear here."
 msgstr ""
 
 #, kde-format
-msgid "Reading the encrypted local storage."
-msgstr ""
-
-#, kde-format
-msgid "Try another title, folder or type."
-msgstr ""
-
-#, kde-format
-msgid "Create an item to get started."
+msgid "Try another name, folder or type."
 msgstr ""
 
 #, kde-format
@@ -2054,11 +1898,11 @@ msgid "Create Item…"
 msgstr ""
 
 #, kde-format
-msgid "Items available to link"
+msgid "Items to link"
 msgstr ""
 
 #, kde-format
-msgid "No items available. Items that already have a link do not appear here."
+msgid "No items available. Each one can only be linked to one other."
 msgstr ""
 
 #, kde-format
@@ -2077,7 +1921,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Search item"
+msgid "Search"
 msgstr ""
 
 #, kde-format
@@ -2115,10 +1959,9 @@ msgctxt "@item item type"
 msgid "Note"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:106
 #, kde-format
 msgctxt "@item item type"
-msgid "Custom Secret"
+msgid "Custom Item"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:100
@@ -2127,10 +1970,9 @@ msgctxt "@item item type"
 msgid "Payment Card"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:101
 #, kde-format
 msgctxt "@item item type"
-msgid "TOTP Authenticator"
+msgid "Verification Code"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:103
@@ -2401,11 +2243,11 @@ msgid "Color"
 msgstr ""
 
 #, kde-format
-msgid "Selected color"
+msgid "Chosen color"
 msgstr ""
 
 #, kde-format
-msgid "Select color"
+msgid "Choose color"
 msgstr ""
 
 #, kde-format
@@ -2413,12 +2255,13 @@ msgctxt "@title:group"
 msgid "Icon"
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/conflicts.rs:228
 #, kde-format
-msgid "Selected icon"
+msgid "Chosen icon"
 msgstr ""
 
 #, kde-format
-msgid "Select icon"
+msgid "Choose icon"
 msgstr ""
 
 #, kde-format
@@ -2431,9 +2274,9 @@ msgctxt "@title"
 msgid "New Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:59
+#: src/ui_adapters/secrets_controller/organize.rs:58
 #, kde-format
-msgid "The folder could not be saved."
+msgid "The folder could not be saved. Try again."
 msgstr ""
 
 #, kde-format
@@ -2452,7 +2295,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox"
-msgid "Top-level folders"
+msgid "No folder"
 msgstr ""
 
 #, kde-format
@@ -2461,11 +2304,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Discard Changes"
+msgid "Discard Changes?"
 msgstr ""
 
 #, kde-format
-msgid "There are unsaved changes. If you continue, they will be discarded."
+msgid "Unsaved changes will be lost."
 msgstr ""
 
 #, kde-format
@@ -2543,11 +2386,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info folder"
-msgid "Selected"
+msgid "Chosen"
 msgstr ""
 
 #, kde-format
-msgid "Select folder"
+msgid "Choose folder"
 msgstr ""
 
 #, kde-format
@@ -3150,6 +2993,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info key status"
+msgid "Expired"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key status"
 msgid "Disabled"
 msgstr ""
 
@@ -3685,10 +3533,6 @@ msgid "Change"
 msgstr ""
 
 #, kde-format
-msgid "Key fingerprint"
-msgstr ""
-
-#, kde-format
 msgctxt "@action"
 msgid "Copy Public Key"
 msgstr ""
@@ -3723,6 +3567,11 @@ msgstr ""
 
 #, kde-format
 msgid "GnuPG error details"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "OpenPGP key"
 msgstr ""
 
 #, kde-format
@@ -4639,36 +4488,36 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Two-step authentication (TOTP)"
+msgid "Two-step verification"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:placeholder"
-msgid "Base32 or otpauth:// (optional)"
+msgid "Setup key or otpauth:// link"
 msgstr ""
 
 #, kde-format
-msgid "TOTP secret, hidden at first"
+msgid "Setup key, hidden"
 msgstr ""
 
 #, kde-format
-msgid "The TOTP secret is not valid. %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide TOTP Secret"
+msgid "Check the setup key. %1"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Show TOTP Secret"
+msgid "Hide Setup Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Setup Key"
 msgstr ""
 
 #, kde-format
 msgid ""
-"The secret is stored encrypted. Leave it empty to remove TOTP; it is not "
-"shown in the read view."
+"The website gives it to you when you turn on verification. Leave it empty to "
+"not use codes."
 msgstr ""
 
 #, kde-format
@@ -4687,37 +4536,24 @@ msgid "Add Website"
 msgstr ""
 
 #, kde-format
-msgid "Check the web addresses. %1"
+msgid "Check the websites. %1"
 msgstr ""
 
 #, kde-format
-msgid "The first address is kept as the main site."
+msgid "The first address is the main website."
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:123
+#: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:29
 #, kde-format
-msgctxt "@info:placeholder"
-msgid "Add optional context to recognize this item."
+msgid "Notes"
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/lifecycle.rs:64
+#: src/ui_adapters/secrets_controller/lifecycle.rs:123
+#: src/ui_adapters/secrets_controller/lifecycle.rs:142
 #, kde-format
-msgid "Login notes"
-msgstr ""
-
-#, kde-format
-msgid "Wait for the current operation to finish before locking the vault."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:69
-#, kde-format
-msgid "Wait for the current operation to finish before switching vaults."
-msgstr ""
-
-#, kde-format
-msgid "Wait for the current operation to finish before continuing."
-msgstr ""
-
-#, kde-format
-msgid "Wait for the current operation to finish before quitting."
+msgid "Wait for the current operation to finish."
 msgstr ""
 
 #, kde-format
@@ -4741,7 +4577,7 @@ msgid "Trash"
 msgstr ""
 
 #, kde-format
-msgid "Save or discard the folder changes before quitting."
+msgid "Save or discard the folder changes to quit."
 msgstr ""
 
 #, kde-format
@@ -4750,8 +4586,8 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"GnuPG still remembers the passphrase of one of your keys. KryptoPass will "
-"keep trying to clear it."
+"One of your keys is still unlocked in GnuPG. KryptoPass will try to lock it "
+"again."
 msgstr ""
 
 #, kde-format
@@ -4837,12 +4673,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, kde-format
-msgid "Markdown source"
+msgid "Note text"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:placeholder"
-msgid "Write the text you want to store encrypted."
+msgid "Write here"
 msgstr ""
 
 #, kde-format
@@ -4932,7 +4768,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Insert Spoiler"
+msgid "Insert Hidden Text"
 msgstr ""
 
 #, kde-format
@@ -4941,7 +4777,7 @@ msgid "Highlight"
 msgstr ""
 
 #, kde-format
-msgid "Editing mode"
+msgid "Editor view"
 msgstr ""
 
 #, kde-format
@@ -4950,7 +4786,7 @@ msgid "Edit"
 msgstr ""
 
 #, kde-format
-msgid "Edit Markdown"
+msgid "Edit the text"
 msgstr ""
 
 #, kde-format
@@ -4959,23 +4795,23 @@ msgid "Preview"
 msgstr ""
 
 #, kde-format
-msgid "Preview Markdown"
+msgid "View formatted"
 msgstr ""
 
 #, kde-format
-msgid "There is no content to preview."
+msgid "Nothing to show"
 msgstr ""
 
 #, kde-format
-msgid "Markdown document"
+msgid "Formatted text"
 msgstr ""
 
 #, kde-format
-msgid "Hide spoiler %1"
+msgid "Hide hidden text %1"
 msgstr ""
 
 #, kde-format
-msgid "Show spoiler %1"
+msgid "Show hidden text %1"
 msgstr ""
 
 #, kde-format
@@ -4983,13 +4819,9 @@ msgctxt "@title:window"
 msgid "Move Item"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:183
+#: src/ui_adapters/secrets_controller/organize.rs:185
 #, kde-format
-msgid "The item could not be moved."
-msgstr ""
-
-#, kde-format
-msgid "Moving only changes the folder. Who has access stays the same."
+msgid "The item could not be moved. Try again."
 msgstr ""
 
 #, kde-format
@@ -5012,7 +4844,7 @@ msgid "Move Folder"
 msgstr ""
 
 #, kde-format
-msgid "Choose the parent folder. Subfolders and items will move too."
+msgid "It will be moved with everything in it."
 msgstr ""
 
 #, kde-format
@@ -5033,8 +4865,8 @@ msgstr ""
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
-"Drag to move this folder with its children. Drop in the middle to nest it, "
-"or on an edge to reorder."
+"Drag to move. Drop in the middle to put it inside another folder, or on an "
+"edge to reorder."
 msgstr ""
 
 #, kde-format
@@ -5043,21 +4875,16 @@ msgid "Content"
 msgstr ""
 
 #, kde-format
-msgid "This note has no content."
+msgid "Empty note"
 msgstr ""
 
 #, kde-format
-msgid "Markdown content of the secure note"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Write the content you want to store encrypted."
+msgid "Note content"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:placeholder"
-msgid "Add optional context."
+msgid "Write the note"
 msgstr ""
 
 #, kde-format
@@ -5112,14 +4939,16 @@ msgctxt "@action:button"
 msgid "Save Settings"
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/generator.rs:23
+#: src/ui_adapters/secrets_controller/generator.rs:40
 #, kde-format
-msgid "The password could not be generated. Check the options and try again."
+msgid ""
+"The password could not be generated. Choose more character types or exclude "
+"fewer."
 msgstr ""
 
 #, kde-format
-msgid ""
-"Choose the length and character classes. At least one character from each "
-"selected class will be included."
+msgid "The password will have at least one character of each chosen type."
 msgstr ""
 
 #, kde-format
@@ -5153,7 +4982,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Characters to exclude"
+msgid "Excluded characters"
 msgstr ""
 
 #, kde-format
@@ -5162,12 +4991,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:placeholder"
-msgid "For example: 0O1l"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Generating with the system's cryptographic generator…"
+msgid "0O1l"
 msgstr ""
 
 #, kde-format
@@ -5182,13 +5006,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Choose a Linked Contact"
+msgid "Choose Contact"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Choose a contact already linked to one of these keys. Matching uses the full "
-"fingerprint, never the email."
+msgid "Only contacts linked to one of these keys appear."
 msgstr ""
 
 #, kde-format
@@ -5196,7 +5018,7 @@ msgid "Choose contact %1, fingerprint %2"
 msgstr ""
 
 #, kde-format
-msgid "Choose who can open this item with their OpenPGP private key."
+msgid "Choose who can open this item."
 msgstr ""
 
 #, kde-format
@@ -5205,26 +5027,21 @@ msgid "Search name, email or fingerprint…"
 msgstr ""
 
 #, kde-format
-msgid "Search people with an OpenPGP key"
+msgid "Search people"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Add or Import Key"
+msgid "Add Key"
 msgstr ""
 
 #, kde-format
-msgid "Add or import an access key"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Refresh contacts, import a key or look it up on a server"
+msgid "Add a key"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Refresh KDE Contacts"
+msgid "Refresh Contacts"
 msgstr ""
 
 #, kde-format
@@ -5234,21 +5051,21 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Fetch Key from Server…"
+msgid "Find Key on a Server…"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Choose from Contacts"
+msgid "Choose from Contacts…"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Reading or updating KDE Contacts…"
+msgid "Updating contacts…"
 msgstr ""
 
 #, kde-format
-msgid "No keys match the search."
+msgid "No matches"
 msgstr ""
 
 #, kde-format
@@ -5283,32 +5100,30 @@ msgid "Edit contact %1 linked to %2"
 msgstr ""
 
 #, kde-format
-msgid "Add a contact link for key %1"
+msgctxt "@action:button"
+msgid "Link to a Contact…"
 msgstr ""
 
 #, kde-format
-msgid "Original access key unavailable, fingerprint %1"
+msgid "Link key %1 to a contact"
 msgstr ""
 
 #, kde-format
-msgid "%1 · no valid key to encrypt with"
+msgid "Key unavailable, fingerprint %1"
 msgstr ""
 
 #, kde-format
-msgctxt "@info:progress"
-msgid "Reading OpenPGP keys…"
+msgid "%1 · Key unavailable"
+msgstr ""
+
+#, kde-format
+msgid "There are no keys that can open items. Add a key."
 msgstr ""
 
 #, kde-format
 msgid ""
-"There are no valid keys that can encrypt. Refresh the keyring or check the "
-"keys."
-msgstr ""
-
-#, kde-format
-msgid ""
-"Each original fingerprint is kept. Uncheck the unavailable keys or choose a "
-"valid key before saving."
+"To save, uncheck the unavailable keys. Anyone using them will not be able to "
+"open new changes."
 msgstr ""
 
 #, kde-format
@@ -5318,7 +5133,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox"
-msgid "No link"
+msgid "None"
 msgstr ""
 
 #, kde-format
@@ -5342,7 +5157,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Change Link…"
+msgid "Change Item…"
 msgstr ""
 
 #, kde-format
@@ -5352,11 +5167,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Unlink"
+msgid "Remove Link"
 msgstr ""
 
 #, kde-format
-msgid "Link a related item. Both items will show this relationship."
+msgid "Both items will show the link."
 msgstr ""
 
 #, kde-format
@@ -5376,11 +5191,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info where a version was edited"
-msgid "Edited on a removed device"
+msgid "Edited on another device"
 msgstr ""
 
 #, kde-format
-msgid "This item type cannot be shown."
+msgid "This version of KryptoPass cannot show this item."
 msgstr ""
 
 #, kde-format
@@ -5394,12 +5209,6 @@ msgid "Previous versions"
 msgstr ""
 
 #, kde-format
-msgid ""
-"There are no previous versions yet. They are kept when you update this "
-"login's data."
-msgstr ""
-
-#, kde-format
 msgctxt "@title"
 msgid "Previous Version"
 msgstr ""
@@ -5410,7 +5219,7 @@ msgid "View"
 msgstr ""
 
 #, kde-format
-msgid "View the previous version from %1"
+msgid "View the version from %1"
 msgstr ""
 
 #, kde-format
@@ -5439,28 +5248,24 @@ msgid "Automatic"
 msgstr ""
 
 #, kde-format
-msgid "Still missing: %1."
+msgid "Missing: %1."
 msgstr ""
 
 #, kde-format
-msgid "Still missing: %1 and %2."
+msgid "Missing: %1 and %2."
 msgstr ""
 
 #, kde-format
-msgid "Choose at least one valid key to encrypt the item."
+msgid "This version of KryptoPass cannot edit this item."
 msgstr ""
 
 #, kde-format
-msgid "This item type cannot be edited."
-msgstr ""
-
-#, kde-format
-msgid "The linked item cannot be created."
+msgid "The linked item could not be created. Try again."
 msgstr ""
 
 #, kde-format
 msgctxt "@label default title %1 is the original item"
-msgid "Item linked to %1"
+msgid "Linked to %1"
 msgstr ""
 
 #, kde-format
@@ -5472,9 +5277,11 @@ msgstr ""
 msgid "Images (*.png *.jpg *.jpeg *.webp)"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:177
+#: src/ui_adapters/secrets_controller/editor.rs:105
+#: src/ui_adapters/secrets_controller/editor.rs:122
+#: src/ui_adapters/secrets_controller/editor.rs:175
 #, kde-format
-msgid "The item could not be saved."
+msgid "The item could not be saved. Try again."
 msgstr ""
 
 #, kde-format
@@ -5492,11 +5299,7 @@ msgid "Item type"
 msgstr ""
 
 #, kde-format
-msgid "The type cannot be changed when editing an existing item."
-msgstr ""
-
-#, kde-format
-msgid "Change the type to pick another form before entering the data."
+msgid "The type can only be chosen when creating the item."
 msgstr ""
 
 #, kde-format
@@ -5510,7 +5313,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Use Automatic Favicon"
+msgid "Use Automatic Icon"
 msgstr ""
 
 #, kde-format
@@ -5520,7 +5323,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Choose Theme Icon…"
+msgid "Choose Icon…"
 msgstr ""
 
 #, kde-format
@@ -5533,12 +5336,12 @@ msgid "Item name"
 msgstr ""
 
 #, kde-format
-msgid "Required. Identifies the item in the list."
+msgid "Required"
 msgstr ""
 
 #, kde-format
 msgctxt "@info:placeholder"
-msgid "For example: Personal email"
+msgid "Personal email"
 msgstr ""
 
 #, kde-format
@@ -5697,12 +5500,12 @@ msgid "Keys"
 msgstr ""
 
 #, kde-format
-msgid "Switch section: %1"
+msgid "Section: %1"
 msgstr ""
 
 #, kde-format
 msgctxt "@label drop target"
-msgid "Move to top level"
+msgid "Move out of folder"
 msgstr ""
 
 #, kde-format
@@ -5755,13 +5558,12 @@ msgid "Private key"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Import an OpenSSH private key file. If it is encrypted, enter its passphrase."
+msgid "If the SSH key has a passphrase, enter it before choosing the file."
 msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Passphrase"
+msgid "SSH key passphrase"
 msgstr ""
 
 #, kde-format
@@ -5770,12 +5572,12 @@ msgid "Choose Key File…"
 msgstr ""
 
 #, kde-format
-msgid "The selected key is ready to save."
+msgid "Key ready to save"
 msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Public key data"
+msgid "Public key"
 msgstr ""
 
 #, kde-format
@@ -5801,22 +5603,22 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Hosts"
+msgid "Servers"
 msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Host"
+msgid "Server"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Add Host"
+msgid "Add Server"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button list entry"
-msgid "Add Entry"
+msgid "Add"
 msgstr ""
 
 #, kde-format
@@ -5835,7 +5637,7 @@ msgid "Remove %1 %2"
 msgstr ""
 
 #, kde-format
-msgid "Issuer: %1"
+msgid "Service: %1"
 msgstr ""
 
 #, kde-format
@@ -5874,31 +5676,31 @@ msgid "No value"
 msgstr ""
 
 #, kde-format
-msgid "The phone does not have this key, so it does not sync."
+msgid "Missing on the phone"
 msgstr ""
 
 #, kde-format
-msgid "It syncs. The phone's keys could not be checked."
+msgid "Syncing · not checked"
 msgstr ""
 
 #, kde-format
-msgid "It syncs."
+msgid "Syncing"
 msgstr ""
 
 #, kde-format
-msgid "The phone has it, but it does not sync."
+msgid "Not syncing"
 msgstr ""
 
 #, kde-format
-msgid "Only the phone has it; Desktop does not have its private key."
+msgid "Only on the phone"
 msgstr ""
 
 #, kde-format
-msgid "Only on Desktop: the phone does not have it."
+msgid "Only on this computer"
 msgstr ""
 
 #, kde-format
-msgid "Only on Desktop."
+msgid "Phone not checked"
 msgstr ""
 
 #, kde-format
@@ -5907,22 +5709,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Keys in sync (%1 of %2)"
+msgid "Synced keys (%1 of %2)"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Refresh"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Negotiate with the phone again to read its current keys"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Unlock…"
+msgid "Sync Now"
 msgstr ""
 
 #, kde-format
@@ -5936,10 +5728,6 @@ msgid "Stop Syncing"
 msgstr ""
 
 #, kde-format
-msgid "There are no keys with a private part on this computer yet."
-msgstr ""
-
-#, kde-format
 msgctxt "@title:window"
 msgid "Keys to Sync"
 msgstr ""
@@ -5950,37 +5738,34 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"Items encrypted only with one of the checked keys are synced. Which keys the "
-"phone has could not be checked: check only the ones it has, or it will not "
-"be able to open those items."
+"Items that use any checked key are synced. Check only keys the phone has, or "
+"it cannot open them."
 msgstr ""
 
 #, kde-format
-msgid ""
-"Items encrypted only with one of the checked keys are synced. Only keys that "
-"both this computer and the phone have are shown."
+msgid "Items that use any checked key are synced."
 msgstr ""
 
 #, kde-format
-msgid "There are no keys with a valid private key on this computer."
+msgid "There is no valid private key on this computer."
 msgstr ""
 
 #, kde-format
-msgid ""
-"The phone has none of this computer's keys. Send it a key from Devices first."
+msgid "The phone has none of your keys. Send it one first."
 msgstr ""
 
 #, kde-format
-msgid "Vault status: %1"
+msgid "Sync: %1"
 msgstr ""
 
+#: src/ui_adapters/peers_controller.rs:537
 #, kde-format
-msgid "Connected · no key syncs"
+msgid "Connected"
 msgstr ""
 
 #, kde-format
 msgctxt "@info %1 is a relative time such as 5 min ago"
-msgid "Last synced %1"
+msgid "Synced %1"
 msgstr ""
 
 #, kde-format
@@ -5993,8 +5778,9 @@ msgctxt "@info:status"
 msgid "Connecting…"
 msgstr ""
 
+#: src/ui_adapters/peers_controller.rs:543
 #, kde-format
-msgid "Connection failed"
+msgid "Connection interrupted"
 msgstr ""
 
 #, kde-format
@@ -6002,7 +5788,7 @@ msgid "Offline"
 msgstr ""
 
 #, kde-format
-msgid "A passphrase is missing"
+msgid "A key is locked"
 msgstr ""
 
 #, kde-format
@@ -6024,9 +5810,7 @@ msgid "Synced"
 msgstr ""
 
 #, kde-format
-msgid ""
-"Sync continues. What arrives encrypted for a key without its passphrase will "
-"be visible once you unlock it."
+msgid "Unlock the key in Devices to see the items that use it."
 msgstr ""
 
 #, kde-format
@@ -6034,7 +5818,7 @@ msgid "your devices"
 msgstr ""
 
 #, kde-format
-msgid "No connection with %1. The vault syncs when it reconnects."
+msgid "No connection with %1. Sync will resume on reconnecting."
 msgstr ""
 
 #, kde-format
@@ -6043,19 +5827,11 @@ msgid "Connecting to %1…"
 msgstr ""
 
 #, kde-format
-msgid "%1 is connected, but no key syncs with it."
+msgid "No key syncs with %1. Choose one in Devices."
 msgstr ""
 
 #, kde-format
-msgid "No key syncs with %1."
-msgstr ""
-
-#, kde-format
-msgid "Choose the keys in Devices."
-msgstr ""
-
-#, kde-format
-msgid "No paired devices. The vault is only on this computer."
+msgid "No paired devices"
 msgstr ""
 
 #, kde-format
@@ -6090,7 +5866,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Import TOTP QR Code"
+msgid "Choose QR Code Image"
 msgstr ""
 
 #, kde-format
@@ -6099,40 +5875,24 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "TOTP secret or URI"
+msgid "Setup key"
 msgstr ""
 
 #, kde-format
-msgctxt "@info:placeholder"
-msgid "Base32 or otpauth://"
-msgstr ""
-
-#, kde-format
-msgid "TOTP secret or URI, hidden at first"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Enter the full Base32 secret or an otpauth:// URI. You can also read it from "
-"a QR image."
+msgid "The website gives it to you when you turn on two-step verification."
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Read QR Code from Image…"
+msgid "Read QR Image…"
 msgstr ""
 
 #, kde-format
-msgid "Date unavailable"
+msgid "Unknown date"
 msgstr ""
 
 #, kde-format
 msgid "%1 · Version %2 of %3"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Read only. Viewing or copying this data does not change the current one."
 msgstr ""
 
 #, kde-format
@@ -6156,12 +5916,12 @@ msgid "Hide Previous Password"
 msgstr ""
 
 #, kde-format
-msgid "Verification settings saved"
+msgid "Setup key saved"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Copy Previous Settings"
+msgid "Copy Setup Key"
 msgstr ""
 
 #, kde-format
@@ -6188,6 +5948,10 @@ msgid "Next"
 msgstr ""
 
 #, kde-format
+msgid "Invalid link"
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button"
 msgid "Open Website"
 msgstr ""
@@ -6202,12 +5966,12 @@ msgid "Copy Website"
 msgstr ""
 
 #, kde-format
-msgid "No websites saved."
+msgid "No websites"
 msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Network name (SSID)"
+msgid "Network name"
 msgstr ""
 
 #, kde-format
@@ -6239,10 +6003,9 @@ msgctxt "@label:textbox"
 msgid "Network password"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection/expanded.rs:191
+#: src/ui_adapters/secrets_projection/expanded.rs:190
 #, kde-format
-msgid ""
-"The connection QR code is available for open, WEP and WPA/WPA2 networks."
+msgid "WPA3 networks have no QR code to connect."
 msgstr ""
 
 #, kde-format
@@ -6255,7 +6018,7 @@ msgid "Hidden network"
 msgstr ""
 
 #, kde-format
-msgid "The Wi-Fi network is hidden"
+msgid "Hidden network"
 msgstr ""
 
 #, kde-format
@@ -6425,11 +6188,6 @@ msgstr ""
 #: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:122
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:28
 msgid "Logins"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:123
-#: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:29
-msgid "Notes"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:124
@@ -7124,6 +6882,16 @@ msgid ""
 "and try again."
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:101
+msgctxt "@item item type"
+msgid "TOTP Authenticator"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:106
+msgctxt "@item item type"
+msgid "Custom Secret"
+msgstr ""
+
 #: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:16
 msgctxt "@info"
 msgid "You can also answer on your phone."
@@ -7132,6 +6900,11 @@ msgstr ""
 #: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:22
 msgctxt "@label:textbox"
 msgid "Passphrase:"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:24
+msgctxt "@action:button"
+msgid "OK"
 msgstr ""
 
 #: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:26
@@ -7242,7 +7015,7 @@ msgid "The template contains an unknown placeholder."
 msgstr ""
 
 #: src/markdown.rs:79
-msgid "The Markdown document exceeds the 256 KiB limit."
+msgid "The text is over the 256 KiB limit."
 msgstr ""
 
 #: src/markdown.rs:237
@@ -7392,7 +7165,8 @@ msgid ""
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:79
-msgid "The item is not valid."
+#: src/ui_adapters/secrets_controller/mutation.rs:56
+msgid "Could not save. Check the fields."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:93
@@ -7428,7 +7202,7 @@ msgid "%1 is missing."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:111
-msgid "%1 exceeds the maximum of %2 bytes."
+msgid "%1 is over the maximum length."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:114
@@ -7436,59 +7210,59 @@ msgid "%1 accepts at most %2 values."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:117
-msgid "%1 does not contain a valid web address."
+msgid "Check %1: the web address is not valid."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:120
-msgid "%1 does not contain a valid email address."
+msgid "%1 needs an email address, such as name@example.com."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:123
-msgid "%1 does not contain a valid phone number."
+msgid "%1 needs a phone number."
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:126
-msgid "%1 does not contain a valid number."
+msgid "%1 needs a number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:129
-msgid "%1 does not contain a valid date; use YYYY-MM-DD."
+#: src/ui_adapters/item_issues.rs:127
+msgid "%1 needs a date, such as 2027-03-31."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:132
-msgid "%1 does not contain a valid TOTP seed (Base32 or otpauth://)."
+#: src/ui_adapters/item_issues.rs:130
+msgid "%1 needs the setup key or an otpauth:// link."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:135
-msgid "%1 does not contain a valid card number."
+#: src/ui_adapters/item_issues.rs:133
+msgid "%1 is not a valid card number. Check the digits."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:138
-msgid "%1 does not have the expected number of digits."
+#: src/ui_adapters/item_issues.rs:136
+msgid "%1 does not have the right number of digits."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:141
-msgid "%1 has an option that does not exist."
+#: src/ui_adapters/item_issues.rs:139
+msgid "%1 has an option that does not exist. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:144
-msgid "%1 contains characters that are not allowed."
+#: src/ui_adapters/item_issues.rs:142
+msgid "%1 has characters that cannot be used."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:147
+#: src/ui_adapters/item_issues.rs:145
 msgid "%1 does not contain a valid SSH key."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:150
+#: src/ui_adapters/item_issues.rs:148
 msgid "%1 does not contain a valid Wi-Fi password."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:153
+#: src/ui_adapters/item_issues.rs:151
 msgid "%1 appears more than once."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:156
-msgid "%1 does not have a valid value."
+#: src/ui_adapters/item_issues.rs:154
+msgid "Check %1."
 msgstr ""
 
 #: src/ui_adapters/keyring_controller.rs:140
@@ -7678,199 +7452,174 @@ msgid "Choose an existing program using an absolute path."
 msgstr ""
 
 #: src/ui_adapters/markdown_document.rs:185
-msgid "The Markdown document could not be prepared."
+msgid "The formatted text could not be shown."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:35
-msgid "The pairing data could not be located."
+#: src/ui_adapters/peers_controller/devices.rs:38
+#: src/ui_adapters/peers_controller/pairing.rs:76
+#: src/ui_adapters/peers_controller/resume.rs:157
+#: src/ui_adapters/peers_controller.rs:447
+msgid "Could not load your devices."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:44
-#: src/ui_adapters/peers_controller/pairing.rs:192
-msgid "The local recovery listener could not be started."
+#: src/ui_adapters/peers_controller/devices.rs:47
+#: src/ui_adapters/peers_controller/pairing.rs:193
+msgid "Could not prepare reconnection."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:62
-msgid "Loading paired devices…"
+#: src/ui_adapters/peers_controller/devices.rs:99
+msgid "Could not load your device names. The devices are still paired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:98
-msgid "The local names could not be loaded. The trust is kept."
+#: src/ui_adapters/peers_controller/devices.rs:179
+msgid "Disconnecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:115
-msgid "There are no authorized devices. Create an invitation to pair Android."
+#: src/ui_adapters/peers_controller/devices.rs:223
+msgid "Wait for the connection to finish, then rename."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:117
-msgid ""
-"Devices recovered. Select one and choose Reconnect; you do not need to "
-"repeat the emoji."
+#: src/ui_adapters/peers_controller/devices.rs:229
+msgid "Choose a paired device."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:183
-msgid "Closing the session. The saved trust is kept."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:228
-msgid "Wait for the connection operation to finish before renaming."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:234
-msgid "Select a paired device."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:244
-#: src/ui_adapters/peers_controller/devices.rs:274
-msgid "The device is no longer authorized."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:249
-msgid "The device profile could not be located."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:273
-msgid ""
-"Use up to 64 characters and 256 bytes, without control or line-break "
-"characters."
-msgstr ""
-
+#: src/ui_adapters/peers_controller/devices.rs:239
 #: src/ui_adapters/peers_controller/devices.rs:275
-msgid "The name could not be saved. The identity and the trust are kept."
+msgid "This device is no longer paired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:320
-msgid ""
-"Wait for the synthetic vault operation to finish before changing the profile."
+#: src/ui_adapters/peers_controller/devices.rs:245
+#: src/ui_adapters/peers_controller/devices.rs:277
+msgid "Could not save the name. Try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:326
-msgid "Cancel the pending pairing before deleting devices."
+#: src/ui_adapters/peers_controller/devices.rs:272
+msgid "Enter a shorter name on a single line."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:351
-msgid "Closing the session and cleaning up the pairing profile…"
+#: src/ui_adapters/peers_controller/devices.rs:325
+msgid "Cancel the current pairing first."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:414
-msgid "Device forgotten on this computer. To pair it again, compare a new SAS."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/devices.rs:418
-msgid ""
-"Pairing profile deleted. Create an invitation to start from scratch. The "
-"vault and OpenPGP are kept."
+#: src/ui_adapters/peers_controller/devices.rs:348
+msgid "Unpairing…"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/devices.rs:423
-msgid ""
-"The deletion was not completed. No other identity was created. You can retry "
-"the profile reset."
+msgid "Now forget this computer on the phone too."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:457
-msgid "Checking…"
+#: src/ui_adapters/peers_controller/devices.rs:440
+msgid "Could not finish unpairing."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:459
-msgid "Direct"
+#: src/ui_adapters/peers_controller/devices.rs:474
+msgid "Checking the connection…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:581
+#: src/ui_adapters/peers_controller/devices.rs:475
+#: src/ui_adapters/peers_controller/network.rs:15
+msgid "Local network"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/devices.rs:476
+msgid "Direct over the Internet"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/devices.rs:477
+msgid "Over the Internet, through the server"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/devices.rs:598
 msgid "Device %1"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:127
-msgid "Reviewing the offered key…"
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:46
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:503
+msgid "The key was imported into GnuPG, but the phone got no confirmation."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:148
-msgid "Receiving the key from the phone…"
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:68
+msgid "The phone canceled. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:155
-msgid "Key received and verified (SHA-256). Importing into GnuPG…"
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:70
+msgid "The phone canceled. The key may already be in GnuPG; check it in Keys."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:163
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:72
+msgid "Time ran out. Nothing was imported."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:74
+msgid "Time ran out. The key may already be in GnuPG; check it in Keys."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:77
 msgid ""
-"Key imported into GnuPG and checked with the challenge. The phone received "
-"the confirmation."
+"The key arrived incomplete. Nothing was imported. Send it again from the "
+"phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:169
-msgid "Transfer rejected. Nothing was received."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:176
-msgid "The phone canceled the transfer. What was received was discarded."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:183
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:80
 msgid ""
-"The transfer expired (5 minutes after the offer). What was received was "
-"discarded."
+"The key arrived damaged. Nothing was imported. Send it again from the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:194
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:83
+msgid "The phone stopped the transfer. Nothing was imported."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:86
 msgid ""
-"The transfer did not respect the announced order or size. What was received "
-"was discarded."
+"The phone stopped the transfer. The key may already be in GnuPG; check it in "
+"Keys."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:197
-msgid "The received key does not match the offer (SHA-256). It was discarded."
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:88
+msgid "Connection lost. Nothing was imported."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:201
-msgid "The phone interrupted the transfer. What was received was discarded."
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:90
+msgid "Connection lost. The key may already be in GnuPG; check it in Keys."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:206
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:93
+msgid "The key could not be received. Send it again from the phone."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:96
 msgid ""
-"The connection was lost before finishing. What was received was discarded."
+"The key could not be checked. It may already be in GnuPG; check it in Keys."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:211
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:133
+msgid "Your answer could not be sent. Send the key again from the phone."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:264
+msgid "Key imported"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:270
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:391
+msgid "Key rejected. Nothing was received."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:389
+msgid "Waiting for the key from the phone…"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:515
 msgid ""
-"The key could not be imported or checked. What was received was discarded."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:318
-msgid "Accepted. Waiting for the phone's key…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:320
-msgid "You rejected the transfer. Nothing will be received."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:342
-msgid ""
-"Your decision could not be sent: the session changed or the offer expired."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:384
-msgid ""
-"Key imported. Checking that it decrypts the challenge; GnuPG may ask for its "
-"passphrase…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:386
-msgid "Importing the key into GnuPG…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:419
-msgid "Key imported and checked. Sending the confirmation to the phone…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/inbound_key_transfer.rs:430
-msgid "The session changed before importing. Nothing was imported."
+"The connection changed. Nothing was imported. Send the key again from the "
+"phone."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:102
 msgid ""
-"Your key could not be exported: the passphrase was canceled or the key is "
-"not available. No private material was sent."
+"The key was not sent. The passphrase may have been canceled, or the key is "
+"not available."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:115
@@ -7878,7 +7627,8 @@ msgid "The phone or the session does not support the synthetic transfer."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:118
-msgid "A transfer has already been started in this session."
+msgid ""
+"Another key transfer is in progress. Wait for it to finish and try again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:121
@@ -7891,54 +7641,41 @@ msgid "The transfer expired. Start the test again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:127
-msgid "The session or generation changed. Reconnect before trying again."
+#: src/ui_adapters/peers_controller/key_transfer.rs:200
+#: src/ui_adapters/peers_controller/key_transfer.rs:333
+msgid "The connection to the phone changed. The key was not sent; try again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/key_transfer.rs:180
 msgid "The synthetic transfer is only available in Desktop debug builds."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:194
-msgid "Select an authorized, connected phone."
+#: src/ui_adapters/peers_controller/key_transfer.rs:193
+msgid "Choose a connected phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:202
-msgid "The session changed. Reopen the confirmation."
+#: src/ui_adapters/peers_controller/key_transfer.rs:219
+msgid "This key cannot be sent. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:221
-msgid ""
-"The chosen key is not valid. Reopen the selection and check its fingerprint."
+#: src/ui_adapters/peers_controller/key_transfer.rs:247
+msgid "The phone is not ready. Open KryptoPass on it and try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/key_transfer.rs:249
-msgid "The phone is no longer connected or cannot receive this key."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/key_transfer.rs:256
-msgid "The active session's owner could not be accessed."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/key_transfer.rs:334
-msgid ""
-"The session changed before the transfer was activated. No private material "
-"will be sent."
+#: src/ui_adapters/peers_controller/key_transfer.rs:255
+msgid "The key could not be sent. Reconnect the phone and try again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:13
-msgid "Chosen interface without address"
+msgid "Chosen network not connected"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:14
 msgid "No local network"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:15
-msgid "LAN on %1 addresses"
-msgstr ""
-
 #: src/ui_adapters/peers_controller/network.rs:16
-msgid "LAN off with VPN"
+msgid "Local network paused by VPN"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:17
@@ -7946,7 +7683,7 @@ msgid "LAN off (relay only)"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:18
-msgid "LAN unavailable"
+msgid "Local network unavailable"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:22
@@ -7958,238 +7695,180 @@ msgid "Internet"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:24
-msgid "Internet paused: no VPN"
+msgid "Internet paused: connect your VPN"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:25
-msgid "Internet paused: VPN not verifiable"
+msgid "Internet paused: cannot check the VPN"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:26
 msgid "Internet unavailable"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:46
+#: src/ui_adapters/peers_controller/network.rs:47
 msgid ""
-"The network privacy policy could not be read. Recovery connections are "
-"blocked until the settings are repaired."
+"Could not read the network settings, so nothing will connect. Check "
+"“Internet only through a VPN”, then change an option to save again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:79
+#: src/ui_adapters/peers_controller/network.rs:80
 msgid "All"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:83
+#: src/ui_adapters/peers_controller/network.rs:84
 msgid "network"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:84
+#: src/ui_adapters/peers_controller/network.rs:85
 msgid "VPN"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:85
+#: src/ui_adapters/peers_controller/network.rs:86
 msgid "virtual"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:101
-msgid "%1 (not connected)"
+#: src/ui_adapters/peers_controller/network.rs:102
+msgid "%1 — not connected"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:162
-msgid "The LAN interface could not be saved. No changes were applied."
+#: src/ui_adapters/peers_controller/network.rs:164
+msgid "Could not save the chosen network. Nothing changed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:206
-msgid "The network policy file could not be located. No changes were applied."
+#: src/ui_adapters/peers_controller/network.rs:209
+#: src/ui_adapters/peers_controller/network.rs:234
+msgid "Could not save the network settings. Nothing changed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:228
-msgid "The network policy could not be saved. No changes were applied."
+#: src/ui_adapters/peers_controller/network.rs:263
+#: src/ui_adapters/peers_controller.rs:473
+msgid "Connection closed because the network settings changed."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/network.rs:256
+#: src/ui_adapters/peers_controller/network.rs:273
 msgid ""
-"The network policy changed. The operation is being closed and its previous "
-"route will not be reused."
+"The server and the chosen local network went back to their defaults. Check "
+"both."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:49
-msgid "Preparing the LAN reconnection with this device…"
+#: src/ui_adapters/peers_controller/pairing.rs:48
+msgid "Preparing to reconnect…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:63
+#: src/ui_adapters/peers_controller/pairing.rs:64
 msgid ""
-"LAN listener ready. Open KryptoPass on Android and choose Reconnect for this "
-"Desktop."
+"Open KryptoPass on your phone. If it does not connect, select “Reconnect”."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:67
-msgid "This device is no longer authorized on this computer."
+#: src/ui_adapters/peers_controller/pairing.rs:68
+msgid "This device is no longer paired. Pair it again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:71
-msgid "The LAN listener could not be started. Check the network and try again."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing.rs:75
-msgid "The existing profile could not be opened. No new identity was created."
+#: src/ui_adapters/peers_controller/pairing.rs:72
+msgid "Could not prepare reconnection. Check the network and try again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/pairing.rs:130
-msgid "Opening the identity protected by the system keyring…"
+msgid "Preparing to pair…"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/pairing.rs:165
-msgid ""
-"The network policy file could not be located. No connection was started."
+#: src/ui_adapters/peers_controller/pairing.rs:173
+msgid "Could not read the network settings, so nothing was connected."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:172
-msgid ""
-"The network privacy policy could not be read. No connection was started."
+#: src/ui_adapters/peers_controller/pairing.rs:181
+msgid "Could not save the network settings, so nothing was connected."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:179
-msgid "The network policy could not be saved. No connection was started."
+#: src/ui_adapters/peers_controller/pairing.rs:245
+msgid "Could not use the connection server. Check it in Connection Options."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:244
-msgid "The Internet connection server could not be prepared."
+#: src/ui_adapters/peers_controller/pairing.rs:281
+#: src/ui_adapters/peers_controller.rs:442
+msgid "Pairing rejected."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/pairing.rs:277
-msgid "Waiting for the phone's confirmation…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing.rs:279
-msgid "Rejecting…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing.rs:302
-msgid "Operation canceled. The trust already saved is kept."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing/worker.rs:204
-msgid "Scan the QR code from Android or copy the connection code."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing/worker.rs:227
-msgid "Compare the seven emoji with Android and confirm on both screens."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing/worker.rs:260
-#: src/ui_adapters/peers_controller.rs:535
-msgid "Trust saved. Opening the authenticated session…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/pairing/worker.rs:299
-msgid ""
-"The session did not pass the security check. The saved trust is kept, but "
-"the connection was stopped."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/resume.rs:157
-msgid "The saved devices could not be loaded."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:350
-msgid "Ready for a local test with the emulator."
-msgstr ""
-
+#: src/ui_adapters/peers_controller/pairing.rs:303
 #: src/ui_adapters/peers_controller.rs:438
-msgid "Operation canceled."
+msgid "Canceled"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/pairing/worker.rs:252
+#: src/ui_adapters/peers_controller.rs:531
+msgid "Connecting…"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/pairing/worker.rs:290
+msgid ""
+"Connection stopped because a security check failed. The device is still "
+"paired."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:440
-msgid "The invitation or connection expired. Generate another code."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:442
-msgid "Pairing rejected. No trust was granted."
+msgid "The pairing code expired."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:444
-msgid ""
-"The system keyring could not be accessed to open this computer's identity."
+msgid "Could not open the system keyring."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:447
-msgid "This computer's pairing data could not be loaded."
+#: src/ui_adapters/peers_controller.rs:449
+msgid "The device was paired but could not connect."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:450
-msgid ""
-"The trust was saved, but the active session could not be opened. You can "
-"reconnect."
+msgid "Could not connect to the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:453
+#: src/ui_adapters/peers_controller.rs:452
 msgid ""
-"The phone did not complete the network connection. Check its error and "
-"generate another invitation; no identities have been verified yet."
+"The security check was not completed, so the device was not paired. Create a "
+"new code."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:456
 msgid ""
-"The cryptographic verification was not completed. The device was not "
-"authorized. Generate a new invitation."
+"Internet is paused: cannot check for a VPN. Use the local network or turn "
+"off “Internet only through a VPN”."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:460
 msgid ""
-"It cannot be checked whether the Internet connection goes through a VPN on "
-"this system, so it was paused."
+"“Internet only through a VPN” is on, and your Internet is not going through "
+"one. Connect your VPN."
 msgstr ""
 
 #: src/ui_adapters/peers_controller.rs:464
 msgid ""
-"You chose to use the Internet only through a VPN and no VPN is active now. "
-"Connect it to continue."
+"Local network paused because of the VPN. Turn on “Local network with VPN” or "
+"disconnect the VPN."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:468
-msgid ""
-"A VPN is connected and “Local network with VPN” is off, so the local network "
-"is not used."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:473
+#: src/ui_adapters/peers_controller.rs:469
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:478
+#: src/ui_adapters/peers_controller.rs:476
+msgid "Connection closed because your network changed. Try again."
+msgstr ""
+
+#: src/ui_adapters/peers_controller.rs:480
 msgid ""
-"The privacy policy changed. The operation was closed without reusing its "
-"previous route."
+"Connection blocked: could not check your network. Check that you are online "
+"and try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:482
-msgid ""
-"The network route changed. The operation was closed and not retried over "
-"another interface."
+#: src/ui_adapters/peers_controller.rs:534
+msgid "Reconnecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:485
-msgid "The system route could not be verified. The connection was blocked."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:538
-msgid "Waiting to recover the connection with the authorized device…"
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:541
-msgid "Device connected. Authenticated session active."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:544
-msgid "Device disconnected. The saved trust is kept."
-msgstr ""
-
-#: src/ui_adapters/peers_controller.rs:547
-msgid ""
-"The session was interrupted. The saved trust is kept; you can reconnect."
+#: src/ui_adapters/peers_controller.rs:540
+msgid "Disconnected"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/sas_names.rs:8
@@ -8513,7 +8192,7 @@ msgid "Pin"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/server.rs:21
-msgid "Enter a server name such as signal.kryptopass.org, without a path."
+msgid "Enter just the server name, such as signal.kryptopass.org."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/server.rs:33
@@ -8524,430 +8203,289 @@ msgstr ""
 msgid "Checking the server…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:93
-msgid "Pair a device first: the check signs with this computer's identity."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/server.rs:96
-msgid "Server OK · TURN available"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/server.rs:98
-msgid "Server OK · TURN: this computer is not on the server's access list"
-msgstr ""
-
 #: src/ui_adapters/peers_controller/server.rs:100
-msgid "Server OK · TURN unavailable"
+msgid "Connect your VPN to check the server."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/server.rs:101
-msgid "The server does not answer"
+#: src/ui_adapters/peers_controller/server.rs:102
+msgid "Could not check the server: cannot check for a VPN."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:104
+msgid "Could not check the server. Check that you are online and try again."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:109
+msgid ""
+"Could not check the server. If you have not paired a device yet, pair one "
+"first."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:114
+msgid "Server available"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:117
+msgid ""
+"The server responds but has not authorized this computer. Internet "
+"connections may fail on some networks."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:121
+msgid ""
+"The server responds but cannot relay right now. Internet connections may "
+"fail on some networks."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/server.rs:124
+msgid ""
+"The server is not responding, so Internet connections will not work. Check "
+"its name and your connection."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/vault_sync.rs:7
-msgid "This computer's Sync settings could not be accessed."
+msgid "The sync settings could not be saved. Try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:120
+#: src/ui_adapters/peers_controller/vault_sync.rs:11
+msgid "Received changes could not be shown. KryptoPass will try again."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/vault_sync.rs:124
+msgid "Turn it on on the phone too, in Linked devices > this computer."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/vault_sync.rs:126
+msgid "The phone keeps what it already received."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/vault_sync.rs:261
 msgid ""
-"Sync enabled. If the phone does not have it enabled yet, enable it there: "
-"Devices → this Desktop → Sync my vault."
+"The key was sent, but sync was not turned on. Turn it on in this device."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:122
-msgid "Sync turned off. The vault did not change."
+#: src/ui_adapters/peers_controller/vault_sync.rs:319
+msgid "The key was not unlocked. Try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:179
-msgid "Vault synced: %1 received."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/vault_sync.rs:251
-msgid "Key sent: its items now sync with the phone."
-msgstr ""
-
-#: src/ui_adapters/peers_controller/vault_sync.rs:306
-msgid "Key unlocked. Syncing will continue in a few seconds."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:13
-#: src/ui_adapters/secrets_controller/organize.rs:163
-#: src/ui_adapters/secrets_controller/organize.rs:213
-#: src/ui_adapters/secrets_controller.rs:474
-msgid "The selected item is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:20
-msgid "Opening both versions…"
+#: src/ui_adapters/secrets_controller/conflicts.rs:14
+#: src/ui_adapters/secrets_controller/organize.rs:165
+#: src/ui_adapters/secrets_controller/organize.rs:216
+#: src/ui_adapters/secrets_controller.rs:472
+msgid "The item was not found. Reload the vault."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:34
-msgid "Review the differences"
+msgid "The differences were already resolved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:38
-msgid "This item no longer has conflicts."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:43
+#: src/ui_adapters/secrets_controller/conflicts.rs:39
 msgid ""
-"One of the versions uses a key that is not on this device. Resolve it from a "
+"This computer does not have the key for one of the versions. Choose from a "
 "device that has it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:45
-msgid "The conflicting versions could not be opened."
+#: src/ui_adapters/secrets_controller/conflicts.rs:41
+#: src/ui_adapters/secrets_controller/conflicts.rs:141
+msgid "The two versions could not be opened. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:84
-msgid "The combination selection is not valid."
+#: src/ui_adapters/secrets_controller/conflicts.rs:80
+msgid "Choose which version to keep for each field."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:111
-msgid "Saving the combination…"
+#: src/ui_adapters/secrets_controller/conflicts.rs:108
+msgid "Your choice could not be saved. Both versions are still stored."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:113
-msgid "The combination could not be saved. The conflict is still open."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:146
-msgid "The conflicting versions could not be shown."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:221
+#: src/ui_adapters/secrets_controller/conflicts.rs:216
 #: src/ui_adapters/secrets_projection/expanded.rs:93
 msgid "Yes"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:221
+#: src/ui_adapters/secrets_controller/conflicts.rs:216
 #: src/ui_adapters/secrets_projection/expanded.rs:95
 msgid "No"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:233
-msgid "Chosen icon"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/conflicts.rs:259
+#: src/ui_adapters/secrets_controller/conflicts.rs:254
 msgid "Name"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:260
+#: src/ui_adapters/secrets_controller/conflicts.rs:255
 msgid "Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:261
+#: src/ui_adapters/secrets_controller/conflicts.rs:256
 msgid "Favorite"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:262
+#: src/ui_adapters/secrets_controller/conflicts.rs:257
 msgid "In the trash"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:263
+#: src/ui_adapters/secrets_controller/conflicts.rs:258
 msgid "Icon"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/detail.rs:36
-msgid "The selected item could not be opened."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:113
-msgid "Item loaded"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:119
-msgid "The item's content could not be shown."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:127
-msgid "This item is encrypted for a key that is not on this device."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:129
-msgid "The item's content could not be opened."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:248
-msgid ""
-"The QR code could not be generated. The content may exceed the code's "
-"capacity."
-msgstr ""
-
+#: src/ui_adapters/secrets_controller/detail.rs:116
+#: src/ui_adapters/secrets_controller/detail.rs:128
 #: src/ui_adapters/secrets_controller/editor.rs:22
-#: src/ui_adapters/secrets_controller/editor.rs:85
-msgid "The item could not be prepared for editing."
-msgstr ""
-
 #: src/ui_adapters/secrets_controller/editor.rs:38
-#: src/ui_adapters/secrets_controller/editor.rs:91
-msgid "The item could not be opened for editing."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:43
-msgid "Opening item…"
-msgstr ""
-
 #: src/ui_adapters/secrets_controller/editor.rs:80
-msgid "Item ready to edit"
+#: src/ui_adapters/secrets_controller/editor.rs:86
+msgid "The item could not be opened. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:100
-msgid "Unlock the vault before saving an item."
+#: src/ui_adapters/secrets_controller/detail.rs:247
+msgid "Could not create the QR code. The content may be too long."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:109
-msgid "There is no open draft to save."
+#: src/ui_adapters/secrets_controller/editor.rs:95
+msgid "Unlock the vault to save the item."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:119
-msgid "The draft exceeds the allowed size."
+#: src/ui_adapters/secrets_controller/editor.rs:115
+msgid "The item is too large. Shorten the notes or fields."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:125
-msgid "The item draft is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:132
-msgid "The draft no longer matches the open item."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:147
-#: src/ui_adapters/secrets_controller/editor.rs:155
-msgid "Import an SSH key before saving the item."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:166
-msgid "Review the item's data and who has access."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:175
-msgid "Saving item…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:243
-msgid "Choose a local image."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:264
+#: src/ui_adapters/secrets_controller/editor.rs:129
+#: src/ui_adapters/secrets_controller/mutation.rs:58
 msgid ""
-"That image cannot be used. Choose a static PNG, JPEG or WebP of up to 4 MB, "
-"with sides of up to 4096 pixels and at most 4 million pixels."
+"This item changed while you were editing it. Copy your changes and open it "
+"again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:281
-msgid "Select a local SSH private key file."
+#: src/ui_adapters/secrets_controller/editor.rs:145
+#: src/ui_adapters/secrets_controller/editor.rs:153
+msgid "Choose the SSH key file before saving."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:164
+msgid "Could not save. Check the fields and who has access."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:241
+#: src/ui_adapters/secrets_controller/editor.rs:278
+#: src/ui_adapters/secrets_controller/editor.rs:352
+msgid "Choose a file on this computer."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:262
+msgid ""
+"That image cannot be used. Choose a PNG, JPEG or WebP without animation, up "
+"to 4 MB and 2000 × 2000 pixels."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/editor.rs:335
+msgid "The SSH key could not be imported. Choose an OpenSSH private key file."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:386
+msgid "The QR code could not be read. Try again."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:392
 msgid ""
-"The SSH key could not be imported. Use a valid OpenSSH private key and check "
-"its passphrase."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:352
-msgid "Select a local image with the authenticator's QR code."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:387
-msgid "The TOTP settings could not be prepared."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:393
-msgid ""
-"The authenticator could not be read. Choose a PNG or JPEG image of up to 8 "
-"MB with a single valid TOTP QR code."
+"The QR code could not be read. Choose a PNG or JPEG image, up to 8 MB, with "
+"a single code."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/generator.rs:18
-msgid "Unlock the vault before generating a password."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/generator.rs:23
-#: src/ui_adapters/secrets_controller/generator.rs:40
-msgid "The password could not be generated."
+msgid "Unlock the vault to generate a password."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/history.rs:42
-msgid "That version of the item could not be opened."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:20
-msgid "Loading vault…"
+msgid "That version could not be opened. Try again."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:50
-msgid "Vault loaded"
+#: src/ui_adapters/secrets_controller/lifecycle.rs:54
+msgid "The vault could not be opened. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:56
-#: src/ui_adapters/secrets_controller/lifecycle.rs:59
-msgid "The vault could not be loaded."
-msgstr ""
-
+#: src/ui_adapters/secrets_controller/lifecycle.rs:70
 #: src/ui_adapters/secrets_controller/lifecycle.rs:76
-#: src/ui_adapters/secrets_controller/lifecycle.rs:82
-msgid "Select an existing local vault file."
+msgid "Choose a vault file on this computer."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:99
-msgid "Validating the restored vault…"
+#: src/ui_adapters/secrets_controller/lifecycle.rs:113
+msgid "The restored vault could not be opened. Try another backup."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:114
-msgid "Restored vault ready. Unlock it to access its secrets."
+#: src/ui_adapters/secrets_controller/lifecycle.rs:137
+msgid "Unlock your computer session to open the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:117
-msgid "Vault selected, but the preference could not be confirmed as saved."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:124
+#: src/ui_adapters/secrets_controller/lifecycle.rs:180
 msgid ""
-"The restored vault could not be opened. The active vault did not change."
+"This computer does not have the key for this vault. Import it to unlock the "
+"vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:134
-msgid "Wait for saving to finish before locking the vault."
+#: src/ui_adapters/secrets_controller/lifecycle.rs:191
+msgid "The vault could not be unlocked. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:150
-msgid "Unlock the desktop session before accessing the vault."
+#: src/ui_adapters/secrets_controller/lifecycle.rs:210
+msgid "Could not save the settings. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:156
-msgid "Wait for the operation to finish before accessing the vault."
+#: src/ui_adapters/secrets_controller/lifecycle.rs:224
+msgid "That key cannot be used. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:171
-msgid "Checking your OpenPGP key…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:196
-msgid "Vault available. Its content opens when you select it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:200
-msgid ""
-"This computer has no private key for this vault. Import your key to unlock "
-"it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:214
-msgid "Your key could not be verified. The vault is still locked."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:233
-msgid "The initial settings could not be saved."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:247
-msgid "The key chosen for the vault is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:252
-msgid "The vault's primary key could not be saved."
+#: src/ui_adapters/secrets_controller/lifecycle.rs:229
+msgid "Could not change the vault key. Try again."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/mutation.rs:51
-msgid ""
-"The chosen item already has a link. Choose another one or remove its link "
-"first."
+msgid "That item is already linked to another. Choose a different one."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/mutation.rs:54
 msgid ""
-"The linked item is no longer available. Choose another one or select No link."
+"The linked item is no longer available. Choose another one or remove the "
+"link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/mutation.rs:56
-msgid "The item is not valid. Check its fields."
+#: src/ui_adapters/secrets_controller/organize.rs:26
+msgid "Choose another icon or color."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/mutation.rs:58
-msgid ""
-"This item changed while you were editing it. Open it again so you do not "
-"lose those changes."
+#: src/ui_adapters/secrets_controller/organize.rs:37
+#: src/ui_adapters/secrets_controller/organize.rs:96
+#: src/ui_adapters/secrets_controller/organize.rs:124
+#: src/ui_adapters/secrets_controller/organize.rs:246
+msgid "The folder was not found. Reload the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:27
-msgid "The folder's icon or color is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:38
-#: src/ui_adapters/secrets_controller/organize.rs:97
-#: src/ui_adapters/secrets_controller/organize.rs:126
-#: src/ui_adapters/secrets_controller/organize.rs:244
-msgid "The selected folder is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:50
-#: src/ui_adapters/secrets_controller/organize.rs:141
-#: src/ui_adapters/secrets_controller/organize.rs:174
-msgid "The destination folder is not valid."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:57
-msgid "Saving folder…"
+#: src/ui_adapters/secrets_controller/organize.rs:49
+#: src/ui_adapters/secrets_controller/organize.rs:139
+#: src/ui_adapters/secrets_controller/organize.rs:176
+msgid "The destination folder was not found. Choose another one."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/organize.rs:101
-msgid "Reordering folder…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:103
-msgid "The folder's order could not be changed."
+msgid "The folder could not be reordered. Try again."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/organize.rs:145
-msgid "Moving folder…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:146
 msgid ""
-"The folder could not be moved. It cannot be placed inside itself or its "
-"descendants."
+"The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:181
-msgid "Moving item…"
+#: src/ui_adapters/secrets_controller.rs:478
+msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:221
-msgid "Deleting item…"
+#: src/ui_adapters/secrets_controller.rs:511
+msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:254
-msgid "Deleting folder…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:392
-msgid "Vault not loaded"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:479
-msgid "Updating item…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:481
-msgid "The item could not be updated."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:516
-msgid "Unlock the vault before modifying it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:546
-msgid "Changes saved"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:550
-msgid "Change saved; the list could not be updated. Reload it."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller.rs:553
-msgid "Change saved; the list could not be updated."
+#: src/ui_adapters/secrets_controller.rs:541
+msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
 #: src/ui_adapters/secrets_projection/content.rs:407
@@ -8972,68 +8510,62 @@ msgid "Algorithm"
 msgstr ""
 
 #: src/ui_adapters/secrets_projection.rs:254
-msgid "Pending to open"
+msgid "Not opened yet"
 msgstr ""
 
 #: src/ui_adapters/secrets_projection.rs:256
-msgid "Not readable on this device"
+msgid "Key missing"
 msgstr ""
 
-#: src/ui_adapters/sensitive_clipboard.rs:83
-msgid "The sensitive content could not be copied to the clipboard."
+#: src/ui_adapters/sensitive_clipboard.rs:82
+msgid "Could not copy. Try again."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:151
+#: src/ui_adapters/synthetic_key_transfer.rs:150
+msgid "A key from your vault. It will be added to GnuPG."
+msgstr ""
+
+#: src/ui_adapters/synthetic_key_transfer.rs:152
 msgid ""
-"This is a key from your vault and it is not in GnuPG: it will be created "
-"when you import it."
+"A key from your vault. The private key will be added to the public one in "
+"GnuPG."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:154
+#: src/ui_adapters/synthetic_key_transfer.rs:155
 msgid ""
-"This is a key from your vault. GnuPG only has its public part: the private "
-"part will be added."
+"This key is already in GnuPG. Anything new is added; nothing is deleted."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:157
+#: src/ui_adapters/synthetic_key_transfer.rs:158
+msgid "Rejected: your vault does not use this key. Nothing was received."
+msgstr ""
+
+#: src/ui_adapters/synthetic_key_transfer.rs:161
+msgid "Rejected: there is no vault on this computer yet."
+msgstr ""
+
+#: src/ui_adapters/synthetic_key_transfer.rs:164
+msgid "Rejected: GnuPG could not check the key. Send it again from the phone."
+msgstr ""
+
+#: src/ui_adapters/synthetic_key_transfer.rs:218
+msgid "The vault no longer uses this key. Nothing was imported."
+msgstr ""
+
+#: src/ui_adapters/synthetic_key_transfer.rs:221
 msgid ""
-"This is a key from your vault and it is already in GnuPG: it will be merged "
-"(new identities, subkeys and signatures). Nothing is deleted."
+"What arrived is not the expected passphrase-protected key. Nothing was "
+"imported."
 msgstr ""
 
-#: src/ui_adapters/synthetic_key_transfer.rs:160
+#: src/ui_adapters/synthetic_key_transfer.rs:225
 msgid ""
-"This key is not the active vault's primary key and does not encrypt any of "
-"its items. It was rejected automatically."
-msgstr ""
-
-#: src/ui_adapters/synthetic_key_transfer.rs:163
-msgid ""
-"There is no active vault to compare with. It was rejected automatically."
-msgstr ""
-
-#: src/ui_adapters/synthetic_key_transfer.rs:166
-msgid ""
-"GnuPG could not be queried to review the key. It was rejected automatically."
-msgstr ""
-
-#: src/ui_adapters/synthetic_key_transfer.rs:220
-msgid "The key no longer belongs to the active vault. Nothing was imported."
-msgstr ""
-
-#: src/ui_adapters/synthetic_key_transfer.rs:223
-msgid ""
-"The received block is not a single passphrase-protected private key with the "
-"offered fingerprint. Nothing was imported."
-msgstr ""
-
-#: src/ui_adapters/synthetic_key_transfer.rs:226
-msgid ""
-"GnuPG could not import the key. Check GnuPG and try again from the phone."
+"GnuPG could not import the key completely. Check it in Keys before sending "
+"it again."
 msgstr ""
 
 #: src/ui_adapters/synthetic_key_transfer.rs:229
 msgid ""
-"The key was imported into GnuPG, but the challenge could not be decrypted "
-"(passphrase canceled or wrong?). The phone will not receive a confirmation."
+"The key is in GnuPG but could not be checked, so the phone gets no "
+"confirmation. Send it again to check it."
 msgstr ""
