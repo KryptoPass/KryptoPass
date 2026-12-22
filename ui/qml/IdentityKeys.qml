@@ -222,21 +222,16 @@ Controls.ScrollView {
         IdentityRow {
             visible: root.own
             indicator: "dialog-password"
-            title: KI18n.i18n("Forget passphrase when the vault locks (gpg-agent)")
-            help: root.wording.tips.forgetOnLock
-            Controls.Switch {
-                Accessible.name: KI18n.i18n("Forget passphrase when the vault locks")
-                checked: !!root.selectedKey?.meta.forgetOnLock || (root.isVaultKey && root.keyStore.forgetOnLock)
+            title: KI18n.i18n("Ask for the passphrase again")
+            help: root.wording.tips.keepPassphrase
+            KeepPassphraseBox {
+                keep: root.selectedKey?.meta.keepPassphrase || root.keyStore.defaultKeep(root.isVaultKey)
                 enabled: root.available && root.hasSecret
-                onToggled: {
-                    if (root.isVaultKey)
-                        root.keyStore.forgetOnLockRequested(checked);
-                    root.keyStore.editCatalog({
-                        action: "forget",
+                onChosen: keep => root.keyStore.editCatalog({
+                        action: "keepPassphrase",
                         fingerprint: root.selectedKey.id,
-                        enabled: checked
-                    });
-                }
+                        keep
+                    })
             }
         }
         IdentityRow {

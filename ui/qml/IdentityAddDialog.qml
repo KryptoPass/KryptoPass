@@ -21,6 +21,8 @@ Controls.Dialog {
     title: step === 0 ? KI18n.i18nc("@action", "Add Identity") : KI18n.i18nc("@title", "KryptoPass Settings")
     standardButtons: Controls.Dialog.Close
     closePolicy: Controls.Popup.NoAutoClose
+    /// Empty until the person picks one, so the default can follow the vault key.
+    property string chosenKeep: ""
     function start() {
         step = 0;
         waiting = false;
@@ -34,7 +36,7 @@ Controls.Dialog {
         if (!key)
             return;
         label.text = key.title;
-        dedicated.checked = !!key.meta.forgetOnLock;
+        chosenKeep = key.meta.keepPassphrase || "";
         useDefault.checked = keyStore.isPrimary(value);
         step = 1;
         open();
@@ -118,13 +120,19 @@ Controls.Dialog {
                 Accessible.name: placeholderText
             }
             Controls.CheckBox {
-                id: dedicated
-                text: KI18n.i18n("Forget passphrase when the vault locks (gpg-agent)")
-            }
-            Controls.CheckBox {
                 id: useDefault
                 text: KI18n.i18nc("@action:button", "Use as Vault Key")
                 enabled: !!root.identity?.canEncrypt && !!root.identity?.hasSecret
+            }
+            RowLayout {
+                Controls.Label {
+                    text: KI18n.i18n("Ask for the passphrase again")
+                }
+                KeepPassphraseBox {
+                    Layout.fillWidth: true
+                    keep: root.chosenKeep || root.keyStore.defaultKeep(useDefault.checked)
+                    onChosen: keep => root.chosenKeep = keep
+                }
             }
             Controls.Button {
                 text: KI18n.i18nc("@action:button", "Save")
@@ -137,7 +145,7 @@ Controls.Dialog {
                         label: label.text,
                         own: true,
                         person: null,
-                        forget: dedicated.checked
+                        keep: root.chosenKeep || null
                     });
                 }
             }

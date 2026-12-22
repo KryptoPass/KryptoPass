@@ -14,8 +14,7 @@ Rectangle {
     property url logo: ""
     signal restoreRequested
     signal handbookRequested(string section)
-    // `dedicated` marks a key created here, which can be forgotten on lock safely.
-    signal setupFinished(string vaultKey, bool dedicated)
+    signal setupFinished(string vaultKey)
 
     property int step: 0
     property int previousStep: 0
@@ -65,7 +64,7 @@ Rectangle {
             step = 2;
             return;
         }
-        setupFinished(key.id, false);
+        setupFinished(key.id);
     }
 
     function importKey(url) {
@@ -429,7 +428,7 @@ Rectangle {
                     highlighted: root.backedUp
                     flat: !root.backedUp
                     enabled: !root.busy
-                    onClicked: root.setupFinished(root.chosenKey, true)
+                    onClicked: root.setupFinished(root.chosenKey)
                 }
             }
         }

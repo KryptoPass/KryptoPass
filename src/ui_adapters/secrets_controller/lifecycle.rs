@@ -32,7 +32,7 @@ impl qobject::SecretsController {
                   result: anyhow::Result<(
                 StoreSnapshot,
                 Option<app_paths::SetupState>,
-                Option<PrimaryKey>,
+                Option<KeyFingerprint>,
             )>| {
                 if controller.as_ref().rust().load_operation != operation {
                     return;
@@ -138,7 +138,7 @@ impl qobject::SecretsController {
         self.as_mut().clear_sensitive_state_contents();
         self.as_mut().clear_error();
         self.as_mut().set_locked(true);
-        self.as_mut().forget_primary_passphrase();
+        crate::key_times::lock();
         self.as_mut()
             .set_status(QString::from(i18n!("Vault locked")));
         self.as_mut().vault_locked();
@@ -169,12 +169,7 @@ impl qobject::SecretsController {
         self.as_mut().set_unlocking(true);
         self.as_mut()
             .set_status(QString::from(i18n!("Checking your OpenPGP key…")));
-        let primary = self
-            .as_ref()
-            .rust()
-            .primary
-            .as_ref()
-            .map(|key| key.fingerprint.clone());
+        let primary = self.as_ref().rust().primary.clone();
         // The vault stays covered until GnuPG proves access; pinentry may ask here.
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
@@ -224,12 +219,9 @@ impl qobject::SecretsController {
     }
 
     /// Finishes the first run, recording the chosen key as the vault's primary key.
-    ///
-    /// A key created only for KryptoPass is forgotten on lock; a personal key is
-    /// left alone until the user opts in, because the cache is shared by its keygrip.
-    pub fn complete_setup(mut self: Pin<&mut Self>, primary_key: &QString, dedicated: bool) {
+    pub fn complete_setup(mut self: Pin<&mut Self>, primary_key: &QString) {
         if !primary_key.to_string().trim().is_empty()
-            && !self.as_mut().store_primary_key(primary_key, dedicated)
+            && !self.as_mut().store_primary_key(primary_key)
         {
             return;
         }
@@ -246,35 +238,14 @@ impl qobject::SecretsController {
 
     /// Changes the default recipient for new items; existing items keep their keys.
     pub fn set_primary_key(mut self: Pin<&mut Self>, primary_key: &QString) {
-        self.as_mut().store_primary_key(primary_key, false);
+        self.as_mut().store_primary_key(primary_key);
     }
 
-    pub fn set_forget_on_lock(mut self: Pin<&mut Self>, enabled: bool) {
-        let Some(mut key) = self.as_ref().rust().primary.clone() else {
-            return;
-        };
-        key.forget_on_lock = enabled;
-        if write_primary_key(&key).is_err() {
-            self.as_mut()
-                .fail(i18n!("The primary key preference could not be saved."));
-            return;
-        }
-        self.apply_primary_key(Some(key));
-    }
-
-    pub(super) fn store_primary_key(
-        mut self: Pin<&mut Self>,
-        primary_key: &QString,
-        forget_on_lock: bool,
-    ) -> bool {
-        let Ok(fingerprint) = KeyFingerprint::parse(&primary_key.to_string()) else {
+    pub(super) fn store_primary_key(mut self: Pin<&mut Self>, primary_key: &QString) -> bool {
+        let Ok(key) = KeyFingerprint::parse(&primary_key.to_string()) else {
             self.as_mut()
                 .fail(i18n!("The key chosen for the vault is not valid."));
             return false;
-        };
-        let key = PrimaryKey {
-            fingerprint,
-            forget_on_lock,
         };
         if write_primary_key(&key).is_err() {
             self.as_mut()
@@ -292,59 +263,14 @@ impl qobject::SecretsController {
         }
     }
 
-    pub(super) fn apply_primary_key(mut self: Pin<&mut Self>, key: Option<PrimaryKey>) {
-        let value = QString::from(key.as_ref().map_or("", |key| key.fingerprint.as_str()));
-        let forget = key.as_ref().is_some_and(|key| key.forget_on_lock);
+    pub(super) fn apply_primary_key(mut self: Pin<&mut Self>, key: Option<KeyFingerprint>) {
+        let value = QString::from(key.as_ref().map_or("", KeyFingerprint::as_str));
+        crate::key_times::set_vault_key(key.clone());
         self.as_mut().rust_mut().primary = key;
         if *self.primary_key() != value {
             self.as_mut().rust_mut().primary_key = value;
-            self.as_mut().primary_key_changed();
+            self.primary_key_changed();
         }
-        if *self.forget_on_lock() != forget {
-            self.as_mut().rust_mut().forget_on_lock = forget;
-            self.forget_on_lock_changed();
-        }
-    }
-
-    /// Clears gpg-agent's cache for the primary key when the vault asks for it.
-    pub(super) fn forget_primary_passphrase(self: Pin<&mut Self>) {
-        let primary = self
-            .as_ref()
-            .rust()
-            .primary
-            .clone()
-            .filter(|key| key.forget_on_lock);
-        std::thread::spawn(move || {
-            let primary_wanted = primary.is_some();
-            let mut fingerprints = std::collections::BTreeSet::new();
-            if let Some(key) = primary {
-                fingerprints.insert(key.fingerprint.as_str().to_owned());
-            }
-            match crate::keyring::catalog::read() {
-                Ok(catalog) => fingerprints.extend(
-                    catalog
-                        .identities
-                        .into_iter()
-                        .filter(|(_, identity)| identity.forget_on_lock)
-                        .map(|(fingerprint, _)| fingerprint),
-                ),
-                Err(error) => tracing::warn!(%error, "could not read identity cache preferences"),
-            }
-            tracing::info!(
-                identities = fingerprints.len(),
-                vault_key = primary_wanted,
-                "Lock: forgetting gpg-agent passphrases"
-            );
-            for fingerprint in fingerprints {
-                let Ok(fingerprint) = KeyFingerprint::parse(&fingerprint) else {
-                    tracing::warn!(reason = "invalid_fingerprint", "Lock: forget skipped");
-                    continue;
-                };
-                if let Err(error) = GnuPgOpenPgp.forget_cached_passphrase(&fingerprint) {
-                    tracing::warn!(%error, "Lock: gpg-agent did not forget an identity");
-                }
-            }
-        });
     }
 
     pub(super) fn cancel_unlock(mut self: Pin<&mut Self>) {
@@ -363,7 +289,7 @@ impl qobject::SecretsController {
         // In-flight writes may finish, but access and read projections expire now.
         self.as_mut().cancel_unlock();
         self.as_mut().set_locked(true);
-        self.as_mut().forget_primary_passphrase();
+        crate::key_times::lock();
         self.as_mut().clear_sensitive_state_contents();
         unsafe { super::super::native_ffi::ffi::clear_owned() };
         self.as_mut().clear_error();
@@ -379,7 +305,7 @@ impl qobject::SecretsController {
         self.as_mut().cancel_unlock();
         self.as_mut().clear_sensitive_state_contents();
         self.as_mut().set_locked(true);
-        self.as_mut().forget_primary_passphrase();
+        crate::key_times::lock();
         self.as_mut().vault_locked();
     }
 }
@@ -468,28 +394,17 @@ fn answer_challenge(owned: Vec<KeyFingerprint>) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// The vault's primary key: its single default recipient, with its settings.
-pub(super) fn read_primary_key(session: &VaultSession) -> anyhow::Result<Option<PrimaryKey>> {
-    let Some(recipients) = session.vault().default_recipients()? else {
-        return Ok(None);
-    };
-    let Some(fingerprint) = recipients.as_slice().first().cloned() else {
-        return Ok(None);
-    };
-    let forget_on_lock = session.vault().settings_of(&fingerprint)?.forget_on_lock;
-    Ok(Some(PrimaryKey {
-        fingerprint,
-        forget_on_lock,
-    }))
+/// The vault's primary key: its single default recipient.
+pub(super) fn read_primary_key(session: &VaultSession) -> anyhow::Result<Option<KeyFingerprint>> {
+    let recipients = session.vault().default_recipients()?;
+    Ok(recipients.and_then(|recipients| recipients.as_slice().first().cloned()))
 }
 
-pub(super) fn write_primary_key(key: &PrimaryKey) -> anyhow::Result<()> {
+pub(super) fn write_primary_key(key: &KeyFingerprint) -> anyhow::Result<()> {
     let mut session = open_session()?;
-    let vault = session.vault_mut();
-    vault.set_default_recipients(Some(RecipientSet::new(vec![key.fingerprint.clone()])?))?;
-    let mut settings = KeySettings::new(key.fingerprint.clone());
-    settings.forget_on_lock = key.forget_on_lock;
-    vault.set_key_settings(settings)?;
+    session
+        .vault_mut()
+        .set_default_recipients(Some(RecipientSet::new(vec![key.clone()])?))?;
     Ok(())
 }
 

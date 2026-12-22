@@ -153,9 +153,7 @@ Controls.ApplicationWindow {
         id: keys
         objectName: "keyStore"
         primaryKey: store.controller.primaryKey
-        forgetOnLock: store.controller.forgetOnLock
         onPrimaryKeyRequested: fingerprint => store.controller.setPrimaryKey(fingerprint)
-        onForgetOnLockRequested: enabled => store.controller.setForgetOnLock(enabled)
     }
     property bool keysMode: false
     property bool allowClose: false
@@ -540,6 +538,9 @@ Controls.ApplicationWindow {
             } else if (!root.keysMode) {
                 store.controller.selectEntry(store.selectedId);
             }
+        }
+        function onPassphraseKept() {
+            root.notify(KI18n.i18n("GnuPG still remembers the passphrase of one of your keys. KryptoPass will keep trying to clear it."), "error", 10000);
         }
         function onClipboardRequested(value) {
             const copied = secureClipboard.copySensitive(value);
@@ -1461,9 +1462,9 @@ Controls.ApplicationWindow {
         logo: shell.appLogo
         onRestoreRequested: backupWindow.openForRestore()
         onHandbookRequested: section => shell.showHandbook(section)
-        onSetupFinished: function (vaultKey, dedicated) {
+        onSetupFinished: function (vaultKey) {
             root.applySection(false);
-            store.controller.completeSetup(vaultKey, dedicated);
+            store.controller.completeSetup(vaultKey);
             if (!store.controller.setupRequired && store.controller.locked)
                 root.requestLock();
         }

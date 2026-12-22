@@ -10,8 +10,8 @@ mod vault_bus;
 
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{
-    backup, import, infrastructure, process_security, search, storage, transport_diagnostics,
-    vault_access,
+    backup, import, infrastructure, key_times, process_security, search, storage,
+    transport_diagnostics, vault_access,
 };
 
 use app_info::APP;
@@ -110,6 +110,7 @@ fn main() {
         }
     }
     let exit_code = app.exec();
+    key_times::finish();
     if exit_code != 0 {
         std::process::exit(exit_code);
     }

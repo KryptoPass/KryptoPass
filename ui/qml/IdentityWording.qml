@@ -83,7 +83,7 @@ QtObject {
 
     readonly property var tips: ({
             fingerprint: KI18n.i18n("The fingerprint is the key's verification code: compare all of it with its owner over a trusted channel."),
-            forgetOnLock: KI18n.i18n("When the vault locks, gpg-agent forgets this key's passphrase and asks for it again on unlock. Other applications that use it will ask for it too."),
+            keepPassphrase: KI18n.i18n("Applies to the key and all its subkeys, and to every application that uses it. The count starts when you type the passphrase, and using the key does not extend it. Locking the vault or the screen clears it too, except with “As GnuPG decides”. GnuPG may ask sooner."),
             vaultKey: KI18n.i18n("New vault items are encrypted with this key. Existing ones are not re-encrypted."),
             revocation: KI18n.i18n("A file that revokes the key if you lose access to it or it is stolen. Creating it does not revoke the key; keep it outside this computer."),
             backup: KI18n.i18n("The date shows when it was exported from KryptoPass; it does not check that the file still exists."),

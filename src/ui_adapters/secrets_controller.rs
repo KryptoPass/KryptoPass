@@ -10,8 +10,8 @@ use cxx_qt::{CxxQtType, Threading, casting::Upcast};
 use cxx_qt_lib::{QObjectMutPtr, QString, QStringList, QUrl};
 use kryptopass_app::{VaultSession, qr_payload};
 use kryptopass_core::vault::{
-    Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, KeySettings, NewFolder,
-    NewItem, Recipients, VaultError,
+    Conflict, FolderContents, FolderEdit, IconChoice, Item, ItemEdit, NewFolder, NewItem,
+    Recipients, VaultError,
 };
 use kryptopass_core::{
     DiffKind, DiffTarget, EntryIcon, EntryIconAsset, FieldValue, FolderAppearance, FolderId,
@@ -92,7 +92,6 @@ pub mod qobject {
         #[qproperty(bool, unlocking, READ, NOTIFY)]
         #[qproperty(bool, setup_required, cxx_name = "setupRequired", READ, NOTIFY)]
         #[qproperty(QString, primary_key, cxx_name = "primaryKey", READ, NOTIFY)]
-        #[qproperty(bool, forget_on_lock, cxx_name = "forgetOnLock", READ, NOTIFY)]
         type SecretsController = super::SecretsControllerRust;
 
         #[qinvokable]
@@ -133,13 +132,10 @@ pub mod qobject {
         fn unlock_vault(self: Pin<&mut Self>);
         #[qinvokable]
         #[cxx_name = "completeSetup"]
-        fn complete_setup(self: Pin<&mut Self>, primary_key: &QString, dedicated: bool);
+        fn complete_setup(self: Pin<&mut Self>, primary_key: &QString);
         #[qinvokable]
         #[cxx_name = "setPrimaryKey"]
         fn set_primary_key(self: Pin<&mut Self>, primary_key: &QString);
-        #[qinvokable]
-        #[cxx_name = "setForgetOnLock"]
-        fn set_forget_on_lock(self: Pin<&mut Self>, enabled: bool);
         #[qinvokable]
         #[cxx_name = "clearSensitiveState"]
         fn clear_sensitive_state(self: Pin<&mut Self>);
@@ -294,6 +290,10 @@ pub mod qobject {
         #[qsignal]
         #[cxx_name = "operationFailed"]
         fn operation_failed(self: Pin<&mut Self>);
+        /// gpg-agent does not forget the passphrase of some key.
+        #[qsignal]
+        #[cxx_name = "passphraseKept"]
+        fn passphrase_kept(self: Pin<&mut Self>);
         #[qsignal]
         #[cxx_name = "operationSucceeded"]
         fn operation_succeeded(self: Pin<&mut Self>);
@@ -338,8 +338,8 @@ pub struct SecretsControllerRust {
     unlocking: bool,
     setup_required: bool,
     primary_key: QString,
-    forget_on_lock: bool,
-    primary: Option<PrimaryKey>,
+    /// The key new items go to.
+    primary: Option<KeyFingerprint>,
     /// Invalidates an in-flight unlock check when the vault is locked again.
     unlock_operation: u64,
     session_blocked: bool,
@@ -400,7 +400,6 @@ impl Default for SecretsControllerRust {
             unlocking: false,
             setup_required: false,
             primary_key: QString::default(),
-            forget_on_lock: false,
             primary: None,
             unlock_operation: 0,
             session_blocked: false,
@@ -438,13 +437,6 @@ impl Drop for SecretsControllerRust {
     }
 }
 
-/// The key new items go to, and whether locking forgets its passphrase.
-#[derive(Clone)]
-struct PrimaryKey {
-    fingerprint: KeyFingerprint,
-    forget_on_lock: bool,
-}
-
 #[derive(Clone, Copy)]
 struct EditorSession {
     id: Option<SecretId>,
@@ -453,6 +445,11 @@ struct EditorSession {
 
 impl cxx_qt::Initialize for qobject::SecretsController {
     fn initialize(self: Pin<&mut Self>) {
+        let thread = self.qt_thread();
+        crate::key_times::start(move |_| {
+            // The window may be gone while the program closes.
+            let _ = thread.queue(|controller| controller.passphrase_kept());
+        });
         let base: Pin<&mut cxx_qt::QObject> = self.upcast_pin();
         // The monitor is a QObject child and cannot outlive this receiver.
         unsafe {
@@ -862,7 +859,7 @@ impl qobject::SecretsController {
 
 fn activate_store_snapshot(
     path: std::path::PathBuf,
-) -> anyhow::Result<(StoreSnapshot, bool, Option<PrimaryKey>)> {
+) -> anyhow::Result<(StoreSnapshot, bool, Option<KeyFingerprint>)> {
     let session = open_existing_session(path.clone())?;
     let snapshot = snapshot_of(&session)?;
     let primary = read_primary_key(&session)?;

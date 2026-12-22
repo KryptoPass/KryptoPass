@@ -2027,6 +2027,7 @@ dependencies = [
  "kp-generator",
  "kp-identity",
  "kp-import",
+ "kp-keystate",
  "kp-openpgp",
  "kp-search",
  "kp-store",
@@ -2064,6 +2065,7 @@ dependencies = [
  "kp-i18n",
  "kp-identity",
  "kp-import",
+ "kp-keystate",
  "kp-memsec",
  "kp-openpgp",
  "kp-peers",
@@ -2264,6 +2266,16 @@ dependencies = [
  "thiserror 2.0.21",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "kp-keystate"
+version = "0.1.0"
+dependencies = [
+ "kp-process",
+ "libc",
+ "thiserror 2.0.21",
+ "tracing",
 ]
 
 [[package]]
