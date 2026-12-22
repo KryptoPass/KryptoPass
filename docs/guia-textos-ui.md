@@ -29,7 +29,7 @@ La app tiene dos zonas, y cada texto pertenece a una sola.
 
 | Zona | Dónde | Vocabulario |
 |---|---|---|
-| **General** | Bóveda, bloqueo, primer inicio, dispositivos, sincronización, copias de seguridad, importación, navegador, KRunner, aprobaciones, ajustes | Palabras corrientes. Sin términos de criptografía, red ni sistema |
+| **General** | Bóveda, bloqueo, primer inicio, dispositivos, sincronización, copias de seguridad, importación, navegador, KRunner, aprobaciones, configuración | Palabras corrientes. Sin términos de criptografía, red ni sistema |
 | **Experta** | Gestión de claves OpenPGP, servidores de claves, apartados Avanzado y Detalles | Términos correctos del dominio: subclave, huella, revocar, certificar |
 
 - **Z1.** Ante la duda, un texto DEBE tratarse como zona general.
@@ -128,8 +128,9 @@ KryptoPass habla como un profesional tranquilo: directo, preciso y sin
 dramatismo.
 
 - **T1.** En español se tutea. NO DEBEN mezclarse «tú» y «usted».
-- **T2.** Español neutro, sin regionalismos: «equipo», no «computadora» ni
-  «ordenador».
+- **T2.** El español base (`es`) usa palabras que se entienden igual en todos los
+  países: «equipo», no «computadora» ni «ordenador». Lo propio de cada región va
+  en su variante (sección 11), no se prohíbe ni se mezcla en la base.
 - **T3.** NO DEBE usarse «nosotros». El sujeto es el usuario, KryptoPass o la
   cosa afectada.
 - **T4.** NO DEBE culparse al usuario: nada de «incorrecto por tu parte»,
@@ -263,6 +264,8 @@ Estructura obligatoria:
 ## 9. Glosario obligatorio
 
 Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
+Los términos en español son los de la base; las diferencias por región están en la
+sección 11.
 
 ### Zona general
 
@@ -282,7 +285,7 @@ Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
 | contraseña de la clave | key passphrase | frase de contraseña, passphrase | «Contraseña» a secas si solo hay una posible |
 | copia de seguridad | backup | respaldo | De la bóveda |
 | respaldo de la clave | key backup | copia de seguridad | De una clave privada |
-| ajustes | settings | configuración, preferencias | |
+| configuración | settings | ajustes, preferencias | |
 | en línea | online | online (en español) | |
 | caducar, caducidad | expire, expiry | vencer, expirar | |
 
@@ -294,7 +297,7 @@ Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
 | clave principal | primary key | clave primaria, clave maestra |
 | subclave | subkey | clave secundaria |
 | huella | fingerprint | fingerprint (en español), hash |
-| identidad | user ID | UID |
+| UID | user ID | identidad |
 | llavero | keyring | keybox |
 | certificar | certify | firmar (una identidad) |
 | revocar | revoke | anular, invalidar |
@@ -305,7 +308,10 @@ Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
   «huella dactilar».
 - **G2.** «GnuPG» solo aparece si el usuario verá su ventana, si la acción cambia
   su llavero o si el ajuste es suyo. En lo demás, el sujeto es KryptoPass.
-- **G3.** Un término nuevo se añade a esta tabla antes de usarse.
+- **G3.** «Identidad» es la persona con sus claves. El nombre y correo dentro de
+  una clave es un «UID», solo en la zona experta. Al vincular NO DEBE hablarse de
+  identidades: se dice «este equipo», «el teléfono» o «el dispositivo».
+- **G4.** Un término nuevo se añade a esta tabla antes de usarse.
 
 ### Verbos
 
@@ -335,7 +341,7 @@ Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
 - **P7.** Fechas, números y tamaños según la configuración regional. NO DEBEN
   mostrarse bytes sin convertir. Una caducidad lleva fecha exacta.
 - **P8.** Una ruta de menús se evita: se ofrece un botón que lleve allí. Si no se
-  puede, se escribe «Ajustes > Dispositivos».
+  puede, se escribe «Configuración > Dispositivos».
 
 ## 11. Inglés y español
 
@@ -349,6 +355,33 @@ Un concepto, un nombre. NO DEBEN usarse sinónimos para variar.
   aclaración si es ambigua: `"@info key status"`.
 - **I5.** Dos situaciones iguales DEBEN reutilizar el mismo texto exacto.
 
+### Variantes regionales
+
+Una buena traducción suena natural donde se lee. El glosario fija los términos de
+la base; una variante puede cambiar los de esta tabla.
+
+| Base (`es`) | España | Latinoamérica |
+|---|---|---|
+| equipo | ordenador | computadora |
+| teléfono | móvil | celular |
+| configuración | ajustes | configuración |
+| añadir | añadir | agregar |
+| pulsar | pulsar | presionar |
+| caducar | caducar | vencer |
+
+- **I6.** Una variante solo contiene los textos que cambian; el resto sale de la
+  base.
+- **I7.** NO DEBEN mezclarse palabras de dos regiones en una misma variante.
+- **I8.** Una variante cambia vocabulario y trato, nunca el significado, los
+  riesgos ni los términos de OpenPGP.
+- **I9.** El voseo solo se usa en una variante de país, completa y revisada por
+  alguien de allí.
+- **I10.** Un país se separa de «Latinoamérica» solo si la palabra común suena
+  ajena o significa otra cosa allí. Se añade a la tabla con el motivo.
+- **I11.** La primera variante será la de Venezuela y Colombia: vocabulario
+  natural de ambos países, con tuteo y registro profesional. Sin jerga, chistes
+  ni guiños locales.
+
 ## 12. Antes y después
 
 Textos reales del catálogo. Los nuevos son propuestas: se comprueba el
@@ -358,7 +391,7 @@ comportamiento en el código antes de aplicarlos.
 |---|---|---|
 | Listener LAN listo. Abre KryptoPass en Android y pulsa Reconectar para este Desktop. | Abre KryptoPass en el teléfono y pulsa Reconectar. | D3, C2 |
 | Dispositivo olvidado en este equipo. Para volver a vincularlo, compara un SAS nuevo. | Dispositivo olvidado. Para usarlo de nuevo, vuelve a vincularlo. | C1, glosario |
-| La política de red cambió. Se está cerrando la operación y no se reutilizará su ruta anterior. | Conexión cerrada porque cambiaron los ajustes de red. | C2, D3 |
+| La política de red cambió. Se está cerrando la operación y no se reutilizará su ruta anterior. | Conexión cerrada porque cambió la configuración de red. | C2, D3 |
 | Clave importada. Comprobando que descifra el desafío; GnuPG puede pedir su contraseña… | Comprobando la clave… GnuPG puede pedir su contraseña. | S3 |
 | Clave pública y material privado eliminados para %1. | Clave «%1» eliminada | X2, glosario |
 | Cambiar contraseña (passphrase) | Cambiar contraseña | C9 |
@@ -404,7 +437,7 @@ Una excepción a un **DEBE** se anota aquí con el texto, la regla y el motivo.
 
 | Texto | Regla | Motivo |
 |---|---|---|
-| — | — | — |
+| CVV, PIN, WEP, WPA | D7 | Así aparecen en la tarjeta y en el router |
 
 ## Fuentes
 
