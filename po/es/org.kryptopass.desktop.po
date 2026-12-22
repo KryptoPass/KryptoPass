@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-21 21:38-0400\n"
+"POT-Creation-Date: 2026-12-22 07:53-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -22,8 +22,8 @@ msgid "KryptoPass is not running"
 msgstr "KryptoPass no se está ejecutando"
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:143
-#: src/ui_adapters/secrets_controller/lifecycle.rs:212
-#: src/ui_adapters/secrets_controller/lifecycle.rs:371
+#: src/ui_adapters/secrets_controller/lifecycle.rs:207
+#: src/ui_adapters/secrets_controller/lifecycle.rs:297
 #, kde-format
 msgid "Vault locked"
 msgstr "Bóveda bloqueada"
@@ -1390,9 +1390,8 @@ msgstr ""
 "5 minutos."
 
 #, kde-format
-msgid ""
-"On the phone, open Devices and choose Scan QR. The code expires in 5 minutes."
-msgstr "En el teléfono, abre Dispositivos y elige Escanear QR. El código caduca en 5 minutos."
+msgid "On the phone, open Devices and choose Scan QR."
+msgstr "En el teléfono, abre Dispositivos y elige Escanear QR."
 
 #, kde-format
 msgid ""
@@ -1880,6 +1879,7 @@ msgctxt "@action:button"
 msgid "Save"
 msgstr "Guardar"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:102
 #, kde-format
 msgctxt "@title"
 msgid "Identity"
@@ -2205,41 +2205,49 @@ msgstr "Todas las carpetas"
 msgid "Filter by folder"
 msgstr "Filtrar por carpeta"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:98
 #, kde-format
 msgctxt "@item item type"
 msgid "Login"
 msgstr "Inicio de sesión"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:99
 #, kde-format
 msgctxt "@item item type"
 msgid "Note"
 msgstr "Nota"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:106
 #, kde-format
 msgctxt "@item item type"
 msgid "Custom Secret"
 msgstr "Secreto personalizado"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:100
 #, kde-format
 msgctxt "@item item type"
 msgid "Payment Card"
 msgstr "Tarjeta de pago"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:101
 #, kde-format
 msgctxt "@item item type"
 msgid "TOTP Authenticator"
 msgstr "Autenticador TOTP"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:103
 #, kde-format
 msgctxt "@item item type"
 msgid "Wi-Fi Network"
 msgstr "Red Wi-Fi"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:104
 #, kde-format
 msgctxt "@item item type"
 msgid "Software License"
 msgstr "Licencia de software"
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:105
 #, kde-format
 msgctxt "@item item type"
 msgid "SSH Key"
@@ -2740,13 +2748,13 @@ msgid "Alias in KryptoPass"
 msgstr "Alias en KryptoPass"
 
 #, kde-format
-msgid "Forget passphrase when the vault locks (gpg-agent)"
-msgstr "Olvidar contraseña al bloquear la bóveda (gpg-agent)"
-
-#, kde-format
 msgctxt "@action:button"
 msgid "Use as Vault Key"
 msgstr "Usar como clave de bóveda"
+
+#, kde-format
+msgid "Ask for the passphrase again"
+msgstr "Volver a pedir la contraseña"
 
 #, kde-format
 msgctxt "@title:window"
@@ -2891,10 +2899,6 @@ msgstr "Clave principal de la bóveda"
 #, kde-format
 msgid "Active as vault key"
 msgstr "Activa como clave de bóveda"
-
-#, kde-format
-msgid "Forget passphrase when the vault locks"
-msgstr "Olvidar contraseña al bloquear la bóveda"
 
 #, kde-format
 msgctxt "@title"
@@ -3370,11 +3374,15 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"When the vault locks, gpg-agent forgets this key's passphrase and asks for "
-"it again on unlock. Other applications that use it will ask for it too."
+"Applies to the key and all its subkeys, and to every application that uses "
+"it. The count starts when you type the passphrase, and using the key does "
+"not extend it. Locking the vault or the screen clears it too, except with "
+"“As GnuPG decides”. GnuPG may ask sooner."
 msgstr ""
-"Al bloquear la bóveda, gpg-agent olvida la contraseña de esta clave y la "
-"pedirá al desbloquear. También la pedirán otras aplicaciones que la usen."
+"Vale para la clave con todas sus subclaves y para cualquier aplicación que la "
+"use. El plazo cuenta desde que escribes la contraseña y usar la clave no lo "
+"alarga. Bloquear la bóveda o la pantalla también la borra, salvo con «Lo que "
+"decida GnuPG». GnuPG puede pedirla antes."
 
 #, kde-format
 msgid ""
@@ -3624,6 +3632,28 @@ msgstr "Los elementos ya están en la bóveda actual."
 msgctxt "@action:button"
 msgid "Import"
 msgstr "Importar"
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "Every time"
+msgstr "Cada vez"
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] "Tras %1 minuto"
+msgstr[1] "Tras %1 minutos"
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "When the vault locks"
+msgstr "Al bloquear la bóveda"
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "As GnuPG decides"
+msgstr "Lo que decida GnuPG"
 
 #, kde-format
 msgctxt "@title"
@@ -4551,6 +4581,28 @@ msgstr ""
 
 #, kde-format
 msgctxt "@option:check"
+msgid "Search by folder"
+msgstr "Buscar por carpeta"
+
+#, kde-format
+msgctxt "@info"
+msgid "Also finds the items inside folders whose name matches."
+msgstr "Encuentra también los elementos de las carpetas cuyo nombre coincida."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Search by item type"
+msgstr "Buscar por tipo de elemento"
+
+#, kde-format
+msgctxt "@info"
+msgid "Also finds every item of a matching type, such as Login."
+msgstr ""
+"Encuentra también todos los elementos de un tipo que coincida, como Inicio "
+"de sesión."
+
+#, kde-format
+msgctxt "@option:check"
 msgid "Show username and website in results"
 msgstr "Mostrar usuario y sitio web en los resultados"
 
@@ -4916,6 +4968,14 @@ msgstr "Guarda o descarta los cambios de carpeta antes de salir."
 #, kde-format
 msgid "The backup folder could not be opened."
 msgstr "No se pudo abrir la carpeta del respaldo."
+
+#, kde-format
+msgid ""
+"GnuPG still remembers the passphrase of one of your keys. KryptoPass will "
+"keep trying to clear it."
+msgstr ""
+"GnuPG sigue recordando la contraseña de una de tus claves. KryptoPass seguirá "
+"intentando borrarla."
 
 #, kde-format
 msgctxt "@action"
@@ -6789,29 +6849,29 @@ msgstr ""
 "No se pudo leer el archivo. Comprueba su ubicación y los permisos y vuelve a "
 "intentarlo."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:23
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:26
 #: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:76
 msgid "Your own identity is not assigned to another person."
 msgstr "Una identidad propia no se asigna a otra persona."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:29
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:32
 msgid "Select an existing person."
 msgstr "Selecciona una persona existente."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:61
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:64
 msgid "The identity is not currently valid."
 msgstr "La identidad no está vigente."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:69
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:70
 #: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:28
 msgid "The request exceeds the allowed size."
 msgstr "La solicitud supera el tamaño permitido."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:114
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:115
 msgid "Enter a name of 1 to 160 characters, without line breaks."
 msgstr "Escribe un nombre de entre 1 y 160 caracteres, sin saltos de línea."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:125
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:126
 msgid "The identity is no longer in the keyring. Refresh the list."
 msgstr "La identidad ya no está en el llavero. Actualiza la lista."
 
@@ -6832,11 +6892,11 @@ msgstr "La clave no está disponible para ese uso."
 msgid "This identity already has 128 uses."
 msgstr "Esta identidad ya tiene 128 usos."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:23
+#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:27
 msgid "The key's fingerprint is not valid."
 msgstr "La huella de la clave no es válida."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:61
+#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:67
 msgid "Where each key is available could not be checked."
 msgstr "No se pudo comprobar dónde está disponible cada clave."
 
@@ -7944,11 +8004,11 @@ msgstr "Revocación registrada"
 msgid "Certification recorded"
 msgstr "Certificación registrada"
 
-#: src/ui_adapters/krunner_settings.rs:202
+#: src/ui_adapters/krunner_settings.rs:222
 msgid "The KRunner settings could not be saved."
 msgstr "No se pudo guardar la configuración de KRunner."
 
-#: src/ui_adapters/krunner_settings.rs:313
+#: src/ui_adapters/krunner_settings.rs:351
 msgid "Choose an existing program using an absolute path."
 msgstr "Elige un programa existente con una ruta absoluta."
 
@@ -8918,22 +8978,18 @@ msgstr "Sincronización desactivada. La bóveda no cambió."
 msgid "Vault synced: %1 received."
 msgstr "Bóveda sincronizada: %1 recibidos."
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:250
+#: src/ui_adapters/peers_controller/vault_sync.rs:251
 msgid "Key sent: its items now sync with the phone."
 msgstr "Clave enviada: sus elementos ya se sincronizan con el teléfono."
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:305
+#: src/ui_adapters/peers_controller/vault_sync.rs:306
 msgid "Key unlocked. Syncing will continue in a few seconds."
 msgstr "Clave desbloqueada. La sincronización continuará en unos segundos."
-
-#: src/ui_adapters/search_controller.rs:214
-msgid "No folder"
-msgstr "Sin carpeta"
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:163
 #: src/ui_adapters/secrets_controller/organize.rs:213
-#: src/ui_adapters/secrets_controller.rs:477
+#: src/ui_adapters/secrets_controller.rs:474
 msgid "The selected item is not valid."
 msgstr "El elemento seleccionado no es válido."
 
@@ -9196,11 +9252,11 @@ msgstr "Espera a que termine la operación antes de acceder a la bóveda."
 msgid "Checking your OpenPGP key…"
 msgstr "Comprobando tu clave OpenPGP…"
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:201
+#: src/ui_adapters/secrets_controller/lifecycle.rs:196
 msgid "Vault available. Its content opens when you select it."
 msgstr "Bóveda disponible. El contenido se abrirá al seleccionarlo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:205
+#: src/ui_adapters/secrets_controller/lifecycle.rs:200
 msgid ""
 "This computer has no private key for this vault. Import your key to unlock "
 "it."
@@ -9208,23 +9264,19 @@ msgstr ""
 "No hay en este equipo una clave privada de esta bóveda. Importa tu clave "
 "para desbloquearla."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:219
+#: src/ui_adapters/secrets_controller/lifecycle.rs:214
 msgid "Your key could not be verified. The vault is still locked."
 msgstr "No se pudo verificar tu clave. La bóveda sigue bloqueada."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:241
+#: src/ui_adapters/secrets_controller/lifecycle.rs:233
 msgid "The initial settings could not be saved."
 msgstr "No se pudo guardar la configuración inicial."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:259
-msgid "The primary key preference could not be saved."
-msgstr "No se pudo guardar la preferencia de la clave principal."
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:272
+#: src/ui_adapters/secrets_controller/lifecycle.rs:247
 msgid "The key chosen for the vault is not valid."
 msgstr "La clave elegida para la bóveda no es válida."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:281
+#: src/ui_adapters/secrets_controller/lifecycle.rs:252
 msgid "The vault's primary key could not be saved."
 msgstr "No se pudo guardar la clave principal de la bóveda."
 
@@ -9312,27 +9364,27 @@ msgstr "Eliminando carpeta…"
 msgid "Vault not loaded"
 msgstr "Bóveda no cargada"
 
-#: src/ui_adapters/secrets_controller.rs:482
+#: src/ui_adapters/secrets_controller.rs:479
 msgid "Updating item…"
 msgstr "Actualizando elemento…"
 
-#: src/ui_adapters/secrets_controller.rs:484
+#: src/ui_adapters/secrets_controller.rs:481
 msgid "The item could not be updated."
 msgstr "No se pudo actualizar el elemento."
 
-#: src/ui_adapters/secrets_controller.rs:519
+#: src/ui_adapters/secrets_controller.rs:516
 msgid "Unlock the vault before modifying it."
 msgstr "Desbloquea la bóveda antes de modificarla."
 
-#: src/ui_adapters/secrets_controller.rs:549
+#: src/ui_adapters/secrets_controller.rs:546
 msgid "Changes saved"
 msgstr "Cambios guardados"
 
-#: src/ui_adapters/secrets_controller.rs:553
+#: src/ui_adapters/secrets_controller.rs:550
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr "Cambio guardado; no se pudo actualizar la lista. Vuelve a cargarla."
 
-#: src/ui_adapters/secrets_controller.rs:556
+#: src/ui_adapters/secrets_controller.rs:553
 msgid "Change saved; the list could not be updated."
 msgstr "Cambio guardado; no se pudo actualizar la lista."
 
@@ -9437,3 +9489,22 @@ msgid ""
 msgstr ""
 "La clave se importó en GnuPG, pero no se pudo descifrar el desafío "
 "(¿contraseña cancelada o incorrecta?). El teléfono no recibirá confirmación."
+
+#, kde-format
+#~ msgid "Forget passphrase when the vault locks (gpg-agent)"
+#~ msgstr "Olvidar contraseña al bloquear la bóveda (gpg-agent)"
+
+#, kde-format
+#~ msgid ""
+#~ "When the vault locks, gpg-agent forgets this key's passphrase and asks "
+#~ "for it again on unlock. Other applications that use it will ask for it "
+#~ "too."
+#~ msgstr ""
+#~ "Al bloquear la bóveda, gpg-agent olvida la contraseña de esta clave y la "
+#~ "pedirá al desbloquear. También la pedirán otras aplicaciones que la usen."
+
+#~ msgid "The primary key preference could not be saved."
+#~ msgstr "No se pudo guardar la preferencia de la clave principal."
+
+#~ msgid "No folder"
+#~ msgstr "Sin carpeta"

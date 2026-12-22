@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-21 21:38-0400\n"
+"POT-Creation-Date: 2026-12-22 07:53-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,8 +23,8 @@ msgid "KryptoPass is not running"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:143
-#: src/ui_adapters/secrets_controller/lifecycle.rs:212
-#: src/ui_adapters/secrets_controller/lifecycle.rs:371
+#: src/ui_adapters/secrets_controller/lifecycle.rs:207
+#: src/ui_adapters/secrets_controller/lifecycle.rs:297
 #, kde-format
 msgid "Vault locked"
 msgstr ""
@@ -1336,8 +1336,7 @@ msgid ""
 msgstr ""
 
 #, kde-format
-msgid ""
-"On the phone, open Devices and choose Scan QR. The code expires in 5 minutes."
+msgid "On the phone, open Devices and choose Scan QR."
 msgstr ""
 
 #, kde-format
@@ -1788,6 +1787,7 @@ msgctxt "@action:button"
 msgid "Save"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:102
 #, kde-format
 msgctxt "@title"
 msgid "Identity"
@@ -2103,41 +2103,49 @@ msgstr ""
 msgid "Filter by folder"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:98
 #, kde-format
 msgctxt "@item item type"
 msgid "Login"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:99
 #, kde-format
 msgctxt "@item item type"
 msgid "Note"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:106
 #, kde-format
 msgctxt "@item item type"
 msgid "Custom Secret"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:100
 #, kde-format
 msgctxt "@item item type"
 msgid "Payment Card"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:101
 #, kde-format
 msgctxt "@item item type"
 msgid "TOTP Authenticator"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:103
 #, kde-format
 msgctxt "@item item type"
 msgid "Wi-Fi Network"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:104
 #, kde-format
 msgctxt "@item item type"
 msgid "Software License"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:105
 #, kde-format
 msgctxt "@item item type"
 msgid "SSH Key"
@@ -2632,12 +2640,12 @@ msgid "Alias in KryptoPass"
 msgstr ""
 
 #, kde-format
-msgid "Forget passphrase when the vault locks (gpg-agent)"
+msgctxt "@action:button"
+msgid "Use as Vault Key"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Use as Vault Key"
+msgid "Ask for the passphrase again"
 msgstr ""
 
 #, kde-format
@@ -2782,10 +2790,6 @@ msgstr ""
 
 #, kde-format
 msgid "Active as vault key"
-msgstr ""
-
-#, kde-format
-msgid "Forget passphrase when the vault locks"
 msgstr ""
 
 #, kde-format
@@ -3246,8 +3250,10 @@ msgstr ""
 
 #, kde-format
 msgid ""
-"When the vault locks, gpg-agent forgets this key's passphrase and asks for "
-"it again on unlock. Other applications that use it will ask for it too."
+"Applies to the key and all its subkeys, and to every application that uses "
+"it. The count starts when you type the passphrase, and using the key does "
+"not extend it. Locking the vault or the screen clears it too, except with "
+"“As GnuPG decides”. GnuPG may ask sooner."
 msgstr ""
 
 #, kde-format
@@ -3478,6 +3484,28 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Import"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "Every time"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "When the vault locks"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "As GnuPG decides"
 msgstr ""
 
 #, kde-format
@@ -4346,6 +4374,26 @@ msgstr ""
 
 #, kde-format
 msgctxt "@option:check"
+msgid "Search by folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Also finds the items inside folders whose name matches."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Search by item type"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Also finds every item of a matching type, such as Login."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
 msgid "Show username and website in results"
 msgstr ""
 
@@ -4698,6 +4746,12 @@ msgstr ""
 
 #, kde-format
 msgid "The backup folder could not be opened."
+msgstr ""
+
+#, kde-format
+msgid ""
+"GnuPG still remembers the passphrase of one of your keys. KryptoPass will "
+"keep trying to clear it."
 msgstr ""
 
 #, kde-format
@@ -6512,29 +6566,29 @@ msgid ""
 "The file could not be read. Check its location and permissions and try again."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:23
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:26
 #: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:76
 msgid "Your own identity is not assigned to another person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:29
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:32
 msgid "Select an existing person."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:61
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/identity.rs:64
 msgid "The identity is not currently valid."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:69
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:70
 #: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/person.rs:28
 msgid "The request exceeds the allowed size."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:114
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:115
 msgid "Enter a name of 1 to 160 characters, without line breaks."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:125
+#: ../kryptopass-core/crates/kp-backend/src/keyring/catalog/edit/mod.rs:126
 msgid "The identity is no longer in the keyring. Refresh the list."
 msgstr ""
 
@@ -6555,11 +6609,11 @@ msgstr ""
 msgid "This identity already has 128 uses."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:23
+#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:27
 msgid "The key's fingerprint is not valid."
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:61
+#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:67
 msgid "Where each key is available could not be checked."
 msgstr ""
 
@@ -7615,11 +7669,11 @@ msgstr ""
 msgid "Certification recorded"
 msgstr ""
 
-#: src/ui_adapters/krunner_settings.rs:202
+#: src/ui_adapters/krunner_settings.rs:222
 msgid "The KRunner settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/krunner_settings.rs:313
+#: src/ui_adapters/krunner_settings.rs:351
 msgid "Choose an existing program using an absolute path."
 msgstr ""
 
@@ -8508,22 +8562,18 @@ msgstr ""
 msgid "Vault synced: %1 received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:250
+#: src/ui_adapters/peers_controller/vault_sync.rs:251
 msgid "Key sent: its items now sync with the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:305
+#: src/ui_adapters/peers_controller/vault_sync.rs:306
 msgid "Key unlocked. Syncing will continue in a few seconds."
-msgstr ""
-
-#: src/ui_adapters/search_controller.rs:214
-msgid "No folder"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:13
 #: src/ui_adapters/secrets_controller/organize.rs:163
 #: src/ui_adapters/secrets_controller/organize.rs:213
-#: src/ui_adapters/secrets_controller.rs:477
+#: src/ui_adapters/secrets_controller.rs:474
 msgid "The selected item is not valid."
 msgstr ""
 
@@ -8774,33 +8824,29 @@ msgstr ""
 msgid "Checking your OpenPGP key…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:201
+#: src/ui_adapters/secrets_controller/lifecycle.rs:196
 msgid "Vault available. Its content opens when you select it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:205
+#: src/ui_adapters/secrets_controller/lifecycle.rs:200
 msgid ""
 "This computer has no private key for this vault. Import your key to unlock "
 "it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:219
+#: src/ui_adapters/secrets_controller/lifecycle.rs:214
 msgid "Your key could not be verified. The vault is still locked."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:241
+#: src/ui_adapters/secrets_controller/lifecycle.rs:233
 msgid "The initial settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:259
-msgid "The primary key preference could not be saved."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:272
+#: src/ui_adapters/secrets_controller/lifecycle.rs:247
 msgid "The key chosen for the vault is not valid."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:281
+#: src/ui_adapters/secrets_controller/lifecycle.rs:252
 msgid "The vault's primary key could not be saved."
 msgstr ""
 
@@ -8880,27 +8926,27 @@ msgstr ""
 msgid "Vault not loaded"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:482
+#: src/ui_adapters/secrets_controller.rs:479
 msgid "Updating item…"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:484
+#: src/ui_adapters/secrets_controller.rs:481
 msgid "The item could not be updated."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:519
+#: src/ui_adapters/secrets_controller.rs:516
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:549
+#: src/ui_adapters/secrets_controller.rs:546
 msgid "Changes saved"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:553
+#: src/ui_adapters/secrets_controller.rs:550
 msgid "Change saved; the list could not be updated. Reload it."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:556
+#: src/ui_adapters/secrets_controller.rs:553
 msgid "Change saved; the list could not be updated."
 msgstr ""
 

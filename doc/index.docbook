@@ -109,11 +109,51 @@
 </sect1>
 </chapter>
 
+<chapter id="krunner">
+<title>Buscar desde KRunner</title>
+<para>Con &kryptopass; abierto puedes buscar y copiar sin pasar por su ventana. Abre &krunner; y escribe <userinput>kp</userinput> seguido de lo que buscas.</para>
+<sect1 id="krunner-search">
+<title>Buscar y copiar</title>
+<para>Se busca en el título, el usuario, la dirección web y otros datos no secretos. Puedes escribir varias palabras, enteras o a medias y en cualquier orden: aparecen los elementos que las contienen todas. Por ejemplo, <userinput>kp banco ana</userinput> encuentra el usuario <literal>ana</literal> en el sitio del banco.</para>
+<para>Primero salen los elementos que coinciden por su título. La misma búsqueda da siempre el mismo orden.</para>
+<para><keycap>Intro</keycap> copia la contraseña. Los botones del resultado seleccionado copian la contraseña, el usuario o el código TOTP. &kryptopass; pide tu aprobación antes de copiar, salvo que ya la hayas dado hasta bloquear la bóveda.</para>
+<para>Si la bóveda está bloqueada, elige <guilabel>Desbloquear KryptoPass</guilabel> en los resultados.</para>
+<tip><para>Puedes abrir &krunner; solo para &kryptopass; con un atajo propio, y entonces no hace falta escribir <userinput>kp</userinput>:</para>
+<procedure>
+<step><para>En las Preferencias del sistema, abre <guilabel>Atajos de teclado</guilabel>.</para></step>
+<step><para>Pulsa <guibutton>Añadir nuevo</guibutton> y elige <guimenuitem>Orden o guion…</guimenuitem>.</para></step>
+<step><para>Escribe la orden <userinput><command>krunner --runner kryptopass</command></userinput>.</para></step>
+<step><para>Asígnale la combinación de teclas que prefieras.</para></step>
+</procedure>
+</tip>
+</sect1>
+<sect1 id="krunner-settings">
+<title>Ajustes</title>
+<para>En las preferencias de &kryptopass;, la página <guilabel>KRunner</guilabel> permite desactivar la integración, elegir cuántos resultados se muestran y qué se puede copiar, y buscar también por carpeta o por tipo de elemento.</para>
+</sect1>
+</chapter>
+
 <chapter id="keys">
 <title>Claves OpenPGP</title>
 <para><menuchoice><guimenu>Ver</guimenu><guimenuitem>Claves</guimenuitem></menuchoice> muestra el llavero local de GnuPG: tus claves propias, con parte privada, y las claves de tus contactos.</para>
 <para>Desde esta vista puedes crear e importar claves, copiar su huella, consultar subclaves e identidades, cambiar su caducidad y respaldar o exportar la clave privada. <guimenuitem>Recargar llavero</guimenuitem> (<keycap>F5</keycap>) vuelve a leer GnuPG si lo cambiaste desde otra aplicación.</para>
 <para>Para compartir elementos con otra persona, importa su clave pública y añádela como destinataria al guardar.</para>
+<sect1 id="keys-passphrase">
+<title>Cuándo volver a pedir la contraseña de una clave</title>
+<para>GnuPG recuerda la contraseña de una clave después de escribirla. En <guilabel>Volver a pedir la contraseña</guilabel>, dentro de los ajustes de cada clave tuya, eliges cuándo &kryptopass; hace que la olvide:</para>
+<variablelist>
+<varlistentry><term><guilabel>Cada vez</guilabel></term>
+<listitem><para>Al terminar cada uso.</para></listitem></varlistentry>
+<varlistentry><term><guilabel>Tras 1, 5 o 10 minutos</guilabel></term>
+<listitem><para>Cuentan desde que escribes la contraseña. Usar la clave no alarga el plazo.</para></listitem></varlistentry>
+<varlistentry><term><guilabel>Al bloquear la bóveda</guilabel></term>
+<listitem><para>Es lo normal para la clave de la bóveda.</para></listitem></varlistentry>
+<varlistentry><term><guilabel>Lo que decida GnuPG</guilabel></term>
+<listitem><para>&kryptopass; no toca la clave, tampoco al bloquear. Es lo normal para las demás claves.</para></listitem></varlistentry>
+</variablelist>
+<para>El ajuste vale para la clave con todas sus subclaves y afecta a cualquier programa que la use, como git. Salvo con <guilabel>Lo que decida GnuPG</guilabel>, bloquear la bóveda o la pantalla, suspender el equipo o cerrar &kryptopass; también borra la contraseña.</para>
+<note><para>GnuPG puede pedirla antes por sus propios límites. Si dos claves tienen la misma contraseña, GnuPG puede abrir una con la que recuerda de la otra: usa contraseñas distintas.</para></note>
+</sect1>
 </chapter>
 
 <chapter id="backups">
