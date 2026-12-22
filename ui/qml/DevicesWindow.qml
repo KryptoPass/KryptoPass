@@ -61,7 +61,7 @@ Controls.ApplicationWindow {
     readonly property bool waitingForPeer: controller.bootstrap.length > 0 && controller.statusCode === "waiting_peer"
     readonly property bool comparing: controller.awaiting || controller.statusCode === "confirming"
     readonly property string statusHint: hintForStatus(controller.statusCode)
-    readonly property bool statusIsProblem: ["expired", "rejected", "profile_error", "keystore_error", "authentication_error", "transport_error", "network_policy_blocked", "network_policy_changed", "sync_history_error"].includes(controller.statusCode)
+    readonly property bool statusIsProblem: ["expired", "rejected", "profile_error", "keystore_error", "authentication_error", "transport_error", "network_policy_blocked", "network_policy_changed", "peer_not_authorized", "lan_error", "network_error"].includes(controller.statusCode)
     // Only news the window does not already show elsewhere.
     readonly property string footerStatus: statusIsProblem || showingDetail || ["idle", "loading", "waiting_peer", "awaiting_sas", "confirming", "connected"].includes(controller.statusCode) ? "" : controller.status
     readonly property bool canPair: !controller.busy && !controller.sessionActive && !controller.awaiting
@@ -100,28 +100,19 @@ Controls.ApplicationWindow {
         }
     }
 
+    // Only work in progress: how it ended is told by the message below.
     function inboundPhaseLabel(transfer) {
         switch (transfer.phase) {
         case "assessing":
-            return KI18n.i18nc("@info:progress", "Reviewing the offered key…");
-        case "waiting_decision":
-            return KI18n.i18nc("@info key transfer status", "Waiting for your decision");
+            return KI18n.i18nc("@info:progress", "Checking the key…");
         case "receiving":
-            return KI18n.i18nc("@info key transfer status", "Receiving (%1 of %2 bytes)", transfer.received || 0, transfer.total || 0);
+            return KI18n.i18nc("@info:progress", "Receiving the key…");
         case "importing":
-            return KI18n.i18nc("@info key transfer status", "Importing into GnuPG");
+            return KI18n.i18nc("@info:progress", "Importing the key into GnuPG…");
         case "verifying":
-            return KI18n.i18nc("@info key transfer status", "Checking the challenge");
-        case "complete":
-            return KI18n.i18nc("@info key transfer status", "Complete");
-        case "rejected":
-            return KI18n.i18nc("@info key transfer status", "Rejected");
-        case "cancelled":
-            return KI18n.i18nc("@info key transfer status", "Canceled by the phone");
-        case "expired":
-            return KI18n.i18nc("@info key status", "Expired");
-        case "failed":
-            return KI18n.i18nc("@info key transfer status", "Error");
+            return KI18n.i18nc("@info:progress", "Checking the key… GnuPG may ask for its passphrase.");
+        case "confirming":
+            return KI18n.i18nc("@info:progress", "Confirming to the phone…");
         default:
             return "";
         }
@@ -165,9 +156,9 @@ Controls.ApplicationWindow {
         case "connected":
             return KI18n.i18nc("@info connection status", "Connected");
         case "connecting":
-            return KI18n.i18nc("@info connection status", "Connecting");
+            return KI18n.i18nc("@info connection status", "Connecting…");
         case "reconnecting":
-            return KI18n.i18nc("@info connection status", "Reconnecting");
+            return KI18n.i18nc("@info connection status", "Reconnecting…");
         case "failed":
             return KI18n.i18nc("@info connection status", "Connection interrupted");
         default:
@@ -185,22 +176,36 @@ Controls.ApplicationWindow {
         return Kirigami.Theme.disabledTextColor;
     }
 
+    // The setup screen tells the other phases itself, naming the device.
     function keyTransferLabel(phase) {
         switch (phase) {
-        case "ready":
-            return KI18n.i18nc("@info key transfer status", "Ready to send the chosen key");
         case "unsupported":
-            return KI18n.i18nc("@info key transfer status", "This device cannot receive the key");
-        case "waiting_acceptance":
-            return KI18n.i18nc("@info key transfer status", "Waiting for you to accept on the phone");
+            return KI18n.i18n("This phone cannot receive keys.");
         case "sending":
-            return KI18n.i18nc("@info key transfer status", "Sending your key");
-        case "waiting_receipt":
-            return KI18n.i18nc("@info key transfer status", "Waiting for the phone to store it");
-        case "complete":
-            return KI18n.i18nc("@info key transfer status", "The phone stored your key and checked that it can decrypt");
+            return KI18n.i18nc("@info:progress", "Sending the key…");
+        case "rejected":
+        case "cancelled":
+        case "expired":
+        case "uncertain":
+        case "failed":
+            return transferEndLabel(phase);
         default:
-            return syntheticTransferLabel(phase);
+            return "";
+        }
+    }
+
+    function transferEndLabel(phase) {
+        switch (phase) {
+        case "rejected":
+            return KI18n.i18n("The phone rejected the key and did not store it.");
+        case "cancelled":
+            return KI18n.i18n("The phone canceled and did not store the key.");
+        case "expired":
+            return KI18n.i18n("Time ran out. The phone did not store the key.");
+        case "uncertain":
+            return KI18n.i18n("The phone may have stored the key. Check there before sending it again.");
+        default:
+            return KI18n.i18n("The key could not be sent. The phone did not store it.");
         }
     }
 
@@ -217,62 +222,39 @@ Controls.ApplicationWindow {
         case "complete":
             return KI18n.i18nc("@info key transfer status", "Android confirmed storage and the challenge");
         case "rejected":
-            return KI18n.i18nc("@info key transfer status", "Android rejected the offer");
         case "cancelled":
-            return KI18n.i18nc("@info key transfer status", "Transfer canceled");
         case "expired":
-            return KI18n.i18nc("@info key transfer status", "The transfer expired");
         case "uncertain":
-            return KI18n.i18nc("@info key transfer status", "Connection lost; the result is uncertain");
         case "failed":
-            return KI18n.i18nc("@info key transfer status", "The transfer failed");
+            return transferEndLabel(phase);
         default:
             return KI18n.i18nc("@info key transfer status", "This session does not support the test");
         }
     }
 
     function routeLine(device) {
-        const family = ({
-                ipv4: "IPv4",
-                ipv6: "IPv6",
-                mixed: "IPv4 / IPv6"
-            })[device.addressFamily] || "";
-        const route = String(device.routeLabel || KI18n.i18nc("@info:progress", "Checking route…"));
-        return family ? route + " · " + family : route;
+        return String(device.routeLabel || KI18n.i18nc("@info:progress", "Checking the connection…"));
     }
 
+    // What to do about the status, which already says what happened.
     function hintForStatus(code) {
         switch (code) {
         case "waiting_peer":
-            return dialog.reconnectFlow ? KI18n.i18n("Scan the QR code and choose Reconnect on Android. The connection code expires in 5 minutes.") : KI18n.i18n("On the phone, open Devices and choose Scan QR.");
+            return KI18n.i18n("On your phone, open KryptoPass and scan this QR code.");
         case "awaiting_sas":
-            return KI18n.i18n("Compare the seven emoji and their names with Android. Confirm only if all of them match on both screens.");
+            return KI18n.i18n("Your phone should show these seven emojis in the same order. Confirm on both only if all match.");
         case "confirming":
-            return KI18n.i18n("The other screen is confirming the comparison.");
-        case "reconnecting":
-            return KI18n.i18n("Trying to recover the authenticated session with this device.");
-        case "closing":
-            return KI18n.i18n("Closing the link. The device stays paired.");
+            return KI18n.i18n("Waiting for you to confirm on your phone…");
         case "expired":
-            return KI18n.i18n("The invitation expired. Create a new one to try again.");
-        case "trust_error":
-            return KI18n.i18n("The saved trust was not changed. Check the profile and reload the devices.");
+            return KI18n.i18n("Select “Pair Device” to get a new one.");
         case "profile_error":
-            return KI18n.i18n("Reload the devices. If the problem continues, check the application log.");
+            return KI18n.i18n("Close KryptoPass, open it again and retry.");
         case "keystore_error":
-            return KI18n.i18n("Check that the system keyring is available and try again.");
-        case "authentication_error":
-            return KI18n.i18n("The device was not authenticated. Trust was not extended; create a new code to retry.");
+            return KI18n.i18n("Unlock it and try again.");
         case "rejected":
-            return KI18n.i18n("The pairing was rejected and no trust was granted.");
-        case "cancelled":
-            return KI18n.i18n("The operation was canceled. The trust already saved is kept.");
+            return KI18n.i18n("The device was not paired.");
         case "transport_error":
-            return KI18n.i18n("Check that both devices have a network connection and try again.");
-        case "disconnected":
-            return KI18n.i18n("The session is disconnected. The saved trust is kept; you can reconnect the device.");
-        case "connected":
-            return KI18n.i18n("The authenticated session is active. Closing this window does not disconnect it.");
+            return KI18n.i18n("Check the network on both devices and try again.");
         default:
             return "";
         }
@@ -316,13 +298,13 @@ Controls.ApplicationWindow {
     function keyTransferUnavailableText(device) {
         switch (Number(device.keyTransferUnavailableReason || 0)) {
         case 1:
-            return KI18n.i18n("The phone has no fingerprint registered. Register it in its settings to receive the key.");
+            return KI18n.i18n("To receive the key, add a fingerprint in the phone's Android settings.");
         case 2:
-            return KI18n.i18n("The phone already stores the maximum number of keys.");
+            return KI18n.i18n("The phone cannot store more keys. Remove one there first.");
         case 3:
             return KI18n.i18n("The phone cannot receive keys right now.");
         default:
-            return KI18n.i18n("This phone does not accept key transfers.");
+            return KI18n.i18n("This phone cannot receive keys.");
         }
     }
 
@@ -515,15 +497,8 @@ Controls.ApplicationWindow {
                 Kirigami.Heading {
                     Layout.fillWidth: true
                     level: 4
-                    text: dialog.showingDetail ? dialog.deviceName(dialog.selectedDevice) : KI18n.i18nc("@title", "Your devices")
+                    text: dialog.showingDetail ? dialog.deviceName(dialog.selectedDevice) : KI18n.i18nc("@title", "Devices")
                     textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    text: dialog.showingDetail ? KI18n.i18n("Device connection and options") : KI18n.i18n("Pair and connect your devices")
-                    textFormat: Text.PlainText
-                    color: Kirigami.Theme.disabledTextColor
                     elide: Text.ElideRight
                 }
             }
@@ -548,7 +523,7 @@ Controls.ApplicationWindow {
                         }
                     }
                     Controls.MenuItem {
-                        text: KI18n.i18nc("@action:inmenu", "Refresh Devices and Networks")
+                        text: KI18n.i18nc("@action:inmenu", "Refresh")
                         icon.name: "view-refresh"
                         enabled: !dialog.controller.busy && !dialog.controller.awaiting
                         onTriggered: {
@@ -558,7 +533,7 @@ Controls.ApplicationWindow {
                     }
                     Controls.MenuSeparator {}
                     Controls.MenuItem {
-                        text: KI18n.i18nc("@action:inmenu", "Delete All Pairings…")
+                        text: KI18n.i18nc("@action:inmenu", "Unpair All Devices…")
                         icon.name: "edit-clear-all"
                         enabled: !dialog.controller.busy && !dialog.controller.aliasBusy
                         onTriggered: {
@@ -634,7 +609,7 @@ Controls.ApplicationWindow {
                     cache: false
                     asynchronous: true
                     smooth: false
-                    Accessible.name: KI18n.i18n("Local pairing QR code")
+                    Accessible.name: KI18n.i18n("Pairing QR code")
                 }
             }
             Controls.Label {
@@ -661,7 +636,7 @@ Controls.ApplicationWindow {
             Controls.ToolButton {
                 Layout.alignment: Qt.AlignHCenter
                 visible: dialog.waitingForPeer
-                text: dialog.showInvitationCode ? KI18n.i18nc("@action:button", "Hide Code") : KI18n.i18nc("@action:button", "Use a Code Instead of QR")
+                text: dialog.showInvitationCode ? KI18n.i18nc("@action:button", "Hide Code") : KI18n.i18nc("@action:button", "Show Code")
                 icon.name: "edit-paste"
                 onClicked: dialog.showInvitationCode = !dialog.showInvitationCode
             }
@@ -676,7 +651,7 @@ Controls.ApplicationWindow {
                     readOnly: true
                     selectByMouse: true
                     font.family: "monospace"
-                    Accessible.name: KI18n.i18n("One-time invitation code")
+                    Accessible.name: KI18n.i18n("Single-use pairing code")
                 }
                 Controls.Button {
                     text: KI18n.i18nc("@action:button", "Copy")
@@ -689,13 +664,13 @@ Controls.ApplicationWindow {
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.comparing
-                text: KI18n.i18nc("@title", "Compare the seven items")
+                text: KI18n.i18nc("@title", "Compare the Emojis")
             }
             Controls.Label {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                visible: dialog.comparing
+                visible: dialog.comparing && (dialog.sasReady || !dialog.controller.awaiting)
                 text: dialog.statusHint
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
@@ -730,7 +705,7 @@ Controls.ApplicationWindow {
                                 font.pixelSize: Kirigami.Units.gridUnit * 1.6
                                 horizontalAlignment: Text.AlignHCenter
                                 textFormat: Text.PlainText
-                                Accessible.name: KI18n.i18nc("@info SAS emoji position and emoji", "Item %1: %2", sasCell.index + 1, String(sasCell.modelData.emoji || ""))
+                                Accessible.name: KI18n.i18nc("@info SAS emoji position and emoji", "Emoji %1: %2", sasCell.index + 1, String(sasCell.modelData.emoji || ""))
                             }
                             Controls.Label {
                                 Layout.fillWidth: true
@@ -747,11 +722,10 @@ Controls.ApplicationWindow {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                visible: dialog.comparing
-                text: dialog.sasReady ? KI18n.i18n("If a single emoji or name does not match, reject the pairing.") : KI18n.i18n("The full comparison could not be shown. Reject the pairing and try again.")
+                visible: dialog.controller.awaiting
+                text: dialog.sasReady ? KI18n.i18n("If even one is different, select “They Do Not Match”.") : KI18n.i18n("The emojis could not be shown. Select “They Do Not Match” and pair again.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                color: Kirigami.Theme.disabledTextColor
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -825,7 +799,7 @@ Controls.ApplicationWindow {
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.networkOptionsVisible
-                text: KI18n.i18nc("@title:group", "Signaling server")
+                text: KI18n.i18nc("@title:group", "Connection server")
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -842,7 +816,7 @@ Controls.ApplicationWindow {
                         text: dialog.controller.signalingServer
                         enabled: !dialog.controller.busy && !dialog.controller.serverChecking
                         placeholderText: "signal.kryptopass.org"
-                        Accessible.name: KI18n.i18n("Signaling server")
+                        Accessible.name: KI18n.i18n("Connection server")
                         onEditingFinished: {
                             if (text !== dialog.controller.signalingServer)
                                 dialog.controller.configureServer(text);
@@ -880,7 +854,7 @@ Controls.ApplicationWindow {
                 RowLayout {
                     Layout.fillWidth: true
                     Controls.Label {
-                        text: KI18n.i18nc("@label:listbox", "LAN interface:")
+                        text: KI18n.i18nc("@label:listbox", "Local network adapter:")
                         textFormat: Text.PlainText
                     }
                     Controls.ComboBox {
@@ -888,7 +862,7 @@ Controls.ApplicationWindow {
                         enabled: !dialog.controller.busy && !dialog.controller.maintenanceBusy
                         model: dialog.controller.lanInterfaces
                         currentIndex: dialog.controller.lanInterfaceIndex
-                        Accessible.name: KI18n.i18n("LAN interface")
+                        Accessible.name: KI18n.i18n("Local network adapter")
                         onActivated: index => {
                             dialog.controller.configureLanInterface(index);
                             currentIndex = Qt.binding(() => dialog.controller.lanInterfaceIndex);
@@ -933,13 +907,13 @@ Controls.ApplicationWindow {
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: dialog.devices.length > 0
-                text: KI18n.i18nc("@title:group", "Authorized devices")
+                text: KI18n.i18nc("@title:group", "Paired Devices")
             }
             Controls.Label {
                 Layout.fillWidth: true
                 Layout.margins: Kirigami.Units.largeSpacing
                 visible: dialog.devices.length === 0 && dialog.controller.statusCode === "loading"
-                text: KI18n.i18nc("@info:progress", "Loading authorized devices…")
+                text: KI18n.i18nc("@info:progress", "Loading devices…")
                 textFormat: Text.PlainText
                 color: Kirigami.Theme.disabledTextColor
             }
@@ -997,7 +971,7 @@ Controls.ApplicationWindow {
                         Controls.ToolButton {
                             id: deviceMenuButton
                             icon.name: "overflow-menu"
-                            text: KI18n.i18n("More actions for %1", dialog.deviceName(deviceRow.modelData))
+                            text: KI18n.i18n("More actions for “%1”", dialog.deviceName(deviceRow.modelData))
                             display: Controls.AbstractButton.IconOnly
                             Controls.ToolTip.visible: hovered
                             Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "More actions")
@@ -1005,7 +979,7 @@ Controls.ApplicationWindow {
                             Controls.Menu {
                                 id: deviceMenu
                                 Controls.MenuItem {
-                                    text: KI18n.i18nc("@action:inmenu", "View Details and Options")
+                                    text: KI18n.i18nc("@action:inmenu", "View Details")
                                     icon.name: "document-properties"
                                     onTriggered: dialog.openDevice(deviceRow.modelData)
                                 }
@@ -1053,7 +1027,7 @@ Controls.ApplicationWindow {
                 visible: dialog.devices.length === 0 && !dialog.controller.busy && !dialog.waitingForPeer && !dialog.comparing
                 icon.name: "network-connect"
                 text: KI18n.i18nc("@title placeholder", "No paired devices")
-                explanation: KI18n.i18n("Pair KryptoPass for Android to keep a secure connection with this computer.")
+                explanation: KI18n.i18n("Pair your phone to sync your vault or send it a key.")
                 helpfulAction: Kirigami.Action {
                     text: KI18n.i18nc("@action:button", "Pair Device")
                     icon.name: "network-connect"
@@ -1121,11 +1095,11 @@ Controls.ApplicationWindow {
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: dialog.resetRequested ? KI18n.i18nc("@title:window", "Delete All Pairings?") : KI18n.i18nc("@title:window", "Forget Device?")
+        title: dialog.resetRequested ? KI18n.i18nc("@title:window", "Unpair All Devices?") : KI18n.i18nc("@title:window", "Forget Device?")
         width: Math.min(Kirigami.Units.gridUnit * 24, dialog.width - Kirigami.Units.gridUnit * 2)
         standardButtons: Controls.Dialog.NoButton
         contentItem: Controls.Label {
-            text: dialog.resetRequested ? KI18n.i18n("The connection will close, and this pairing profile's private identity, its authorizations and local names will be deleted. The vault and the OpenPGP keys are kept. To pair again, compare a new SAS.") : KI18n.i18n("The connection will close, and the authorization and local name of “%1” will be removed on this computer. Also forget this computer on Android before pairing them again. The vault and OpenPGP are kept.", dialog.forgetTargetName)
+            text: dialog.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. To pair again, first forget this computer on each one.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. To pair it again, first forget this computer on it.", dialog.forgetTargetName)
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
         }
@@ -1135,7 +1109,7 @@ Controls.ApplicationWindow {
                 Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
             }
             Controls.Button {
-                text: dialog.resetRequested ? KI18n.i18nc("@action:button", "Delete All Pairings") : KI18n.i18nc("@action:button", "Forget Device")
+                text: dialog.resetRequested ? KI18n.i18nc("@action:button", "Unpair All") : KI18n.i18nc("@action:button", "Forget Device")
                 icon.name: "edit-delete"
                 Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.DestructiveRole
                 onClicked: {
@@ -1158,17 +1132,17 @@ Controls.ApplicationWindow {
         title: KI18n.i18nc("@title:window", "One Connection at a Time")
         width: Math.min(Kirigami.Units.gridUnit * 24, dialog.width - Kirigami.Units.gridUnit * 2)
         contentItem: Controls.Label {
-            text: KI18n.i18n("You are now connected to %1. To connect another device, open this connection and press Disconnect. Your devices stay paired.", dialog.activeDeviceName)
+            text: KI18n.i18n("Disconnect “%1” to connect another device.", dialog.activeDeviceName)
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
         }
         footer: Controls.DialogButtonBox {
             Controls.Button {
-                text: KI18n.i18nc("@action:button dismiss", "Back")
+                text: KI18n.i18nc("@action:button dismiss", "Cancel")
                 Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
             }
             Controls.Button {
-                text: KI18n.i18nc("@action:button", "View Current Connection")
+                text: KI18n.i18nc("@action:button", "View Connection")
                 enabled: dialog.activeDevice !== null
                 Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.AcceptRole
             }
@@ -1330,12 +1304,12 @@ Controls.ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         closePolicy: Controls.Popup.NoAutoClose
-        title: KI18n.i18nc("@title:window", "Receive Your OpenPGP Key from the Phone")
+        title: KI18n.i18nc("@title:window", "Receive Key from Phone")
         width: Math.min(Kirigami.Units.gridUnit * 28, dialog.width - Kirigami.Units.gridUnit * 2)
         standardButtons: Controls.Dialog.NoButton
         readonly property var transfer: dialog.inboundTransfer
         readonly property string phase: String(transfer.phase || "")
-        readonly property bool working: ["assessing", "importing", "verifying"].includes(phase)
+        readonly property bool working: ["assessing", "importing", "verifying", "confirming"].includes(phase)
 
         contentItem: ColumnLayout {
             spacing: Kirigami.Units.mediumSpacing
@@ -1347,7 +1321,7 @@ Controls.ApplicationWindow {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18n("Full fingerprint of the offered key. Compare it with the one the phone shows:")
+                text: KI18n.i18n("Accept only if this fingerprint matches the one on the phone.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
             }
@@ -1357,7 +1331,7 @@ Controls.ApplicationWindow {
                 textFormat: Text.PlainText
                 font.family: "monospace"
                 wrapMode: Text.WrapAnywhere
-                Accessible.name: KI18n.i18n("Full fingerprint of the offered key")
+                Accessible.name: KI18n.i18n("Key fingerprint")
             }
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
@@ -1368,7 +1342,7 @@ Controls.ApplicationWindow {
             Controls.Label {
                 Layout.fillWidth: true
                 visible: inboundKeyDialog.transfer.canDecide === true
-                text: KI18n.i18n("Only the passphrase-protected private key with this fingerprint will be accepted. After importing it, GnuPG may ask for its passphrase to check that it works.")
+                text: KI18n.i18n("The private key will be added to GnuPG on this computer. You may be asked for its passphrase.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor
@@ -1384,6 +1358,7 @@ Controls.ApplicationWindow {
                 }
                 Controls.Label {
                     Layout.fillWidth: true
+                    visible: text.length > 0
                     text: dialog.inboundPhaseLabel(inboundKeyDialog.transfer)
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
@@ -1433,12 +1408,15 @@ Controls.ApplicationWindow {
         parent: Controls.Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: KI18n.i18nc("@title:window", "Device Name")
+        title: KI18n.i18nc("@title:window", "Rename Device")
         width: Math.min(Kirigami.Units.gridUnit * 22, dialog.width - Kirigami.Units.gridUnit * 2)
         standardButtons: Controls.Dialog.NoButton
 
         contentItem: ColumnLayout {
             spacing: Kirigami.Units.mediumSpacing
+            Controls.Label {
+                text: KI18n.i18nc("@label:textbox", "Name")
+            }
             Controls.TextField {
                 id: aliasField
                 Layout.fillWidth: true
@@ -1446,8 +1424,7 @@ Controls.ApplicationWindow {
                 maximumLength: 64
                 enabled: !dialog.controller.aliasBusy
                 selectByMouse: true
-                placeholderText: KI18n.i18nc("@title:window", "Device Name")
-                Accessible.name: KI18n.i18n("Local device name")
+                Accessible.name: KI18n.i18n("Device name")
                 onTextEdited: dialog.aliasDraft = text
                 onAccepted: {
                     dialog.aliasDraft = text;
@@ -1456,7 +1433,7 @@ Controls.ApplicationWindow {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18n("It is stored only on this computer.")
+                text: KI18n.i18n("Only saved on this computer.")
                 textFormat: Text.PlainText
                 wrapMode: Text.WordWrap
                 color: Kirigami.Theme.disabledTextColor

@@ -347,7 +347,7 @@ impl Default for PeersControllerRust {
             lan_interfaces: QStringList::default(),
             lan_interface_index: 0,
             lan_interface_names: Vec::new(),
-            status: QString::from(i18n!("Ready for a local test with the emulator.")),
+            status: QString::default(),
             bootstrap: QString::default(),
             devices_snapshot: QString::from("{\"revision\":0,\"devices\":[]}"),
             bootstrap_qr: QString::default(),
@@ -435,37 +435,33 @@ impl PeersControllerRust {
 fn error_status(error: &kryptopass_peers::PeerError) -> String {
     use kryptopass_peers::PeerError;
     match error {
-        PeerError::Cancelled => i18n!("Operation canceled."),
+        PeerError::Cancelled => i18n!("Canceled"),
         PeerError::Expired => {
-            i18n!("The invitation or connection expired. Generate another code.")
+            i18n!("The pairing code expired.")
         }
-        PeerError::Rejected => i18n!("Pairing rejected. No trust was granted."),
+        PeerError::Rejected => i18n!("Pairing rejected."),
         PeerError::KeyStore => {
-            i18n!("The system keyring could not be accessed to open this computer's identity.")
+            i18n!("Could not open the system keyring.")
         }
         PeerError::Profile => {
-            i18n!("This computer's pairing data could not be loaded.")
+            i18n!("Could not load your devices.")
         }
-        PeerError::Session => i18n!(
-            "The trust was saved, but the active session could not be opened. You can reconnect."
-        ),
-        PeerError::Link => i18n!(
-            "The phone did not complete the network connection. Check its error and generate another invitation; no identities have been verified yet."
-        ),
+        PeerError::Session => i18n!("The device was paired but could not connect."),
+        PeerError::Link => i18n!("Could not connect to the phone."),
         PeerError::Authentication => i18n!(
-            "The cryptographic verification was not completed. The device was not authorized. Generate a new invitation."
+            "The security check was not completed, so the device was not paired. Create a new code."
         ),
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnUnverifiable) => {
             i18n!(
-                "It cannot be checked whether the Internet connection goes through a VPN on this system, so it was paused."
+                "Internet is paused: cannot check for a VPN. Use the local network or turn off “Internet only through a VPN”."
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::VpnInactive) => i18n!(
-            "You chose to use the Internet only through a VPN and no VPN is active now. Connect it to continue."
+            "“Internet only through a VPN” is on, and your Internet is not going through one. Connect your VPN."
         ),
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::LanOffWithVpn) => {
             i18n!(
-                "A VPN is connected and “Local network with VPN” is off, so the local network is not used."
+                "Local network paused because of the VPN. Turn on “Local network with VPN” or disconnect the VPN."
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RelayRequired) => {
@@ -474,15 +470,15 @@ fn error_status(error: &kryptopass_peers::PeerError) -> String {
             )
         }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::PolicyChanged) => {
-            i18n!(
-                "The privacy policy changed. The operation was closed without reusing its previous route."
-            )
+            i18n!("Connection closed because the network settings changed.")
         }
-        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteChanged) => i18n!(
-            "The network route changed. The operation was closed and not retried over another interface."
-        ),
+        PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteChanged) => {
+            i18n!("Connection closed because your network changed. Try again.")
+        }
         PeerError::NetworkPrivacyBlocked(NetworkPolicyError::RouteSnapshotUnavailable) => {
-            i18n!("The system route could not be verified. The connection was blocked.")
+            i18n!(
+                "Connection blocked: could not check your network. Check that you are online and try again."
+            )
         }
     }
 }
@@ -532,19 +528,19 @@ fn parse_device_id(value: &str) -> Option<DeviceId> {
 fn connection_status(state: ConnectionState) -> String {
     match state {
         ConnectionState::Connecting => {
-            i18n!("Trust saved. Opening the authenticated session…")
+            i18n!("Connecting…")
         }
         ConnectionState::Reconnecting => {
-            i18n!("Waiting to recover the connection with the authorized device…")
+            i18n!("Reconnecting…")
         }
         ConnectionState::Connected => {
-            i18n!("Device connected. Authenticated session active.")
+            i18n!("Connected")
         }
         ConnectionState::Disconnected => {
-            i18n!("Device disconnected. The saved trust is kept.")
+            i18n!("Disconnected")
         }
         ConnectionState::Failed => {
-            i18n!("The session was interrupted. The saved trust is kept; you can reconnect.")
+            i18n!("Connection interrupted")
         }
     }
 }

@@ -29,15 +29,15 @@ QtObject {
         const keys = host.vaultSyncKeyIds(id).length;
         let stats;
         if (connected && !syncs)
-            stats = KI18n.i18n("Connected · no key syncs");
+            stats = KI18n.i18n("Connected");
         else if (connected)
-            stats = lastSyncMs > 0 ? KI18n.i18nc("@info %1 is a relative time such as 5 min ago", "Last synced %1", ago(lastSyncMs)) : KI18n.i18nc("@info connection status", "Connected");
+            stats = lastSyncMs > 0 ? KI18n.i18nc("@info %1 is a relative time such as 5 min ago", "Synced %1", ago(lastSyncMs)) : KI18n.i18nc("@info connection status", "Connected");
         else if (raw === "reconnecting")
             stats = KI18n.i18nc("@info:status", "Reconnecting…");
         else if (raw === "connecting")
             stats = KI18n.i18nc("@info:status", "Connecting…");
         else if (raw === "failed")
-            stats = KI18n.i18n("Connection failed");
+            stats = KI18n.i18n("Connection interrupted");
         else
             stats = KI18n.i18n("Offline");
         return {
@@ -98,7 +98,7 @@ QtObject {
     readonly property string label: {
         switch (phase) {
         case "locked":
-            return KI18n.i18n("A passphrase is missing");
+            return KI18n.i18n("A key is locked");
         case "error":
             return syncOn && controller.vaultSyncFailed && storeStatus.length === 0 ? KI18n.i18n("Sync error") : storeStatus;
         case "working":
@@ -115,19 +115,19 @@ QtObject {
     }
     readonly property string detail: {
         if (phase === "locked")
-            return KI18n.i18n("Sync continues. What arrives encrypted for a key without its passphrase will be visible once you unlock it.");
+            return KI18n.i18n("Unlock the key in Devices to see the items that use it.");
         if (phase === "error" && syncOn && controller.vaultSyncFailed && controller.vaultSyncMessage.length > 0)
             return controller.vaultSyncMessage;
         const pool = syncOn ? syncDevices : devices;
         const who = pool.length === 1 ? pool[0].name : KI18n.i18n("your devices");
         if (phase === "offline")
-            return KI18n.i18n("No connection with %1. The vault syncs when it reconnects.", who);
+            return KI18n.i18n("No connection with %1. Sync will resume on reconnecting.", who);
         if (phase === "connecting")
             return KI18n.i18nc("@info:progress", "Connecting to %1…", who);
         if (phase === "setup")
-            return (link === "connected" ? KI18n.i18n("%1 is connected, but no key syncs with it.", who) : KI18n.i18n("No key syncs with %1.", who)) + " " + KI18n.i18n("Choose the keys in Devices.");
+            return KI18n.i18n("No key syncs with %1. Choose one in Devices.", who);
         if (phase === "idle" && label.length === 0)
-            return KI18n.i18n("No paired devices. The vault is only on this computer.");
+            return KI18n.i18n("No paired devices");
         return label;
     }
 

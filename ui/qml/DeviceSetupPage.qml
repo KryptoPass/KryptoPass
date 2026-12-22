@@ -115,7 +115,7 @@ Controls.ScrollView {
     }
     onConnectedChanged: {
         if (!connected && !waitingForSession)
-            fail(KI18n.i18n("The connection was lost before the phone confirmed the key."));
+            fail(KI18n.i18n("Connection lost. Check whether the phone has the key before sending it again."));
     }
     Connections {
         target: page.host.controller
@@ -148,7 +148,7 @@ Controls.ScrollView {
             spacing: Kirigami.Units.largeSpacing
 
             Controls.Label {
-                text: KI18n.i18nc("@label:listbox", "Key")
+                text: KI18n.i18nc("@label:listbox", "Private key")
                 font.weight: Font.DemiBold
                 visible: page.keys.length > 0
             }
@@ -159,11 +159,19 @@ Controls.ScrollView {
                 visible: page.keys.length > 0
                 model: page.keys.map(key => key.title + (key.email ? " · " + key.email : ""))
                 currentIndex: page.keys.indexOf(page.chosenKey)
-                Accessible.name: KI18n.i18nc("@label:listbox", "Key")
+                Accessible.name: KI18n.i18nc("@label:listbox", "Private key")
                 onActivated: index => {
                     page.chosenId = String(page.keys[index].id);
                     currentIndex = Qt.binding(() => page.keys.indexOf(page.chosenKey));
                 }
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                visible: page.keys.length > 0 && !page.alreadyThere
+                text: KI18n.i18n("A copy goes to %1, still protected by its passphrase.", page.deviceName)
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: Kirigami.Theme.disabledTextColor
             }
             Controls.BusyIndicator {
                 Layout.alignment: Qt.AlignHCenter
@@ -174,7 +182,7 @@ Controls.ScrollView {
                 Layout.fillWidth: true
                 visible: page.keys.length === 0 && !page.host.keyStore.controller.busy
                 type: Kirigami.MessageType.Warning
-                text: page.host.keyStore.controller.loadError || KI18n.i18n("GnuPG has no valid private key that can be sent.")
+                text: page.host.keyStore.controller.loadError || KI18n.i18n("There is no key that can be sent. Create or import one in Keys.")
             }
             Controls.CheckBox {
                 objectName: "setupSync"
@@ -189,7 +197,7 @@ Controls.ScrollView {
             }
             Controls.ToolButton {
                 visible: page.chosenKey !== null
-                text: KI18n.i18nc("@action:button", "Details")
+                text: KI18n.i18nc("@action:button", "Key Fingerprint")
                 icon.name: page.detailsOpen ? "arrow-down" : "arrow-right"
                 checkable: true
                 checked: page.detailsOpen
@@ -202,7 +210,7 @@ Controls.ScrollView {
                 textFormat: Text.PlainText
                 font.family: "monospace"
                 wrapMode: Text.Wrap
-                Accessible.name: KI18n.i18n("Full fingerprint of your key")
+                Accessible.name: KI18n.i18n("Key fingerprint")
             }
             Kirigami.InlineMessage {
                 objectName: "setupProblem"
@@ -252,7 +260,7 @@ Controls.ScrollView {
                 objectName: "setupProgress"
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: page.waitingForSession ? KI18n.i18nc("@info:progress", "Reconnecting with the phone…") : page.host.controller.syntheticTransferPreparing || page.phase === "ready" ? KI18n.i18nc("@info:progress", "Enter the key's passphrase in the GnuPG window.") : page.phase === "waiting_acceptance" ? KI18n.i18nc("@info:progress", "Accept it on %1.", page.deviceName) : page.phase === "waiting_receipt" ? KI18n.i18nc("@info:progress", "%1 is storing the key…", page.deviceName) : page.host.keyTransferLabel(page.phase)
+                text: page.waitingForSession ? KI18n.i18nc("@info:progress", "Reconnecting with the phone…") : page.host.controller.syntheticTransferPreparing || page.phase === "ready" ? KI18n.i18nc("@info:progress", "Enter the key's passphrase in the GnuPG window.") : page.phase === "waiting_acceptance" ? KI18n.i18nc("@info:progress", "Accept the key on %1.", page.deviceName) : page.phase === "waiting_receipt" ? KI18n.i18nc("@info:progress", "%1 is storing the key…", page.deviceName) : page.host.keyTransferLabel(page.phase)
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
             }
@@ -272,7 +280,7 @@ Controls.ScrollView {
             visible: page.stage === "done"
             spacing: Kirigami.Units.largeSpacing
             Repeater {
-                model: [KI18n.i18n("The phone has your key.")].concat(!page.sentWithSync ? [] : page.connected ? [KI18n.i18n("Vault sync is on for this phone.")] : [KI18n.i18n("The vault will sync when the phone reconnects.")])
+                model: [KI18n.i18n("The phone has your key.")].concat(!page.sentWithSync || page.host.controller.vaultSyncFailed ? [] : page.connected ? [KI18n.i18n("Sync is on on this computer.")] : [KI18n.i18n("The vault will sync when the phone reconnects.")])
                 delegate: RowLayout {
                     id: doneRow
                     required property string modelData
@@ -295,8 +303,8 @@ Controls.ScrollView {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                visible: page.alreadyThere && page.sentWithSync
-                text: KI18n.i18n("If Sync is off on the phone, turn it on there: Devices → this computer.")
+                visible: page.sentWithSync && !page.host.controller.vaultSyncFailed
+                text: KI18n.i18n("If it is off on the phone, turn it on in Linked devices > this computer.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor

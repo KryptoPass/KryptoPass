@@ -10,19 +10,19 @@ use kryptopass_i18n::i18n;
 fn network_summary(policy: NetworkPrivacyPolicy, lan_addresses: usize, chosen: bool) -> String {
     // Fresh guards: the summary must not pin a route generation.
     let lan = match NetworkPolicyGuard::new(policy).preflight(NetworkUse::Lan) {
-        Ok(()) if lan_addresses == 0 && chosen => i18n!("Chosen interface without address"),
+        Ok(()) if lan_addresses == 0 && chosen => i18n!("Chosen network not connected"),
         Ok(()) if lan_addresses == 0 => i18n!("No local network"),
-        Ok(()) => i18n!("LAN on %1 addresses", lan_addresses.to_string()),
-        Err(NetworkPolicyError::LanOffWithVpn) => i18n!("LAN off with VPN"),
+        Ok(()) => i18n!("Local network"),
+        Err(NetworkPolicyError::LanOffWithVpn) => i18n!("Local network paused by VPN"),
         Err(NetworkPolicyError::RelayRequired) => i18n!("LAN off (relay only)"),
-        Err(_) => i18n!("LAN unavailable"),
+        Err(_) => i18n!("Local network unavailable"),
     };
     let guard = NetworkPolicyGuard::new(policy);
     let internet = match guard.preflight(NetworkUse::Internet) {
         Ok(()) if guard.vpn_status() == VpnStatus::Active => i18n!("Internet through VPN"),
         Ok(()) => i18n!("Internet"),
-        Err(NetworkPolicyError::VpnInactive) => i18n!("Internet paused: no VPN"),
-        Err(NetworkPolicyError::VpnUnverifiable) => i18n!("Internet paused: VPN not verifiable"),
+        Err(NetworkPolicyError::VpnInactive) => i18n!("Internet paused: connect your VPN"),
+        Err(NetworkPolicyError::VpnUnverifiable) => i18n!("Internet paused: cannot check the VPN"),
         Err(_) => i18n!("Internet unavailable"),
     };
     format!("{lan} · {internet}")
@@ -40,10 +40,11 @@ impl qobject::PeersController {
         {
             Ok(settings) => settings,
             Err(()) => {
+                tracing::warn!("Network settings unreadable; connections blocked");
                 self.as_mut()
                     .set_status_code(QString::from("network_policy_blocked"));
                 self.as_mut().set_status(QString::from(
-                    i18n!("The network privacy policy could not be read. Recovery connections are blocked until the settings are repaired."),
+                    i18n!("Could not read the network settings, so nothing will connect. Check “Internet only through a VPN”, then change an option to save again."),
                 ));
                 return;
             }
@@ -98,7 +99,7 @@ impl qobject::PeersController {
         // Keep a saved interface that is gone now, so the choice is not lost.
         if let Some(saved) = settings.lan_interface.as_ref() {
             if !names.contains(saved) {
-                display.append(QString::from(i18n!("%1 (not connected)", saved.clone(),)));
+                display.append(QString::from(i18n!("%1 — not connected", saved.clone(),)));
                 names.push(saved.clone());
             }
         }
@@ -156,10 +157,11 @@ impl qobject::PeersController {
             Ok(settings.policy)
         });
         let Ok(policy) = saved else {
+            tracing::warn!("LAN interface not saved");
             self.as_mut()
                 .set_status_code(QString::from("network_policy_blocked"));
             self.as_mut().set_status(QString::from(i18n!(
-                "The LAN interface could not be saved. No changes were applied."
+                "Could not save the chosen network. Nothing changed."
             )));
             return;
         };
@@ -200,17 +202,20 @@ impl qobject::PeersController {
         let directory = match peers_directory() {
             Ok(directory) => directory,
             Err(()) => {
+                tracing::warn!("Network switches not saved: profile directory unavailable");
                 self.as_mut()
                     .set_status_code(QString::from("network_policy_blocked"));
                 self.as_mut().set_status(QString::from(i18n!(
-                    "The network policy file could not be located. No changes were applied."
+                    "Could not save the network settings. Nothing changed."
                 )));
                 return;
             }
         };
         // Keep the saved server and interface; an unreadable file starts over
         // from the defaults.
-        let stored = load_network_privacy_settings(&directory).unwrap_or_default();
+        let loaded = load_network_privacy_settings(&directory);
+        let recovered = loaded.is_err();
+        let stored = loaded.unwrap_or_default();
         let lan_interface = stored.lan_interface.clone();
         if save_network_privacy_settings(
             &directory,
@@ -222,10 +227,11 @@ impl qobject::PeersController {
         )
         .is_err()
         {
+            tracing::warn!("Network switches not saved: storage error");
             self.as_mut()
                 .set_status_code(QString::from("network_policy_blocked"));
             self.as_mut().set_status(QString::from(i18n!(
-                "The network policy could not be saved. No changes were applied."
+                "Could not save the network settings. Nothing changed."
             )));
             return;
         }
@@ -233,6 +239,7 @@ impl qobject::PeersController {
             vpn_only,
             lan_with_vpn,
             relay_only = policy.relay_only,
+            recovered,
             "Network switches saved"
         );
 
@@ -252,9 +259,19 @@ impl qobject::PeersController {
         if self.rust().busy || self.rust().session_active {
             self.as_mut()
                 .set_status_code(QString::from("network_policy_changed"));
-            self.as_mut().set_status(QString::from(
-                i18n!("The network policy changed. The operation is being closed and its previous route will not be reused."),
-            ));
+            self.as_mut().set_status(QString::from(i18n!(
+                "Connection closed because the network settings changed."
+            )));
+        } else if recovered {
+            // The settings can be read again, so the error about them is over.
+            self.as_mut().set_status_code(QString::from("idle"));
+            self.as_mut().set_status(QString::default());
+        }
+        if recovered {
+            self.as_mut().load_network_addresses();
+            self.as_mut().set_server_status(QString::from(i18n!(
+                "The server and the chosen local network went back to their defaults. Check both."
+            )));
         }
     }
 }

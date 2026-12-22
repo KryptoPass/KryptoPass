@@ -35,7 +35,7 @@ Controls.ScrollView {
             Layout.margins: Kirigami.Units.largeSpacing
             visible: deviceRow.host.statusIsProblem
             type: Kirigami.MessageType.Error
-            text: deviceRow.host.controller.status + "\n" + deviceRow.host.statusHint
+            text: deviceRow.host.controller.status + (deviceRow.host.statusHint.length > 0 ? "\n" + deviceRow.host.statusHint : "")
         }
         Controls.Frame {
             Layout.fillWidth: true
@@ -75,10 +75,6 @@ Controls.ScrollView {
                             text: deviceRow.host.connectionLabel(deviceRow.connection)
                             color: deviceRow.host.connectionColor(deviceRow.connection)
                             textFormat: Text.PlainText
-                        }
-                        Controls.Label {
-                            text: KI18n.i18nc("@label device status suffix", "· Paired")
-                            color: Kirigami.Theme.disabledTextColor
                         }
                     }
                     Controls.Label {
@@ -135,7 +131,8 @@ Controls.ScrollView {
                 }
                 Controls.Label {
                     Layout.fillWidth: true
-                    text: deviceRow.vaultSyncOn ? (deviceRow.connection === "connected" ? KI18n.i18n("On · syncs while the vault is unlocked.") : KI18n.i18n("On · waiting for the device to connect.")) : KI18n.i18n("Shares this vault's items. The phone needs its OpenPGP key and Sync turned on.")
+                    visible: text.length > 0
+                    text: deviceRow.vaultSyncOn ? (deviceRow.connection === "connected" ? "" : KI18n.i18n("Waiting for the phone to connect")) : KI18n.i18n("Keeps items up to date on this computer and the phone. The phone needs your key and sync turned on.")
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor
@@ -154,27 +151,13 @@ Controls.ScrollView {
                     Layout.fillWidth: true
                     visible: deviceRow.vaultSyncOn && offered.length > 0
                     type: Kirigami.MessageType.Information
-                    text: offered.length > 0 ? KI18n.i18n("The phone has %1's key, but it does not sync. Until you add it, only items with keys that do sync open there, even if that key has access to them.", offered.map(row => row.title).join(", ")) : ""
-                    actions: [
-                        Kirigami.Action {
-                            text: newPhoneKeyMessage.offered.length > 0 ? KI18n.i18nc("@action:button", "Sync %1's Key", newPhoneKeyMessage.offered[0].title) : ""
-                            icon.name: "list-add"
-                            enabled: !deviceRow.host.controller.busy && newPhoneKeyMessage.offered.length > 0
-                            onTriggered: deviceRow.host.controller.enableVaultSync(deviceRow.deviceId, deviceRow.syncedKeys.concat([newPhoneKeyMessage.offered[0].id]).join(","))
-                        }
-                    ]
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: deviceRow.vaultSyncOn && deviceRow.host.vaultLocked
-                    type: Kirigami.MessageType.Information
-                    text: KI18n.i18n("The Desktop vault is locked. Changes keep arriving encrypted and can be seen once you unlock it.")
+                    text: offered.length > 0 ? KI18n.i18n("The phone has %1's key, but it is not syncing. Its new items will not reach the phone.", offered.map(row => row.title).join(", ")) : ""
                 }
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true
                     visible: deviceRow.vaultSyncOn && deviceRow.host.controller.vaultSyncLockedKey.length > 0
                     type: Kirigami.MessageType.Information
-                    text: KI18n.i18n("Sync continues, but Desktop cannot open what arrives encrypted for %1's key until you unlock it.", deviceRow.host.keyTitle(deviceRow.host.controller.vaultSyncLockedKey))
+                    text: KI18n.i18n("Unlock %1's key to see the items that use it.", deviceRow.host.keyTitle(deviceRow.host.controller.vaultSyncLockedKey))
                     actions: [
                         Kirigami.Action {
                             text: KI18n.i18nc("@action:button", "Unlock Key…")
@@ -202,18 +185,18 @@ Controls.ScrollView {
                 Kirigami.Heading {
                     Layout.fillWidth: true
                     level: 4
-                    text: KI18n.i18nc("@title", "OpenPGP key")
+                    text: KI18n.i18nc("@title", "Send a Key")
                 }
                 Controls.Label {
                     Layout.fillWidth: true
-                    text: KI18n.i18n("Sends one of your private keys to this device. It stays protected by its passphrase.")
+                    text: KI18n.i18n("Copies one of your private keys to this device, still protected by its passphrase.")
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor
                 }
                 Controls.Button {
                     readonly property bool offline: deviceRow.connection === "disconnected" || deviceRow.connection === "failed"
-                    text: offline ? KI18n.i18nc("@action:button", "Reconnect to Send") : deviceRow.vaultSyncOn ? KI18n.i18nc("@action:button", "Send Another Key…") : KI18n.i18nc("@action:button", "Send Key and Sync…")
+                    text: offline ? KI18n.i18nc("@action:button", "Reconnect to Send") : KI18n.i18nc("@action:button", "Send Key…")
                     icon.name: offline ? "network-connect" : "document-send"
                     enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.syncBusy && !deviceRow.host.controller.maintenanceBusy && deviceRow.host.controller.statusCode !== "closing"
                     onClicked: {
@@ -265,13 +248,6 @@ Controls.ScrollView {
             padding: Kirigami.Units.largeSpacing
             contentItem: ColumnLayout {
                 spacing: Kirigami.Units.largeSpacing
-                Controls.Label {
-                    Layout.fillWidth: true
-                    text: KI18n.i18n("Disconnecting keeps the pairing. Forgetting removes this device's permission on this computer.")
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
                 Flow {
                     id: deviceActions
                     Layout.fillWidth: true

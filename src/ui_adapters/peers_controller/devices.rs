@@ -31,18 +31,20 @@ impl qobject::PeersController {
         let directory = match peers_directory() {
             Ok(path) => path,
             Err(()) => {
-                self.as_mut().set_status(QString::from(i18n!(
-                    "The pairing data could not be located."
-                )));
+                tracing::warn!("Devices not loaded: profile directory unavailable");
+                self.as_mut()
+                    .set_status_code(QString::from("profile_error"));
+                self.as_mut()
+                    .set_status(QString::from(i18n!("Could not load your devices.")));
                 return;
             }
         };
         let Some(owner) = self.rust().resume_owner.clone() else {
+            tracing::warn!("Devices not loaded: recovery listener not started");
             self.as_mut()
                 .set_status_code(QString::from("profile_error"));
-            self.as_mut().set_status(QString::from(i18n!(
-                "The local recovery listener could not be started."
-            )));
+            self.as_mut()
+                .set_status(QString::from(i18n!("Could not prepare reconnection.")));
             return;
         };
         let (cancel, cancelled) = watch::channel(false);
@@ -58,8 +60,7 @@ impl qobject::PeersController {
         });
         self.as_mut().set_busy(true);
         self.as_mut().set_status_code(QString::from("loading"));
-        self.as_mut()
-            .set_status(QString::from(i18n!("Loading paired devices…")));
+        self.as_mut().set_status(QString::default());
         let thread = self.qt_thread();
         std::thread::spawn(move || {
             let _completed = WorkerCompletion(worker_completed);
@@ -95,9 +96,8 @@ impl qobject::PeersController {
                         let (ready, aliases) = loaded.map_or_else(|| (None, Ok(BTreeMap::new())), |(ready, aliases)| (Some(ready), aliases));
                         match aliases {
                             Ok(aliases) => { object.as_mut().rust_mut().aliases = aliases; object.as_mut().set_alias_error(QString::default()); },
-                            Err(_) => { object.as_mut().rust_mut().aliases.clear(); object.as_mut().set_alias_error(QString::from(i18n!("The local names could not be loaded. The trust is kept."))); },
+                            Err(error) => { tracing::warn!(error = ?error, "Device names not loaded"); object.as_mut().rust_mut().aliases.clear(); object.as_mut().set_alias_error(QString::from(i18n!("Could not load your device names. The devices are still paired."))); },
                         }
-                        let empty = ready.as_ref().is_none_or(|ready| ready.trusted_peers.is_empty());
                         if let Some(ready) = ready {
                             object.as_mut().replace_trusted_devices(ready.trusted_peers, preferred);
                             object.as_mut().rust_mut().devices = Some(ready.devices.clone());
@@ -111,11 +111,7 @@ impl qobject::PeersController {
                         if let Some(devices) = object.rust().devices.clone() {
                             object.as_mut().apply_devices_snapshot(&devices.snapshot());
                         }
-                        object.as_mut().set_status(QString::from(if empty {
-                            i18n!("There are no authorized devices. Create an invitation to pair Android.")
-                        } else {
-                            i18n!("Devices recovered. Select one and choose Reconnect; you do not need to repeat the emoji.")
-                        }));
+                        object.as_mut().set_status(QString::default());
                     }
                     Err(error) => {
                         object.as_mut().set_status_code(QString::from(error_code(&error)));
@@ -179,9 +175,8 @@ impl qobject::PeersController {
             let _ = owner.cancel.send(true);
             self.as_mut().rust_mut().draining_worker = Some(owner.completed.clone());
             self.as_mut().set_status_code(QString::from("closing"));
-            self.as_mut().set_status(QString::from(i18n!(
-                "Closing the session. The saved trust is kept."
-            )));
+            self.as_mut()
+                .set_status(QString::from(i18n!("Disconnecting…")));
         }
     }
 
@@ -225,13 +220,13 @@ impl qobject::PeersController {
         self.as_mut().set_alias_error(QString::default());
         if self.rust().busy {
             self.as_mut().set_alias_error(QString::from(i18n!(
-                "Wait for the connection operation to finish before renaming."
+                "Wait for the connection to finish, then rename."
             )));
             return;
         }
         let Some(id) = parse_device_id(&device_id.to_string()) else {
             self.as_mut()
-                .set_alias_error(QString::from(i18n!("Select a paired device.")));
+                .set_alias_error(QString::from(i18n!("Choose a paired device.")));
             return;
         };
         if !self
@@ -241,13 +236,13 @@ impl qobject::PeersController {
             .any(|peer| peer.device_id == id)
         {
             self.as_mut()
-                .set_alias_error(QString::from(i18n!("The device is no longer authorized.")));
+                .set_alias_error(QString::from(i18n!("This device is no longer paired.")));
             return;
         }
         let Ok(directory) = peers_directory() else {
-            self.as_mut().set_alias_error(QString::from(i18n!(
-                "The device profile could not be located."
-            )));
+            tracing::warn!("Device name not saved: profile directory unavailable");
+            self.as_mut()
+                .set_alias_error(QString::from(i18n!("Could not save the name. Try again.")));
             return;
         };
         let value = alias.to_string();
@@ -265,14 +260,21 @@ impl qobject::PeersController {
                 match result {
                     Ok(aliases) => {
                         object.as_mut().rust_mut().aliases = aliases;
-                        if let Some(devices) = object.rust().devices.clone() { object.as_mut().apply_devices_snapshot(&devices.snapshot()); }
+                        if let Some(devices) = object.rust().devices.clone() {
+                            object.as_mut().apply_devices_snapshot(&devices.snapshot());
+                        }
                         object.as_mut().alias_saved(&QString::from(id.to_string()));
-                    },
+                    }
                     Err(error) => {
+                        tracing::warn!(error = ?error, "Device name not saved");
                         let message = match error {
-                            kryptopass_peers::AliasError::InvalidName => i18n!("Use up to 64 characters and 256 bytes, without control or line-break characters."),
-                            kryptopass_peers::AliasError::UnknownDevice => i18n!("The device is no longer authorized."),
-                            _ => i18n!("The name could not be saved. The identity and the trust are kept."),
+                            kryptopass_peers::AliasError::InvalidName => {
+                                i18n!("Enter a shorter name on a single line.")
+                            }
+                            kryptopass_peers::AliasError::UnknownDevice => {
+                                i18n!("This device is no longer paired.")
+                            }
+                            _ => i18n!("Could not save the name. Try again."),
                         };
                         object.as_mut().set_alias_error(QString::from(message));
                     }
@@ -316,15 +318,11 @@ impl qobject::PeersController {
             return;
         }
         if self.rust().sync_busy {
-            self.as_mut().set_status(QString::from(i18n!(
-                "Wait for the synthetic vault operation to finish before changing the profile."
-            )));
             return;
         }
         if self.rust().busy {
-            self.as_mut().set_status(QString::from(i18n!(
-                "Cancel the pending pairing before deleting devices."
-            )));
+            self.as_mut()
+                .set_status(QString::from(i18n!("Cancel the current pairing first.")));
             return;
         }
         let Ok(directory) = peers_directory() else {
@@ -347,9 +345,7 @@ impl qobject::PeersController {
         self.as_mut().set_maintenance_busy(true);
         self.as_mut().set_busy(true);
         self.as_mut().set_status_code(QString::from("closing"));
-        self.as_mut().set_status(QString::from(i18n!(
-            "Closing the session and cleaning up the pairing profile…"
-        )));
+        self.as_mut().set_status(QString::from(i18n!("Unpairing…")));
         self.as_mut().set_bootstrap(QString::default());
         self.as_mut().set_sas_emojis(QString::from("[]"));
         let thread = self.qt_thread();
@@ -393,34 +389,55 @@ impl qobject::PeersController {
                 Ok(Some((peers, aliases, devices)))
             })();
             let _ = thread.queue(move |mut object| {
-                if object.rust().generation != generation { return; }
+                if object.rust().generation != generation {
+                    return;
+                }
                 object.as_mut().set_maintenance_busy(false);
                 object.as_mut().set_busy(false);
-                let drained = object.rust().draining_worker.as_ref().is_none_or(|done| done.load(Ordering::Acquire));
-                if drained { object.as_mut().rust_mut().draining_worker = None; }
+                let drained = object
+                    .rust()
+                    .draining_worker
+                    .as_ref()
+                    .is_none_or(|done| done.load(Ordering::Acquire));
+                if drained {
+                    object.as_mut().rust_mut().draining_worker = None;
+                }
                 object.as_mut().set_session_active(!drained);
                 object.as_mut().set_active_device_id(QString::default());
                 object.as_mut().rust_mut().devices = None;
                 object.as_mut().rust_mut().aliases.clear();
                 object.as_mut().replace_trusted_devices(Vec::new(), None);
-                object.as_mut().set_devices_snapshot(QString::from("{\"revision\":0,\"devices\":[]}"));
+                object
+                    .as_mut()
+                    .set_devices_snapshot(QString::from("{\"revision\":0,\"devices\":[]}"));
                 match result {
                     Ok(Some((peers, aliases, devices))) => {
                         object.as_mut().rust_mut().aliases = aliases;
                         object.as_mut().replace_trusted_devices(peers, None);
                         object.as_mut().apply_devices_snapshot(&devices.snapshot());
                         object.as_mut().rust_mut().devices = Some(devices);
-                        object.as_mut().set_status_code(QString::from("disconnected"));
-                        object.as_mut().set_status(QString::from(i18n!("Device forgotten on this computer. To pair it again, compare a new SAS.")));
+                        object
+                            .as_mut()
+                            .set_status_code(QString::from("disconnected"));
+                        object.as_mut().set_status(QString::from(i18n!(
+                            "Now forget this computer on the phone too."
+                        )));
                     }
                     Ok(None) => {
                         object.as_mut().set_status_code(QString::from("idle"));
-                        object.as_mut().set_status(QString::from(i18n!("Pairing profile deleted. Create an invitation to start from scratch. The vault and OpenPGP are kept.")));
+                        object.as_mut().set_status(QString::default());
                     }
                     Err(error) => {
-                        tracing::warn!(reason = error_code(&error), "Pairing profile maintenance failed");
-                        object.as_mut().set_status_code(QString::from("profile_error"));
-                        object.as_mut().set_status(QString::from(i18n!("The deletion was not completed. No other identity was created. You can retry the profile reset.")));
+                        tracing::warn!(
+                            reason = error_code(&error),
+                            "Pairing profile maintenance failed"
+                        );
+                        object
+                            .as_mut()
+                            .set_status_code(QString::from("profile_error"));
+                        object
+                            .as_mut()
+                            .set_status(QString::from(i18n!("Could not finish unpairing.")));
                     }
                 }
                 object.as_mut().start_resume_owner();
@@ -454,10 +471,10 @@ impl qobject::PeersController {
                     String::new()
                 } else {
                     match info.route {
-                        kryptopass_devices::ConnectionRoute::Unknown => i18n!("Checking…"),
-                        kryptopass_devices::ConnectionRoute::Local => "LAN".to_owned(),
-                        kryptopass_devices::ConnectionRoute::Direct => i18n!("Direct"),
-                        kryptopass_devices::ConnectionRoute::Turn => "TURN".to_owned(),
+                        kryptopass_devices::ConnectionRoute::Unknown => i18n!("Checking the connection…"),
+                        kryptopass_devices::ConnectionRoute::Local => i18n!("Local network"),
+                        kryptopass_devices::ConnectionRoute::Direct => i18n!("Direct over the Internet"),
+                        kryptopass_devices::ConnectionRoute::Turn => i18n!("Over the Internet, through the server"),
                     }
                 };
                 let synthetic_progress = self

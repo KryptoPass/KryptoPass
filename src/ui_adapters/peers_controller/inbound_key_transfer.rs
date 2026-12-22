@@ -18,7 +18,85 @@ pub(super) struct InboundTransferUi {
     error: bool,
     decision_sent: bool,
     import_started: bool,
+    /// The import thread checked the key: it is in GnuPG whatever the session says next.
+    imported: bool,
+    /// The import thread already reported why it failed; the session cannot be more precise.
+    settled: bool,
     dismissed: bool,
+}
+
+impl InboundTransferUi {
+    fn finished(&self) -> bool {
+        matches!(
+            self.phase,
+            "complete" | "rejected" | "cancelled" | "expired" | "failed"
+        )
+    }
+
+    /// Ends the operation. Once the import started, the key may stay in GnuPG
+    /// even if the session ended, so the message must not claim otherwise.
+    fn end(&mut self, phase: &'static str, reason: EndReason) {
+        if self.phase == phase || self.settled {
+            return;
+        }
+        self.phase = phase;
+        self.error = true;
+        self.message = if self.imported {
+            self.error = false;
+            i18n!("The key was imported into GnuPG, but the phone got no confirmation.")
+        } else {
+            reason.message(self.import_started)
+        };
+    }
+}
+
+/// Why a transfer ended before it was complete.
+#[derive(Clone, Copy)]
+enum EndReason {
+    Cancelled,
+    Expired,
+    Incomplete,
+    Damaged,
+    Interrupted,
+    Disconnected,
+    Unknown,
+}
+
+impl EndReason {
+    fn message(self, import_started: bool) -> String {
+        match (self, import_started) {
+            (Self::Cancelled, false) => i18n!("The phone canceled. Nothing was imported."),
+            (Self::Cancelled, true) => {
+                i18n!("The phone canceled. The key may already be in GnuPG; check it in Keys.")
+            }
+            (Self::Expired, false) => i18n!("Time ran out. Nothing was imported."),
+            (Self::Expired, true) => {
+                i18n!("Time ran out. The key may already be in GnuPG; check it in Keys.")
+            }
+            (Self::Incomplete, false) => i18n!(
+                "The key arrived incomplete. Nothing was imported. Send it again from the phone."
+            ),
+            (Self::Damaged, false) => i18n!(
+                "The key arrived damaged. Nothing was imported. Send it again from the phone."
+            ),
+            (Self::Interrupted, false) => {
+                i18n!("The phone stopped the transfer. Nothing was imported.")
+            }
+            (Self::Interrupted, true) => i18n!(
+                "The phone stopped the transfer. The key may already be in GnuPG; check it in Keys."
+            ),
+            (Self::Disconnected, false) => i18n!("Connection lost. Nothing was imported."),
+            (Self::Disconnected, true) => {
+                i18n!("Connection lost. The key may already be in GnuPG; check it in Keys.")
+            }
+            (Self::Unknown, false) => {
+                i18n!("The key could not be received. Send it again from the phone.")
+            }
+            (Self::Incomplete | Self::Damaged | Self::Unknown, true) => {
+                i18n!("The key could not be checked. It may already be in GnuPG; check it in Keys.")
+            }
+        }
+    }
 }
 
 /// Resolves the scoped capability of the exact session generation and runs
@@ -45,6 +123,16 @@ fn grouped_fingerprint(hex: &str) -> String {
         .join(" ")
 }
 
+/// The phone did not get the answer, so nothing else will arrive for this offer.
+fn fail_undelivered_decision(ui: &mut InboundTransferUi) {
+    if ui.finished() {
+        return;
+    }
+    ui.phase = "failed";
+    ui.error = true;
+    ui.message = i18n!("Your answer could not be sent. Send the key again from the phone.");
+}
+
 impl qobject::PeersController {
     /// Accepts the inbound vault identity after reviewing sender and fingerprint.
     pub fn accept_inbound_key_transfer(self: Pin<&mut Self>) {
@@ -65,11 +153,12 @@ impl qobject::PeersController {
             self.as_mut().decide_inbound_key_transfer(false);
             return;
         }
-        let active = self
-            .rust()
-            .inbound_transfer
-            .as_ref()
-            .is_some_and(|ui| matches!(ui.phase, "receiving" | "importing" | "verifying"));
+        let active = self.rust().inbound_transfer.as_ref().is_some_and(|ui| {
+            matches!(
+                ui.phase,
+                "receiving" | "importing" | "verifying" | "confirming"
+            )
+        });
         if active {
             return;
         }
@@ -124,10 +213,12 @@ impl qobject::PeersController {
                     phase: "assessing",
                     received: 0,
                     total: inbound.total_size,
-                    message: i18n!("Reviewing the offered key…"),
+                    message: String::new(),
                     error: false,
                     decision_sent: false,
                     import_started: false,
+                    imported: false,
+                    settled: false,
                     dismissed: false,
                 });
                 self.as_mut().spawn_inbound_assessment();
@@ -135,7 +226,19 @@ impl qobject::PeersController {
             }
             let mut start_import = false;
             if let Some(ui) = self.as_mut().rust_mut().inbound_transfer.as_mut() {
-                if ui.peer != *peer || ui.generation != *generation {
+                if ui.peer != *peer {
+                    continue;
+                }
+                if ui.generation != *generation {
+                    // The session of this offer is gone and will report nothing else.
+                    if !ui.finished() {
+                        tracing::warn!(
+                            phase = ui.phase,
+                            "Inbound key transfer: ended by a new session"
+                        );
+                        ui.end("failed", EndReason::Disconnected);
+                        changed = true;
+                    }
                     continue;
                 }
                 let previous = ui.phase;
@@ -145,76 +248,40 @@ impl qobject::PeersController {
                     InboundTransferPhase::AwaitingDecision => {}
                     InboundTransferPhase::Receiving => {
                         ui.phase = "receiving";
-                        ui.message = i18n!("Receiving the key from the phone…");
+                        ui.message = String::new();
                     }
                     InboundTransferPhase::Importing => {
                         if !ui.import_started {
                             ui.import_started = true;
                             ui.phase = "importing";
-                            ui.message =
-                                i18n!("Key received and verified (SHA-256). Importing into GnuPG…");
+                            ui.message = String::new();
                             start_import = true;
                         }
                     }
                     InboundTransferPhase::Complete => {
                         ui.phase = "complete";
                         ui.error = false;
-                        ui.message = i18n!(
-                            "Key imported into GnuPG and checked with the challenge. The phone received the confirmation."
-                        );
+                        ui.message = i18n!("Key imported");
                     }
                     InboundTransferPhase::Rejected => {
                         ui.phase = "rejected";
-                        if ui.message.is_empty() || !ui.error {
-                            ui.message = i18n!("Transfer rejected. Nothing was received.");
+                        // An automatic rejection already shows its reason.
+                        if ui.assessment.is_none_or(|value| value.allows_import()) {
+                            ui.message = i18n!("Key rejected. Nothing was received.");
                         }
                     }
-                    InboundTransferPhase::Cancelled => {
-                        ui.phase = "cancelled";
-                        ui.error = true;
-                        ui.message = i18n!(
-                            "The phone canceled the transfer. What was received was discarded."
-                        );
-                    }
-                    InboundTransferPhase::Expired => {
-                        ui.phase = "expired";
-                        ui.error = true;
-                        ui.message = i18n!(
-                            "The transfer expired (5 minutes after the offer). What was received was discarded."
-                        );
-                    }
-                    InboundTransferPhase::Failed => {
-                        if previous != "failed" {
-                            ui.phase = "failed";
-                            // A local import failure already set a precise message.
-                            if !ui.error {
-                                ui.error = true;
-                                ui.message = match inbound.failure {
-                                    Some(InboundTransferFailure::Protocol) => i18n!(
-                                        "The transfer did not respect the announced order or size. What was received was discarded."
-                                    ),
-                                    Some(InboundTransferFailure::Digest) => i18n!(
-                                        "The received key does not match the offer (SHA-256). It was discarded."
-                                    ),
-                                    Some(InboundTransferFailure::Remote(_)) => {
-                                        i18n!(
-                                            "The phone interrupted the transfer. What was received was discarded."
-                                        )
-                                    }
-                                    Some(InboundTransferFailure::Disconnected) => {
-                                        i18n!(
-                                            "The connection was lost before finishing. What was received was discarded."
-                                        )
-                                    }
-                                    Some(InboundTransferFailure::Local) | None => {
-                                        i18n!(
-                                            "The key could not be imported or checked. What was received was discarded."
-                                        )
-                                    }
-                                };
-                            }
-                        }
-                    }
+                    InboundTransferPhase::Cancelled => ui.end("cancelled", EndReason::Cancelled),
+                    InboundTransferPhase::Expired => ui.end("expired", EndReason::Expired),
+                    InboundTransferPhase::Failed => ui.end(
+                        "failed",
+                        match inbound.failure {
+                            Some(InboundTransferFailure::Protocol) => EndReason::Incomplete,
+                            Some(InboundTransferFailure::Digest) => EndReason::Damaged,
+                            Some(InboundTransferFailure::Remote(_)) => EndReason::Interrupted,
+                            Some(InboundTransferFailure::Disconnected) => EndReason::Disconnected,
+                            Some(InboundTransferFailure::Local) | None => EndReason::Unknown,
+                        },
+                    ),
                 }
                 if ui.phase != previous {
                     tracing::info!(
@@ -282,9 +349,11 @@ impl qobject::PeersController {
                             ui.message = String::new();
                         }
                     } else {
+                        // Rejected here even if the phone could not be told; the
+                        // assessment text carries the reason.
                         ui.decision_sent = true;
-                        ui.error = true;
-                        ui.message = assessment.message().to_owned();
+                        ui.phase = "rejected";
+                        ui.message = String::new();
                     }
                 });
             });
@@ -309,15 +378,17 @@ impl qobject::PeersController {
         }
         let (peer, generation, transfer_id) = (ui.peer, ui.generation, ui.transfer_id);
         let Some(owner) = self.rust().resume_owner.clone() else {
+            tracing::warn!("Inbound key transfer: no session owner to send the decision");
+            self.update_inbound(transfer_id, fail_undelivered_decision);
             return;
         };
         if let Some(ui) = self.as_mut().rust_mut().inbound_transfer.as_mut() {
             ui.decision_sent = true;
             ui.error = false;
             ui.message = if accepted {
-                i18n!("Accepted. Waiting for the phone's key…")
+                i18n!("Waiting for the key from the phone…")
             } else {
-                i18n!("You rejected the transfer. Nothing will be received.")
+                i18n!("Key rejected. Nothing was received.")
             };
         }
         tracing::info!(accepted, "Inbound key transfer: local decision");
@@ -336,12 +407,9 @@ impl qobject::PeersController {
                 "Inbound key transfer: decision could not be sent"
             );
             let _ = thread.queue(move |mut object| {
-                object.as_mut().update_inbound(transfer_id, |ui| {
-                    ui.error = true;
-                    ui.message = i18n!(
-                        "Your decision could not be sent: the session changed or the offer expired."
-                    );
-                });
+                object
+                    .as_mut()
+                    .update_inbound(transfer_id, fail_undelivered_decision);
             });
         });
     }
@@ -353,6 +421,11 @@ impl qobject::PeersController {
         let (peer, generation, transfer_id) = (ui.peer, ui.generation, ui.transfer_id);
         let Some(owner) = self.rust().resume_owner.clone() else {
             tracing::warn!("Inbound key transfer: no session owner to take the received key from");
+            // Nothing was handed to GnuPG yet.
+            self.update_inbound(transfer_id, |ui| {
+                ui.import_started = false;
+                ui.end("failed", EndReason::Disconnected);
+            });
             return;
         };
         let thread = self.qt_thread();
@@ -375,33 +448,32 @@ impl qobject::PeersController {
                     &material,
                     |stage| {
                         let _ = stage_thread.queue(move |mut object| {
-                        object.as_mut().update_inbound(transfer_id, |ui| {
-                            if ui.error || ui.phase == "complete" {
-                                return;
-                            }
-                            ui.phase = stage;
-                            ui.message = if stage == "verifying" {
-                                i18n!("Key imported. Checking that it decrypts the challenge; GnuPG may ask for its passphrase…")
-                            } else {
-                                i18n!("Importing the key into GnuPG…")
-                            };
+                            object.as_mut().update_inbound(transfer_id, |ui| {
+                                if ui.finished() {
+                                    return;
+                                }
+                                ui.phase = stage;
+                                ui.message = String::new();
+                            });
                         });
-                    });
                     },
                 );
                 // Wipes the received block before reporting the result.
                 drop(material);
                 let challenge_sha256 = result.as_ref().ok().copied();
-                if let Err(error) =
-                    control.finish_inbound_key_transfer(generation, transfer_id, challenge_sha256)
-                {
+                let finished =
+                    control.finish_inbound_key_transfer(generation, transfer_id, challenge_sha256);
+                if let Err(error) = &finished {
                     tracing::warn!(error = ?error, "Inbound key transfer: result could not reach the session");
                 }
-                result.map(|_| ()).map_err(Some)
+                result.map(|_| finished.is_ok()).map_err(Some)
             });
             match &outcome {
-                Some(Ok(())) => {
-                    tracing::info!("Inbound key transfer: import and challenge verified")
+                Some(Ok(reported)) => {
+                    tracing::info!(
+                        reported,
+                        "Inbound key transfer: import and challenge verified"
+                    )
                 }
                 Some(Err(Some(failure))) => tracing::warn!(
                     stage = failure.stage,
@@ -414,20 +486,33 @@ impl qobject::PeersController {
             }
             let _ = thread.queue(move |mut object| {
                 object.as_mut().update_inbound(transfer_id, |ui| match outcome {
-                    Some(Ok(())) => {
-                        if ui.phase != "complete" {
-                            ui.message = i18n!("Key imported and checked. Sending the confirmation to the phone…");
+                    Some(Ok(reported)) => {
+                        ui.imported = true;
+                        if ui.phase == "complete" {
+                            return;
                         }
+                        if reported && !ui.finished() {
+                            ui.phase = "confirming";
+                            ui.message = String::new();
+                            return;
+                        }
+                        // The session ended first: say that the key did arrive.
+                        ui.phase = "failed";
+                        ui.settled = true;
+                        ui.error = false;
+                        ui.message = i18n!("The key was imported into GnuPG, but the phone got no confirmation.");
                     }
                     Some(Err(Some(failure))) => {
                         ui.phase = "failed";
+                        ui.settled = true;
                         ui.error = true;
                         ui.message = failure.message().to_owned();
                     }
                     Some(Err(None)) | None => {
                         ui.phase = "failed";
+                        ui.settled = true;
                         ui.error = true;
-                        ui.message = i18n!("The session changed before importing. Nothing was imported.");
+                        ui.message = i18n!("The connection changed. Nothing was imported. Send the key again from the phone.");
                     }
                 });
             });
@@ -477,7 +562,7 @@ impl qobject::PeersController {
                     "canDecide": ui.phase == "waiting_decision"
                         && !ui.decision_sent
                         && assessment.is_some_and(|value| value.allows_import()),
-                    "finished": matches!(ui.phase, "complete" | "rejected" | "cancelled" | "expired" | "failed"),
+                    "finished": ui.finished(),
                 })
             }
             None => serde_json::json!({ "visible": false }),

@@ -29,7 +29,11 @@ Controls.Dialog {
         chosen = start.map(key => String(key.id).toUpperCase());
     }
     onAccepted: keysChosen(deviceId, chosen.join(","))
-    Component.onCompleted: standardButton(Controls.Dialog.Ok).enabled = Qt.binding(() => picker.chosen.length > 0)
+    Component.onCompleted: {
+        const accept = standardButton(Controls.Dialog.Ok);
+        accept.text = KI18n.i18nc("@action:button", "Sync");
+        accept.enabled = Qt.binding(() => picker.chosen.length > 0);
+    }
 
     function toggle(fingerprint, on) {
         const id = String(fingerprint).toUpperCase();
@@ -55,7 +59,7 @@ Controls.Dialog {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                text: picker.phoneKeys === null ? KI18n.i18n("Items encrypted only with one of the checked keys are synced. Which keys the phone has could not be checked: check only the ones it has, or it will not be able to open those items.") : KI18n.i18n("Items encrypted only with one of the checked keys are synced. Only keys that both this computer and the phone have are shown.")
+                text: picker.phoneKeys === null ? KI18n.i18n("Items that use any checked key are synced. Check only keys the phone has, or it cannot open them.") : KI18n.i18n("Items that use any checked key are synced.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor
@@ -76,7 +80,7 @@ Controls.Dialog {
             Controls.Label {
                 Layout.fillWidth: true
                 visible: picker.keys.length === 0
-                text: picker.phoneKeys === null ? KI18n.i18n("There are no keys with a valid private key on this computer.") : KI18n.i18n("The phone has none of this computer's keys. Send it a key from Devices first.")
+                text: picker.phoneKeys === null ? KI18n.i18n("There is no valid private key on this computer.") : KI18n.i18n("The phone has none of your keys. Send it one first.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor

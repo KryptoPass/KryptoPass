@@ -199,10 +199,7 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
     match event {
         HostEvent::Bootstrap(code) => {
             object.as_mut().set_bootstrap(QString::from(code));
-            object.show(
-                "waiting_peer",
-                i18n!("Scan the QR code from Android or copy the connection code."),
-            );
+            object.show("waiting_peer", String::new());
         }
         HostEvent::Sas(sas) => {
             let emojis = sas
@@ -222,10 +219,7 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
                 .set_sas_emojis(QString::from(serde_json::Value::from(emojis).to_string()));
             object.as_mut().set_awaiting(true);
             object.as_mut().set_bootstrap(QString::default());
-            object.show(
-                "awaiting_sas",
-                i18n!("Compare the seven emoji with Android and confirm on both screens."),
-            );
+            object.show("awaiting_sas", String::new());
         }
     }
 }
@@ -255,10 +249,7 @@ fn show_session_opened(
         .as_mut()
         .replace_trusted_devices(peers, Some(peer.device_id));
     object.as_mut().apply_devices_snapshot(&devices.snapshot());
-    object.show(
-        "connecting",
-        i18n!("Trust saved. Opening the authenticated session…"),
-    );
+    object.show("connecting", i18n!("Connecting…"));
 }
 
 fn show_end(mut object: Controller<'_>, result: Result<Ended, PeerError>) {
@@ -296,7 +287,7 @@ fn show_closed_session(mut object: Controller<'_>, ended: &Ended) {
         ) {
             object.show(
                 "authentication_error",
-                i18n!("The session did not pass the security check. The saved trust is kept, but the connection was stopped."),
+                i18n!("Connection stopped because a security check failed. The device is still paired."),
             );
         }
     }

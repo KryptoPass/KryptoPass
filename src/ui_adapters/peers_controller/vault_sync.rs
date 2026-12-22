@@ -4,7 +4,11 @@ use super::*;
 use kryptopass_i18n::i18n;
 
 fn sync_profile_message() -> String {
-    i18n!("This computer's Sync settings could not be accessed.")
+    i18n!("The sync settings could not be saved. Try again.")
+}
+
+fn indexing_failed_message() -> String {
+    i18n!("Received changes could not be shown. KryptoPass will try again.")
 }
 
 /// The Sync binding of `peer`: the vault's store and the keys chosen for it.
@@ -116,10 +120,10 @@ impl qobject::PeersController {
             let _ = thread.queue(move |mut object| {
                 object.as_mut().set_vault_sync_failed(failed);
                 object.as_mut().set_vault_sync_message(match result {
-                    Ok(()) if enabled => QString::from(
-                        i18n!("Sync enabled. If the phone does not have it enabled yet, enable it there: Devices → this Desktop → Sync my vault."),
-                    ),
-                    Ok(()) => QString::from(i18n!("Sync turned off. The vault did not change.")),
+                    Ok(()) if enabled => QString::from(i18n!(
+                        "Turn it on on the phone too, in Linked devices > this computer."
+                    )),
+                    Ok(()) => QString::from(i18n!("The phone keeps what it already received.")),
                     Err(message) => QString::from(message),
                 });
                 object.as_mut().refresh_vault_sync_peers();
@@ -150,6 +154,9 @@ impl qobject::PeersController {
                     Ok(report) => {
                         let indexed = report.indexed;
                         object.as_mut().set_vault_sync_failed(false);
+                        if object.vault_sync_message().to_string() == indexing_failed_message() {
+                            object.as_mut().set_vault_sync_message(QString::default());
+                        }
                         // A locked key does not stop Sync; it leaves what arrived for it unlisted.
                         // Say which key once when that starts, and once when it ends.
                         let waiting = report
@@ -176,7 +183,6 @@ impl qobject::PeersController {
                             object.as_mut().vault_mirror_pulled();
                             let activity = object.rust().vault_sync_activity.wrapping_add(1);
                             object.as_mut().set_vault_sync_activity(activity);
-                            object.as_mut().set_vault_sync_message(QString::from(i18n!("Vault synced: %1 received.", indexed.to_string())));
                         }
                     }
                     Err(error) => {
@@ -184,7 +190,7 @@ impl qobject::PeersController {
                         object.as_mut().set_vault_sync_failed(true);
                         object
                             .as_mut()
-                            .set_vault_sync_message(QString::from(sync_profile_message()));
+                            .set_vault_sync_message(QString::from(indexing_failed_message()));
                     }
                 }
             });
@@ -246,13 +252,15 @@ impl qobject::PeersController {
             tracing::info!(added = ?result.as_ref().ok(), failed = result.is_err(), "Vault sync: key added after sending it to the phone");
             let (started, message) = match result {
                 Ok((false, false)) => return,
-                Ok((_, started)) => (
-                    Some(started),
-                    i18n!("Key sent: its items now sync with the phone."),
-                ),
+                Ok((_, started)) => (Some(started), String::new()),
                 Err(error) => {
                     tracing::warn!(error = %format!("{error:#}"), "Vault sync selection not saved");
-                    (None, sync_profile_message())
+                    (
+                        None,
+                        i18n!(
+                            "The key was sent, but sync was not turned on. Turn it on in this device."
+                        ),
+                    )
                 }
             };
             let _ = thread.queue(move |mut object| {
@@ -300,11 +308,6 @@ impl qobject::PeersController {
                     controller
                         .as_mut()
                         .set_vault_sync_locked_key(QString::default());
-                    controller
-                        .as_mut()
-                        .set_vault_sync_message(QString::from(i18n!(
-                            "Key unlocked. Syncing will continue in a few seconds."
-                        )));
                 }
                 Err(error) => {
                     tracing::warn!(error = %error, "Vault sync: could not unlock the key");
@@ -312,7 +315,9 @@ impl qobject::PeersController {
                     controller.as_mut().set_vault_sync_failed(true);
                     controller
                         .as_mut()
-                        .set_vault_sync_message(QString::from(error));
+                        .set_vault_sync_message(QString::from(i18n!(
+                            "The key was not unlocked. Try again."
+                        )));
                 }
             },
         );

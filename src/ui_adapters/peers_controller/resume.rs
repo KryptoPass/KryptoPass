@@ -153,9 +153,8 @@ impl qobject::PeersController {
         } else if state.profile_error && !self.rust().busy && !self.rust().maintenance_busy {
             self.as_mut()
                 .set_status_code(QString::from("profile_error"));
-            self.as_mut().set_status(QString::from(i18n!(
-                "The saved devices could not be loaded."
-            )));
+            self.as_mut()
+                .set_status(QString::from(i18n!("Could not load your devices.")));
         }
     }
 }

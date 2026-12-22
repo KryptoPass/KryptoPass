@@ -28,7 +28,7 @@ Controls.Popup {
         Controls.Label {
             Layout.fillWidth: true
             visible: popup.model.devices.length === 0
-            text: KI18n.i18n("No paired devices. The vault is only on this computer.")
+            text: KI18n.i18n("No paired devices")
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             color: Kirigami.Theme.disabledTextColor
@@ -75,7 +75,7 @@ Controls.Popup {
                     icon.name: "view-refresh"
                     display: Controls.AbstractButton.IconOnly
                     enabled: row.modelData.connected
-                    text: KI18n.i18nc("@action:button", "Refresh")
+                    text: KI18n.i18nc("@action:button", "Sync Now")
                     onClicked: popup.model.retry(row.modelData.id)
                     Controls.ToolTip.visible: hovered
                     Controls.ToolTip.text: text

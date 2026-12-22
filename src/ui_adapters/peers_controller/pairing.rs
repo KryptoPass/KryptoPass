@@ -44,14 +44,15 @@ impl qobject::PeersController {
         let generation = self.rust().generation;
         self.as_mut().set_busy(true);
         self.as_mut().clear_pairing_display();
-        self.as_mut().show(
-            "preparing_reconnect",
-            i18n!("Preparing the LAN reconnection with this device…"),
-        );
+        self.as_mut()
+            .show("preparing_reconnect", i18n!("Preparing to reconnect…"));
 
         let thread = self.qt_thread();
         std::thread::spawn(move || {
             let result = allow_reconnect(&owner, expected);
+            if let Err(error) = &result {
+                tracing::warn!(reason = error_code(error), "Reconnection not prepared");
+            }
             let _ = thread.queue(move |mut object| {
                 if object.rust().generation != generation {
                     return;
@@ -60,19 +61,19 @@ impl qobject::PeersController {
                 let (code, text) = match result {
                     Ok(()) => (
                         "resume_ready",
-                        i18n!("LAN listener ready. Open KryptoPass on Android and choose Reconnect for this Desktop."),
+                        i18n!("Open KryptoPass on your phone. If it does not connect, select “Reconnect”."),
                     ),
                     Err(kryptopass_peers::PeerError::Authentication) => (
                         "peer_not_authorized",
-                        i18n!("This device is no longer authorized on this computer."),
+                        i18n!("This device is no longer paired. Pair it again."),
                     ),
                     Err(kryptopass_peers::PeerError::Link) => (
                         "lan_error",
-                        i18n!("The LAN listener could not be started. Check the network and try again."),
+                        i18n!("Could not prepare reconnection. Check the network and try again."),
                     ),
                     Err(_) => (
                         "profile_error",
-                        i18n!("The existing profile could not be opened. No new identity was created."),
+                        i18n!("Could not load your devices."),
                     ),
                 };
                 object.show(code, text);
@@ -125,10 +126,8 @@ impl qobject::PeersController {
         self.as_mut().set_busy(true);
         self.as_mut().set_awaiting(false);
         self.as_mut().clear_pairing_display();
-        self.as_mut().show(
-            "connecting",
-            i18n!("Opening the identity protected by the system keyring…"),
-        );
+        self.as_mut()
+            .show("connecting", i18n!("Preparing to pair…"));
 
         let job = PairingJob {
             reconnect,
@@ -160,23 +159,26 @@ impl qobject::PeersController {
     /// `None` after telling the user why no connection was started.
     fn network_policy_guard(mut self: Pin<&mut Self>) -> Option<(PathBuf, NetworkPolicyGuard)> {
         let Ok(directory) = peers_directory() else {
+            tracing::warn!("Not connected: profile directory unavailable");
             self.show(
                 "network_policy_blocked",
-                i18n!("The network policy file could not be located. No connection was started."),
+                i18n!("Could not read the network settings, so nothing was connected."),
             );
             return None;
         };
         let Ok(stored) = load_network_privacy_settings(&directory) else {
+            tracing::warn!("Not connected: network settings unreadable");
             self.show(
                 "network_policy_blocked",
-                i18n!("The network privacy policy could not be read. No connection was started."),
+                i18n!("Could not read the network settings, so nothing was connected."),
             );
             return None;
         };
         if save_network_privacy_settings(&directory, &stored).is_err() {
+            tracing::warn!("Not connected: network settings not saved");
             self.as_mut().show(
                 "network_policy_blocked",
-                i18n!("The network policy could not be saved. No connection was started."),
+                i18n!("Could not save the network settings, so nothing was connected."),
             );
             return None;
         }
@@ -187,10 +189,8 @@ impl qobject::PeersController {
         self.as_mut().start_resume_owner();
         let owner = self.rust().resume_owner.clone();
         if owner.is_none() {
-            self.show(
-                "profile_error",
-                i18n!("The local recovery listener could not be started."),
-            );
+            tracing::warn!("Recovery listener not started");
+            self.show("profile_error", i18n!("Could not prepare reconnection."));
         }
         owner
     }
@@ -239,9 +239,10 @@ impl qobject::PeersController {
             }
         };
         if network.is_none() {
+            tracing::warn!("Pairing route not prepared: connection server not usable");
             self.show(
                 "network_error",
-                i18n!("The Internet connection server could not be prepared."),
+                i18n!("Could not use the connection server. Check it in Connection Options."),
             );
         }
         network
@@ -274,9 +275,10 @@ impl qobject::PeersController {
             }
         }
         self.as_mut().set_status(QString::from(if accepted {
-            i18n!("Waiting for the phone's confirmation…")
+            // The window says where to confirm.
+            String::new()
         } else {
-            i18n!("Rejecting…")
+            i18n!("Pairing rejected.")
         }));
         self.as_mut().set_status_code(QString::from(if accepted {
             "confirming"
@@ -298,9 +300,7 @@ impl qobject::PeersController {
             self.as_mut().rust_mut().generation = generation;
             self.as_mut().set_busy(false);
             self.as_mut().set_status_code(QString::from("cancelled"));
-            self.as_mut().set_status(QString::from(i18n!(
-                "Operation canceled. The trust already saved is kept."
-            )));
+            self.as_mut().set_status(QString::from(i18n!("Canceled")));
         }
         self.as_mut().set_awaiting(false);
         self.as_mut().set_bootstrap(QString::default());

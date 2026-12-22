@@ -95,11 +95,11 @@ fn synthetic_transfer_error_message(
     use kryptopass_devices::SyntheticTransferError;
     match (purpose, error) {
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Unsupported) => {
-            i18n!("This phone does not accept key transfers.")
+            i18n!("This phone cannot receive keys.")
         }
         (KeyTransferPurpose::VaultIdentity, SyntheticTransferError::Invalid) => {
             i18n!(
-                "Your key could not be exported: the passphrase was canceled or the key is not available. No private material was sent."
+                "The key was not sent. The passphrase may have been canceled, or the key is not available."
             )
         }
         (_, error) => synthetic_transfer_fallback_message(error),
@@ -115,7 +115,7 @@ fn synthetic_transfer_fallback_message(
             i18n!("The phone or the session does not support the synthetic transfer.")
         }
         SyntheticTransferError::Busy => {
-            i18n!("A transfer has already been started in this session.")
+            i18n!("Another key transfer is in progress. Wait for it to finish and try again.")
         }
         SyntheticTransferError::Invalid => {
             i18n!("The local synthetic key could not be prepared. No private material was sent.")
@@ -124,7 +124,7 @@ fn synthetic_transfer_fallback_message(
             i18n!("The transfer expired. Start the test again.")
         }
         SyntheticTransferError::WrongSession => {
-            i18n!("The session or generation changed. Reconnect before trying again.")
+            i18n!("The connection to the phone changed. The key was not sent; try again.")
         }
     }
 }
@@ -190,16 +190,14 @@ impl qobject::PeersController {
         }
         let Some(peer) = parse_device_id(&device_id.to_string()) else {
             self.as_mut()
-                .set_synthetic_transfer_error(QString::from(i18n!(
-                    "Select an authorized, connected phone."
-                )));
+                .set_synthetic_transfer_error(QString::from(i18n!("Choose a connected phone.")));
             return;
         };
         let Some(expected_generation) = connection_generation.to_string().parse::<u64>().ok()
         else {
             self.as_mut()
                 .set_synthetic_transfer_error(QString::from(i18n!(
-                    "The session changed. Reopen the confirmation."
+                    "The connection to the phone changed. The key was not sent; try again."
                 )));
             return;
         };
@@ -218,7 +216,7 @@ impl qobject::PeersController {
         if !valid_approval {
             self.as_mut()
                 .set_synthetic_transfer_error(QString::from(i18n!(
-                    "The chosen key is not valid. Reopen the selection and check its fingerprint."
+                    "This key cannot be sent. Choose another one."
                 )));
             return;
         }
@@ -246,14 +244,15 @@ impl qobject::PeersController {
         if !connected || !ready {
             self.as_mut()
                 .set_synthetic_transfer_error(QString::from(i18n!(
-                    "The phone is no longer connected or cannot receive this key."
+                    "The phone is not ready. Open KryptoPass on it and try again."
                 )));
             return;
         }
         let Some(owner) = self.rust().resume_owner.clone() else {
+            tracing::warn!("Key transfer: no session owner to send the key");
             self.as_mut()
                 .set_synthetic_transfer_error(QString::from(i18n!(
-                    "The active session's owner could not be accessed."
+                    "The key could not be sent. Reconnect the phone and try again."
                 )));
             return;
         };
@@ -331,7 +330,7 @@ impl qobject::PeersController {
                     object.as_mut().rust_mut().synthetic_transfer_preparing_peer = None;
                     object.as_mut().set_synthetic_transfer_preparing(false);
                     object.as_mut().set_synthetic_transfer_error(QString::from(
-                        i18n!("The session changed before the transfer was activated. No private material will be sent."),
+                        i18n!("The connection to the phone changed. The key was not sent; try again."),
                     ));
                     return;
                 }

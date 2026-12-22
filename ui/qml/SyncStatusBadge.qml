@@ -92,7 +92,7 @@ Controls.ToolButton {
         }
     }
 
-    Accessible.name: KI18n.i18n("Vault status: %1", model.detail)
+    Accessible.name: KI18n.i18n("Sync: %1", model.detail)
     Controls.ToolTip.visible: (hovered || visualFocus) && !tipHidden && !detailsOpen && model.detail.length > 0
     Controls.ToolTip.text: model.detail
     Controls.ToolTip.delay: Kirigami.Units.toolTipDelay

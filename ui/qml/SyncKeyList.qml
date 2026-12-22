@@ -25,7 +25,6 @@ ColumnLayout {
         const upper = id => String(id).toUpperCase();
         const selected = syncedKeys.map(upper);
         const declared = phoneKeys === null ? null : phoneKeys.map(upper);
-        const lockedKey = upper(host.controller.vaultSyncLockedKey);
         const ids = [];
         const add = id => {
             if (ids.indexOf(id) < 0)
@@ -44,15 +43,15 @@ ColumnLayout {
             let text = "";
             if (inSet && onPhone === false) {
                 state = "warning";
-                text = KI18n.i18n("The phone does not have this key, so it does not sync.");
+                text = KI18n.i18n("Missing on the phone");
             } else if (inSet) {
                 state = "active";
-                text = onPhone === null ? KI18n.i18n("It syncs. The phone's keys could not be checked.") : KI18n.i18n("It syncs.");
+                text = onPhone === null ? KI18n.i18n("Syncing · not checked") : KI18n.i18n("Syncing");
             } else if (onPhone) {
                 state = onDesktop ? "available" : "idle";
-                text = onDesktop ? KI18n.i18n("The phone has it, but it does not sync.") : KI18n.i18n("Only the phone has it; Desktop does not have its private key.");
+                text = onDesktop ? KI18n.i18n("Not syncing") : KI18n.i18n("Only on the phone");
             } else {
-                text = onPhone === false ? KI18n.i18n("Only on Desktop: the phone does not have it.") : KI18n.i18n("Only on Desktop.");
+                text = onPhone === false ? KI18n.i18n("Only on this computer") : KI18n.i18n("Phone not checked");
             }
             return {
                 id: id,
@@ -62,8 +61,7 @@ ColumnLayout {
                 state: state,
                 text: text,
                 inSet: inSet,
-                canAdd: !inSet && onDesktop && onPhone !== false,
-                locked: lockedKey === id
+                canAdd: !inSet && onDesktop && onPhone !== false
             };
         });
     }
@@ -71,18 +69,16 @@ ColumnLayout {
         Layout.fillWidth: true
         Controls.Label {
             Layout.fillWidth: true
-            text: KI18n.i18nc("@title:group", "Keys in sync (%1 of %2)", list.syncedKeys.length, list.syncKeyRows.length)
+            text: KI18n.i18nc("@title:group", "Synced keys (%1 of %2)", list.syncedKeys.length, list.syncKeyRows.length)
             font.weight: Font.DemiBold
             wrapMode: Text.Wrap
         }
         Controls.Button {
-            text: KI18n.i18nc("@action:button", "Refresh")
+            text: KI18n.i18nc("@action:button", "Sync Now")
             icon.name: "view-refresh"
             flat: true
             enabled: String(list.device.connection || "") === "connected"
             onClicked: list.host.controller.retryVaultSync(list.deviceId)
-            Controls.ToolTip.visible: hovered
-            Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Negotiate with the phone again to read its current keys")
         }
     }
     Repeater {
@@ -118,12 +114,6 @@ ColumnLayout {
                 }
             }
             Controls.Button {
-                visible: keyRow.modelData.locked
-                text: KI18n.i18nc("@action:button", "Unlock…")
-                icon.name: "dialog-password"
-                onClicked: list.host.controller.unlockSyncKey(keyRow.modelData.id)
-            }
-            Controls.Button {
                 visible: keyRow.modelData.canAdd
                 text: KI18n.i18nc("@action:button", "Sync")
                 icon.name: "list-add"
@@ -142,7 +132,7 @@ ColumnLayout {
     Controls.Label {
         Layout.fillWidth: true
         visible: list.syncKeyRows.length === 0
-        text: KI18n.i18n("There are no keys with a private part on this computer yet.")
+        text: KI18n.i18n("There are no private keys on this computer.")
         textFormat: Text.PlainText
         wrapMode: Text.Wrap
         color: Kirigami.Theme.disabledTextColor

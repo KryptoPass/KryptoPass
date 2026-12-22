@@ -147,24 +147,22 @@ impl InboundAssessment {
 
     pub(crate) fn message(self) -> String {
         match self {
-            Self::New => i18n!(
-                "This is a key from your vault and it is not in GnuPG: it will be created when you import it."
-            ),
+            Self::New => i18n!("A key from your vault. It will be added to GnuPG."),
             Self::AddSecret => i18n!(
-                "This is a key from your vault. GnuPG only has its public part: the private part will be added."
+                "A key from your vault. The private key will be added to the public one in GnuPG."
             ),
-            Self::Merge => i18n!(
-                "This is a key from your vault and it is already in GnuPG: it will be merged (new identities, subkeys and signatures). Nothing is deleted."
-            ),
-            Self::VaultMismatch => i18n!(
-                "This key is not the active vault's primary key and does not encrypt any of its items. It was rejected automatically."
-            ),
-            Self::NoVault => {
-                i18n!("There is no active vault to compare with. It was rejected automatically.")
+            Self::Merge => {
+                i18n!("This key is already in GnuPG. Anything new is added; nothing is deleted.")
             }
-            Self::Unavailable => i18n!(
-                "GnuPG could not be queried to review the key. It was rejected automatically."
-            ),
+            Self::VaultMismatch => {
+                i18n!("Rejected: your vault does not use this key. Nothing was received.")
+            }
+            Self::NoVault => {
+                i18n!("Rejected: there is no vault on this computer yet.")
+            }
+            Self::Unavailable => {
+                i18n!("Rejected: GnuPG could not check the key. Send it again from the phone.")
+            }
         }
     }
 }
@@ -217,16 +215,18 @@ impl InboundImportFailure {
     pub(crate) fn message(self) -> String {
         match self.stage.as_bytes() {
             b"vault" => {
-                i18n!("The key no longer belongs to the active vault. Nothing was imported.")
+                i18n!("The vault no longer uses this key. Nothing was imported.")
             }
             b"validate" => i18n!(
-                "The received block is not a single passphrase-protected private key with the offered fingerprint. Nothing was imported."
+                "What arrived is not the expected passphrase-protected key. Nothing was imported."
             ),
             b"import" => {
-                i18n!("GnuPG could not import the key. Check GnuPG and try again from the phone.")
+                i18n!(
+                    "GnuPG could not import the key completely. Check it in Keys before sending it again."
+                )
             }
             _ => i18n!(
-                "The key was imported into GnuPG, but the challenge could not be decrypted (passphrase canceled or wrong?). The phone will not receive a confirmation."
+                "The key is in GnuPG but could not be checked, so the phone gets no confirmation. Send it again to check it."
             ),
         }
     }

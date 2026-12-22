@@ -18,7 +18,7 @@ impl qobject::PeersController {
         };
         let Ok(parsed) = parsed else {
             self.as_mut().set_server_status(QString::from(i18n!(
-                "Enter a server name such as signal.kryptopass.org, without a path."
+                "Enter just the server name, such as signal.kryptopass.org."
             )));
             return;
         };
@@ -87,17 +87,41 @@ impl qobject::PeersController {
     }
 }
 
-fn server_check_text(result: Option<kryptopass_lan::ServerCheck>) -> String {
+fn server_check_text(
+    result: Option<Result<kryptopass_lan::ServerCheck, kryptopass_peers::PeerError>>,
+) -> String {
     use kryptopass_lan::TurnCheck;
-    let Some(check) = result else {
-        return i18n!("Pair a device first: the check signs with this computer's identity.");
+    use kryptopass_peers::PeerError;
+    let check = match result {
+        Some(Ok(check)) => check,
+        Some(Err(PeerError::NetworkPrivacyBlocked(reason))) => {
+            tracing::info!(%reason, "Signaling server not checked");
+            return match reason {
+                NetworkPolicyError::VpnInactive => i18n!("Connect your VPN to check the server."),
+                NetworkPolicyError::VpnUnverifiable => {
+                    i18n!("Could not check the server: cannot check for a VPN.")
+                }
+                _ => i18n!("Could not check the server. Check that you are online and try again."),
+            };
+        }
+        Some(Err(_)) | None => {
+            return i18n!(
+                "Could not check the server. If you have not paired a device yet, pair one first."
+            );
+        }
     };
     match (check.relay, check.turn) {
-        (true, TurnCheck::Available) => i18n!("Server OK · TURN available"),
+        (true, TurnCheck::Available) => i18n!("Server available"),
         (true, TurnCheck::NotAuthorized) => {
-            i18n!("Server OK · TURN: this computer is not on the server's access list")
+            i18n!(
+                "The server responds but has not authorized this computer. Internet connections may fail on some networks."
+            )
         }
-        (true, TurnCheck::Unavailable) => i18n!("Server OK · TURN unavailable"),
-        (false, _) => i18n!("The server does not answer"),
+        (true, TurnCheck::Unavailable) => i18n!(
+            "The server responds but cannot relay right now. Internet connections may fail on some networks."
+        ),
+        (false, _) => i18n!(
+            "The server is not responding, so Internet connections will not work. Check its name and your connection."
+        ),
     }
 }
