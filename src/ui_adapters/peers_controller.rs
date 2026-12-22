@@ -39,6 +39,7 @@ mod key_transfer;
 mod network;
 mod pairing;
 mod resume;
+mod sas_names;
 mod server;
 mod vault_sync;
 
@@ -214,7 +215,11 @@ pub mod qobject {
             device_id: QString,
             connection_generation: QString,
             approved_fingerprint: QString,
+            sync: bool,
         );
+        #[qinvokable]
+        #[cxx_name = "renewSession"]
+        fn renew_session(self: Pin<&mut Self>, device_id: QString);
         #[qinvokable]
         #[cxx_name = "cancelSyntheticKeyTransfer"]
         fn cancel_synthetic_key_transfer(self: Pin<&mut Self>);
@@ -301,7 +306,7 @@ pub struct PeersControllerRust {
     synthetic_transfer_preparing_peer: Option<(DeviceId, u64)>,
     synthetic_transfer_target: Option<(DeviceId, u64, [u8; 16])>,
     /// Vault key being handed to a phone, so its items follow it into Sync once it is received.
-    vault_key_send: Option<(DeviceId, String)>,
+    vault_key_send: Option<VaultKeySend>,
     inbound_key_transfer: QString,
     inbound_transfer: Option<inbound_key_transfer::InboundTransferUi>,
     aliases: BTreeMap<DeviceId, String>,
@@ -325,7 +330,8 @@ impl Default for PeersControllerRust {
             awaiting: false,
             selected_index: -1,
             emulator_mode: false,
-            debug_build: cfg!(debug_assertions),
+            debug_build: cfg!(debug_assertions)
+                && std::env::var_os("KRYPTOPASS_DEVELOPER_TOOLS").is_some(),
             vpn_only: false,
             lan_with_vpn: true,
             relay_only: false,
@@ -388,8 +394,18 @@ impl Default for PeersControllerRust {
     }
 }
 
+/// The vault key on its way to a phone, and whether its items sync once it is stored.
+#[derive(Clone)]
+struct VaultKeySend {
+    peer: DeviceId,
+    fingerprint: String,
+    sync: bool,
+}
+
 struct PendingOperation {
     cancel: watch::Sender<bool>,
+    /// Ends the session as superseded, so the phone reconnects with the current settings.
+    renegotiate: Arc<tokio::sync::Notify>,
     decision: Option<oneshot::Sender<LocalDecision>>,
     completed: Arc<AtomicBool>,
 }

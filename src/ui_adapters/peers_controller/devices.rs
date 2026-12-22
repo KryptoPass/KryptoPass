@@ -52,6 +52,7 @@ impl qobject::PeersController {
         let generation = self.rust().generation;
         self.as_mut().rust_mut().pending = Some(PendingOperation {
             cancel,
+            renegotiate: Arc::default(),
             decision: None,
             completed,
         });

@@ -13,16 +13,9 @@ Controls.ScrollView {
     readonly property string connection: String(modelData.connection || "")
     readonly property string connectionGeneration: String(modelData.connectionGeneration || "")
     readonly property string syntheticTransferPhase: String(modelData.syntheticTransferPhase || "unsupported")
-    readonly property int keyTransferVersion: Number(modelData.keyTransferVersion || 0)
-    readonly property int keyTransferUnavailableReason: Number(modelData.keyTransferUnavailableReason || 0)
-    readonly property string keyTransferUnavailableText: keyTransferUnavailableReason === 1 ? KI18n.i18n("The phone has no fingerprint registered. Register it in its settings to receive the key.") : keyTransferUnavailableReason === 2 ? KI18n.i18n("The phone already stores the maximum number of keys.") : keyTransferUnavailableReason === 3 ? KI18n.i18n("The phone cannot receive keys right now.") : KI18n.i18n("Update KryptoPass on the phone to receive the key.")
     readonly property var syncedKeys: host.vaultSyncKeyIds(deviceId)
     readonly property var syncKeyRows: keyList.syncKeyRows
     readonly property bool vaultSyncOn: host.controller.vaultSyncPeers.indexOf(deviceId) >= 0
-    readonly property bool transferPending: (modelData.isActive && host.controller.syntheticTransferPreparing) || ["waiting_acceptance", "sending", "waiting_receipt"].includes(syntheticTransferPhase)
-    readonly property bool canSend: connection === "connected" && keyTransferVersion >= 1 && syntheticTransferPhase === "ready" && !host.controller.syntheticTransferPreparing && !host.controller.syncBusy && !host.controller.busy && !host.controller.maintenanceBusy
-    readonly property bool transferEnded: ["complete", "rejected", "cancelled", "expired", "failed", "uncertain"].includes(syntheticTransferPhase)
-    readonly property bool canRecoverTransfer: !transferPending && !host.controller.busy && !host.controller.syncBusy && !host.controller.maintenanceBusy && host.controller.statusCode !== "closing" && ((connection === "connected" && transferEnded) || connection === "disconnected" || connection === "failed")
     property bool technicalOpen: false
     property bool peersExpanded: false
     readonly property int index: host.devices.findIndex(device => String(device.deviceId) === deviceId)
@@ -213,57 +206,22 @@ Controls.ScrollView {
                 }
                 Controls.Label {
                     Layout.fillWidth: true
-                    text: KI18n.i18n("Choose one of your private keys and review the recipient before sending it. It stays protected by its passphrase.")
+                    text: KI18n.i18n("Sends one of your private keys to this device. It stays protected by its passphrase.")
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor
                 }
                 Controls.Button {
-                    text: deviceRow.connection === "disconnected" || deviceRow.connection === "failed" ? KI18n.i18nc("@action:button", "Reconnect to Send") : deviceRow.transferEnded ? KI18n.i18nc("@action:button", "Disconnect to Retry") : KI18n.i18nc("@action:button", "Choose Key to Send…")
-                    icon.name: deviceRow.canSend ? "document-send" : deviceRow.connection === "connected" && deviceRow.transferEnded ? "network-disconnect" : "network-connect"
-                    enabled: deviceRow.canSend || deviceRow.canRecoverTransfer
+                    readonly property bool offline: deviceRow.connection === "disconnected" || deviceRow.connection === "failed"
+                    text: offline ? KI18n.i18nc("@action:button", "Reconnect to Send") : deviceRow.vaultSyncOn ? KI18n.i18nc("@action:button", "Send Another Key…") : KI18n.i18nc("@action:button", "Send Key and Sync…")
+                    icon.name: offline ? "network-connect" : "document-send"
+                    enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.syncBusy && !deviceRow.host.controller.maintenanceBusy && deviceRow.host.controller.statusCode !== "closing"
                     onClicked: {
-                        if (deviceRow.connection === "disconnected" || deviceRow.connection === "failed")
+                        if (offline)
                             deviceRow.host.reconnectDevice(deviceRow.modelData);
-                        else if (deviceRow.transferEnded)
-                            deviceRow.host.controller.disconnectPeer(deviceRow.deviceId);
                         else
-                            deviceRow.host.chooseKey(deviceRow.modelData);
+                            deviceRow.host.openSetup(deviceRow.deviceId);
                     }
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    visible: !deviceRow.canSend && !deviceRow.transferPending
-                    text: deviceRow.connection !== "connected" ? KI18n.i18n("Connect this device to send the key.") : deviceRow.transferEnded ? KI18n.i18n("To prepare another transfer, disconnect and reconnect this device. The pairing is kept.") : deviceRow.keyTransferVersion < 1 ? deviceRow.keyTransferUnavailableText : deviceRow.syntheticTransferPhase === "ready" ? KI18n.i18n("Wait for the current operation to finish.") : deviceRow.host.keyTransferLabel(deviceRow.syntheticTransferPhase)
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && deviceRow.host.keyTransferVault && deviceRow.transferPending
-                    Controls.BusyIndicator {
-                        running: parent.visible
-                        implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                        implicitHeight: implicitWidth
-                    }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: deviceRow.host.controller.syntheticTransferPreparing ? KI18n.i18nc("@info:progress", "Preparing the key…") : deviceRow.host.keyTransferLabel(deviceRow.syntheticTransferPhase)
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                    }
-                    Controls.Button {
-                        text: KI18n.i18nc("@action:button", "Cancel Sending")
-                        icon.name: "dialog-cancel"
-                        onClicked: deviceRow.host.controller.cancelSyntheticKeyTransfer()
-                    }
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && deviceRow.host.keyTransferVault && deviceRow.host.controller.syntheticTransferError.length > 0
-                    type: Kirigami.MessageType.Error
-                    text: deviceRow.host.controller.syntheticTransferError
                 }
             }
         }
@@ -341,8 +299,10 @@ Controls.ScrollView {
             }
         }
 
+        // Only with KRYPTOPASS_DEVELOPER_TOOLS set on a debug build.
         Controls.ToolButton {
             Layout.leftMargin: Kirigami.Units.largeSpacing
+            visible: deviceRow.host.controller.debugBuild
             text: KI18n.i18nc("@item folder icon", "Development")
             icon.name: deviceRow.peersExpanded ? "arrow-down" : "arrow-right"
             checkable: true
@@ -352,7 +312,7 @@ Controls.ScrollView {
         ColumnLayout {
             id: diagnostics
             Layout.fillWidth: true
-            visible: deviceRow.peersExpanded
+            visible: deviceRow.host.controller.debugBuild && deviceRow.peersExpanded
             spacing: Kirigami.Units.largeSpacing
             ColumnLayout {
                 Layout.fillWidth: true
@@ -377,11 +337,11 @@ Controls.ScrollView {
                         icon.name: "mail-send"
                         enabled: !deviceRow.host.controller.syntheticTransferPreparing && !deviceRow.host.controller.syncBusy && !deviceRow.host.controller.busy && !deviceRow.host.controller.maintenanceBusy
                         onClicked: {
-                            deviceRow.host.approveTransfer(deviceRow.modelData, false, deviceRow.host.controller.syntheticTransferFingerprint, "");
+                            deviceRow.host.approveTestTransfer(deviceRow.modelData, deviceRow.host.controller.syntheticTransferFingerprint);
                         }
                     }
                     Controls.Button {
-                        visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && !deviceRow.host.keyTransferVault && ["waiting_acceptance", "sending", "waiting_receipt"].includes(deviceRow.syntheticTransferPhase)
+                        visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && ["waiting_acceptance", "sending", "waiting_receipt"].includes(deviceRow.syntheticTransferPhase)
                         text: KI18n.i18nc("@action:button", "Cancel Transfer")
                         icon.name: "dialog-cancel"
                         onClicked: {
@@ -390,13 +350,13 @@ Controls.ScrollView {
                         }
                     }
                     Controls.BusyIndicator {
-                        running: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && !deviceRow.host.keyTransferVault && deviceRow.host.controller.syntheticTransferPreparing
+                        running: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && deviceRow.host.controller.syntheticTransferPreparing
                         visible: running
                         implicitWidth: Kirigami.Units.iconSizes.small
                         implicitHeight: implicitWidth
                     }
                     Controls.Label {
-                        visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && !deviceRow.host.keyTransferVault && deviceRow.connection === "connected" && deviceRow.syntheticTransferPhase !== "unsupported" && deviceRow.syntheticTransferPhase !== "ready"
+                        visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && deviceRow.connection === "connected" && deviceRow.syntheticTransferPhase !== "unsupported" && deviceRow.syntheticTransferPhase !== "ready"
                         text: deviceRow.host.syntheticTransferLabel(deviceRow.syntheticTransferPhase)
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
@@ -404,7 +364,7 @@ Controls.ScrollView {
                 }
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true
-                    visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && !deviceRow.host.keyTransferVault && deviceRow.host.controller.syntheticTransferError.length > 0
+                    visible: deviceRow.host.keyTransferDeviceId === deviceRow.deviceId && deviceRow.host.controller.syntheticTransferError.length > 0
                     type: Kirigami.MessageType.Error
                     text: deviceRow.host.controller.syntheticTransferError
                 }

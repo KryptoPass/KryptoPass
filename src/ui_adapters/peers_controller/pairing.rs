@@ -113,10 +113,12 @@ impl qobject::PeersController {
         let completed = Arc::new(AtomicBool::new(false));
         let worker_completed = completed.clone();
         let (decision, decisions) = oneshot::channel();
+        let renegotiate = Arc::new(tokio::sync::Notify::new());
         self.as_mut().rust_mut().active = None;
         self.as_mut().rust_mut().generation = self.rust().generation.wrapping_add(1);
         self.as_mut().rust_mut().pending = Some(PendingOperation {
             cancel,
+            renegotiate: renegotiate.clone(),
             decision: Some(decision),
             completed,
         });
@@ -136,6 +138,7 @@ impl qobject::PeersController {
             guard,
             owner,
             cancelled,
+            renegotiate,
             generation: self.rust().generation,
             thread: self.qt_thread(),
         };

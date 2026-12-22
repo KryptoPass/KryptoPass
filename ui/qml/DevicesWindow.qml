@@ -24,8 +24,14 @@ Controls.ApplicationWindow {
     readonly property bool showingDetail: selectedDevice !== null
     readonly property var activeDevice: devices.find(device => String(device.deviceId) === controller.activeDeviceId) || null
     readonly property string activeDeviceName: activeDevice ? deviceName(activeDevice) : KI18n.i18n("another device")
-    // Which offer the last key transfer of this window carried, to label its status.
-    property bool keyTransferVault: false
+    // The device whose setup screen (key and Sync) replaces its details.
+    property string setupDeviceId: ""
+    readonly property bool showingSetup: showingDetail && setupDeviceId === selectedDeviceId
+    // This window asked for the invitation: the device that answers it goes to its setup.
+    property bool pairingNew: false
+    // Shows the invitation on opening, once, when there is nothing else to show.
+    property bool autoInvite: false
+    // The device the test key was sent to.
     property string keyTransferDeviceId: ""
     property string syncMessageDeviceId: ""
     property string aliasTargetId: ""
@@ -51,6 +57,8 @@ Controls.ApplicationWindow {
     readonly property bool comparing: controller.awaiting || controller.statusCode === "confirming"
     readonly property string statusHint: hintForStatus(controller.statusCode)
     readonly property bool statusIsProblem: ["expired", "rejected", "profile_error", "keystore_error", "authentication_error", "transport_error", "network_policy_blocked", "network_policy_changed", "sync_history_error"].includes(controller.statusCode)
+    // Only news the window does not already show elsewhere.
+    readonly property string footerStatus: statusIsProblem || showingDetail || ["idle", "loading", "waiting_peer", "awaiting_sas", "confirming", "connected"].includes(controller.statusCode) ? "" : controller.status
     readonly property bool canPair: !controller.busy && !controller.sessionActive && !controller.awaiting
 
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowCloseButtonHint | Qt.WindowMaximizeButtonHint
@@ -231,7 +239,7 @@ Controls.ApplicationWindow {
     function hintForStatus(code) {
         switch (code) {
         case "waiting_peer":
-            return dialog.reconnectFlow ? KI18n.i18n("Scan the QR code and choose Reconnect on Android. The connection code expires in 5 minutes.") : KI18n.i18n("Scan the QR code and choose Pair Device on Android. The connection code expires in 5 minutes.");
+            return dialog.reconnectFlow ? KI18n.i18n("Scan the QR code and choose Reconnect on Android. The connection code expires in 5 minutes.") : KI18n.i18n("On the phone, open Devices and choose Scan QR. The code expires in 5 minutes.");
         case "awaiting_sas":
             return KI18n.i18n("Compare the seven emoji and their names with Android. Confirm only if all of them match on both screens.");
         case "confirming":
@@ -273,7 +281,39 @@ Controls.ApplicationWindow {
         if (!canPair)
             return;
         reconnectFlow = false;
+        autoInvite = false;
+        pairingNew = true;
         controller.startPairing();
+    }
+
+    // Runs after a whole controller update, when the list of devices is final.
+    function inviteIfEmpty() {
+        if (visible && autoInvite && canPair && controller.statusCode === "idle") {
+            autoInvite = false;
+            if (devices.length === 0)
+                startPairing();
+        }
+    }
+
+    function openSetup(deviceId) {
+        setupPage.reset();
+        keyStore.controller.refreshKeys();
+        setupDeviceId = deviceId;
+        selectedDeviceId = deviceId;
+        networkOptionsVisible = false;
+    }
+
+    function keyTransferUnavailableText(device) {
+        switch (Number(device.keyTransferUnavailableReason || 0)) {
+        case 1:
+            return KI18n.i18n("The phone has no fingerprint registered. Register it in its settings to receive the key.");
+        case 2:
+            return KI18n.i18n("The phone already stores the maximum number of keys.");
+        case 3:
+            return KI18n.i18n("The phone cannot receive keys right now.");
+        default:
+            return KI18n.i18n("This phone does not accept key transfers.");
+        }
     }
 
     function openDevice(device) {
@@ -294,6 +334,7 @@ Controls.ApplicationWindow {
         if (index < 0)
             return;
         reconnectFlow = true;
+        pairingNew = false;
         selectedDeviceId = "";
         controller.selectDevice(index);
         controller.startReconnect();
@@ -336,24 +377,12 @@ Controls.ApplicationWindow {
         return !!key && key.hasSecret && key.statusCode === "valid" && key.canEncrypt && /^[A-Fa-f0-9]{40}$/.test(String(key.id));
     }
 
-    function chooseKey(device) {
-        keyPicker.deviceId = String(device.deviceId);
-        keyPicker.connectionGeneration = String(device.connectionGeneration);
-        keyPicker.recipient = deviceName(device);
-        keyPicker.selectedFingerprint = "";
-        keyStore.controller.refreshKeys();
-        keyPicker.open();
-    }
-
-    function approveTransfer(device, vaultIdentity, fingerprint, keyTitle) {
-        keyTransferVault = vaultIdentity;
+    function approveTestTransfer(device, fingerprint) {
         keyTransferDeviceId = String(device.deviceId);
-        syntheticTransferApproval.vaultIdentity = vaultIdentity;
         syntheticTransferApproval.deviceId = String(device.deviceId);
         syntheticTransferApproval.connectionGeneration = String(device.connectionGeneration);
         syntheticTransferApproval.recipient = deviceName(device);
         syntheticTransferApproval.fingerprint = fingerprint;
-        syntheticTransferApproval.keyTitle = keyTitle || "";
         syntheticTransferApproval.approved = false;
         syntheticTransferApproval.open();
     }
@@ -371,8 +400,16 @@ Controls.ApplicationWindow {
         controller.saveDeviceAlias(aliasTargetId, aliasDraft);
     }
 
+    onSelectedDeviceIdChanged: {
+        if (setupDeviceId.length > 0 && setupDeviceId !== selectedDeviceId) {
+            setupDeviceId = "";
+            setupPage.leave();
+        }
+    }
+
     onVisibleChanged: {
         if (visible) {
+            autoInvite = true;
             controller.loadNetworkAddresses();
             controller.loadDevices();
             if (controller.awaiting)
@@ -382,9 +419,10 @@ Controls.ApplicationWindow {
         } else {
             aliasDialog.close();
             deleteDialog.close();
-            keyPicker.close();
             syntheticTransferApproval.close();
             connectionLimit.close();
+            autoInvite = false;
+            pairingNew = false;
             selectedDeviceId = "";
             // Cancels an unfinished pairing and clears QR/SAS; an active session survives.
             controller.releaseUi();
@@ -393,7 +431,7 @@ Controls.ApplicationWindow {
 
     Shortcut {
         sequences: [StandardKey.Cancel]
-        enabled: dialog.visible && !aliasDialog.opened && !deleteDialog.opened && !keyPicker.opened && !syntheticTransferApproval.opened && !inboundKeyDialog.opened && !connectionLimit.opened && !dialog.controller.maintenanceBusy
+        enabled: dialog.visible && !aliasDialog.opened && !deleteDialog.opened && !syntheticTransferApproval.opened && !inboundKeyDialog.opened && !connectionLimit.opened && !dialog.controller.maintenanceBusy
         onActivated: {
             if (dialog.showingDetail)
                 dialog.selectedDeviceId = "";
@@ -407,6 +445,18 @@ Controls.ApplicationWindow {
         function onAliasSaved(deviceId) {
             if (String(deviceId) === dialog.aliasTargetId)
                 aliasDialog.close();
+        }
+        function onStatusCodeChanged() {
+            if (dialog.autoInvite)
+                Qt.callLater(dialog.inviteIfEmpty);
+        }
+        function onActiveDeviceIdChanged() {
+            const deviceId = dialog.controller.activeDeviceId;
+            if (!dialog.pairingNew || deviceId.length === 0)
+                return;
+            dialog.pairingNew = false;
+            if (dialog.visible && dialog.controller.vaultSyncPeers.indexOf(deviceId) < 0)
+                dialog.openSetup(deviceId);
         }
         function onAwaitingChanged() {
             if (dialog.controller.awaiting) {
@@ -506,9 +556,23 @@ Controls.ApplicationWindow {
 
     DeviceDetailsPage {
         anchors.fill: parent
-        visible: dialog.showingDetail
+        visible: dialog.showingDetail && !dialog.showingSetup
         host: dialog
         modelData: dialog.selectedDevice || ({})
+    }
+
+    DeviceSetupPage {
+        id: setupPage
+        anchors.fill: parent
+        visible: dialog.showingSetup
+        host: dialog
+        modelData: dialog.devices.find(device => String(device.deviceId) === dialog.setupDeviceId) || ({})
+        onFinished: {
+            if (stage === "done")
+                dialog.close();
+            else
+                dialog.selectedDeviceId = "";
+        }
     }
 
     Controls.ScrollView {
@@ -536,59 +600,53 @@ Controls.ApplicationWindow {
                 type: Kirigami.MessageType.Warning
                 text: dialog.controller.aliasError
             }
-            // Invitation: QR first, the long code only on request.
-            Kirigami.ListSectionHeader {
-                Layout.fillWidth: true
-                visible: dialog.waitingForPeer
-                text: dialog.reconnectFlow ? KI18n.i18nc("@action:button", "Reconnect Device") : KI18n.i18nc("@action:button", "Pair Device")
+            // Invitation: QR first and as large as the window allows, the long code on request.
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: Kirigami.Units.gridUnit
+                Layout.preferredWidth: Math.max(Kirigami.Units.gridUnit * 11, Math.min(pageScroll.width - Kirigami.Units.gridUnit * 4, pageScroll.height - Kirigami.Units.gridUnit * 10))
+                Layout.preferredHeight: Layout.preferredWidth
+                color: "white"
+                radius: Kirigami.Units.cornerRadius
+                visible: dialog.waitingForPeer && dialog.controller.bootstrapQr.length > 0
+                Image {
+                    anchors.fill: parent
+                    anchors.margins: Kirigami.Units.smallSpacing
+                    source: dialog.controller.bootstrapQr
+                    fillMode: Image.PreserveAspectFit
+                    cache: false
+                    asynchronous: true
+                    smooth: false
+                    Accessible.name: KI18n.i18n("Local pairing QR code")
+                }
             }
-            RowLayout {
+            Controls.Label {
+                Layout.fillWidth: true
+                Layout.margins: Kirigami.Units.largeSpacing
+                Layout.bottomMargin: 0
+                visible: dialog.waitingForPeer
+                horizontalAlignment: Text.AlignHCenter
+                text: dialog.statusHint
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+            }
+            Controls.Label {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
+                visible: dialog.waitingForPeer && text.length > 0
+                horizontalAlignment: Text.AlignHCenter
+                text: dialog.controller.emulatorMode ? KI18n.i18n("Emulator mode: only for Android on this computer.") : dialog.controller.networkSummary
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: Kirigami.Theme.disabledTextColor
+            }
+            Controls.ToolButton {
+                Layout.alignment: Qt.AlignHCenter
                 visible: dialog.waitingForPeer
-                spacing: Kirigami.Units.gridUnit
-                Rectangle {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.preferredWidth: Kirigami.Units.gridUnit * 11
-                    Layout.preferredHeight: Layout.preferredWidth
-                    color: "white"
-                    radius: Kirigami.Units.cornerRadius
-                    visible: dialog.controller.bootstrapQr.length > 0
-                    Image {
-                        anchors.fill: parent
-                        anchors.margins: Kirigami.Units.smallSpacing
-                        source: dialog.controller.bootstrapQr
-                        fillMode: Image.PreserveAspectFit
-                        cache: false
-                        asynchronous: true
-                        smooth: false
-                        Accessible.name: KI18n.i18n("Local pairing QR code")
-                    }
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignTop
-                    spacing: Kirigami.Units.largeSpacing
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: dialog.statusHint
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                    }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: dialog.controller.emulatorMode ? KI18n.i18n("Emulator mode: only for Android on this computer.") : dialog.controller.networkSummary
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                        color: Kirigami.Theme.disabledTextColor
-                    }
-                    Controls.ToolButton {
-                        text: dialog.showInvitationCode ? KI18n.i18nc("@action:button", "Hide Code") : KI18n.i18nc("@action:button", "Use a Code Instead of QR")
-                        icon.name: "edit-paste"
-                        onClicked: dialog.showInvitationCode = !dialog.showInvitationCode
-                    }
-                }
+                text: dialog.showInvitationCode ? KI18n.i18nc("@action:button", "Hide Code") : KI18n.i18nc("@action:button", "Use a Code Instead of QR")
+                icon.name: "edit-paste"
+                onClicked: dialog.showInvitationCode = !dialog.showInvitationCode
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -857,13 +915,13 @@ Controls.ApplicationWindow {
             // Authorized devices as list rows, like the main window's panes.
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
-                visible: dialog.devices.length > 0 || dialog.controller.busy
+                visible: dialog.devices.length > 0
                 text: KI18n.i18nc("@title:group", "Authorized devices")
             }
             Controls.Label {
                 Layout.fillWidth: true
                 Layout.margins: Kirigami.Units.largeSpacing
-                visible: dialog.devices.length === 0 && dialog.controller.busy
+                visible: dialog.devices.length === 0 && dialog.controller.statusCode === "loading"
                 text: KI18n.i18nc("@info:progress", "Loading authorized devices…")
                 textFormat: Text.PlainText
                 color: Kirigami.Theme.disabledTextColor
@@ -999,36 +1057,40 @@ Controls.ApplicationWindow {
             anchors.fill: parent
             spacing: Kirigami.Units.largeSpacing
             Controls.BusyIndicator {
-                running: dialog.controller.busy
+                running: dialog.controller.busy && !dialog.waitingForPeer && !dialog.comparing
                 visible: running
                 implicitWidth: Kirigami.Units.iconSizes.smallMedium
                 implicitHeight: Kirigami.Units.iconSizes.smallMedium
             }
             Controls.Label {
                 Layout.fillWidth: true
-                visible: !dialog.statusIsProblem
-                text: dialog.controller.status
+                text: dialog.footerStatus
                 textFormat: Text.PlainText
                 color: Kirigami.Theme.disabledTextColor
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
-            }
-            Item {
-                Layout.fillWidth: true
-                visible: dialog.statusIsProblem
+                Controls.ToolTip.visible: truncated && footerHover.hovered
+                Controls.ToolTip.text: text
+                HoverHandler {
+                    id: footerHover
+                }
             }
             Controls.Button {
                 text: KI18n.i18nc("@action:button", "Pair Device")
-                visible: !dialog.showingDetail
+                visible: !dialog.showingDetail && dialog.devices.length > 0 && !dialog.waitingForPeer && !dialog.comparing
                 icon.name: "network-connect"
                 enabled: dialog.canPair || dialog.controller.sessionActive
                 onClicked: dialog.startPairing()
             }
             Controls.Button {
+                // With no devices there is nothing to go back to: closing cancels the invitation.
+                readonly property bool cancels: dialog.controller.busy && dialog.devices.length > 0
                 enabled: !dialog.controller.maintenanceBusy
-                text: dialog.controller.busy ? KI18n.i18nc("@action:button", "Cancel") : KI18n.i18nc("@action:button", "Close")
-                icon.name: dialog.controller.busy ? "dialog-cancel" : "dialog-close"
+                text: cancels ? KI18n.i18nc("@action:button", "Cancel") : KI18n.i18nc("@action:button", "Close")
+                icon.name: cancels ? "dialog-cancel" : "dialog-close"
                 onClicked: {
-                    if (dialog.controller.busy)
+                    if (cancels)
                         dialog.controller.cancel();
                     else
                         dialog.close();
@@ -1112,18 +1174,6 @@ Controls.ApplicationWindow {
         }
     }
 
-    DeviceKeyPicker {
-        id: keyPicker
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        host: dialog
-        onKeyChosen: function (fingerprint, title) {
-            const device = dialog.devices.find(candidate => String(candidate.deviceId) === keyPicker.deviceId);
-            if (device && String(device.connectionGeneration) === keyPicker.connectionGeneration)
-                dialog.approveTransfer(device, true, fingerprint, title);
-        }
-    }
-
     Controls.Dialog {
         id: syntheticTransferApproval
         parent: Controls.Overlay.overlay
@@ -1131,21 +1181,17 @@ Controls.ApplicationWindow {
         modal: true
         padding: Kirigami.Units.largeSpacing
         spacing: 0
-        title: vaultIdentity ? KI18n.i18nc("@title:window", "Send Your OpenPGP Key to the Phone") : KI18n.i18nc("@title:window", "Confirm Sending the Test Key")
+        title: KI18n.i18nc("@title:window", "Confirm Sending the Test Key")
         width: Math.min(Kirigami.Units.gridUnit * 26, dialog.width - Kirigami.Units.gridUnit * 2)
         standardButtons: Controls.Dialog.NoButton
         property string deviceId: ""
         property string connectionGeneration: ""
         property string recipient: ""
         property string fingerprint: ""
-        property string keyTitle: ""
         property bool approved: false
-        property bool vaultIdentity: false
         readonly property var transferDevice: dialog.devices.find(device => String(device.deviceId || "") === deviceId) || ({})
         readonly property string transferPhase: String(transferDevice.syntheticTransferPhase || "ready")
-        readonly property var chosenKey: dialog.keyStore.entries.find(key => String(key.id) === fingerprint) || null
-        readonly property bool chosenKeyAvailable: !vaultIdentity || dialog.canTransferKey(chosenKey)
-        readonly property bool canConfirm: transferDevice.connection === "connected" && String(transferDevice.connectionGeneration) === connectionGeneration && transferPhase === "ready" && chosenKeyAvailable && !dialog.controller.busy && !dialog.controller.syncBusy && !dialog.controller.maintenanceBusy && !dialog.controller.syntheticTransferPreparing
+        readonly property bool canConfirm: transferDevice.connection === "connected" && String(transferDevice.connectionGeneration) === connectionGeneration && transferPhase === "ready" && !dialog.controller.busy && !dialog.controller.syncBusy && !dialog.controller.maintenanceBusy && !dialog.controller.syntheticTransferPreparing
         readonly property bool transferPending: dialog.controller.syntheticTransferPreparing || ["waiting_acceptance", "sending", "waiting_receipt"].includes(transferPhase)
 
         onClosed: {
@@ -1177,7 +1223,7 @@ Controls.ApplicationWindow {
                     }
                     Controls.Label {
                         Layout.fillWidth: true
-                        text: syntheticTransferApproval.vaultIdentity ? KI18n.i18n("Chosen key: %1\nFull fingerprint; compare it with the phone:", syntheticTransferApproval.keyTitle) : KI18n.i18n("Full fingerprint of the synthetic OpenPGP identity:")
+                        text: KI18n.i18n("Full fingerprint of the synthetic OpenPGP identity:")
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
                     }
@@ -1187,18 +1233,18 @@ Controls.ApplicationWindow {
                         textFormat: Text.PlainText
                         font.family: "monospace"
                         wrapMode: Text.WrapAnywhere
-                        Accessible.name: syntheticTransferApproval.vaultIdentity ? KI18n.i18n("Full fingerprint of your key") : KI18n.i18n("Full fingerprint of the test key")
+                        Accessible.name: KI18n.i18n("Full fingerprint of the test key")
                     }
                 }
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true
                     visible: !syntheticTransferApproval.approved
                     type: Kirigami.MessageType.Warning
-                    text: syntheticTransferApproval.vaultIdentity ? KI18n.i18n("Only the chosen private key will be sent to this phone, after you accept it there. GnuPG will ask for its passphrase to export it, and it stays protected by it. It does not change the vault's main key or replace an existing identity on the phone. If vault sync is enabled with this phone, items that include this key will also sync with it. This confirmation authorizes a single transfer in this session.") : KI18n.i18n("Only the synthetic test key will be sent, after Android accepts it. This confirmation authorizes a single transfer for this session.")
+                    text: KI18n.i18n("Only the synthetic test key will be sent, after Android accepts it. This confirmation authorizes a single transfer for this session.")
                 }
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true
-                    visible: !syntheticTransferApproval.approved && (syntheticTransferApproval.transferDevice.connection !== "connected" || String(syntheticTransferApproval.transferDevice.connectionGeneration) !== syntheticTransferApproval.connectionGeneration || (syntheticTransferApproval.vaultIdentity && !syntheticTransferApproval.chosenKeyAvailable))
+                    visible: !syntheticTransferApproval.approved && (syntheticTransferApproval.transferDevice.connection !== "connected" || String(syntheticTransferApproval.transferDevice.connectionGeneration) !== syntheticTransferApproval.connectionGeneration)
                     type: Kirigami.MessageType.Warning
                     text: KI18n.i18n("The connection or the key changed. Close this confirmation and choose the key again.")
                 }
@@ -1210,7 +1256,7 @@ Controls.ApplicationWindow {
                 Controls.Label {
                     Layout.fillWidth: true
                     visible: syntheticTransferApproval.approved
-                    text: dialog.controller.syntheticTransferPreparing ? (syntheticTransferApproval.vaultIdentity ? KI18n.i18nc("@info:progress", "Exporting your key with GnuPG; enter its passphrase if asked…") : KI18n.i18nc("@info:progress", "Preparing the test key in GnuPG…")) : (syntheticTransferApproval.vaultIdentity ? dialog.keyTransferLabel(syntheticTransferApproval.transferPhase) : dialog.syntheticTransferLabel(syntheticTransferApproval.transferPhase))
+                    text: dialog.controller.syntheticTransferPreparing ? KI18n.i18nc("@info:progress", "Preparing the test key in GnuPG…") : dialog.syntheticTransferLabel(syntheticTransferApproval.transferPhase)
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                 }
@@ -1254,10 +1300,7 @@ Controls.ApplicationWindow {
                     if (!syntheticTransferApproval.canConfirm)
                         return;
                     syntheticTransferApproval.approved = true;
-                    if (syntheticTransferApproval.vaultIdentity)
-                        dialog.controller.startVaultKeyTransfer(syntheticTransferApproval.deviceId, syntheticTransferApproval.connectionGeneration, syntheticTransferApproval.fingerprint);
-                    else
-                        dialog.controller.startSyntheticKeyTransfer(syntheticTransferApproval.deviceId, syntheticTransferApproval.connectionGeneration, syntheticTransferApproval.fingerprint);
+                    dialog.controller.startSyntheticKeyTransfer(syntheticTransferApproval.deviceId, syntheticTransferApproval.connectionGeneration, syntheticTransferApproval.fingerprint);
                 }
             }
             onRejected: syntheticTransferApproval.close()

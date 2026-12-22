@@ -20,6 +20,7 @@ pub(super) struct PairingJob {
     pub(super) guard: NetworkPolicyGuard,
     pub(super) owner: ResumeProcessOwner,
     pub(super) cancelled: watch::Receiver<bool>,
+    pub(super) renegotiate: Arc<tokio::sync::Notify>,
     pub(super) generation: u64,
     pub(super) thread: CxxQtThread<qobject::PeersController>,
 }
@@ -166,6 +167,12 @@ impl PairingJob {
             tokio::select! {
                 () = handle.wait_closed() => return,
                 _ = cancelled.changed() => break,
+                () = self.renegotiate.notified() => {
+                    tracing::info!("Renegotiating the first session after pairing");
+                    let _ = handle.disconnect(SessionCloseReason::Superseded);
+                    handle.wait_closed().await;
+                    return;
+                }
                 changed = changes.changed() => {
                     if changed.is_err() {
                         return;
@@ -206,7 +213,7 @@ fn show_host_event(mut object: Controller<'_>, event: HostEvent) {
                     serde_json::json!({
                         "index": index + 1,
                         "emoji": entry.emoji,
-                        "name": entry.name,
+                        "name": super::super::sas_names::sas_name(entry.index),
                     })
                 })
                 .collect::<Vec<_>>();

@@ -143,22 +143,26 @@ impl qobject::PeersController {
             &device_id,
             &connection_generation,
             approved_fingerprint,
+            false,
         );
     }
 
     /// Local confirmation callback for the exact OpenPGP identity chosen for the phone.
-    /// GnuPG asks for the key passphrase on the worker before anything is sent.
+    /// GnuPG asks for the key passphrase on the worker before anything is sent. With `sync`,
+    /// the vault syncs with that phone for this key as soon as the phone stored it.
     pub fn start_vault_key_transfer(
         self: Pin<&mut Self>,
         device_id: QString,
         connection_generation: QString,
         approved_fingerprint: QString,
+        sync: bool,
     ) {
         self.start_key_transfer(
             KeyTransferPurpose::VaultIdentity,
             &device_id,
             &connection_generation,
             approved_fingerprint,
+            sync,
         );
     }
 
@@ -168,6 +172,7 @@ impl qobject::PeersController {
         device_id: &QString,
         connection_generation: &QString,
         approved_fingerprint: QString,
+        sync: bool,
     ) {
         if !cfg!(debug_assertions) && matches!(purpose, KeyTransferPurpose::SyntheticFixture) {
             self.as_mut()
@@ -218,7 +223,11 @@ impl qobject::PeersController {
             return;
         }
         if matches!(purpose, KeyTransferPurpose::VaultIdentity) {
-            self.as_mut().rust_mut().vault_key_send = Some((peer, approved_fingerprint.clone()));
+            self.as_mut().rust_mut().vault_key_send = Some(VaultKeySend {
+                peer,
+                fingerprint: approved_fingerprint.clone(),
+                sync,
+            });
         }
         let connected = self.rust().devices.as_ref().is_some_and(|devices| {
             devices.snapshot().get(&peer).is_some_and(|device| {

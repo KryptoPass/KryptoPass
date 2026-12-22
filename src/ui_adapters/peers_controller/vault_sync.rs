@@ -125,9 +125,7 @@ impl qobject::PeersController {
                 object.as_mut().refresh_vault_sync_peers();
                 // A live session only reads its Sync binding when it starts.
                 if !failed {
-                    if let Some(owner) = object.rust().resume_owner.as_ref() {
-                        owner.renegotiate_peer(peer);
-                    }
+                    object.renegotiate_session(peer);
                 }
             });
         });
@@ -193,33 +191,80 @@ impl qobject::PeersController {
         });
     }
 
-    /// A vault key reached the phone: if Sync is on for it, the items of that key now sync
-    /// too, with no second step. Sending the private key is the user's explicit consent.
-    pub(super) fn sync_key_after_send(mut self: Pin<&mut Self>, peer: DeviceId) {
-        let Some((sent_peer, fingerprint)) = self.rust().vault_key_send.clone() else {
+    /// Ends the live session with `peer` so the phone reconnects and both sides read their
+    /// current settings. The first session after pairing belongs to the pairing worker, not
+    /// to the process listener.
+    pub(super) fn renegotiate_session(&self, peer: DeviceId) {
+        let first_session = self.rust().active_device_id.to_string() == peer.to_string();
+        match self.rust().active.as_ref().filter(|_| first_session) {
+            Some(active) => active.renegotiate.notify_one(),
+            None => {
+                if let Some(owner) = self.rust().resume_owner.as_ref() {
+                    owner.renegotiate_peer(peer);
+                }
+            }
+        }
+    }
+
+    /// A session carries one key transfer: this gets a new session to send another.
+    pub fn renew_session(self: Pin<&mut Self>, device_id: QString) {
+        let Some(peer) = parse_device_id(&device_id.to_string()) else {
             return;
         };
-        if sent_peer != peer {
+        tracing::info!("Key transfer: new session requested to send again");
+        self.renegotiate_session(peer);
+    }
+
+    /// A vault key reached the phone: if Sync is on for it, or was asked for when sending,
+    /// the items of that key now sync too, with no second step. Sending the private key is the
+    /// user's explicit consent.
+    pub(super) fn sync_key_after_send(mut self: Pin<&mut Self>, peer: DeviceId) {
+        let Some(sent) = self.rust().vault_key_send.clone() else {
+            return;
+        };
+        if sent.peer != peer {
             return;
         }
         self.as_mut().rust_mut().vault_key_send = None;
-        let (Ok(key), Ok(directory)) = (KeyFingerprint::parse(&fingerprint), peers_directory())
+        let (Ok(key), Ok(directory)) =
+            (KeyFingerprint::parse(&sent.fingerprint), peers_directory())
         else {
             return;
         };
         let thread = self.qt_thread();
         std::thread::spawn(move || {
-            let result = SyncSelection::in_profile(&directory).add(&peer.to_string(), key.as_str());
+            let selection = SyncSelection::in_profile(&directory);
+            let device = peer.to_string();
+            let result = selection.add(&device, key.as_str()).and_then(|added| {
+                // Not added: either it already syncs or the device does not sync yet.
+                let start = !added && sent.sync && selection.keys(&device)?.is_empty();
+                if start {
+                    selection.set(&device, vec![key.as_str().to_owned()])?;
+                }
+                Ok((added, start))
+            });
             tracing::info!(added = ?result.as_ref().ok(), failed = result.is_err(), "Vault sync: key added after sending it to the phone");
-            if let Ok(true) = result {
-                let _ = thread.queue(move |mut object| {
-                    object.as_mut().set_vault_sync_failed(false);
-                    object.as_mut().set_vault_sync_message(QString::from(i18n!(
-                        "Key sent: its items now sync with the phone."
-                    )));
-                    object.as_mut().refresh_vault_sync_peers();
-                });
-            }
+            let (started, message) = match result {
+                Ok((false, false)) => return,
+                Ok((_, started)) => (
+                    Some(started),
+                    i18n!("Key sent: its items now sync with the phone."),
+                ),
+                Err(error) => {
+                    tracing::warn!(error = %format!("{error:#}"), "Vault sync selection not saved");
+                    (None, sync_profile_message())
+                }
+            };
+            let _ = thread.queue(move |mut object| {
+                object.as_mut().set_vault_sync_failed(started.is_none());
+                object
+                    .as_mut()
+                    .set_vault_sync_message(QString::from(message));
+                object.as_mut().refresh_vault_sync_peers();
+                if started == Some(true) {
+                    object.renegotiate_session(peer);
+                }
+            });
         });
     }
 
