@@ -13,6 +13,9 @@
 
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{Duration, Instant};
 
 use kp_krunner::icons::{CachedIcon, IconCache};
 use kp_krunner::settings::{self, KRunnerSettings};
@@ -37,6 +40,16 @@ const UNLOCK_TITLE: &str = "Desbloquear KryptoPass";
 const UNLOCK_SUBTEXT: &str = "La bóveda está bloqueada";
 const UNLOCK_ICON: &str = "object-locked";
 const TRIGGER: &str = "kp";
+/// Enough to choose from without scrolling.
+const RESULTS: u32 = 8;
+const KRUNNER_DEST: &str = "org.kde.krunner";
+const KRUNNER_PATH: &str = "/App";
+const KRUNNER_INTERFACE: &str = "org.kde.krunner.App";
+/// This runner's plugin name, from its `.desktop` file.
+const RUNNER_ID: &str = "kryptopass";
+/// How long a search waits for the vault to open.
+const RESUME_TIMEOUT: Duration = Duration::from_secs(120);
+const RESUME_INTERVAL: Duration = Duration::from_millis(200);
 
 /// The actions offered for every match: id, field copied, tooltip and icon.
 const ACTIONS: &[(&str, &str, &str, &str)] = &[
@@ -52,7 +65,12 @@ const ACTIONS: &[(&str, &str, &str, &str)] = &[
         "Copiar usuario",
         "user-identity",
     ),
-    ("copy-totp", "totp", "Copiar código TOTP", "chronometer"),
+    (
+        "copy-totp",
+        "totp",
+        "Copiar código de verificación",
+        "chronometer",
+    ),
 ];
 
 type Match = (
@@ -74,6 +92,11 @@ struct Runner {
     icons: IconCache,
     /// Focus token KRunner sends just before Run, for the window it causes.
     activation_token: Option<String>,
+    /// The last search refused because the vault was locked, as typed. Only in
+    /// memory; shown again once the user unlocks from here.
+    locked_query: Option<String>,
+    /// Counts unlock requests, so only the newest one brings its search back.
+    unlock_requests: Arc<AtomicU64>,
 }
 
 impl Runner {
@@ -124,13 +147,13 @@ impl Runner {
     }
 
     /// Items with something to copy that match `term`, best first.
-    fn search(&self, term: &str, settings: &KRunnerSettings) -> Result<Vec<Item>, zbus::Error> {
+    fn search(&self, term: &str) -> Result<Vec<Item>, zbus::Error> {
         let proxy = self.items()?;
         let options = SearchOptions {
-            limit: settings.max_results,
+            limit: RESULTS,
             copyable: true,
-            folders: settings.search_folders,
-            kinds: settings.search_kinds,
+            folders: true,
+            kinds: true,
         };
         proxy.call::<_, _, Vec<Item>>("Search", &(term, options))
     }
@@ -173,17 +196,32 @@ impl Runner {
         icon.match_icon(FALLBACK)
     }
 
-    /// Asks the owner to show its unlock screen.
+    /// Asks the owner to show its unlock screen and, once the vault opens,
+    /// brings KRunner back with the search that was waiting. Nothing is copied:
+    /// the user has not seen the results yet.
     fn request_unlock(&mut self) {
         let token = self.activation_token.take();
         let client = self.client.clone();
+        let query = self.locked_query.take();
+        let requests = self.unlock_requests.clone();
+        let request = requests.fetch_add(1, Ordering::Relaxed) + 1;
         std::thread::spawn(move || {
             offer_activation_token(&client, token);
             let shown = Proxy::new(&client, BUS_NAME, OBJECT_PATH, SESSION_INTERFACE)
                 .and_then(|proxy| proxy.call::<_, _, ()>("RequestUnlock", &()));
             match shown {
                 Ok(()) => eprintln!("kryptopass-krunner: unlock screen requested"),
-                Err(error) => eprintln!("kryptopass-krunner: unlock not requested: {error}"),
+                Err(error) => {
+                    eprintln!("kryptopass-krunner: unlock not requested: {error}");
+                    return;
+                }
+            }
+            let Some(query) = query else {
+                return;
+            };
+            let newest = || requests.load(Ordering::Relaxed) == request;
+            if wait_for_unlock(&client, newest) {
+                resume_search(&client, &query);
             }
         });
     }
@@ -200,7 +238,7 @@ impl Runner {
         std::thread::spawn(move || {
             offer_activation_token(&client, token);
             let message = match proxy.call::<_, _, ()>("Copy", &(id.as_str(), field)) {
-                Ok(()) => copied_message(field, &title),
+                Ok(()) => copied_message(field, &title, clipboard_seconds(&proxy)),
                 Err(error) => {
                     eprintln!("kryptopass-krunner: copy failed for {field}: {error}");
                     failure_message(&error, field, &title)
@@ -224,6 +262,54 @@ fn offer_activation_token(client: &Connection, token: Option<String>) {
         .and_then(|proxy| proxy.call::<_, _, ()>("SetActivationToken", &(token,)));
     if let Err(error) = sent {
         eprintln!("kryptopass-krunner: activation token not delivered: {error}");
+    }
+}
+
+/// Whether the vault opened in time. The proxy caches `Locked` and follows its
+/// changes, so asking again does not go through the bus.
+fn wait_for_unlock(client: &Connection, newest: impl Fn() -> bool) -> bool {
+    let Ok(session) = Proxy::new(client, BUS_NAME, OBJECT_PATH, SESSION_INTERFACE) else {
+        return false;
+    };
+    let started = Instant::now();
+    while newest() && started.elapsed() < RESUME_TIMEOUT {
+        match session.get_property::<bool>("Locked") {
+            Ok(false) => return true,
+            Ok(true) => std::thread::sleep(RESUME_INTERVAL),
+            Err(error) => {
+                eprintln!("kryptopass-krunner: lock state unavailable: {error}");
+                return false;
+            }
+        }
+    }
+    eprintln!("kryptopass-krunner: search dropped, the vault stayed locked");
+    false
+}
+
+/// Opens KRunner with `query`, in the mode it was typed in.
+fn resume_search(client: &Connection, query: &str) {
+    let shown =
+        Proxy::new(client, KRUNNER_DEST, KRUNNER_PATH, KRUNNER_INTERFACE).and_then(|proxy| {
+            if has_trigger(query) {
+                proxy.call::<_, _, ()>("query", &(query,))
+            } else {
+                proxy.call::<_, _, ()>("querySingleRunner", &(RUNNER_ID, query))
+            }
+        });
+    match shown {
+        Ok(()) => eprintln!("kryptopass-krunner: search shown again after unlocking"),
+        Err(error) => eprintln!("kryptopass-krunner: search not shown again: {error}"),
+    }
+}
+
+/// Seconds until the owner clears what it copied; `None` if it does not.
+fn clipboard_seconds(items: &Proxy<'_>) -> Option<u32> {
+    match items.call::<_, _, u32>("ClipboardSeconds", &()) {
+        Ok(seconds) => (seconds > 0).then_some(seconds),
+        Err(error) => {
+            eprintln!("kryptopass-krunner: clipboard time unavailable: {error}");
+            None
+        }
     }
 }
 
@@ -282,19 +368,22 @@ fn field_noun(field: &str) -> (&'static str, &'static str) {
     match field {
         "password" => ("la contraseña", "Contraseña"),
         "username" => ("el usuario", "Usuario"),
-        "totp" => ("el código TOTP", "Código TOTP"),
+        "totp" => ("el código de verificación", "Código de verificación"),
         _ => ("el valor", "Valor"),
     }
 }
 
-fn copied_message(field: &str, title: &str) -> String {
+fn copied_message(field: &str, title: &str, clears_after: Option<u32>) -> String {
     let (_, noun) = field_noun(field);
     let done = if field == "password" {
         "copiada"
     } else {
         "copiado"
     };
-    format!("{noun} de {title} {done} al portapapeles")
+    match clears_after {
+        Some(seconds) => format!("{noun} de {title} {done}. Se borrará en {seconds} s."),
+        None => format!("{noun} de {title} {done}"),
+    }
 }
 
 fn failure_message(error: &zbus::Error, field: &str, title: &str) -> String {
@@ -340,34 +429,33 @@ impl Runner {
         let Some(term) = search_term(&query) else {
             return Vec::new();
         };
-        if term.is_empty() && !settings.show_all_on_empty_query {
-            return Vec::new();
-        }
         if !self.caller_allowed(&header, &settings) {
             return Vec::new();
         }
         if self.known.len() > 256 {
             self.known.clear();
         }
-        let items = match self.search(term, &settings) {
+        let items = match self.search(term) {
             Ok(items) => items,
             Err(error) => {
                 eprintln!("kryptopass-krunner: search unavailable: {error}");
                 self.known.clear();
                 self.icons.clear();
                 if is_locked(&error) {
+                    self.locked_query = Some(query);
                     return vec![unlock_match(settings.category_relevance)];
                 }
                 return Vec::new();
             }
         };
+        self.locked_query = None;
         let labels = row_labels(&items, settings.show_details);
         let mut matches = Vec::new();
         for (position, (item, label)) in items.into_iter().zip(labels).enumerate() {
             let (icon_name, icon_data) = self.match_icon(&item);
             self.known.insert(item.id.clone(), item.clone());
             // KRunner sorts by relevance: a descending one keeps the owner's
-            // order. At most 50 results, so it stays above 0.5.
+            // order.
             let relevance = 1.0 - position as f64 * 0.01;
             matches.push((
                 format!("{MATCH_PREFIX}{}", item.id),
@@ -403,19 +491,10 @@ impl Runner {
         let title = known
             .map(|item| item.title.clone())
             .unwrap_or_else(|| "KryptoPass".to_owned());
-        // KRunner sends an empty action for the default one (Enter): prefer
-        // the password, or the first allowed field the item actually has.
+        // KRunner sends an empty action for the default one (Enter).
         let action = if action_id.is_empty() {
             known
-                .and_then(|item| {
-                    ACTIONS
-                        .iter()
-                        .find(|(_, field, _, _)| {
-                            action_enabled(&settings, field)
-                                && item.fields.iter().any(|known| known == field)
-                        })
-                        .map(|(id, _, _, _)| *id)
-                })
+                .and_then(|item| default_action(&item.fields, &settings))
                 .unwrap_or("copy-password")
         } else {
             action_id.as_str()
@@ -446,6 +525,19 @@ impl Runner {
 /// Whether the action that copies `field` is enabled in the settings.
 fn action_enabled(settings: &KRunnerSettings, field: &str) -> bool {
     settings.actions.allows(field)
+}
+
+/// What Enter does: the chosen field, or the first allowed one the item has.
+fn default_action(fields: &[String], settings: &KRunnerSettings) -> Option<&'static str> {
+    let offered = |field: &str| {
+        action_enabled(settings, field) && fields.iter().any(|known| known.as_str() == field)
+    };
+    let chosen = settings.enter_copies.name();
+    ACTIONS
+        .iter()
+        .find(|(_, field, _, _)| *field == chosen && offered(field))
+        .or_else(|| ACTIONS.iter().find(|(_, field, _, _)| offered(field)))
+        .map(|(id, _, _, _)| *id)
 }
 
 /// KRunner action IDs that apply to this item's fields and are enabled.
@@ -541,11 +633,22 @@ fn search_term(query: &str) -> Option<&str> {
     if query.is_empty() {
         return None;
     }
-    let (head, rest) = query.split_once(char::is_whitespace).unwrap_or((query, ""));
-    if head.eq_ignore_ascii_case(TRIGGER) {
-        return Some(rest.trim());
+    if !has_trigger(query) {
+        return Some(query);
     }
-    Some(query)
+    Some(
+        query
+            .split_once(char::is_whitespace)
+            .map_or("", |(_, rest)| rest.trim()),
+    )
+}
+
+/// Whether the first word of `query` is the `kp` trigger.
+fn has_trigger(query: &str) -> bool {
+    query
+        .split_whitespace()
+        .next()
+        .is_some_and(|word| word.eq_ignore_ascii_case(TRIGGER))
 }
 
 fn main() -> anyhow::Result<()> {
@@ -554,6 +657,8 @@ fn main() -> anyhow::Result<()> {
         known: HashMap::new(),
         icons: IconCache::default(),
         activation_token: None,
+        locked_query: None,
+        unlock_requests: Arc::default(),
     };
     let _connection = zbus::blocking::connection::Builder::session()?
         .name("org.kryptopass.krunner")?
@@ -561,5 +666,57 @@ fn main() -> anyhow::Result<()> {
         .build()?;
     loop {
         std::thread::park();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use kp_krunner::settings::Field;
+
+    fn fields(names: &[&str]) -> Vec<String> {
+        names.iter().map(|name| (*name).to_owned()).collect()
+    }
+
+    #[test]
+    fn enter_copies_the_chosen_field_or_the_first_available() {
+        let mut settings = KRunnerSettings {
+            enter_copies: Field::Totp,
+            ..KRunnerSettings::default()
+        };
+        let all = fields(&["password", "username", "totp"]);
+        assert_eq!(default_action(&all, &settings), Some("copy-totp"));
+        let without_code = fields(&["password", "username"]);
+        assert_eq!(
+            default_action(&without_code, &settings),
+            Some("copy-password")
+        );
+        settings.actions.copy_password = false;
+        assert_eq!(
+            default_action(&without_code, &settings),
+            Some("copy-username")
+        );
+        settings.actions.copy_username = false;
+        assert_eq!(default_action(&without_code, &settings), None);
+    }
+
+    #[test]
+    fn trigger_is_removed_only_as_a_whole_word() {
+        assert_eq!(search_term("  KP  git hub "), Some("git hub"));
+        assert_eq!(search_term("kp"), Some(""));
+        assert_eq!(search_term("kpop"), Some("kpop"));
+        assert_eq!(search_term(" "), None);
+    }
+
+    #[test]
+    fn copied_message_tells_the_time_only_if_it_is_cleared() {
+        assert_eq!(
+            copied_message("password", "GitHub", Some(30)),
+            "Contraseña de GitHub copiada. Se borrará en 30 s."
+        );
+        assert_eq!(
+            copied_message("username", "GitHub", None),
+            "Usuario de GitHub copiado"
+        );
     }
 }

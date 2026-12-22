@@ -49,18 +49,24 @@ con el prefijo `kp` y usa `org.kryptopass.Vault.Items`: `Search` para los
 resultados, `Icon` para el icono de cada entrada y `Copy` para copiar. Los
 iconos de tema viajan como nombre de icono y las imágenes o favicons como
 RGBA normalizado de 64×64 en la propiedad `icon-data` de KRunner. Es un
-programa de confianza (nivel 2 sin preguntar), pero cada copia pasa por la
-aprobación de nivel 3 en la app. Con la bóveda bloqueada ofrece un único
-resultado que abre la pantalla de desbloqueo.
+programa de confianza (nivel 2 sin preguntar), pero copiar pasa por la
+aprobación de nivel 3 en la app, según «Preguntar antes de copiar»: una vez por
+sesión (por defecto), por cada elemento o nunca. Esa elección la guarda la app
+(`KRunnerCopyConfirmation` en `org.kryptopass.desktoprc`), no el archivo del
+plugin; un valor desconocido pregunta por cada elemento.
+
+Con la bóveda bloqueada ofrece un único resultado que abre la pantalla de
+desbloqueo. Si se desbloquea antes de 2 minutos, KRunner vuelve a abrirse con la
+misma búsqueda, sin copiar nada. La búsqueda pendiente solo está en memoria.
 
 Sus preferencias se editan en la sección «KRunner» de la configuración de
 KryptoPass y se guardan en `$XDG_CONFIG_HOME/org.kryptopass.desktop/krunner-v1.json`;
 el runner las relee en cada consulta. Incluyen encender o apagar la
-integración, la prioridad de categoría de KRunner (0, 30, 50, 70 o 100), el
-máximo de resultados, mostrar todos los elementos con solo `kp`, mostrar
-usuario y sitio en el subtexto, notificaciones al copiar, acciones de copia
-permitidas (contraseña, usuario y TOTP) y la lista blanca de programas
-autorizados. Por defecto la lista blanca es KRunner y plasmashell
+integración, qué copia Intro, mostrar usuario y sitio, notificaciones al
+copiar, acciones de copia permitidas (contraseña, usuario y TOTP) y, en
+Avanzado, la prioridad de categoría de KRunner (0, 30, 50, 70 o 100) y la lista
+blanca de programas autorizados. Siempre muestra 8 resultados como máximo y
+busca también por carpeta y tipo. Por defecto la lista blanca es KRunner y plasmashell
 (`/usr/bin/krunner` y `/usr/bin/plasmashell`, o `KP_KRUNNER_CALLERS` al
 compilar); si queda vacía se rechazan todas las llamadas.
 

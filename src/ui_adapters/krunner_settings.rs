@@ -2,8 +2,10 @@ use std::pin::Pin;
 
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QStringList};
-use kp_krunner::settings::{self, KRunnerSettings, RunActions};
+use kp_krunner::settings::{self, Field, KRunnerSettings, RunActions};
 use kryptopass_i18n::i18n;
+
+use super::native_ffi::ffi as native_ffi;
 
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -24,13 +26,14 @@ pub mod qobject {
         #[qproperty(bool, available, READ, CONSTANT)]
         #[qproperty(bool, enabled, READ, NOTIFY)]
         #[qproperty(i32, category_relevance, cxx_name = "categoryRelevance", READ, NOTIFY)]
-        #[qproperty(i32, max_results, cxx_name = "maxResults", READ, NOTIFY)]
-        #[qproperty(bool, search_folders, cxx_name = "searchFolders", READ, NOTIFY)]
-        #[qproperty(bool, search_kinds, cxx_name = "searchKinds", READ, NOTIFY)]
+        /// `password`, `username` or `totp`.
+        #[qproperty(QString, enter_copies, cxx_name = "enterCopies", READ, NOTIFY)]
+        /// `automatic`, `session` or `entry`. The app keeps it, not the file
+        /// shared with the runner.
         #[qproperty(
-            bool,
-            show_all_on_empty_query,
-            cxx_name = "showAllOnEmptyQuery",
+            QString,
+            copy_confirmation,
+            cxx_name = "copyConfirmation",
             READ,
             NOTIFY
         )]
@@ -58,20 +61,12 @@ pub mod qobject {
         fn update_category_relevance(self: Pin<&mut Self>, value: i32);
 
         #[qinvokable]
-        #[cxx_name = "setMaxResults"]
-        fn update_max_results(self: Pin<&mut Self>, value: i32);
+        #[cxx_name = "setEnterCopies"]
+        fn update_enter_copies(self: Pin<&mut Self>, field: &QString);
 
         #[qinvokable]
-        #[cxx_name = "setShowAllOnEmptyQuery"]
-        fn update_show_all_on_empty_query(self: Pin<&mut Self>, enabled: bool);
-
-        #[qinvokable]
-        #[cxx_name = "setSearchFolders"]
-        fn update_search_folders(self: Pin<&mut Self>, enabled: bool);
-
-        #[qinvokable]
-        #[cxx_name = "setSearchKinds"]
-        fn update_search_kinds(self: Pin<&mut Self>, enabled: bool);
+        #[cxx_name = "setCopyConfirmation"]
+        fn update_copy_confirmation(self: Pin<&mut Self>, value: &QString);
 
         #[qinvokable]
         #[cxx_name = "setShowDetails"]
@@ -115,10 +110,8 @@ pub struct KRunnerSettingsControllerRust {
     available: bool,
     enabled: bool,
     category_relevance: i32,
-    max_results: i32,
-    show_all_on_empty_query: bool,
-    search_folders: bool,
-    search_kinds: bool,
+    enter_copies: QString,
+    copy_confirmation: QString,
     show_details: bool,
     notify_on_copy: bool,
     copy_password: bool,
@@ -135,10 +128,8 @@ impl Default for KRunnerSettingsControllerRust {
             available: cfg!(feature = "krunner"),
             enabled: settings.enabled,
             category_relevance: settings.category_relevance,
-            max_results: i32::try_from(settings.max_results).unwrap_or(i32::MAX),
-            show_all_on_empty_query: settings.show_all_on_empty_query,
-            search_folders: settings.search_folders,
-            search_kinds: settings.search_kinds,
+            enter_copies: QString::from(settings.enter_copies.name()),
+            copy_confirmation: native_ffi::krunner_copy_confirmation(),
             show_details: settings.show_details,
             notify_on_copy: settings.notify_on_copy,
             copy_password: settings.actions.copy_password,
@@ -155,10 +146,7 @@ impl KRunnerSettingsControllerRust {
         KRunnerSettings {
             enabled: self.enabled,
             category_relevance: self.category_relevance,
-            max_results: u32::try_from(self.max_results).unwrap_or(settings::MIN_RESULTS),
-            show_all_on_empty_query: self.show_all_on_empty_query,
-            search_folders: self.search_folders,
-            search_kinds: self.search_kinds,
+            enter_copies: Field::from_name(&String::from(&self.enter_copies)).unwrap_or_default(),
             show_details: self.show_details,
             notify_on_copy: self.notify_on_copy,
             actions: RunActions {
@@ -185,11 +173,7 @@ impl qobject::KRunnerSettingsController {
         let allowed_callers = string_list(settings.allowed_callers);
         self.as_mut().rust_mut().enabled = settings.enabled;
         self.as_mut().rust_mut().category_relevance = settings.category_relevance;
-        self.as_mut().rust_mut().max_results =
-            i32::try_from(settings.max_results).unwrap_or(i32::MAX);
-        self.as_mut().rust_mut().show_all_on_empty_query = settings.show_all_on_empty_query;
-        self.as_mut().rust_mut().search_folders = settings.search_folders;
-        self.as_mut().rust_mut().search_kinds = settings.search_kinds;
+        self.as_mut().rust_mut().enter_copies = QString::from(settings.enter_copies.name());
         self.as_mut().rust_mut().show_details = settings.show_details;
         self.as_mut().rust_mut().notify_on_copy = settings.notify_on_copy;
         self.as_mut().rust_mut().copy_password = settings.actions.copy_password;
@@ -198,10 +182,7 @@ impl qobject::KRunnerSettingsController {
         self.as_mut().rust_mut().allowed_callers = allowed_callers;
         self.as_mut().enabled_changed();
         self.as_mut().category_relevance_changed();
-        self.as_mut().max_results_changed();
-        self.as_mut().show_all_on_empty_query_changed();
-        self.as_mut().search_folders_changed();
-        self.as_mut().search_kinds_changed();
+        self.as_mut().enter_copies_changed();
         self.as_mut().show_details_changed();
         self.as_mut().notify_on_copy_changed();
         self.as_mut().copy_password_changed();
@@ -260,44 +241,25 @@ impl qobject::KRunnerSettingsController {
         self.as_mut().persist();
     }
 
-    pub fn update_max_results(mut self: Pin<&mut Self>, value: i32) {
-        let value = value.clamp(
-            i32::try_from(settings::MIN_RESULTS).unwrap_or(1),
-            i32::try_from(settings::MAX_RESULTS).unwrap_or(50),
-        );
-        if *self.max_results() == value {
+    pub fn update_enter_copies(mut self: Pin<&mut Self>, field: &QString) {
+        if self.enter_copies() == field || Field::from_name(&String::from(field)).is_none() {
             return;
         }
-        self.as_mut().rust_mut().max_results = value;
-        self.as_mut().max_results_changed();
+        self.as_mut().rust_mut().enter_copies = field.clone();
+        self.as_mut().enter_copies_changed();
         self.as_mut().persist();
     }
 
-    pub fn update_show_all_on_empty_query(mut self: Pin<&mut Self>, enabled: bool) {
-        if *self.show_all_on_empty_query() == enabled {
+    pub fn update_copy_confirmation(mut self: Pin<&mut Self>, value: &QString) {
+        if self.copy_confirmation() == value {
             return;
         }
-        self.as_mut().rust_mut().show_all_on_empty_query = enabled;
-        self.as_mut().show_all_on_empty_query_changed();
-        self.as_mut().persist();
-    }
-
-    pub fn update_search_folders(mut self: Pin<&mut Self>, enabled: bool) {
-        if *self.search_folders() == enabled {
-            return;
-        }
-        self.as_mut().rust_mut().search_folders = enabled;
-        self.as_mut().search_folders_changed();
-        self.as_mut().persist();
-    }
-
-    pub fn update_search_kinds(mut self: Pin<&mut Self>, enabled: bool) {
-        if *self.search_kinds() == enabled {
-            return;
-        }
-        self.as_mut().rust_mut().search_kinds = enabled;
-        self.as_mut().search_kinds_changed();
-        self.as_mut().persist();
+        native_ffi::set_krunner_copy_confirmation(value);
+        // Read back, so the page shows what is really in force.
+        let stored = native_ffi::krunner_copy_confirmation();
+        crate::vault_bus::set_krunner_confirmation(&String::from(&stored));
+        self.as_mut().rust_mut().copy_confirmation = stored;
+        self.as_mut().copy_confirmation_changed();
     }
 
     pub fn update_show_details(mut self: Pin<&mut Self>, enabled: bool) {
@@ -383,6 +345,8 @@ impl qobject::KRunnerSettingsController {
 
     pub fn reset_to_defaults(mut self: Pin<&mut Self>) {
         self.as_mut().apply_settings(KRunnerSettings::default());
+        self.as_mut()
+            .update_copy_confirmation(&QString::from("session"));
         self.as_mut().persist();
     }
 }

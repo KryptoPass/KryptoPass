@@ -116,8 +116,9 @@
 <title>Buscar y copiar</title>
 <para>Se busca en el título, el usuario, la dirección web y otros datos no secretos. Puedes escribir varias palabras, enteras o a medias y en cualquier orden: aparecen los elementos que las contienen todas. Por ejemplo, <userinput>kp banco ana</userinput> encuentra el usuario <literal>ana</literal> en el sitio del banco.</para>
 <para>Primero salen los elementos que coinciden por su título. La misma búsqueda da siempre el mismo orden.</para>
-<para><keycap>Intro</keycap> copia la contraseña. Los botones del resultado seleccionado copian la contraseña, el usuario o el código TOTP. &kryptopass; pide tu aprobación antes de copiar, salvo que ya la hayas dado hasta bloquear la bóveda.</para>
-<para>Si la bóveda está bloqueada, elige <guilabel>Desbloquear KryptoPass</guilabel> en los resultados.</para>
+<para><keycap>Intro</keycap> copia la contraseña. Los botones del resultado seleccionado copian la contraseña, el usuario o el código de verificación.</para>
+<para>&kryptopass; pide tu permiso la primera vez que copias. Con <guibutton>Permitir todos</guibutton> no vuelve a preguntar hasta que bloquees la bóveda.</para>
+<para>Si la bóveda está bloqueada, elige <guilabel>Desbloquear KryptoPass</guilabel> en los resultados. Después de desbloquearla, &krunner; vuelve a mostrar tu búsqueda.</para>
 <tip><para>Puedes abrir &krunner; solo para &kryptopass; con un atajo propio, y entonces no hace falta escribir <userinput>kp</userinput>:</para>
 <procedure>
 <step><para>En las Preferencias del sistema, abre <guilabel>Atajos de teclado</guilabel>.</para></step>
@@ -129,7 +130,8 @@
 </sect1>
 <sect1 id="krunner-settings">
 <title>Ajustes</title>
-<para>En las preferencias de &kryptopass;, la página <guilabel>KRunner</guilabel> permite desactivar la integración, elegir cuántos resultados se muestran y qué se puede copiar, y buscar también por carpeta o por tipo de elemento.</para>
+<para>En las preferencias de &kryptopass;, la página <guilabel>KRunner</guilabel> permite desactivar la búsqueda, elegir qué copia <keycap>Intro</keycap> y qué se puede copiar, y decidir cuándo se pide permiso: una vez por sesión, por cada elemento o nunca. Con <guilabel>Nunca</guilabel>, otro programa de tu equipo podría aprovecharlo sin que lo notes.</para>
+<para><guilabel>Avanzado</guilabel> contiene la prioridad de los resultados y los programas permitidos.</para>
 </sect1>
 </chapter>
 

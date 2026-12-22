@@ -103,6 +103,7 @@ Approval        // petición esperando respuesta en la ventana del dueño
 | `Get(id)` | texto | `Item` | 2 |
 | `Icon(id)` | texto | `Icon` normalizado | 2 · icono de tema o RGBA acotado; nunca sale del bus como archivo |
 | `Copy(id, field)` | texto, texto | — | 3 · lo copia el dueño al portapapeles y lo borra a los N segundos |
+| `ClipboardSeconds()` | — | entero | 1 · segundos hasta limpiar lo copiado; 0 si no se limpia |
 | `Read(id, field)` | texto, texto | descriptor de archivo | 3 · el valor llega por una tubería, nunca dentro del mensaje |
 | `Create(kind, values)` | texto, diccionario | id | 4 · después de la v1 |
 | `Update(id, values)` | texto, diccionario | — | 4 · después de la v1 |
@@ -157,15 +158,14 @@ defecto y una desconocida se ignora:
 | `folders` | `b` | no | busca también por carpeta |
 | `kinds` | `b` | no | busca también por tipo de elemento |
 
-La ventana busca siempre por carpeta y tipo. KRunner lo decide en sus ajustes,
-con ambos desactivados por defecto.
+La ventana y KRunner buscan siempre por carpeta y tipo.
 
 ## Quién usa qué
 
 | Cliente | Usa |
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
-| KRunner | `Items.Search`, `Items.Icon`, `Copy`, `Session.RequestUnlock` y `Window.SetActivationToken` |
+| KRunner | `Items.Search`, `Items.Icon`, `Copy`, `ClipboardSeconds`, `Session.RequestUnlock` y `Window.SetActivationToken` |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
@@ -177,7 +177,10 @@ bóveda: programa, elemento, campo y hora; nunca el valor.
 1. Un programa que no es nuestro puede tener nivel 2 tras aprobarlo una vez.
 2. `Read` existe, para la CLI y los agentes.
 3. La ventana de aprobación de nivel 3 pregunta cada vez el alcance: «solo
-   este elemento» o «este programa hasta que se bloquee la bóveda».
+   este elemento» o «este programa hasta que se bloquee la bóveda». Desde el
+   2026-12-22, para KRunner lo decide «Preguntar antes de copiar»: una vez por
+   sesión, por cada elemento o nunca. «Nunca» vale solo para `Copy`, no para
+   `Read`.
 4. zbus, en una crate nueva `kp-bus` de `kryptopass-core`, sin Qt.
 
 ## Fases

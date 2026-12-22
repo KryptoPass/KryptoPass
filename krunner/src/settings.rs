@@ -19,10 +19,6 @@ const MAX_CALLERS: usize = 64;
 const MAX_CALLER_PATH_BYTES: usize = 4096;
 const SETTINGS_VERSION: u32 = 1;
 
-/// Bounds and choices exposed to the settings window.
-pub const MIN_RESULTS: u32 = 1;
-pub const MAX_RESULTS: u32 = 50;
-pub const DEFAULT_MAX_RESULTS: u32 = 20;
 /// KRunner `QueryMatch::CategoryRelevance` values.
 pub const CATEGORY_RELEVANCES: [i32; 5] = [0, 30, 50, 70, 100];
 pub const DEFAULT_CATEGORY_RELEVANCE: i32 = 100;
@@ -35,6 +31,35 @@ const CALLERS: &str = match option_env!("KP_KRUNNER_CALLERS") {
 };
 
 static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+/// A field the runner can ask the vault owner to copy.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Field {
+    Username,
+    Totp,
+    // Also stands for an unknown value, which must not discard the other settings.
+    #[default]
+    #[serde(other)]
+    Password,
+}
+
+impl Field {
+    /// The name `Items.Copy` expects.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Password => "password",
+            Self::Username => "username",
+            Self::Totp => "totp",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        [Self::Password, Self::Username, Self::Totp]
+            .into_iter()
+            .find(|field| field.name() == name)
+    }
+}
 
 /// Actions the runner may offer and execute.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -74,12 +99,8 @@ pub struct KRunnerSettings {
     pub version: u32,
     pub enabled: bool,
     pub category_relevance: i32,
-    pub max_results: u32,
-    pub show_all_on_empty_query: bool,
-    /// Folder names match too.
-    pub search_folders: bool,
-    /// Names of the item types match too.
-    pub search_kinds: bool,
+    /// What Enter copies when the item has it.
+    pub enter_copies: Field,
     pub show_details: bool,
     pub notify_on_copy: bool,
     pub actions: RunActions,
@@ -92,10 +113,7 @@ impl Default for KRunnerSettings {
             version: SETTINGS_VERSION,
             enabled: true,
             category_relevance: DEFAULT_CATEGORY_RELEVANCE,
-            max_results: DEFAULT_MAX_RESULTS,
-            show_all_on_empty_query: true,
-            search_folders: false,
-            search_kinds: false,
+            enter_copies: Field::default(),
             show_details: true,
             notify_on_copy: true,
             actions: RunActions::default(),
@@ -109,7 +127,6 @@ impl KRunnerSettings {
     pub fn normalized(mut self) -> Self {
         self.version = SETTINGS_VERSION;
         self.category_relevance = nearest_category_relevance(self.category_relevance);
-        self.max_results = self.max_results.clamp(MIN_RESULTS, MAX_RESULTS);
         self.allowed_callers = normalize_callers(self.allowed_callers);
         self
     }
@@ -243,4 +260,41 @@ fn write_temporary(path: &Path, contents: &[u8]) -> io::Result<()> {
     let mut file = options.open(path)?;
     file.write_all(contents)?;
     file.sync_all()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(text: &str) -> KRunnerSettings {
+        serde_json::from_str(text).unwrap_or_else(|error| panic!("{error}"))
+    }
+
+    #[test]
+    fn a_file_with_removed_options_keeps_the_rest() {
+        let settings = parse(
+            r#"{"version":1,"enabled":false,"max_results":20,"search_folders":true,
+                "actions":{"copy_username":false},"allowed_callers":["/usr/bin/krunner"]}"#,
+        );
+        assert!(!settings.enabled);
+        assert!(!settings.actions.copy_username);
+        assert_eq!(settings.enter_copies, Field::Password);
+        assert_eq!(settings.allowed_callers, ["/usr/bin/krunner"]);
+    }
+
+    #[test]
+    fn enter_field_survives_a_round_trip_and_unknown_values() {
+        for field in [Field::Password, Field::Username, Field::Totp] {
+            let settings = KRunnerSettings {
+                enter_copies: field,
+                ..KRunnerSettings::default()
+            };
+            let text = serde_json::to_string(&settings).unwrap_or_default();
+            assert_eq!(parse(&text).enter_copies, field);
+            assert_eq!(Field::from_name(field.name()), Some(field));
+        }
+        let settings = parse(r#"{"enabled":false,"enter_copies":"note"}"#);
+        assert!(!settings.enabled);
+        assert_eq!(settings.enter_copies, Field::Password);
+    }
 }
