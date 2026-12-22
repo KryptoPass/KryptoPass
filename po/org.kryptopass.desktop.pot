@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 08:40-0400\n"
+"POT-Creation-Date: 2026-12-22 16:16-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -590,18 +590,23 @@ msgid "Pair Browser"
 msgstr ""
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "password"
+msgctxt "@info"
+msgid "Search the vault"
 msgstr ""
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "username"
+msgctxt "@info %1 item title"
+msgid "Copy the username of “%1”"
 msgstr ""
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "verification code"
+msgctxt "@info %1 item title"
+msgid "Copy the verification code of “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Copy the password of “%1”"
 msgstr ""
 
 #, kde-format
@@ -610,38 +615,23 @@ msgid "Access to the Vault"
 msgstr ""
 
 #, kde-format
-msgctxt "@info %1 program, %2 field, %3 item title"
-msgid "%1 wants to copy the %2 of “%3”"
+msgctxt "@info %1 program"
+msgid "%1 · until you lock the vault"
 msgstr ""
 
 #, kde-format
 msgctxt "@info %1 program"
-msgid "%1 wants to search the vault"
+msgid "%1 · always allowed from now on"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Allowing an item includes its password, username and verification code."
 msgstr ""
 
 #, kde-format
 msgctxt "@info"
 msgid "Titles, usernames, sites and folders; never passwords."
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Permissions are temporary and forgotten when you lock the vault."
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "This permission is remembered for this program."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Allow all entries"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 item title"
-msgid "Temporary until the vault locks. Leave it off to allow only “%1”."
 msgstr ""
 
 #, kde-format
@@ -653,7 +643,22 @@ msgstr[1] ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Confirm"
+msgid "Deny"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow All Items"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow This Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow"
 msgstr ""
 
 #, kde-format
@@ -4133,55 +4138,32 @@ msgstr[1] ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Lowest (0)"
+msgid "Lowest"
 msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Low (30)"
+msgid "Low"
 msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Moderate (50)"
+msgid "Medium"
 msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "High (70)"
+msgid "High"
 msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Highest (100)"
+msgid "Highest"
 msgstr ""
 
 #, kde-format
-msgctxt "@title:tab settings module"
-msgid "KRunner"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Type kp followed by the name of an item in KRunner. KryptoPass asks for "
-"approval before copying a secret unless you already allowed it until locking "
-"the vault."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Integration"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Enable KRunner integration"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "When off, KryptoPass ignores all KRunner searches and copy requests."
+msgctxt "@title:window"
+msgid "Advanced KRunner Settings"
 msgstr ""
 
 #, kde-format
@@ -4191,110 +4173,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Category relevance in KRunner. Highest places KryptoPass above other result "
-"groups; lower values make it less intrusive."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Results"
-msgstr ""
-
-#, kde-format
-msgctxt "@label spinbox"
-msgid "Maximum results"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "How many matching items KRunner shows at once."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show all items when only kp is typed"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "When off, type at least part of an item name before results appear."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Search by folder"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Also finds the items inside folders whose name matches."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Search by item type"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Also finds every item of a matching type, such as Login."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show username and website in results"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Uses only item metadata; secrets are never shown."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show a notification after copying"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Confirms the copy or explains why it could not be done after KRunner closes."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Allowed actions"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy passwords"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the password copy action for items that have one."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy usernames"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the username copy action for items that have one."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy verification codes (TOTP)"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the current TOTP code action for items configured with one."
+msgid "Position among the other KRunner results."
 msgstr ""
 
 #, kde-format
@@ -4304,9 +4183,7 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Only these programs may search the vault through KRunner or ask KryptoPass "
-"to copy a field. Paths are matched against each process's real executable."
+msgid "Only these programs can use the KRunner search."
 msgstr ""
 
 #, kde-format
@@ -4330,23 +4207,140 @@ msgid "Restore Default Programs"
 msgstr ""
 
 #, kde-format
+msgctxt "@title:window"
+msgid "Choose Allowed Program"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Username"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Verification code"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "Once per session"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "The first copy can allow every item until you lock the vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "For each item"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "KryptoPass asks the first time you copy from each item."
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "Never"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Copies without asking while the vault is open. Another program on your "
+"computer could take advantage of this without you noticing."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "KRunner"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:group"
-msgid "Reset"
+msgid "General"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Search the vault from KRunner"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Type kp and what you are looking for."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show username and website in results"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Copy"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Enter copies"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "If the item does not have it, copies the first available field."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy passwords"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy usernames"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy verification codes"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Security"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Ask before copying"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a notification after copying"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Advanced"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Result priority and allowed programs"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
 msgid "Restore KRunner Defaults"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Resets the plugin state, results, actions and allowed programs."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose Allowed Program"
 msgstr ""
 
 #, kde-format
@@ -7443,11 +7437,11 @@ msgstr ""
 msgid "Certification recorded"
 msgstr ""
 
-#: src/ui_adapters/krunner_settings.rs:222
+#: src/ui_adapters/krunner_settings.rs:203
 msgid "The KRunner settings could not be saved."
 msgstr ""
 
-#: src/ui_adapters/krunner_settings.rs:351
+#: src/ui_adapters/krunner_settings.rs:313
 msgid "Choose an existing program using an absolute path."
 msgstr ""
 
@@ -8517,7 +8511,7 @@ msgstr ""
 msgid "Key missing"
 msgstr ""
 
-#: src/ui_adapters/sensitive_clipboard.rs:82
+#: src/ui_adapters/sensitive_clipboard.rs:83
 msgid "Could not copy. Try again."
 msgstr ""
 

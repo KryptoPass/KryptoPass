@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 08:40-0400\n"
+"POT-Creation-Date: 2026-12-22 16:16-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -619,19 +619,24 @@ msgid "Pair Browser"
 msgstr "Vincular navegador"
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "password"
-msgstr "la contraseña"
+msgctxt "@info"
+msgid "Search the vault"
+msgstr "Buscar en la bóveda"
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "username"
-msgstr "el usuario"
+msgctxt "@info %1 item title"
+msgid "Copy the username of “%1”"
+msgstr "Copiar el usuario de «%1»"
 
 #, kde-format
-msgctxt "@item requested field"
-msgid "verification code"
-msgstr "el código de verificación"
+msgctxt "@info %1 item title"
+msgid "Copy the verification code of “%1”"
+msgstr "Copiar el código de verificación de «%1»"
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Copy the password of “%1”"
+msgstr "Copiar la contraseña de «%1»"
 
 #, kde-format
 msgctxt "@title:window"
@@ -639,41 +644,24 @@ msgid "Access to the Vault"
 msgstr "Acceso a la bóveda"
 
 #, kde-format
-msgctxt "@info %1 program, %2 field, %3 item title"
-msgid "%1 wants to copy the %2 of “%3”"
-msgstr "%1 quiere copiar %2 de «%3»"
+msgctxt "@info %1 program"
+msgid "%1 · until you lock the vault"
+msgstr "%1 · hasta que bloquees la bóveda"
 
 #, kde-format
 msgctxt "@info %1 program"
-msgid "%1 wants to search the vault"
-msgstr "%1 quiere buscar en la bóveda"
+msgid "%1 · always allowed from now on"
+msgstr "%1 · permitido siempre desde ahora"
+
+#, kde-format
+msgctxt "@info"
+msgid "Allowing an item includes its password, username and verification code."
+msgstr "Permitir un elemento incluye su contraseña, usuario y código de verificación."
 
 #, kde-format
 msgctxt "@info"
 msgid "Titles, usernames, sites and folders; never passwords."
 msgstr "Títulos, usuarios, sitios y carpetas; nunca contraseñas."
-
-#, kde-format
-msgctxt "@info"
-msgid "Permissions are temporary and forgotten when you lock the vault."
-msgstr "Los permisos son temporales y se olvidan al bloquear la bóveda."
-
-#, kde-format
-msgctxt "@info"
-msgid "This permission is remembered for this program."
-msgstr "Este permiso se recuerda para este programa."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Allow all entries"
-msgstr "Permitir todas las entradas"
-
-#, kde-format
-msgctxt "@info %1 item title"
-msgid "Temporary until the vault locks. Leave it off to allow only “%1”."
-msgstr ""
-"Temporal hasta que se bloquee la bóveda. Déjalo desactivado para permitir "
-"solo «%1»."
 
 #, kde-format
 msgctxt "@info"
@@ -684,8 +672,23 @@ msgstr[1] "%1 peticiones más en espera"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Confirm"
-msgstr "Confirmar"
+msgid "Deny"
+msgstr "Rechazar"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow All Items"
+msgstr "Permitir todos"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow This Item"
+msgstr "Permitir este elemento"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow"
+msgstr "Permitir"
 
 #, kde-format
 msgctxt "@label:textbox"
@@ -845,7 +848,9 @@ msgstr "No se pudo eliminar el elemento. Inténtalo de nuevo."
 msgid ""
 "“%1” will also be deleted from synced devices. You will not be able to "
 "recover it."
-msgstr "«%1» también se eliminará de los dispositivos sincronizados. No podrás recuperarlo."
+msgstr ""
+"«%1» también se eliminará de los dispositivos sincronizados. No podrás "
+"recuperarlo."
 
 #, kde-format
 msgctxt "@info:progress"
@@ -871,7 +876,9 @@ msgstr "No se pudo eliminar la carpeta. Inténtalo de nuevo."
 msgid ""
 "“%1” will be deleted with everything in it, also from the trash and from "
 "synced devices. You will not be able to recover it."
-msgstr "«%1» se eliminará con todo su contenido, también en la papelera y en los dispositivos sincronizados. No podrás recuperarlo."
+msgstr ""
+"«%1» se eliminará con todo su contenido, también en la papelera y en los "
+"dispositivos sincronizados. No podrás recuperarlo."
 
 #, kde-format
 msgid "“%1” will be deleted. Its contents will move to the parent folder."
@@ -1559,7 +1566,9 @@ msgstr ""
 msgid ""
 "“%1” will no longer connect or sync, but it keeps what it already received. "
 "To pair it again, first forget this computer on it."
-msgstr "«%1» dejará de conectarse y sincronizarse, pero conserva lo que ya recibió. Para volver a vincularlo, olvida antes este equipo en él."
+msgstr ""
+"«%1» dejará de conectarse y sincronizarse, pero conserva lo que ya recibió. "
+"Para volver a vincularlo, olvida antes este equipo en él."
 
 #, kde-format
 msgctxt "@action:button"
@@ -4296,61 +4305,33 @@ msgstr[1] "%1 identidades"
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Lowest (0)"
-msgstr "Mínima (0)"
+msgid "Lowest"
+msgstr "Mínima"
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Low (30)"
-msgstr "Baja (30)"
+msgid "Low"
+msgstr "Baja"
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Moderate (50)"
-msgstr "Moderada (50)"
+msgid "Medium"
+msgstr "Media"
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "High (70)"
-msgstr "Alta (70)"
+msgid "High"
+msgstr "Alta"
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
-msgid "Highest (100)"
-msgstr "Máxima (100)"
+msgid "Highest"
+msgstr "Máxima"
 
 #, kde-format
-msgctxt "@title:tab settings module"
-msgid "KRunner"
-msgstr "KRunner"
-
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Type kp followed by the name of an item in KRunner. KryptoPass asks for "
-"approval before copying a secret unless you already allowed it until locking "
-"the vault."
-msgstr ""
-"Escribe kp seguido del nombre de un elemento en KRunner. KryptoPass pide "
-"aprobación antes de copiar un secreto, salvo que ya lo hayas permitido hasta "
-"bloquear la bóveda."
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Integration"
-msgstr "Integración"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Enable KRunner integration"
-msgstr "Activar la integración con KRunner"
-
-#, kde-format
-msgctxt "@info"
-msgid "When off, KryptoPass ignores all KRunner searches and copy requests."
-msgstr ""
-"Si está desactivada, KryptoPass ignora todas las búsquedas y solicitudes de "
-"copia de KRunner."
+msgctxt "@title:window"
+msgid "Advanced KRunner Settings"
+msgstr "Configuración avanzada de KRunner"
 
 #, kde-format
 msgctxt "@label:listbox"
@@ -4359,122 +4340,8 @@ msgstr "Prioridad de los resultados"
 
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Category relevance in KRunner. Highest places KryptoPass above other result "
-"groups; lower values make it less intrusive."
-msgstr ""
-"Relevancia de categoría en KRunner. Máxima coloca KryptoPass por encima de "
-"otros grupos de resultados; los valores más bajos lo hacen menos intrusivo."
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Results"
-msgstr "Resultados"
-
-#, kde-format
-msgctxt "@label spinbox"
-msgid "Maximum results"
-msgstr "Máximo de resultados"
-
-#, kde-format
-msgctxt "@info"
-msgid "How many matching items KRunner shows at once."
-msgstr "Cuántos elementos coincidentes muestra KRunner a la vez."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show all items when only kp is typed"
-msgstr "Mostrar todos los elementos al escribir solo kp"
-
-#, kde-format
-msgctxt "@info"
-msgid "When off, type at least part of an item name before results appear."
-msgstr ""
-"Si está desactivado, escribe al menos parte del nombre de un elemento para "
-"ver resultados."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Search by folder"
-msgstr "Buscar por carpeta"
-
-#, kde-format
-msgctxt "@info"
-msgid "Also finds the items inside folders whose name matches."
-msgstr "Encuentra también los elementos de las carpetas cuyo nombre coincida."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Search by item type"
-msgstr "Buscar por tipo de elemento"
-
-#, kde-format
-msgctxt "@info"
-msgid "Also finds every item of a matching type, such as Login."
-msgstr ""
-"Encuentra también todos los elementos de un tipo que coincida, como Inicio "
-"de sesión."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show username and website in results"
-msgstr "Mostrar usuario y sitio web en los resultados"
-
-#, kde-format
-msgctxt "@info"
-msgid "Uses only item metadata; secrets are never shown."
-msgstr "Solo usa metadatos del elemento; nunca se muestran secretos."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Show a notification after copying"
-msgstr "Mostrar una notificación después de copiar"
-
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Confirms the copy or explains why it could not be done after KRunner closes."
-msgstr ""
-"Confirma la copia o explica por qué no se pudo hacer cuando KRunner se "
-"cierra."
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Allowed actions"
-msgstr "Acciones permitidas"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy passwords"
-msgstr "Copiar contraseñas"
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the password copy action for items that have one."
-msgstr ""
-"Ofrecer la acción de copiar la contraseña en los elementos que la tienen."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy usernames"
-msgstr "Copiar usuarios"
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the username copy action for items that have one."
-msgstr "Ofrecer la acción de copiar el usuario en los elementos que lo tienen."
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Copy verification codes (TOTP)"
-msgstr "Copiar códigos de verificación (TOTP)"
-
-#, kde-format
-msgctxt "@info"
-msgid "Offer the current TOTP code action for items configured with one."
-msgstr ""
-"Ofrecer la acción de copiar el código TOTP actual en los elementos que lo "
-"tienen configurado."
+msgid "Position among the other KRunner results."
+msgstr "Posición entre los demás resultados de KRunner."
 
 #, kde-format
 msgctxt "@title:group"
@@ -4483,13 +4350,8 @@ msgstr "Programas permitidos"
 
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Only these programs may search the vault through KRunner or ask KryptoPass "
-"to copy a field. Paths are matched against each process's real executable."
-msgstr ""
-"Solo estos programas pueden buscar en la bóveda mediante KRunner o pedir a "
-"KryptoPass que copie un campo. Las rutas se comparan con el ejecutable real "
-"de cada proceso."
+msgid "Only these programs can use the KRunner search."
+msgstr "Solo estos programas pueden usar la búsqueda de KRunner."
 
 #, kde-format
 msgctxt "@info"
@@ -4512,26 +4374,141 @@ msgid "Restore Default Programs"
 msgstr "Restaurar programas predeterminados"
 
 #, kde-format
+msgctxt "@title:window"
+msgid "Choose Allowed Program"
+msgstr "Elegir programa permitido"
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Password"
+msgstr "Contraseña"
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Username"
+msgstr "Usuario"
+
+#, kde-format
+msgctxt "@item:inlistbox what Enter copies"
+msgid "Verification code"
+msgstr "Código de verificación"
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "Once per session"
+msgstr "Una vez por sesión"
+
+#, kde-format
+msgctxt "@info"
+msgid "The first copy can allow every item until you lock the vault."
+msgstr "La primera copia puede permitir todos los elementos hasta que bloquees la bóveda."
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "For each item"
+msgstr "Por cada elemento"
+
+#, kde-format
+msgctxt "@info"
+msgid "KryptoPass asks the first time you copy from each item."
+msgstr "KryptoPass pregunta la primera vez que copias de cada elemento."
+
+#, kde-format
+msgctxt "@item:inlistbox copy confirmation"
+msgid "Never"
+msgstr "Nunca"
+
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Copies without asking while the vault is open. Another program on your "
+"computer could take advantage of this without you noticing."
+msgstr "Copia sin preguntar mientras la bóveda esté abierta. Otro programa de tu equipo podría aprovecharlo sin que lo notes."
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "KRunner"
+msgstr "KRunner"
+
+#, kde-format
 msgctxt "@title:group"
-msgid "Reset"
-msgstr "Restablecer"
+msgid "General"
+msgstr "General"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Search the vault from KRunner"
+msgstr "Buscar en la bóveda desde KRunner"
+
+#, kde-format
+msgctxt "@info"
+msgid "Type kp and what you are looking for."
+msgstr "Escribe kp y lo que buscas."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show username and website in results"
+msgstr "Mostrar usuario y sitio web en los resultados"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Copy"
+msgstr "Copiar"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Enter copies"
+msgstr "Intro copia"
+
+#, kde-format
+msgctxt "@info"
+msgid "If the item does not have it, copies the first available field."
+msgstr "Si el elemento no tiene ese dato, copia el primero disponible."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy passwords"
+msgstr "Copiar contraseñas"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy usernames"
+msgstr "Copiar usuarios"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Copy verification codes"
+msgstr "Copiar códigos de verificación"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Security"
+msgstr "Seguridad"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Ask before copying"
+msgstr "Preguntar antes de copiar"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show a notification after copying"
+msgstr "Mostrar una notificación después de copiar"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Advanced"
+msgstr "Avanzado"
+
+#, kde-format
+msgctxt "@info"
+msgid "Result priority and allowed programs"
+msgstr "Prioridad de los resultados y programas permitidos"
 
 #, kde-format
 msgctxt "@action:button"
 msgid "Restore KRunner Defaults"
 msgstr "Restaurar valores predeterminados de KRunner"
-
-#, kde-format
-msgctxt "@info"
-msgid "Resets the plugin state, results, actions and allowed programs."
-msgstr ""
-"Restablece el estado del complemento, los resultados, las acciones y los "
-"programas permitidos."
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose Allowed Program"
-msgstr "Elegir programa permitido"
 
 #, kde-format
 msgctxt "@label:textbox"
@@ -7723,11 +7700,11 @@ msgstr "Revocación registrada"
 msgid "Certification recorded"
 msgstr "Certificación registrada"
 
-#: src/ui_adapters/krunner_settings.rs:222
+#: src/ui_adapters/krunner_settings.rs:203
 msgid "The KRunner settings could not be saved."
 msgstr "No se pudo guardar la configuración de KRunner."
 
-#: src/ui_adapters/krunner_settings.rs:351
+#: src/ui_adapters/krunner_settings.rs:313
 msgid "Choose an existing program using an absolute path."
 msgstr "Elige un programa existente con una ruta absoluta."
 
@@ -8884,7 +8861,7 @@ msgstr "Aún sin abrir"
 msgid "Key missing"
 msgstr "Falta la clave"
 
-#: src/ui_adapters/sensitive_clipboard.rs:82
+#: src/ui_adapters/sensitive_clipboard.rs:83
 msgid "Could not copy. Try again."
 msgstr "No se pudo copiar. Inténtalo de nuevo."
 
@@ -8946,6 +8923,195 @@ msgid ""
 msgstr ""
 "La clave quedó en GnuPG sin comprobar y el teléfono no recibirá "
 "confirmación. Envíala otra vez para comprobarla."
+
+#, kde-format
+#~ msgctxt "@item requested field"
+#~ msgid "password"
+#~ msgstr "la contraseña"
+
+#, kde-format
+#~ msgctxt "@item requested field"
+#~ msgid "verification code"
+#~ msgstr "el código de verificación"
+
+#, kde-format
+#~ msgctxt "@info %1 program, %2 field, %3 item title"
+#~ msgid "%1 wants to copy the %2 of “%3”"
+#~ msgstr "%1 quiere copiar %2 de «%3»"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Permissions are temporary and forgotten when you lock the vault."
+#~ msgstr "Los permisos son temporales y se olvidan al bloquear la bóveda."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "This permission is remembered for this program."
+#~ msgstr "Este permiso se recuerda para este programa."
+
+#, kde-format
+#~ msgctxt "@info %1 item title"
+#~ msgid "Temporary until the vault locks. Leave it off to allow only “%1”."
+#~ msgstr ""
+#~ "Temporal hasta que se bloquee la bóveda. Déjalo desactivado para permitir "
+#~ "solo «%1»."
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Confirm"
+#~ msgstr "Confirmar"
+
+#, kde-format
+#~ msgctxt "@item:inlistbox KRunner priority"
+#~ msgid "Low (30)"
+#~ msgstr "Baja (30)"
+
+#, kde-format
+#~ msgctxt "@item:inlistbox KRunner priority"
+#~ msgid "Moderate (50)"
+#~ msgstr "Moderada (50)"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "Type kp followed by the name of an item in KRunner. KryptoPass asks for "
+#~ "approval before copying a secret unless you already allowed it until "
+#~ "locking the vault."
+#~ msgstr ""
+#~ "Escribe kp seguido del nombre de un elemento en KRunner. KryptoPass pide "
+#~ "aprobación antes de copiar un secreto, salvo que ya lo hayas permitido "
+#~ "hasta bloquear la bóveda."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Integration"
+#~ msgstr "Integración"
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Enable KRunner integration"
+#~ msgstr "Activar la integración con KRunner"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "When off, KryptoPass ignores all KRunner searches and copy requests."
+#~ msgstr ""
+#~ "Si está desactivada, KryptoPass ignora todas las búsquedas y solicitudes "
+#~ "de copia de KRunner."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "Category relevance in KRunner. Highest places KryptoPass above other "
+#~ "result groups; lower values make it less intrusive."
+#~ msgstr ""
+#~ "Relevancia de categoría en KRunner. Máxima coloca KryptoPass por encima "
+#~ "de otros grupos de resultados; los valores más bajos lo hacen menos "
+#~ "intrusivo."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Results"
+#~ msgstr "Resultados"
+
+#, kde-format
+#~ msgctxt "@label spinbox"
+#~ msgid "Maximum results"
+#~ msgstr "Máximo de resultados"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "How many matching items KRunner shows at once."
+#~ msgstr "Cuántos elementos coincidentes muestra KRunner a la vez."
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Show all items when only kp is typed"
+#~ msgstr "Mostrar todos los elementos al escribir solo kp"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "When off, type at least part of an item name before results appear."
+#~ msgstr ""
+#~ "Si está desactivado, escribe al menos parte del nombre de un elemento "
+#~ "para ver resultados."
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Search by folder"
+#~ msgstr "Buscar por carpeta"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Also finds the items inside folders whose name matches."
+#~ msgstr ""
+#~ "Encuentra también los elementos de las carpetas cuyo nombre coincida."
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Search by item type"
+#~ msgstr "Buscar por tipo de elemento"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Also finds every item of a matching type, such as Login."
+#~ msgstr ""
+#~ "Encuentra también todos los elementos de un tipo que coincida, como "
+#~ "Inicio de sesión."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Uses only item metadata; secrets are never shown."
+#~ msgstr "Solo usa metadatos del elemento; nunca se muestran secretos."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "Confirms the copy or explains why it could not be done after KRunner "
+#~ "closes."
+#~ msgstr ""
+#~ "Confirma la copia o explica por qué no se pudo hacer cuando KRunner se "
+#~ "cierra."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Allowed actions"
+#~ msgstr "Acciones permitidas"
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Offer the password copy action for items that have one."
+#~ msgstr ""
+#~ "Ofrecer la acción de copiar la contraseña en los elementos que la tienen."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Offer the username copy action for items that have one."
+#~ msgstr ""
+#~ "Ofrecer la acción de copiar el usuario en los elementos que lo tienen."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid "Offer the current TOTP code action for items configured with one."
+#~ msgstr ""
+#~ "Ofrecer la acción de copiar el código TOTP actual en los elementos que lo "
+#~ "tienen configurado."
+
+#, kde-format
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "Only these programs may search the vault through KRunner or ask "
+#~ "KryptoPass to copy a field. Paths are matched against each process's real "
+#~ "executable."
+#~ msgstr ""
+#~ "Solo estos programas pueden buscar en la bóveda mediante KRunner o pedir "
+#~ "a KryptoPass que copie un campo. Las rutas se comparan con el ejecutable "
+#~ "real de cada proceso."
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Reset"
+#~ msgstr "Restablecer"
 
 #, kde-format
 #~ msgctxt "@title:window"
