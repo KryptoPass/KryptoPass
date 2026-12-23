@@ -1,7 +1,8 @@
 # Extensión de navegador: diseño
 
-Propuesta del 2026-12-23, sin aprobar ni implementar. Sustituye al prototipo
+Propuesta del 2026-12-22, sin aprobar ni implementar. Sustituye al prototipo
 archivado en `kryptopass-browser` y no reutiliza su protocolo.
+Ideas e investigación: [`ideas-navegador.md`](ideas-navegador.md).
 
 **Principio:** la extensión solo pone un icono en el campo, y solo cuando sirve.
 Elegir, permitir, desbloquear y avisar es de KryptoPass, con notificaciones de
