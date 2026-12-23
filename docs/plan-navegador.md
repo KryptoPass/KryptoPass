@@ -1,6 +1,9 @@
 # Extensión de navegador: diseño
 
-Propuesta del 2026-12-22, sin aprobar ni implementar. Sustituye al prototipo
+Propuesta del 2026-12-22. Lo implementado está en
+[`plan-api-dbus.md`](plan-api-dbus.md) (`Fill`) y en `kryptopass-extension`; donde
+difieran, manda eso: no hay icono en la página, y con varias cuentas entra la
+última usada y repetir el gesto ofrece las demás. Sustituye al prototipo
 archivado en `kryptopass-browser` y no reutiliza su protocolo.
 Ideas e investigación: [`ideas-navegador.md`](ideas-navegador.md). Prototipo con
 cuentas inventadas y WXT: repo `kryptopass-extension`.

@@ -4,7 +4,7 @@ Aprobada el 2026-12-13.
 
 - Nombre en el bus: `org.kryptopass.Vault`
 - Objeto: `/org/kryptopass/Vault`
-- Interfaces: `org.kryptopass.Vault.Session`, `.Window`, `.Items`,
+- Interfaces: `org.kryptopass.Vault.Session`, `.Window`, `.Items`, `.Fill`,
   `.Devices` y `.Approvals`
 - Quien tenga ese nombre es el único dueño de la bóveda: hoy la app de
   escritorio, mañana `kryptopassd`. Si nadie lo tiene, D-Bus arranca la app
@@ -107,6 +107,29 @@ Approval        // petición esperando respuesta en la ventana del dueño
 | `Create(kind, values)` | texto, diccionario | id | 4 · después de la v1 |
 | `Update(id, values)` | texto, diccionario | — | 4 · después de la v1 |
 
+### `Fill`: inicios de sesión del navegador
+
+Solo la usa el host de la extensión (`kryptopass-extension-host`, instalado junto
+a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
+`/proc`. Con la bóveda bloqueada, `Start` pide desbloquearla y espera.
+
+| Método | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Start(origin, fields, gesture)` | texto, lista, texto | vale y descriptor de archivo | 3 |
+| `Continue(ticket, origin, fields)` | texto, texto, lista | descriptor de archivo | 3 · nunca pregunta |
+| `Cancel()` | — | — | 3 · retira la pregunta de ese navegador |
+| `Notice(reason)` | texto | — | 3 · `noFields` o `blockedPage` |
+
+- `fields`: `username`, `password`, `oneTimeCode`. Los valores llegan como JSON por
+  una tubería; falta lo que la cuenta no tenga.
+- `gesture`: `login` rellena sin preguntar la última cuenta usada en ese sitio;
+  `change` ofrece las cuentas; `guess` pregunta siempre y solo admite `username`.
+- El vale vale dos minutos, para el mismo navegador, sitio y cuenta, y entrega
+  cada campo una vez. El permiso sin preguntar es por navegador abierto, sitio y
+  cuenta. Bloquear termina ambos.
+- Qué cuenta va con qué sitio lo decide `kp-sites`. Otro subdominio se ofrece con
+  su dirección y pregunta siempre.
+
 ### `Devices`: dispositivos y sincronización
 
 | Método o señal | Parámetros | Devuelve | Nivel |
@@ -165,6 +188,7 @@ La ventana y KRunner buscan siempre por carpeta y tipo.
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
 | KRunner | `Items.Search`, `Items.Icon`, `Copy`, `ClipboardSeconds`, `Session.RequestUnlock` y `Window.SetActivationToken` |
+| Extensión del navegador | `Fill`, a través de su host |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
