@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 22:32-0400\n"
+"POT-Creation-Date: 2026-12-23 18:53-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -5548,11 +5548,11 @@ msgstr "Entradas individuales hasta bloquear"
 #, kde-format
 msgctxt "@info"
 msgid ""
-"Programs allowed to copy secrets from one specific entry until you lock the "
-"vault. These permissions are temporary."
+"Programs allowed to copy or fill secrets from one specific entry until you "
+"lock the vault. These permissions are temporary."
 msgstr ""
-"Programas a los que se permite copiar secretos de una entrada concreta hasta "
-"que bloquees la bóveda. Estos permisos son temporales."
+"Programas que pueden copiar o rellenar secretos de una entrada concreta "
+"hasta que bloquees la bóveda. Estos permisos son temporales."
 
 #, kde-format
 msgctxt "@info"
@@ -7148,6 +7148,34 @@ msgstr "Exportar"
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
+
+#: src/fill_prompt.rs:55
+msgctxt "@action:button more accounts"
+msgid "More…"
+msgstr "Más…"
+
+#: src/fill_prompt.rs:58
+msgctxt "@title:notification %1 is a web site"
+msgid "Fill in %1"
+msgstr "Rellenar en %1"
+
+#: src/fill_prompt.rs:115
+msgid "No accounts for %1"
+msgstr "Sin cuentas para %1"
+
+#: src/fill_prompt.rs:116
+msgid "No sign-in fields on this page"
+msgstr "No hay campos de acceso en esta página"
+
+#
+#: src/fill_prompt.rs:117
+msgid "The browser does not allow filling this page"
+msgstr "El navegador no permite rellenar esta página"
+
+#: src/fill_prompt.rs:121
+msgctxt "@action:button"
+msgid "Search in KryptoPass"
+msgstr "Buscar en KryptoPass"
 
 #: src/keyring/online.rs:32
 msgid "You can configure up to 32 services or servers."
@@ -10699,10 +10727,6 @@ msgstr ""
 
 #~ msgid "Server OK · TURN unavailable"
 #~ msgstr "Servidor correcto · TURN no disponible"
-
-#
-#~ msgid "The server does not answer"
-#~ msgstr "El servidor no responde"
 
 #~ msgid "This computer's Sync settings could not be accessed."
 #~ msgstr "No se pudo acceder a la configuración de Sync de este equipo."

@@ -2041,6 +2041,7 @@ dependencies = [
  "kp-peers",
  "kp-process",
  "kp-search",
+ "kp-sites",
  "kp-store",
  "libc",
  "reqwest",
@@ -2063,11 +2064,14 @@ dependencies = [
  "async-channel",
  "async-io",
  "blocking",
+ "event-listener",
  "futures-lite",
  "kp-process",
+ "kp-sites",
  "serde",
  "serde_json",
  "tracing",
+ "uuid",
  "zbus 5.19.0",
  "zeroize",
 ]
@@ -2123,6 +2127,7 @@ dependencies = [
  "kp-lan",
  "kp-memsec",
  "kp-net",
+ "kp-notify",
  "kp-openpgp",
  "kp-pairing",
  "kp-peers",
@@ -2301,6 +2306,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kp-notify"
+version = "0.1.0"
+dependencies = [
+ "async-io",
+ "futures-lite",
+ "zbus 5.19.0",
+]
+
+[[package]]
 name = "kp-openpgp"
 version = "0.1.0"
 dependencies = [
@@ -2385,6 +2399,14 @@ dependencies = [
  "deunicode",
  "kp-memsec",
  "zeroize",
+]
+
+[[package]]
+name = "kp-sites"
+version = "0.1.0"
+dependencies = [
+ "psl",
+ "url",
 ]
 
 [[package]]

@@ -190,7 +190,7 @@ FormCard.FormCardPage {
 
             Controls.Label {
                 Layout.fillWidth: true
-                text: KI18n.i18nc("@info", "Programs allowed to copy secrets from one specific entry until you lock the vault. These permissions are temporary.")
+                text: KI18n.i18nc("@info", "Programs allowed to copy or fill secrets from one specific entry until you lock the vault. These permissions are temporary.")
                 wrapMode: Text.Wrap
                 opacity: 0.75
             }
