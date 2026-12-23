@@ -58,7 +58,7 @@ Sale con un candado solo en el campo de contraseña.
 
 ```text
 extensión ══ host nativo ══ KryptoPass
-gesto,        traduce        panel, permiso,
+gesto,        traduce        permiso, entrega,
 rellenar      stdio ↔ D-Bus  bloqueo y avisos
 ```
 
