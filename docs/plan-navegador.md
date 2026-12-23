@@ -5,7 +5,8 @@ archivado en `kryptopass-browser` y no reutiliza su protocolo.
 
 **Principio:** la extensión no tiene interfaz. Avisa de que quieres rellenar y
 escribe lo que recibe. Lo demás (elegir, permitir, desbloquear y avisar) es de
-KryptoPass, con ventanas y notificaciones de Plasma.
+KryptoPass, con ventanas y notificaciones de Plasma. La experiencia es la de un
+Mac (un gesto, una confirmación y listo); el aspecto es el de KDE.
 
 ## Qué se quiere
 
@@ -112,6 +113,9 @@ en ella.
 El panel no sale pegado al campo. En Wayland una app no puede colocarse sobre un
 punto de la ventana de otra, así que aparece arriba, como KRunner. Tampoco hay
 menú solo con pulsar en el campo: hace falta el gesto.
+
+Descartado el 2026-12-23: el icono dentro del campo. Molesta en cada formulario
+y obligaría a pedir permiso para leer todos los sitios.
 
 ## Avisos
 
