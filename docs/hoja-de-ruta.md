@@ -120,6 +120,7 @@ Plan de OpenPGP y núcleo compartido con Android en
    paquete o desde su repo.
 3. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
    salió de la app y queda como referencia en el repo `kryptopass-browser`.
+   Propuesta en [`plan-navegador.md`](plan-navegador.md), por aprobar.
 4. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
 5. **Más idiomas** en Desktop.
 
