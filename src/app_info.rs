@@ -2,8 +2,9 @@
 
 pub struct AppInfo {
     pub display_name: &'static str,
-    pub version: &'static str,
     // Only the native side reads these (KAboutData and the Qt organization name).
+    #[allow(dead_code)]
+    pub version: &'static str,
     #[allow(dead_code)]
     pub organization: &'static str,
     #[allow(dead_code)]

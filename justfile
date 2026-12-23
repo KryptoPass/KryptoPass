@@ -322,21 +322,6 @@ uninstall:
 # Integraciones
 #
 
-# Construye el proxy de navegador sin enlazar Qt.
-[group('Integraciones')]
-browser-build:
-    cargo build --manifest-path {{ quote(core_dir / "Cargo.toml") }} --target-dir {{ quote(target_dir) }} -p kp-browser --bin kryptopass-browser-proxy
-
-# Adapta el checkout local de KeePassXC-Browser a la identidad de Cargo.toml.
-[group('Integraciones')]
-browser-fork extension_dir:
-    python3 tools/browser_integration.py prepare {{ quote(extension_dir) }}
-
-# Registro de usuario: --browser firefox, chromium, brave o brave-origin.
-[group('Integraciones')]
-browser-install-dev *args: browser-build
-    python3 tools/browser_integration.py install --proxy {{ quote(target_dir / "debug/kryptopass-browser-proxy") }} {{ args }}
-
 # Construye el pinentry de aprobaciones (docs/sin-revisar/aprobacion-desde-telefono.md).
 [group('Integraciones')]
 pinentry-build:

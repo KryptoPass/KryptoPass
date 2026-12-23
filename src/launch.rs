@@ -14,7 +14,6 @@ pub struct LaunchOptions {
     /// Started by the session autostart entry: no window until asked for.
     pub background: bool,
     pub new_instance: bool,
-    pub browser_integration: bool,
     /// File the window capture is saved to.
     pub screenshot: Option<String>,
     /// Absolute paths of the positional arguments.
@@ -22,9 +21,9 @@ pub struct LaunchOptions {
 }
 
 impl LaunchOptions {
-    /// Browser hosts, screenshots and isolated profiles run beside the user's instance.
+    /// Screenshots and isolated profiles run beside the user's instance.
     pub fn separate_instance(&self) -> bool {
-        self.browser_integration || self.new_instance || self.screenshot.is_some()
+        self.new_instance || self.screenshot.is_some()
     }
 
     /// The `DesktopAction` id of the launcher action requested; empty when none.
@@ -62,7 +61,6 @@ pub fn startup() -> &'static LaunchOptions {
         devices: false,
         background: false,
         new_instance: false,
-        browser_integration: false,
         screenshot: None,
         files: Vec::new(),
     };

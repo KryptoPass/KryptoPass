@@ -18,7 +18,6 @@ Aprobada el 2026-12-13.
 | `/Runner` (KRunner) | se va; lo sustituye `Items` |
 | activación de `org.kryptopass.desktop` (abrir otra instancia) | se queda |
 | socket de aprobación de gpg-agent (`approval.sock`) | se queda, no es D-Bus |
-| socket del navegador | se queda, no es D-Bus |
 
 ## Niveles de acceso
 

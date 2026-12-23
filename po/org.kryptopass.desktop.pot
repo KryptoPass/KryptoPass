@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 16:16-0400\n"
+"POT-Creation-Date: 2026-12-22 22:32-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,11 +81,6 @@ msgstr ""
 #, kde-format
 msgctxt "@info:shell"
 msgid "Starts separately from an instance that is already open."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:shell"
-msgid "Serves the browser integration."
 msgstr ""
 
 #, kde-format
@@ -505,88 +500,6 @@ msgstr ""
 
 #, kde-format
 msgid "Encrypted KryptoPass backup (*.kpb)"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Fill in the Browser"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow Filling"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reject"
-msgstr ""
-
-#, kde-format
-msgid "Available logins"
-msgstr ""
-
-#, kde-format
-msgid "No logins are available."
-msgstr ""
-
-#, kde-format
-msgid "No matches. Try another name or folder."
-msgstr ""
-
-#, kde-format
-msgid "Select to see the username"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Loading username…"
-msgstr ""
-
-#, kde-format
-msgid "The username could not be read"
-msgstr ""
-
-#, kde-format
-msgid "No username"
-msgstr ""
-
-#, kde-format
-msgid "The browser is requesting a username and password for:"
-msgstr ""
-
-#, kde-format
-msgid "Requested site: %1"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Choose a login. It is sent only if it has this same site saved. The "
-"authorization covers this request."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Connect the Browser"
-msgstr ""
-
-#, kde-format
-msgid ""
-"The extension is asking to pair with this vault. Accept only if you just "
-"started the connection from your browser.\n"
-"\n"
-"The pairing is kept when KryptoPass restarts. Every fill request will "
-"require your authorization."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reject Connection"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Pair Browser"
 msgstr ""
 
 #, kde-format
@@ -1613,6 +1526,11 @@ msgstr ""
 msgid ""
 "The private key will be added to GnuPG on this computer. You may be asked "
 "for its passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Reject"
 msgstr ""
 
 #, kde-format
@@ -4381,6 +4299,10 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email or username"
+msgstr ""
+
+#, kde-format
+msgid "No username"
 msgstr ""
 
 #, kde-format
@@ -8265,7 +8187,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/conflicts.rs:14
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:472
+#: src/ui_adapters/secrets_controller.rs:447
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -8470,15 +8392,15 @@ msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:478
+#: src/ui_adapters/secrets_controller.rs:453
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:511
+#: src/ui_adapters/secrets_controller.rs:486
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:541
+#: src/ui_adapters/secrets_controller.rs:516
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 

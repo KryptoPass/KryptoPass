@@ -18,7 +18,6 @@ aplica los mismos argumentos que en un arranque normal:
 
 No se registran como instancia única, y pueden convivir con la del usuario:
 
-- `--browser-integration`: host de mensajería nativa del navegador.
 - `--screenshot`: capturas de packaging.
 - `--new-instance`: perfiles aislados, `just smoke` y las recetas de perfiles
   de dispositivos del `justfile`.

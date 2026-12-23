@@ -20,7 +20,6 @@ struct Options {
     QCommandLineOption devices{QStringLiteral("devices"), i18nc("@info:shell", "Opens the devices window.")};
     QCommandLineOption background{QStringLiteral("background"), i18nc("@info:shell", "Starts without a window, locked, for session autostart.")};
     QCommandLineOption newInstance{QStringLiteral("new-instance"), i18nc("@info:shell", "Starts separately from an instance that is already open.")};
-    QCommandLineOption browserIntegration{QStringLiteral("browser-integration"), i18nc("@info:shell", "Serves the browser integration.")};
     QCommandLineOption screenshot{QStringLiteral("screenshot"),
                                   i18nc("@info:shell", "Saves a screenshot of the window to the file and quits."),
                                   i18nc("@info:shell value name", "file")};
@@ -30,7 +29,7 @@ void setup(QCommandLineParser &parser, const Options &options)
 {
     auto about = KAboutData::applicationData();
     parser.setApplicationDescription(about.shortDescription());
-    parser.addOptions({options.newEntry, options.search, options.devices, options.background, options.newInstance, options.browserIntegration, options.screenshot});
+    parser.addOptions({options.newEntry, options.search, options.devices, options.background, options.newInstance, options.screenshot});
     parser.addPositionalArgument(QStringLiteral("file"),
                                  i18nc("@info:shell", "A .kpb backup to preselect for restoring."),
                                  i18nc("@info:shell argument syntax", "[file]"));
@@ -50,7 +49,6 @@ QString toJson(const QCommandLineParser &parser, const Options &options, const Q
         {QStringLiteral("devices"), parser.isSet(options.devices)},
         {QStringLiteral("background"), parser.isSet(options.background)},
         {QStringLiteral("newInstance"), parser.isSet(options.newInstance)},
-        {QStringLiteral("browserIntegration"), parser.isSet(options.browserIntegration)},
         {QStringLiteral("screenshot"), parser.isSet(options.screenshot) ? QJsonValue(parser.value(options.screenshot)) : QJsonValue()},
         {QStringLiteral("files"), files},
     };

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-22 16:16-0400\n"
+"POT-Creation-Date: 2026-12-22 22:32-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -81,11 +81,6 @@ msgstr "Arranca sin ventana y bloqueada, para el inicio con la sesión."
 msgctxt "@info:shell"
 msgid "Starts separately from an instance that is already open."
 msgstr "Arranca aparte de la instancia que ya esté abierta."
-
-#, kde-format
-msgctxt "@info:shell"
-msgid "Serves the browser integration."
-msgstr "Atiende la integración con el navegador."
 
 #, kde-format
 msgctxt "@info:shell"
@@ -530,95 +525,6 @@ msgid "Encrypted KryptoPass backup (*.kpb)"
 msgstr "Copia cifrada de KryptoPass (*.kpb)"
 
 #, kde-format
-msgctxt "@title:window"
-msgid "Fill in the Browser"
-msgstr "Rellenar en el navegador"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow Filling"
-msgstr "Permitir relleno"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reject"
-msgstr "Rechazar"
-
-#, kde-format
-msgid "Available logins"
-msgstr "Credenciales disponibles"
-
-#, kde-format
-msgid "No logins are available."
-msgstr "No hay credenciales disponibles."
-
-#, kde-format
-msgid "No matches. Try another name or folder."
-msgstr "No hay coincidencias. Prueba con otro nombre o carpeta."
-
-#, kde-format
-msgid "Select to see the username"
-msgstr "Selecciona para ver el usuario"
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Loading username…"
-msgstr "Cargando usuario…"
-
-#, kde-format
-msgid "The username could not be read"
-msgstr "No se pudo leer el usuario"
-
-#, kde-format
-msgid "No username"
-msgstr "Sin usuario"
-
-#, kde-format
-msgid "The browser is requesting a username and password for:"
-msgstr "El navegador solicita usuario y contraseña para:"
-
-#, kde-format
-msgid "Requested site: %1"
-msgstr "Sitio solicitado: %1"
-
-#, kde-format
-msgid ""
-"Choose a login. It is sent only if it has this same site saved. The "
-"authorization covers this request."
-msgstr ""
-"Elige una credencial. Solo se enviará si tiene guardado este mismo sitio. La "
-"autorización sirve para esta solicitud."
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Connect the Browser"
-msgstr "Conectar el navegador"
-
-#, kde-format
-msgid ""
-"The extension is asking to pair with this vault. Accept only if you just "
-"started the connection from your browser.\n"
-"\n"
-"The pairing is kept when KryptoPass restarts. Every fill request will "
-"require your authorization."
-msgstr ""
-"La extensión solicita vincularse con esta bóveda. Acepta solo si acabas de "
-"iniciar la conexión desde tu navegador.\n"
-"\n"
-"La vinculación se conservará al reiniciar KryptoPass. Cada solicitud de "
-"relleno requerirá tu autorización."
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reject Connection"
-msgstr "Rechazar conexión"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Pair Browser"
-msgstr "Vincular navegador"
-
-#, kde-format
 msgctxt "@info"
 msgid "Search the vault"
 msgstr "Buscar en la bóveda"
@@ -656,7 +562,8 @@ msgstr "%1 · permitido siempre desde ahora"
 #, kde-format
 msgctxt "@info"
 msgid "Allowing an item includes its password, username and verification code."
-msgstr "Permitir un elemento incluye su contraseña, usuario y código de verificación."
+msgstr ""
+"Permitir un elemento incluye su contraseña, usuario y código de verificación."
 
 #, kde-format
 msgctxt "@info"
@@ -1677,6 +1584,11 @@ msgid ""
 msgstr ""
 "La clave privada se añadirá a GnuPG en este equipo. Puede pedirte su "
 "contraseña."
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Reject"
+msgstr "Rechazar"
 
 #, kde-format
 msgctxt "@action:button"
@@ -4401,7 +4313,9 @@ msgstr "Una vez por sesión"
 #, kde-format
 msgctxt "@info"
 msgid "The first copy can allow every item until you lock the vault."
-msgstr "La primera copia puede permitir todos los elementos hasta que bloquees la bóveda."
+msgstr ""
+"La primera copia puede permitir todos los elementos hasta que bloquees la "
+"bóveda."
 
 #, kde-format
 msgctxt "@item:inlistbox copy confirmation"
@@ -4423,7 +4337,9 @@ msgctxt "@info"
 msgid ""
 "Copies without asking while the vault is open. Another program on your "
 "computer could take advantage of this without you noticing."
-msgstr "Copia sin preguntar mientras la bóveda esté abierta. Otro programa de tu equipo podría aprovecharlo sin que lo notes."
+msgstr ""
+"Copia sin preguntar mientras la bóveda esté abierta. Otro programa de tu "
+"equipo podría aprovecharlo sin que lo notes."
 
 #, kde-format
 msgctxt "@title:tab settings module"
@@ -4549,6 +4465,10 @@ msgstr "Desbloquear"
 msgctxt "@label:textbox"
 msgid "Email or username"
 msgstr "Correo o usuario"
+
+#, kde-format
+msgid "No username"
+msgstr "Sin usuario"
 
 #, kde-format
 msgctxt "@action:button"
@@ -8600,7 +8520,7 @@ msgstr "No se desbloqueó la clave. Inténtalo de nuevo."
 #: src/ui_adapters/secrets_controller/conflicts.rs:14
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:472
+#: src/ui_adapters/secrets_controller.rs:447
 msgid "The item was not found. Reload the vault."
 msgstr "No se encontró el elemento. Recarga la bóveda."
 
@@ -8820,15 +8740,15 @@ msgstr ""
 "No se pudo mover la carpeta. No puede ir dentro de sí misma ni de sus "
 "subcarpetas."
 
-#: src/ui_adapters/secrets_controller.rs:478
+#: src/ui_adapters/secrets_controller.rs:453
 msgid "The item could not be changed. Try again."
 msgstr "No se pudo cambiar el elemento. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller.rs:511
+#: src/ui_adapters/secrets_controller.rs:486
 msgid "Unlock the vault to make changes."
 msgstr "Desbloquea la bóveda para hacer cambios."
 
-#: src/ui_adapters/secrets_controller.rs:541
+#: src/ui_adapters/secrets_controller.rs:516
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr "Cambio guardado, pero la lista no se actualizó. Recarga la bóveda."
 
@@ -8923,6 +8843,91 @@ msgid ""
 msgstr ""
 "La clave quedó en GnuPG sin comprobar y el teléfono no recibirá "
 "confirmación. Envíala otra vez para comprobarla."
+
+#, kde-format
+#~ msgctxt "@info:shell"
+#~ msgid "Serves the browser integration."
+#~ msgstr "Atiende la integración con el navegador."
+
+#, kde-format
+#~ msgctxt "@title:window"
+#~ msgid "Fill in the Browser"
+#~ msgstr "Rellenar en el navegador"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Allow Filling"
+#~ msgstr "Permitir relleno"
+
+#, kde-format
+#~ msgid "Available logins"
+#~ msgstr "Credenciales disponibles"
+
+#, kde-format
+#~ msgid "No logins are available."
+#~ msgstr "No hay credenciales disponibles."
+
+#, kde-format
+#~ msgid "No matches. Try another name or folder."
+#~ msgstr "No hay coincidencias. Prueba con otro nombre o carpeta."
+
+#, kde-format
+#~ msgid "Select to see the username"
+#~ msgstr "Selecciona para ver el usuario"
+
+#, kde-format
+#~ msgctxt "@info:progress"
+#~ msgid "Loading username…"
+#~ msgstr "Cargando usuario…"
+
+#, kde-format
+#~ msgid "The username could not be read"
+#~ msgstr "No se pudo leer el usuario"
+
+#, kde-format
+#~ msgid "The browser is requesting a username and password for:"
+#~ msgstr "El navegador solicita usuario y contraseña para:"
+
+#, kde-format
+#~ msgid "Requested site: %1"
+#~ msgstr "Sitio solicitado: %1"
+
+#, kde-format
+#~ msgid ""
+#~ "Choose a login. It is sent only if it has this same site saved. The "
+#~ "authorization covers this request."
+#~ msgstr ""
+#~ "Elige una credencial. Solo se enviará si tiene guardado este mismo sitio. "
+#~ "La autorización sirve para esta solicitud."
+
+#, kde-format
+#~ msgctxt "@title:window"
+#~ msgid "Connect the Browser"
+#~ msgstr "Conectar el navegador"
+
+#, kde-format
+#~ msgid ""
+#~ "The extension is asking to pair with this vault. Accept only if you just "
+#~ "started the connection from your browser.\n"
+#~ "\n"
+#~ "The pairing is kept when KryptoPass restarts. Every fill request will "
+#~ "require your authorization."
+#~ msgstr ""
+#~ "La extensión solicita vincularse con esta bóveda. Acepta solo si acabas "
+#~ "de iniciar la conexión desde tu navegador.\n"
+#~ "\n"
+#~ "La vinculación se conservará al reiniciar KryptoPass. Cada solicitud de "
+#~ "relleno requerirá tu autorización."
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Reject Connection"
+#~ msgstr "Rechazar conexión"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Pair Browser"
+#~ msgstr "Vincular navegador"
 
 #, kde-format
 #~ msgctxt "@item requested field"

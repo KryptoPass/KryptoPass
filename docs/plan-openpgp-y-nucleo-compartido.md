@@ -56,7 +56,7 @@ en Kotlin. Orden:
  │             kp-peers (perfil, rutas, política de red)                   │
  ├─────────────────────────────────────────────────────────────────────────┤
  │ Desktop     kp-backend  kp-app  kp-keystate  kp-approval  kp-pinentry   │
- │ (Linux)     kp-process  kp-browser                                      │
+ │ (Linux)     kp-process                                                  │
  └─────────────────────────────────────────────────────────────────────────┘
 ```
 

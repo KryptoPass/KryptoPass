@@ -40,12 +40,6 @@ Controls.ApplicationWindow {
         id: store
         objectName: "secretStore"
     }
-    Timer {
-        interval: 250
-        repeat: true
-        running: true
-        onTriggered: store.controller.refreshBrowserPairing()
-    }
     // Exchanges vault changes with paired phones while the vault is unlocked.
     property bool vaultReloadPending: false
     Timer {
@@ -81,29 +75,6 @@ Controls.ApplicationWindow {
         id: busApprovalWindow
         shellController: shell
     }
-    BrowserAccessWindow {
-        id: browserAccessWindow
-        requestJson: store.controller.browserAccess
-        entryMetadata: store.entries
-        kindOptions: store.kindOptions
-        folders: store.folders
-        folderRows: store.folderRows
-        vaultLocked: store.controller.locked
-        onUsernameRequested: function (token, entryId) {
-            store.controller.requestBrowserUsername(token, entryId);
-        }
-        onDecisionRequested: function (token, entryId, approve) {
-            store.controller.decideBrowserAccess(token, entryId, approve);
-        }
-    }
-    BrowserPairingDialog {
-        id: browserPairingDialog
-        requestToken: store.controller.browserPairing
-        vaultLocked: store.controller.locked
-        onDecisionRequested: function (token, approve) {
-            store.controller.decideBrowserPairing(token, approve);
-        }
-    }
     DevicesWindow {
         id: devicesWindow
         transientParent: root
@@ -131,10 +102,6 @@ Controls.ApplicationWindow {
     readonly property bool viewsLocked: store.controller.locked && !store.controller.setupRequired
     LockGuard {
         target: devicesWindow
-        locked: root.viewsLocked
-    }
-    LockGuard {
-        target: browserAccessWindow
         locked: root.viewsLocked
     }
     LockGuard {
@@ -1490,7 +1457,7 @@ Controls.ApplicationWindow {
         keyStore: keys
         headerHeight: root.panelHeaderHeight
         focusedItem: root.activeFocusItem
-        externalModalOpen: devicesWindow.opened || browserAccessWindow.visible || browserPairingDialog.opened || passwordGenerator.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
+        externalModalOpen: devicesWindow.opened || passwordGenerator.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
         onSaveRequested: function (draftJson) {
             store.controller.saveEntry(draftJson);
         }

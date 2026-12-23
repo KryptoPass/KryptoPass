@@ -1,6 +1,6 @@
 # Hoja de ruta hacia la v1.0
 
-Estado al 2026-12-21, común a Core, Desktop y Android. Ordenada por prioridad,
+Estado al 2026-12-22, común a Core, Desktop y Android. Ordenada por prioridad,
 de arriba abajo dentro de cada nivel. Lo anterior sin revisar sigue en
 [`sin-revisar/pendientes.md`](sin-revisar/pendientes.md).
 
@@ -14,7 +14,7 @@ comprueba en el código antes de anotarlo.
 2. **Revisión de seguridad dirigida**, un área cada vez, empezando por la
    transferencia de claves privadas (ya activa en las versiones instaladas).
    Después: emparejamiento, confianza entre dispositivos, bus de D-Bus y
-   KRunner, navegador y aprobador de gpg-agent.
+   KRunner y aprobador de gpg-agent.
 3. **Pruebas profundas de Sync con el teléfono**: conflicto editado en los dos
    lados, borrado definitivo con un lado apagado, elementos no legibles,
    carpetas y Sync con la bóveda bloqueada.
@@ -114,7 +114,8 @@ Plan de OpenPGP y núcleo compartido con Android en
 ## P4. Lanzamiento
 
 1. **Empaquetado**: AUR, Flatpak y F-Droid.
-2. **Extensión de navegador**: repo propio, probada con el proxy y publicada.
+2. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
+   salió de la app y queda como referencia en el repo `kryptopass-browser`.
 3. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
 4. **Más idiomas** en Desktop.
 
@@ -198,6 +199,11 @@ siguen teniendo que confirmar.
 
 Descartado por ahora: Secret Service, porque KWallet ya cumple ese papel en
 Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
+
+## Hecho el 2026-12-22
+
+- El prototipo de navegador salió de Core y Desktop a `kryptopass-browser`, un
+  repo sin conexión con las apps.
 
 ## Hecho el 2026-12-21
 

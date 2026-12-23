@@ -384,9 +384,7 @@ pub(super) fn write_primary_key(key: &KeyFingerprint) -> anyhow::Result<()> {
 }
 
 pub(super) fn load_store_snapshot() -> anyhow::Result<StoreSnapshot> {
-    let snapshot = read_store_snapshot()?;
-    crate::infrastructure::browser::configure(&crate::vault_access::vault_path()?)?;
-    Ok(snapshot)
+    read_store_snapshot()
 }
 
 /// Version of the first-run mark.

@@ -25,7 +25,6 @@ use crate::infrastructure::GnuPgOpenPgp;
 use crate::storage::paths as app_paths;
 use crate::vault_access::{open_existing_session, open_session};
 
-mod browser;
 mod clipboard;
 mod conflicts;
 mod detail;
@@ -80,8 +79,6 @@ pub mod qobject {
             NOTIFY
         )]
         #[qproperty(QString, load_error, cxx_name = "loadError", READ, NOTIFY)]
-        #[qproperty(QString, browser_access, cxx_name = "browserAccess", READ, NOTIFY)]
-        #[qproperty(QString, browser_pairing, cxx_name = "browserPairing", READ, NOTIFY)]
         #[qproperty(bool, busy, READ, NOTIFY)]
         #[qproperty(bool, detail_busy, cxx_name = "detailBusy", READ, NOTIFY)]
         #[qproperty(bool, editor_busy, cxx_name = "editorBusy", READ, NOTIFY)]
@@ -92,24 +89,6 @@ pub mod qobject {
         #[qproperty(bool, setup_required, cxx_name = "setupRequired", READ, NOTIFY)]
         #[qproperty(QString, primary_key, cxx_name = "primaryKey", READ, NOTIFY)]
         type SecretsController = super::SecretsControllerRust;
-
-        #[qinvokable]
-        #[cxx_name = "refreshBrowserPairing"]
-        fn refresh_browser_pairing(self: Pin<&mut Self>);
-        #[qinvokable]
-        #[cxx_name = "requestBrowserUsername"]
-        fn request_browser_username(self: Pin<&mut Self>, token: &QString, entry_id: &QString);
-        #[qinvokable]
-        #[cxx_name = "decideBrowserAccess"]
-        fn decide_browser_access(
-            self: Pin<&mut Self>,
-            token: &QString,
-            entry_id: &QString,
-            approve: bool,
-        );
-        #[qinvokable]
-        #[cxx_name = "decideBrowserPairing"]
-        fn decide_browser_pairing(self: Pin<&mut Self>, token: &QString, approve: bool);
 
         #[qinvokable]
         #[cxx_name = "loadStore"]
@@ -310,8 +289,6 @@ pub mod qobject {
 
 /// State owned by the QObject; decrypted values have zeroizing domain types.
 pub struct SecretsControllerRust {
-    browser_pairing: QString,
-    browser_access: QString,
     entry_records: QStringList,
     folder_records: QStringList,
     detail_json: QString,
@@ -375,8 +352,6 @@ pub struct SecretsControllerRust {
 impl Default for SecretsControllerRust {
     fn default() -> Self {
         Self {
-            browser_pairing: QString::default(),
-            browser_access: QString::default(),
             entry_records: QStringList::default(),
             folder_records: QStringList::default(),
             detail_json: QString::default(),
@@ -805,13 +780,6 @@ impl qobject::SecretsController {
         }
     }
 
-    fn set_browser_pairing(mut self: Pin<&mut Self>, value: QString) {
-        if self.browser_pairing() != &value {
-            self.as_mut().rust_mut().browser_pairing = value;
-            self.browser_pairing_changed();
-        }
-    }
-
     fn set_unlocking(mut self: Pin<&mut Self>, value: bool) {
         if *self.unlocking() != value {
             self.as_mut().rust_mut().unlocking = value;
@@ -822,14 +790,12 @@ impl qobject::SecretsController {
     fn set_locked(mut self: Pin<&mut Self>, value: bool) {
         if *self.locked() != value {
             crate::search::set_locked(value);
-            kryptopass_browser::set_locked(value, false);
             self.as_mut().rust_mut().locked = value;
             self.as_mut().locked_changed();
             if value {
                 // After the change, so views keep their place for the unlock.
                 self.as_mut().publish_snapshot(StoreSnapshot::default());
             }
-            self.as_mut().refresh_browser_pairing();
         }
     }
 }
@@ -842,7 +808,6 @@ fn activate_store_snapshot(
     let primary = read_primary_key(&session)?;
     drop(session);
     let durable = app_paths::set_active_vault_path(crate::app_info::APP.desktop_file_id, &path)?;
-    crate::infrastructure::browser::configure(&path)?;
     crate::infrastructure::entry_icons::bind_store(&path);
     Ok((snapshot, durable, primary))
 }

@@ -160,8 +160,8 @@ La bóveda se bloquea al bloquear la sesión de Plasma, antes de suspender y
 tras cinco minutos de inactividad del sistema. Preferencias → Bloqueo por
 inactividad permite desactivar ese temporizador o elegir 1, 5 o 15 minutos;
 los eventos de sesión y suspensión siguen activos. Volver a la sesión no
-desbloquea la bóveda automáticamente. El acceso del navegador y las lecturas
-pendientes se invalidan al bloquear; un guardado ya iniciado puede terminar.
+desbloquea la bóveda automáticamente. Las lecturas pendientes
+se invalidan al bloquear; un guardado ya iniciado puede terminar.
 Los cambios del editor que aún no se hayan enviado a guardar se descartan.
 
 Preferencias → Configurar atajos de teclado abre el diálogo nativo KDE.

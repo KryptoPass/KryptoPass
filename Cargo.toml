@@ -16,8 +16,6 @@ authors = ["KryptoPass contributors"]
 
 [workspace.metadata.kryptopass]
 app-id = "org.kryptopass.desktop"
-browser-host-id = "org.kryptopass.browser"
-browser-extension-id = "org.kryptopass.browser@kryptopass.org"
 display-name = "KryptoPass"
 organization = "KryptoPass"
 organization-domain = "kryptopass.org"
@@ -86,7 +84,6 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 base64 = "0.22"
-kryptopass-browser = { package = "kp-browser", path = "../kryptopass-core/crates/kp-browser" }
 kryptopass-peers = { package = "kp-peers", path = "../kryptopass-core/crates/kp-peers" }
 kryptopass-identity = { package = "kp-identity", path = "../kryptopass-core/crates/kp-identity" }
 kryptopass-pairing = { package = "kp-pairing", path = "../kryptopass-core/crates/kp-pairing" }

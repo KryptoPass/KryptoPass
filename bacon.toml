@@ -119,12 +119,6 @@ need_stdout = true
 default_watch = false
 watch = ["src", "ui", "build.rs", "packaging/capture_screenshot.py"]
 
-[jobs.browser]
-command = ["just", "browser-build"]
-need_stdout = true
-default_watch = false
-watch = ["../kryptopass-core/crates/kp-browser", "../kryptopass-core/crates/kp-pinentry", "tools/browser_integration.py", "packaging/metadata.py", "Cargo.toml"]
-
 [jobs.qmlls]
 command = ["just", "qmlls"]
 need_stdout = true

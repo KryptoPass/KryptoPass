@@ -56,18 +56,6 @@ fn main() {
     ui_adapters::application::finish_desktop_registration();
     process_security::initialize();
 
-    let _browser_server = if options.browser_integration {
-        match kryptopass_browser::start(APP.desktop_file_id, APP.version) {
-            Ok(server) => Some(server),
-            Err(error) => {
-                tracing::error!(%error, "Could not start browser integration");
-                std::process::exit(1);
-            }
-        }
-    } else {
-        None
-    };
-
     // Only the user's own instance answers the pinentry; helper instances never do.
     let _approval_server = if separate_instance {
         None
