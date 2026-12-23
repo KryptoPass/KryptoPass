@@ -118,7 +118,7 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 | `Start(origin, fields, gesture)` | texto, lista, texto | vale y descriptor de archivo | 3 |
 | `Continue(ticket, origin, fields)` | texto, texto, lista | descriptor de archivo | 3 · nunca pregunta |
 | `Cancel()` | — | — | 3 · retira la pregunta de ese navegador |
-| `Notice(reason)` | texto | — | 3 · `noFields` o `blockedPage` |
+| `Notice(reason)` | texto | — | 3 · `noFields`, `filledFields` o `blockedPage` |
 
 - `fields`: `username`, `password`, `oneTimeCode`. Los valores llegan como JSON por
   una tubería; falta lo que la cuenta no tenga.

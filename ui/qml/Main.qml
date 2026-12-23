@@ -348,9 +348,17 @@ Controls.ApplicationWindow {
         forceQuit = true;
         close();
     }
+    // How the window goes back once unlocked, when it only appeared because another
+    // program asked for it. `Window.AutomaticVisibility` leaves it open.
+    property int afterUnlock: Window.AutomaticVisibility
     // org.kryptopass.Vault (kp-bus): the widget, KRunner and the CLI.
     function handleBusAction(action, argument) {
-        if (action === "show" || action === "requestUnlock")
+        if (action === "requestUnlock") {
+            const before = root.visible ? root.visibility : Window.Hidden;
+            handleTrayAction("show");
+            if (store.controller.locked && (before === Window.Hidden || before === Window.Minimized))
+                root.afterUnlock = before;
+        } else if (action === "show")
             handleTrayAction("show");
         else if (action === "newItem")
             handleTrayAction("newEntry");
@@ -378,6 +386,7 @@ Controls.ApplicationWindow {
         }
     }
     function handleTrayAction(action) {
+        root.afterUnlock = Window.AutomaticVisibility;
         if (action === "show") {
             showNormal();
             raise();
@@ -520,8 +529,12 @@ Controls.ApplicationWindow {
             if (store.controller.locked) {
                 console.info("Key transfer cancel from vault locked");
                 deviceController.cancelSyntheticKeyTransfer();
-            } else if (!root.keysMode) {
-                store.controller.selectEntry(store.selectedId);
+            } else {
+                if (!root.keysMode)
+                    store.controller.selectEntry(store.selectedId);
+                if (root.afterUnlock !== Window.AutomaticVisibility)
+                    root.visibility = root.afterUnlock;
+                root.afterUnlock = Window.AutomaticVisibility;
             }
         }
         function onPassphraseKept() {

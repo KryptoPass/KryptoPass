@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 19:17-0400\n"
+"POT-Creation-Date: 2026-12-23 19:23-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -7177,12 +7177,16 @@ msgstr "Sin cuentas para %1"
 msgid "No sign-in fields on this page"
 msgstr "No hay campos de acceso en esta página"
 
-#
 #: src/fill_prompt.rs:154
+msgid "The sign-in fields are not empty"
+msgstr "Los campos de acceso ya tienen contenido"
+
+#
+#: src/fill_prompt.rs:155
 msgid "The browser does not allow filling this page"
 msgstr "El navegador no permite rellenar esta página"
 
-#: src/fill_prompt.rs:158
+#: src/fill_prompt.rs:159
 msgctxt "@action:button"
 msgid "Search in KryptoPass"
 msgstr "Buscar en KryptoPass"

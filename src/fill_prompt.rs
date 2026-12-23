@@ -151,6 +151,7 @@ pub fn tell(notice: &FillNotice) -> Option<String> {
     let (title, site) = match notice {
         FillNotice::NoAccounts { site } => (i18n!("No accounts for %1", site.as_str()), Some(site)),
         FillNotice::NoFields => (i18n!("No sign-in fields on this page"), None),
+        FillNotice::FilledFields => (i18n!("The sign-in fields are not empty"), None),
         FillNotice::BlockedPage => (i18n!("The browser does not allow filling this page"), None),
     };
     let buttons = site
