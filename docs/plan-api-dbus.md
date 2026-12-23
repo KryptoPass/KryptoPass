@@ -111,7 +111,7 @@ Approval        // petición esperando respuesta en la ventana del dueño
 
 Solo la usa el host de la extensión (`kryptopass-extension-host`, instalado junto
 a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
-`/proc`. Con la bóveda bloqueada, `Start` pide desbloquearla y espera.
+`/proc`. Con la bóveda bloqueada, `Start` pide la frase sin abrir la ventana y espera.
 
 | Método | Parámetros | Devuelve | Nivel |
 |---|---|---|---|

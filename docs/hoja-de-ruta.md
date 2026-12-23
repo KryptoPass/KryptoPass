@@ -120,8 +120,10 @@ Plan de OpenPGP y núcleo compartido con Android en
    paquete o desde su repo.
 3. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
    salió de la app y queda como referencia en el repo `kryptopass-browser`.
-   Diseño en [`plan-navegador.md`](plan-navegador.md). `Fill` y la extensión
-   existen; falta validarlos con una bóveda real.
+   Diseño en [`plan-navegador.md`](plan-navegador.md). `Fill`, el panel
+   de cuentas y la extensión funcionan con una bóveda real en Brave. Falta:
+   revisión de seguridad antes de publicar, Firefox, empaquetar el host, guardar
+   cuentas nuevas y decidir si se escriben tests de `kp-sites`.
 4. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
 5. **Más idiomas** en Desktop.
 
