@@ -5,7 +5,9 @@
 - Qt 6 + QML (verificado con 6.12): `qmake6` (o `QMAKE`), headers, `qmllint`, plugin
   offscreen. Kirigami KF6 y el estilo `org.kde.desktop`:
   `qml6-module-org-kde-kirigami` (o el paquete equivalente de tu distro), y
-  Kirigami Addons ≥ 1.16 para la ventana de Ajustes (`kirigami-addons` en Arch).
+  Kirigami Addons ≥ 1.16 para la ventana de Ajustes (`kirigami-addons` en Arch)
+  y `layer-shell-qt` (módulo QML `org.kde.layershell`) para elegir cuenta desde el
+  navegador.
 - Rust reciente (ver `rust-toolchain.toml`; `rustup` lo instala solo).
 - `just` y `bacon` (`cargo install just bacon`).
 - KDocTools (`kdoctools`) para validar el manual con `just handbook`, y

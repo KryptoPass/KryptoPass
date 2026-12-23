@@ -75,6 +75,24 @@ Controls.ApplicationWindow {
         id: busApprovalWindow
         shellController: shell
     }
+    // Loaded apart: without KDE's layer-shell module only this window is missing.
+    Loader {
+        id: accountPicker
+        Component.onCompleted: setSource("AccountPicker.qml", {
+            shellController: shell
+        })
+    }
+    Connections {
+        target: shell
+        enabled: accountPicker.status === Loader.Error
+        function onBusActionRequested(action) {
+            const choice = action === "fillChoiceChanged" ? JSON.parse(shell.fillChoice()) : null;
+            if (!choice)
+                return;
+            shell.answerFillChoice(choice.id, -1);
+            root.notify(KI18n.i18nc("@info", "Choosing an account needs KDE's layer-shell-qt package."), "error");
+        }
+    }
     DevicesWindow {
         id: devicesWindow
         transientParent: root

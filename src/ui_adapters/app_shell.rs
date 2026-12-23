@@ -136,6 +136,16 @@ pub mod qobject {
         #[cxx_name = "busApprovals"]
         fn bus_approvals(self: &Self) -> QString;
 
+        /// The accounts to choose from for the browser, as JSON; `null` if none.
+        #[qinvokable]
+        #[cxx_name = "fillChoice"]
+        fn fill_choice(self: &Self) -> QString;
+
+        /// The chosen account's position; negative to dismiss.
+        #[qinvokable]
+        #[cxx_name = "answerFillChoice"]
+        fn answer_fill_choice(self: &Self, id: &QString, position: i32);
+
         /// `deny`, `reader`, `item` or `program`.
         #[qinvokable]
         #[cxx_name = "answerBusApproval"]
@@ -341,6 +351,14 @@ impl qobject::ShellController {
 
     pub fn answer_bus_approval(&self, id: &QString, answer: &QString) -> bool {
         crate::vault_bus::answer(&id.to_string(), &answer.to_string())
+    }
+
+    pub fn fill_choice(&self) -> QString {
+        QString::from(crate::fill_prompt::choice_json().as_str())
+    }
+
+    pub fn answer_fill_choice(&self, id: &QString, position: i32) {
+        crate::fill_prompt::answer_choice(&id.to_string(), position);
     }
 
     pub fn bus_grants(&self) -> QString {

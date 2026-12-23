@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 18:53-0400\n"
+"POT-Creation-Date: 2026-12-23 19:17-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -347,6 +347,21 @@ msgstr ""
 #, kde-format
 msgctxt "@action"
 msgid "Unlock Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Account"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox %1 is a web site"
+msgid "Filter the accounts for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No matches"
 msgstr ""
 
 #, kde-format
@@ -4465,6 +4480,11 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+#, kde-format
+msgctxt "@info"
+msgid "Choosing an account needs KDE's layer-shell-qt package."
+msgstr ""
+
 #: src/ui_adapters/secrets_controller/lifecycle.rs:64
 #: src/ui_adapters/secrets_controller/lifecycle.rs:123
 #: src/ui_adapters/secrets_controller/lifecycle.rs:142
@@ -6918,29 +6938,19 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr ""
 
-#: src/fill_prompt.rs:55
-msgctxt "@action:button more accounts"
-msgid "More…"
-msgstr ""
-
-#: src/fill_prompt.rs:58
-msgctxt "@title:notification %1 is a web site"
-msgid "Fill in %1"
-msgstr ""
-
-#: src/fill_prompt.rs:115
+#: src/fill_prompt.rs:152
 msgid "No accounts for %1"
 msgstr ""
 
-#: src/fill_prompt.rs:116
+#: src/fill_prompt.rs:153
 msgid "No sign-in fields on this page"
 msgstr ""
 
-#: src/fill_prompt.rs:117
+#: src/fill_prompt.rs:154
 msgid "The browser does not allow filling this page"
 msgstr ""
 
-#: src/fill_prompt.rs:121
+#: src/fill_prompt.rs:158
 msgctxt "@action:button"
 msgid "Search in KryptoPass"
 msgstr ""
