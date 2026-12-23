@@ -111,7 +111,7 @@
 
 <chapter id="krunner">
 <title>Buscar desde KRunner</title>
-<para>Con &kryptopass; abierto puedes buscar y copiar sin pasar por su ventana. Abre &krunner; y escribe <userinput>kp</userinput> seguido de lo que buscas.</para>
+<para>Esta búsqueda se instala aparte, con el paquete <literal>kryptopass-krunner</literal>. Con &kryptopass; abierto puedes buscar y copiar sin pasar por su ventana. Abre &krunner; y escribe <userinput>kp</userinput> seguido de lo que buscas.</para>
 <sect1 id="krunner-search">
 <title>Buscar y copiar</title>
 <para>Se busca en el título, el usuario, la dirección web y otros datos no secretos. Puedes escribir varias palabras, enteras o a medias y en cualquier orden: aparecen los elementos que las contienen todas. Por ejemplo, <userinput>kp banco ana</userinput> encuentra el usuario <literal>ana</literal> en el sitio del banco.</para>

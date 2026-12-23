@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = [".", "krunner", "experiments/kp-url-sanitizer", "experiments/kp-login-analysis"]
+members = [".", "experiments/kp-url-sanitizer", "experiments/kp-login-analysis"]
 # Código de terceros con sus propios lints; se usa como dependencia por ruta.
 exclude = ["third_party/cxx-kde-frameworks"]
 
@@ -48,14 +48,9 @@ name = "kryptopass-desktop"
 path = "src/main.rs"
 
 [features]
-# The KRunner integration is optional but on by default.
-default = ["krunner"]
 # Optional KDE StatusNotifierItem fallback for desktops without Plasma applets.
 # Plasma sessions use the bundled plasmoid; enabling this adds the SNI.
 system-tray = []
-# Builds and installs the KRunner runner (CMake); the app itself serves it
-# through org.kryptopass.Vault.Items either way.
-krunner = []
 
 [dependencies]
 anyhow = "1"
@@ -92,7 +87,7 @@ kryptopass-lan = { package = "kp-lan", path = "../kryptopass-core/crates/kp-lan"
 kryptopass-net = { package = "kp-net", path = "../kryptopass-core/crates/kp-net" }
 kryptopass-sync = { package = "kp-sync", path = "../kryptopass-core/crates/kp-sync" }
 kryptopass-bus = { package = "kp-bus", path = "../kryptopass-core/crates/kp-bus" }
-kp-krunner = { path = "krunner" }
+kryptopass-krunner-settings = { package = "kp-krunner-settings", path = "../kryptopass-core/crates/kp-krunner-settings" }
 tokio = { version = "1", features = ["rt", "sync", "time", "macros", "net"] }
 rqrr = "0.11"
 image = { version = "=0.25.6", default-features = false, features = ["png", "jpeg"] }

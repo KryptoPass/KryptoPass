@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.kryptopass.krunner
-Exec=@KRYPTOPASS_KRUNNER_LAUNCH_COMMAND@

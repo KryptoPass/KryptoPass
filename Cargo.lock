@@ -2119,7 +2119,7 @@ dependencies = [
  "kp-generator",
  "kp-i18n",
  "kp-identity",
- "kp-krunner",
+ "kp-krunner-settings",
  "kp-lan",
  "kp-memsec",
  "kp-net",
@@ -2229,15 +2229,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "kp-krunner"
+name = "kp-krunner-settings"
 version = "0.1.0"
 dependencies = [
- "anyhow",
- "kp-bus",
- "kp-process",
  "serde",
  "serde_json",
- "zbus 5.19.0",
 ]
 
 [[package]]

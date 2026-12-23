@@ -2,8 +2,8 @@ use std::pin::Pin;
 
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QStringList};
-use kp_krunner::settings::{self, Field, KRunnerSettings, RunActions};
 use kryptopass_i18n::i18n;
+use kryptopass_krunner_settings::{self as settings, Field, KRunnerSettings, RunActions};
 
 use super::native_ffi::ffi as native_ffi;
 
@@ -22,7 +22,7 @@ pub mod qobject {
         /// Persistent KRunner plugin preferences exposed to the settings window.
         #[qobject]
         #[qml_element]
-        /// False when the desktop was built without the KRunner integration.
+        /// False when the runner, a separate package, is not installed.
         #[qproperty(bool, available, READ, CONSTANT)]
         #[qproperty(bool, enabled, READ, NOTIFY)]
         #[qproperty(i32, category_relevance, cxx_name = "categoryRelevance", READ, NOTIFY)]
@@ -125,7 +125,7 @@ impl Default for KRunnerSettingsControllerRust {
     fn default() -> Self {
         let settings = settings::load();
         Self {
-            available: cfg!(feature = "krunner"),
+            available: crate::vault_bus::krunner_installed(),
             enabled: settings.enabled,
             category_relevance: settings.category_relevance,
             enter_copies: QString::from(settings.enter_copies.name()),

@@ -42,7 +42,9 @@ busctl --user call org.kryptopass.Vault /org/kryptopass/Vault org.kryptopass.Vau
 
 ## KRunner
 
-`/Runner` ya no existe. El runner `org.kryptopass.krunner` (binario
+`/Runner` ya no existe. El runner vive en su propio repo, `kryptopass-krunner`, y
+se instala aparte en el mismo prefijo que la app: solo se confía en el que está
+junto a su binario, y sin él no aparece su página de ajustes. El runner `org.kryptopass.krunner` (binario
 `kryptopass-krunner`, en `/runner`) implementa `org.kde.krunner1`, se activa
 con el prefijo `kp` y usa `org.kryptopass.Vault.Items`: `Search` para los
 resultados, `Icon` para el icono de cada entrada y `Copy` para copiar. Los
@@ -58,7 +60,7 @@ Con la bóveda bloqueada ofrece un único resultado que abre la pantalla de
 desbloqueo. Si se desbloquea antes de 2 minutos, KRunner vuelve a abrirse con la
 misma búsqueda, sin copiar nada. La búsqueda pendiente solo está en memoria.
 
-Sus preferencias se editan en la sección «KRunner» de la configuración de
+El formato de sus preferencias es de la crate `kp-krunner-settings`, en Core. Se editan en la sección «KRunner» de la configuración de
 KryptoPass y se guardan en `$XDG_CONFIG_HOME/org.kryptopass.desktop/krunner-v1.json`;
 el runner las relee en cada consulta. Incluyen encender o apagar la
 integración, qué copia Intro, mostrar usuario y sitio, notificaciones al

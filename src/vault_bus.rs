@@ -33,6 +33,7 @@ impl Host for UiHost {
     }
 }
 
+/// The runner, from its own package (kryptopass-krunner).
 const KRUNNER_BINARY: &str = "kryptopass-krunner";
 
 fn slot() -> &'static Mutex<Option<Service>> {
@@ -43,6 +44,11 @@ fn installed_bin_dir() -> Option<PathBuf> {
     std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(PathBuf::from))
+}
+
+/// Whether the runner this process would trust is there.
+pub fn krunner_installed() -> bool {
+    installed_bin_dir().is_some_and(|directory| directory.join(KRUNNER_BINARY).is_file())
 }
 
 /// Our own clients, installed next to this binary: level 2 without asking,

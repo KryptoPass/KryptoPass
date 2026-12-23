@@ -113,7 +113,8 @@ Plan de OpenPGP y núcleo compartido con Android en
 
 ## P4. Lanzamiento
 
-1. **Empaquetado**: AUR, Flatpak y F-Droid.
+1. **Empaquetado**: AUR, Flatpak y F-Droid. KRunner es un paquete aparte y debe
+   quedar junto al binario de la app.
 2. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
    salió de la app y queda como referencia en el repo `kryptopass-browser`.
 3. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
@@ -204,6 +205,8 @@ Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
 
 - El prototipo de navegador salió de Core y Desktop a `kryptopass-browser`, un
   repo sin conexión con las apps.
+- KRunner tiene repo propio, `kryptopass-krunner`; sus ajustes compartidos están
+  en la crate `kp-krunner-settings` de Core.
 
 ## Hecho el 2026-12-21
 
