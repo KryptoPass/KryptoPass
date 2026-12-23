@@ -3,39 +3,56 @@
 Propuesta del 2026-12-23, sin aprobar ni implementar. Sustituye al prototipo
 archivado en `kryptopass-browser` y no reutiliza su protocolo.
 
-**Principio:** la extensión no tiene interfaz. Avisa de que quieres rellenar y
-escribe lo que recibe. Lo demás (elegir, permitir, desbloquear y avisar) es de
-KryptoPass, con ventanas y notificaciones de Plasma. La experiencia es la de un
-Mac (un gesto, una confirmación y listo); el aspecto es el de KDE.
+**Principio:** la extensión solo pone un icono en el campo, y solo cuando sirve.
+Elegir, permitir, desbloquear y avisar es de KryptoPass, con notificaciones de
+Plasma. La experiencia es la de un Mac (un gesto, una confirmación y listo); el
+aspecto es el de KDE.
 
 ## Qué se quiere
 
-Un gesto en el navegador: **atajo de teclado**, botón de la barra o «Rellenar con
-KryptoPass» en el menú contextual del campo.
+El gesto es pulsar el icono, un atajo de teclado, el botón de la barra o
+«Rellenar con KryptoPass» en el menú contextual.
 
-| Situación | Qué pasa |
+| Situación | Qué pasa con el gesto |
 |---|---|
-| Una cuenta, ya usada en esta sesión | Se rellena al momento, sin ventana |
-| Una cuenta, primera vez | Panel de KryptoPass con ella seleccionada: Intro |
-| Varias cuentas | Panel con la última usada primero: flechas e Intro |
-| Campo de código de verificación | El mismo gesto rellena el código |
+| Una cuenta, ya usada en esta sesión | Se rellena al momento, sin aviso |
+| Una cuenta, primera vez | Notificación con la cuenta como botón |
+| Varias cuentas | Notificación con las dos últimas y «Más…» |
+| Campo de código de verificación | Rellena el código de la cuenta recién usada |
 | Bóveda bloqueada | Desbloqueo de KryptoPass; al abrirla, sigue donde estaba |
-| Sin cuentas para el sitio | Notificación, con «Buscar en KryptoPass» |
+| Sin cuentas para el sitio (atajo o botón) | Notificación, con «Buscar en KryptoPass» |
 
 ```text
-┌──────────────────────────────────────┐
-│  example.org                 Brave   │
-├──────────────────────────────────────┤
-│ ● alex@example.org                   │   ↑↓ mueve · Intro rellena
-│ ● trabajo@example.org                │   Esc cancela
-├──────────────────────────────────────┤
-│   De otra dirección                  │
-│ ● alex · admin.example.org           │
-└──────────────────────────────────────┘
+┌────────────────────────────────────┐
+│ KryptoPass                       ✕ │
+│ Rellenar en example.org            │
+│ [alex@…]  [trabajo@…]  [Más…]      │
+└────────────────────────────────────┘
 ```
 
-Elegir en el panel **es** el permiso: no hay una segunda ventana. Nunca se
-rellena al cargar la página ni se envía el formulario.
+Pulsar una cuenta **es** el permiso. «Más…» abre la ventana de KryptoPass
+filtrada por el sitio. Nunca se rellena al cargar la página ni se envía el
+formulario.
+
+## Cuándo aparece el icono
+
+Solo si se cumple todo:
+1. El campo tiene el foco. Un icono como máximo en toda la página.
+2. Es con seguridad un campo de acceso: usuario, contraseña actual o código. Ante
+   la duda, no sale.
+3. El campo está vacío.
+4. Hay al menos una cuenta que casa con el sitio.
+
+Se quita al escribir, al salir del campo y al rellenar. No sale en registros,
+cambios de contraseña, búsquedas ni boletines. Si el sitio ya tiene algo al final
+del campo, como el ojo de la contraseña, se coloca antes; si no cabe, no sale.
+
+Es monocromo y discreto, del color del texto del campo. Con clic derecho: «No
+mostrar en este sitio». También se puede apagar del todo; el atajo, el botón y el
+menú contextual siguen funcionando.
+
+Con la bóveda bloqueada no se sabe si hay cuentas, porque el índice está cerrado.
+Sale con un candado solo en el campo de contraseña.
 
 ## Piezas
 
@@ -47,23 +64,26 @@ rellenar      stdio ↔ D-Bus  bloqueo y avisos
 
 | Pieza | Hace | No hace |
 |---|---|---|
-| Extensión | Recoge el gesto, pone el origen que da el navegador, describe los campos y los rellena | Dibujar en la página; ver la lista de cuentas; guardar secretos |
+| Extensión | Detecta el campo, muestra el icono, pone el origen que da el navegador y rellena | Mostrar cuentas; guardar secretos |
 | Host nativo (Rust) | Traduce mensajes a D-Bus | Guardar estado, decidir ni abrir la bóveda |
-| KryptoPass | Casa el sitio, muestra el panel, recuerda y entrega | Fiarse de lo que diga la extensión sobre una cuenta |
+| KryptoPass | Casa el sitio, pregunta, recuerda y entrega | Fiarse de lo que diga la extensión sobre una cuenta |
 
-La extensión pide solo `activeTab`, `scripting`, `nativeMessaging` y
-`contextMenus`: **no** pide leer todos los sitios, porque solo toca la pestaña
-donde haces el gesto. Manifest V3 y TypeScript. Extensión y host van en un repo
-nuevo, `kryptopass-extension`; como KRunner, el host se instala junto a la app.
+El icono necesita permiso para leer las páginas, y se pide aparte, como opcional.
+Sin él basta con `activeTab`, `scripting`, `nativeMessaging` y `contextMenus`, que
+solo tocan la pestaña del gesto. Manifest V3 y TypeScript. Extensión y host van en
+un repo nuevo, `kryptopass-extension`; como KRunner, el host se instala junto a la
+app.
 
 ## Interfaz nueva del bus: `org.kryptopass.Vault.Fill`
 
-Un solo método, de nivel 3:
+| Método | Devuelve | Nivel |
+|---|---|---|
+| `Has(origen)` | si hay cuentas; ni cuántas ni cuáles | 2 |
+| `Fill(origen, campos)` | descriptor de archivo con los valores | 3 |
 
-`Fill(origen, campos)` → descriptor de archivo con los valores
-
-- El dueño busca, muestra el panel si hace falta y responde. La extensión nunca
-  recibe qué cuentas hay, solo los valores de la elegida.
+- `Has` se pregunta al entrar en un campo de acceso, nunca al cargar la página.
+- El dueño busca, pregunta si hace falta y responde. La extensión nunca recibe la
+  lista de cuentas, solo los valores de la elegida.
 - El índice en memoria guarda solo hosts. Antes de entregar se abre el elemento y
   se comprueban sus URL completas.
 - Los valores viajan por una tubería, como `Items.Read`, nunca en el mensaje.
@@ -74,7 +94,7 @@ Un solo método, de nivel 3:
 | Coincidencia | Ejemplo | Qué pasa |
 |---|---|---|
 | Exacta: esquema, host y puerto | `https://example.org` en los dos | Se ofrece y se recuerda |
-| Mismo dominio registrable | `admin.example.org` con `example.org` | Va aparte en el panel y nunca se recuerda |
+| Mismo dominio registrable | `admin.example.org` con `example.org` | Se ofrece con su dirección y nunca se recuerda |
 | Otra | `example.org.evil.com` | No se ofrece |
 
 - El dominio registrable sale de la Public Suffix List, con sus sufijos
@@ -87,7 +107,7 @@ Un solo método, de nivel 3:
 
 ## Qué se recuerda
 
-- **Navegador + sitio + cuenta**, hasta bloquear. Rellenar sin panel exige además
+- **Navegador + sitio + cuenta**, hasta bloquear. Rellenar sin aviso exige además
   que sea la única cuenta de ese sitio.
 - El navegador se identifica por el ejecutable del proceso padre del host, leído
   por el dueño en `/proc`. No cuenta lo que digan el host o la extensión.
@@ -98,24 +118,18 @@ Un solo método, de nivel 3:
 | Ataque | Defensa |
 |---|---|
 | La página finge ser otro sitio | El origen lo pone el navegador; el dueño lo compara |
-| Clic engañado sobre un menú invisible | No hay menú ni botón en la página; el gesto es del navegador y el panel, de Plasma |
-| La página pide sin que nadie toque nada | No puede: no hay código de la extensión en ella hasta el gesto |
-| XSS o subdominio tomado | Host exacto; otro subdominio pasa siempre por el panel |
-| Extensión comprometida | No puede listar cuentas; solo recibe la elegida o las recordadas |
+| Clic engañado sobre el icono | Solo cuentan clics reales, con el icono visible y sin nada encima. Si no se puede comprobar, sale la notificación, que la página no toca |
+| La página pide sin que nadie toque nada | Solo eventos `isTrusted`, una petición a la vez |
+| XSS o subdominio tomado | Host exacto; otro subdominio pregunta siempre |
+| Extensión comprometida | No puede listar cuentas; sabe si un sitio tiene alguna y solo recibe la elegida o las recordadas |
 | Otro programa arranca el host | Se rechaza si su padre no es un navegador admitido |
 
 **Lo que no cubre.** Un programa malicioso con tu mismo usuario puede manipular
 el navegador o su perfil. Una página comprometida puede leer lo que se rellena
 en ella.
 
-## Lo que se pierde
-
-El panel no sale pegado al campo. En Wayland una app no puede colocarse sobre un
-punto de la ventana de otra, así que aparece arriba, como KRunner. Tampoco hay
-menú solo con pulsar en el campo: hace falta el gesto.
-
-Descartado el 2026-12-23: el icono dentro del campo. Molesta en cada formulario
-y obligaría a pedir permiso para leer todos los sitios.
+La página puede ver que el icono aparece, y con ello que usas KryptoPass y tienes
+una cuenta en ese mismo sitio.
 
 ## Avisos
 
@@ -128,14 +142,14 @@ y obligaría a pedir permiso para leer todos los sitios.
 
 - Un puerto abierto con `connectNative`, no un proceso por petición. Mantiene
   vivo el service worker; si el host muere, se reconecta.
-- Objetivo, por medir: panel en menos de 100 ms y relleno en menos de 300 ms con
+- Objetivo, por medir: icono en menos de 100 ms y relleno en menos de 300 ms con
   la clave ya desbloqueada en GnuPG.
 
 ## Fases
 
 | Fase | Entrega | Se da por hecha cuando |
 |---|---|---|
-| 1 | Crate de sitios, `Fill`, panel, host y extensión: usuario y contraseña | Un login real funciona en Brave con una y con varias cuentas, y bloqueado |
+| 1 | Crate de sitios, `Fill`, notificación, host y extensión con icono: usuario y contraseña | Un login real funciona en Brave con una y con varias cuentas, y bloqueado |
 | 2 | Código de verificación, logins en dos pasos y avisos | Un login con 2FA entra solo con el atajo |
 | 3 | Firefox | Igual que 1 y 2 en Firefox |
 | 4 | Guardar y actualizar cuentas; generar contraseña | Necesita `Items.Create` y `Update` (nivel 4) |
@@ -150,9 +164,10 @@ de forma normal; quedan sin soporte por ahora.
 
 ## Por comprobar al empezar
 
-- Panel con LayerShellQt: que reciba el teclado sin token de activación y que, al
-  cerrarse, el foco vuelva al campo. Sin él, una ventana normal podría quedar
-  detrás del navegador.
+- Notificaciones: que no dejen el sitio ni la cuenta en el historial de Plasma, y
+  qué hacer con «No molestar».
+- Que al pulsar en la notificación el foco vuelva al campo.
+- Detectar en cada navegador si el icono está tapado.
 - Un atajo por defecto que no choque con los del navegador.
 - El ejecutable real de cada navegador: `/usr/bin/brave-origin` es un script.
 - Que pasar los valores por el host no deje copias en disco ni en logs.
