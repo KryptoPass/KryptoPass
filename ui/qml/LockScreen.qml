@@ -23,6 +23,13 @@ Rectangle {
             Qt.callLater(unlockButton.forceActiveFocus);
     }
 
+    // The window may be shown again long after this cover was.
+    readonly property bool inUse: visible && Window.active
+    onInUseChanged: {
+        if (inUse)
+            unlockButton.forceActiveFocus();
+    }
+
     // Swallows pointer input so nothing behind the cover reacts.
     MouseArea {
         anchors.fill: parent

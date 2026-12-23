@@ -348,6 +348,29 @@ Controls.ApplicationWindow {
         forceQuit = true;
         close();
     }
+    // Unlocking for another program shows only GnuPG's prompt; this window
+    // appears when there is something to explain.
+    property bool unlockingForBus: false
+    function unlockForBus() {
+        if (store.controller.setupRequired) {
+            handleTrayAction("show");
+            shell.reportUnlockDismissed();
+            return;
+        }
+        root.unlockingForBus = true;
+        unlockVault();
+        Qt.callLater(settleUnlockForBus);
+    }
+    function settleUnlockForBus() {
+        if (!root.unlockingForBus || store.controller.unlocking)
+            return;
+        root.unlockingForBus = false;
+        if (!store.controller.locked)
+            return;
+        shell.reportUnlockDismissed();
+        if (store.controller.errorMessage.length > 0)
+            handleTrayAction("show");
+    }
     // How the window goes back once unlocked, when it only appeared because another
     // program asked for it. `Window.AutomaticVisibility` leaves it open.
     property int afterUnlock: Window.AutomaticVisibility
@@ -358,7 +381,9 @@ Controls.ApplicationWindow {
             handleTrayAction("show");
             if (store.controller.locked && (before === Window.Hidden || before === Window.Minimized))
                 root.afterUnlock = before;
-        } else if (action === "show")
+        } else if (action === "unlock")
+            unlockForBus();
+        else if (action === "show")
             handleTrayAction("show");
         else if (action === "newItem")
             handleTrayAction("newEntry");
@@ -536,6 +561,9 @@ Controls.ApplicationWindow {
                     root.visibility = root.afterUnlock;
                 root.afterUnlock = Window.AutomaticVisibility;
             }
+        }
+        function onUnlockingChanged() {
+            Qt.callLater(root.settleUnlockForBus);
         }
         function onPassphraseKept() {
             root.notify(KI18n.i18n("One of your keys is still unlocked in GnuPG. KryptoPass will try to lock it again."), "error", 10000);

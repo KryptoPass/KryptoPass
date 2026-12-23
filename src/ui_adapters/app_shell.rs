@@ -113,6 +113,11 @@ pub mod qobject {
         #[cxx_name = "setTrayLocked"]
         fn set_tray_locked(self: Pin<&mut Self>, locked: bool);
 
+        /// The unlock that `org.kryptopass.Vault` asked for did not happen.
+        #[qinvokable]
+        #[cxx_name = "reportUnlockDismissed"]
+        fn report_unlock_dismissed(self: &Self);
+
         /// Action chosen in the tray menu; emitted as `trayActionRequested` for QML.
         #[qinvokable]
         #[cxx_name = "receiveTrayAction"]
@@ -335,6 +340,10 @@ impl qobject::ShellController {
     pub fn set_tray_locked(self: Pin<&mut Self>, locked: bool) {
         crate::ui_adapters::native_ffi::ffi::set_system_tray_locked(locked);
         crate::vault_bus::set_locked(locked);
+    }
+
+    pub fn report_unlock_dismissed(&self) {
+        crate::vault_bus::unlock_dismissed();
     }
 
     pub fn receive_tray_action(self: Pin<&mut Self>, action: &QString) {

@@ -72,6 +72,9 @@ Window {
             root.answer(account.position);
     }
 
+    // On its own: a window with a parent waits for it, and the main one is
+    // usually hidden in the tray.
+    transientParent: null
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
     title: KI18n.i18nc("@title:window", "Choose Account")

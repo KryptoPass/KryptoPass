@@ -149,6 +149,17 @@ pub fn set_krunner_confirmation(value: &str) {
     }
 }
 
+/// The passphrase was not given: whoever waited for the unlock stops.
+pub fn unlock_dismissed() {
+    if let Some(service) = slot()
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .as_ref()
+    {
+        service.unlock_dismissed();
+    }
+}
+
 /// Takes the bus name. A second owner (another instance with
 /// `--new-instance`) fails here and runs without it.
 pub fn start() {
