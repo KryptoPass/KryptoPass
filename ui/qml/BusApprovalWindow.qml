@@ -82,11 +82,11 @@ Controls.ApplicationWindow {
                 clicked();
         }
 
-        // The accent marks only the recommended permission. Everything else is
+        // A tint of the accent marks only the recommended permission. Everything else is
         // neutral, and denying is never shown as a danger.
         readonly property bool recommended: choice === root.mainAnswer && choice !== "deny"
-        readonly property color fill: recommended ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
-        readonly property color ink: recommended ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+        readonly property color fill: recommended ? Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.25) : Kirigami.Theme.backgroundColor
+        readonly property color ink: Kirigami.Theme.textColor
 
         Kirigami.Theme.colorSet: Kirigami.Theme.Button
         Kirigami.Theme.inherit: false
@@ -105,8 +105,8 @@ Controls.ApplicationWindow {
         background: Rectangle {
             radius: Kirigami.Units.cornerRadius
             color: Kirigami.ColorUtils.linearInterpolation(answerButton.fill, answerButton.ink, answerButton.down ? 0.2 : answerButton.hovered ? 0.1 : 0)
-            border.width: answerButton.activeFocus ? 2 : 1
-            border.color: answerButton.activeFocus && !answerButton.recommended ? Kirigami.Theme.focusColor : Kirigami.ColorUtils.linearInterpolation(answerButton.fill, answerButton.ink, answerButton.activeFocus ? 0.6 : 0.25)
+            border.width: 1
+            border.color: answerButton.activeFocus ? Kirigami.Theme.highlightColor : Kirigami.ColorUtils.linearInterpolation(answerButton.fill, answerButton.ink, 0.25)
         }
         onClicked: root.answer(choice)
         Keys.onReturnPressed: event => activate(event)
@@ -117,9 +117,9 @@ Controls.ApplicationWindow {
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowStaysOnTopHint
     modality: Qt.NonModal
     title: KI18n.i18nc("@title:window", "Access to the Vault")
-    width: Kirigami.Units.gridUnit * 30
-    height: content.implicitHeight + Kirigami.Units.largeSpacing * 2
-    minimumWidth: Kirigami.Units.gridUnit * 24
+    width: Kirigami.Units.gridUnit * 25
+    height: content.implicitHeight + content.anchors.margins * 2
+    minimumWidth: Kirigami.Units.gridUnit * 22
     x: screen.virtualX + Math.round((screen.width - width) / 2)
     y: screen.virtualY + Math.round((screen.height - height) / 2)
     visible: !!current
@@ -156,54 +156,42 @@ Controls.ApplicationWindow {
     ColumnLayout {
         id: content
         anchors.fill: parent
-        anchors.margins: Kirigami.Units.largeSpacing
-        spacing: Kirigami.Units.largeSpacing
+        anchors.margins: Kirigami.Units.gridUnit
+        spacing: Kirigami.Units.gridUnit
 
-        RowLayout {
+        ColumnLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
 
-            Kirigami.Icon {
-                Layout.alignment: Qt.AlignTop
-                source: root.secret ? "dialog-password" : "system-search"
-                implicitWidth: Kirigami.Units.iconSizes.medium
-                implicitHeight: Kirigami.Units.iconSizes.medium
-            }
-
-            ColumnLayout {
+            Kirigami.Heading {
                 Layout.fillWidth: true
-                spacing: Kirigami.Units.smallSpacing
-
-                Kirigami.Heading {
-                    Layout.fillWidth: true
-                    level: 3
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    text: root.question
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    text: root.secret ? KI18n.i18nc("@info %1 program", "%1 · until you lock the vault", root.programName) : KI18n.i18nc("@info %1 program", "%1 · always allowed from now on", root.programName)
-                }
-                // Another program's path helps to decide; ours is already known.
-                Controls.Label {
-                    Layout.fillWidth: true
-                    visible: !root.ownProgram && root.programPath.length > 0
-                    textFormat: Text.PlainText
-                    wrapMode: Text.WrapAnywhere
-                    color: Kirigami.Theme.disabledTextColor
-                    font: Kirigami.Theme.smallFont
-                    text: root.programPath
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    color: Kirigami.Theme.disabledTextColor
-                    font: Kirigami.Theme.smallFont
-                    text: root.secret ? KI18n.i18nc("@info", "Allowing an item includes its password, username and verification code.") : KI18n.i18nc("@info", "Titles, usernames, sites and folders; never passwords.")
-                }
+                level: 3
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: root.question
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: root.secret ? KI18n.i18nc("@info %1 program", "%1 · until you lock the vault", root.programName) : KI18n.i18nc("@info %1 program", "%1 · always allowed from now on", root.programName)
+            }
+            // Another program's path helps to decide; ours is already known.
+            Controls.Label {
+                Layout.fillWidth: true
+                visible: !root.ownProgram && root.programPath.length > 0
+                textFormat: Text.PlainText
+                wrapMode: Text.WrapAnywhere
+                color: Kirigami.Theme.disabledTextColor
+                font: Kirigami.Theme.smallFont
+                text: root.programPath
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: Kirigami.Theme.disabledTextColor
+                font: Kirigami.Theme.smallFont
+                text: root.secret ? KI18n.i18nc("@info", "Allowing an item includes its password, username and verification code.") : KI18n.i18nc("@info", "Titles, usernames, sites and folders; never passwords.")
             }
         }
 
