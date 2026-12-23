@@ -1,6 +1,7 @@
 #pragma once
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 // Native preferences. They share <component name>rc (`org.kryptopass.desktoprc`)
 // with the shortcuts that KActionCollection saves; every key lives here.
@@ -23,5 +24,15 @@ inline constexpr auto kOnlineServices = "OnlineServices";
 inline KConfigGroup group(const char *name)
 {
     return KSharedConfig::openConfig()->group(QLatin1String(name));
+}
+
+// Writes the group to disk before returning; false if it could not.
+inline bool save(KConfigGroup &group)
+{
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    return group.syncNow();
+#else
+    return group.sync();
+#endif
 }
 }

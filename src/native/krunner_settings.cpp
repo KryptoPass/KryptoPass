@@ -17,6 +17,6 @@ void set_krunner_copy_confirmation(const QString &value)
 {
     auto group = settings::group(settings::kSecurityGroup);
     group.writeEntry(settings::kKRunnerCopyConfirmation, value);
-    group.sync();
+    settings::save(group);
 }
 }

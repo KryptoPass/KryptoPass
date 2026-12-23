@@ -189,7 +189,7 @@ void set_idle_lock_seconds(int seconds)
     seconds = std::clamp(seconds, 0, kMaximumIdleSeconds);
     auto group = settings::group(settings::kSecurityGroup);
     group.writeEntry(settings::kIdleLockSeconds, seconds);
-    group.sync();
+    settings::save(group);
     if (monitor) {
         monitor->setIdleSeconds(seconds);
     }

@@ -197,7 +197,7 @@ void set_show_tray_icon(bool enabled)
 {
     auto group = settings::group(settings::kGeneralGroup);
     group.writeEntry(settings::kShowTrayIcon, enabled);
-    group.sync();
+    settings::save(group);
     set_system_tray_enabled(enabled);
 }
 
@@ -210,6 +210,6 @@ void set_close_to_tray(bool enabled)
 {
     auto group = settings::group(settings::kGeneralGroup);
     group.writeEntry(settings::kCloseToTray, enabled);
-    group.sync();
+    settings::save(group);
 }
 }

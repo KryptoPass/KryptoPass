@@ -14,7 +14,7 @@ bool save_online_settings(const QString &json)
 {
     auto group = settings::group(settings::kOpenPgpGroup);
     group.writeEntry(settings::kOnlineServices, json);
-    return group.sync();
+    return settings::save(group);
 }
 
 bool open_online_url(const QString &url)

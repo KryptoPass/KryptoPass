@@ -227,7 +227,7 @@ void set_auto_clear_seconds(int seconds)
 {
     auto group = settings::group(settings::kSecurityGroup);
     group.writeEntry(settings::kClipboardAutoClearSeconds, boundedSeconds(seconds));
-    group.sync();
+    settings::save(group);
     if (auto *clipboardGuard = guard()) {
         clipboardGuard->setAutoClearSeconds(seconds);
     }
