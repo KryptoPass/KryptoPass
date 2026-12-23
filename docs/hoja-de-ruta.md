@@ -115,10 +115,13 @@ Plan de OpenPGP y núcleo compartido con Android en
 
 1. **Empaquetado**: AUR, Flatpak y F-Droid. KRunner es un paquete aparte y debe
    quedar junto al binario de la app.
-2. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
+2. **`release.yml`** descarga solo Desktop y necesita `kryptopass-core` al lado:
+   descargarlo fijado a un commit. Decidir si KRunner se publica en el mismo
+   paquete o desde su repo.
+3. **Navegador**: diseñar de cero la extensión y su integración. El prototipo
    salió de la app y queda como referencia en el repo `kryptopass-browser`.
-3. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
-4. **Más idiomas** en Desktop.
+4. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
+5. **Más idiomas** en Desktop.
 
 ## P5. Después de la v1.0
 
