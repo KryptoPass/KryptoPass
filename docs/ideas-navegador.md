@@ -43,8 +43,11 @@ muy pedido. No hay datos de qué prefiere la mayoría.
   ([cita][codigo]).
 - Apple tiene una API para que un gestor rellene. En Firefox solo consta una idea
   antigua ([1324919][firefox]); en Chromium no se encontró nada.
-- El proceso real de Brave Origin es `/opt/brave-origin-bin/brave-origin`; lo de
-  `/usr/bin` es un script.
+- El proceso real de Brave Origin es `/opt/brave-origin-bin/brave`; los dos
+  `brave-origin` son scripts.
+- `Ctrl+Shift+L` no se puede asignar en Brave Origin; `Alt+K` sí.
+- El permiso sobrevive a los cambios de página de un login de tres pantallas y se
+  pierde al ir a otro sitio (probado con el prototipo).
 
 ## Riesgo de la idea 1
 

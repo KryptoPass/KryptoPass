@@ -2,7 +2,8 @@
 
 Propuesta del 2026-12-22, sin aprobar ni implementar. Sustituye al prototipo
 archivado en `kryptopass-browser` y no reutiliza su protocolo.
-Ideas e investigación: [`ideas-navegador.md`](ideas-navegador.md).
+Ideas e investigación: [`ideas-navegador.md`](ideas-navegador.md). Prototipo con
+cuentas inventadas y WXT: repo `kryptopass-extension`.
 
 **Principio:** la extensión solo pone un icono en el campo, y solo cuando sirve.
 Elegir, permitir, desbloquear y avisar es de KryptoPass, con notificaciones de
@@ -169,8 +170,8 @@ de forma normal; quedan sin soporte por ahora.
   qué hacer con «No molestar».
 - Que al pulsar en la notificación el foco vuelva al campo.
 - Detectar en cada navegador si el icono está tapado.
-- Un atajo por defecto que no choque con los del navegador.
-- El ejecutable real de cada navegador: `/usr/bin/brave-origin` es un script.
+- El ejecutable real de cada navegador; el de Brave Origin es
+  `/opt/brave-origin-bin/brave`.
 - Que pasar los valores por el host no deje copias en disco ni en logs.
 
 ## Fuentes
