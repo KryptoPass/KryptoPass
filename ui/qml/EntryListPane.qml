@@ -33,6 +33,11 @@ Controls.Pane {
     // Only a failed load counts: a refused save or move is shown by the editor or dialog that
     // made it, never as "the vault did not load".
     readonly property bool loadFailed: keysMode ? !!keyStore.controller.loadError : !!storeAdapter.controller.loadError
+    signal deletedElsewhereRequested
+    // Items other devices deleted that can still be restored, and how many arrived unseen.
+    property int recoverableCount: 0
+    property int newlyDeleted: 0
+    signal newlyDeletedSeen
     readonly property bool trashView: !keysMode && activeStore.scope === "trash"
     readonly property bool hasCopyActions: !!copyUsernameAction || !!copyPasswordAction || !!copyTotpAction
     readonly property bool hasVaultEntryActions: !!editAction || !!moveAction || !!favoriteAction || !!trashAction
@@ -179,6 +184,16 @@ Controls.Pane {
                     verticalAlignment: Text.AlignVCenter
                 }
                 Controls.ToolButton {
+                    visible: root.trashView
+                    enabled: !root.storeAdapter.controller.locked && !root.storeAdapter.controller.busy
+                    text: root.recoverableCount > 0 ? KI18n.i18nc("@action:button", "Deleted on Other Devices (%1)…", root.recoverableCount) : KI18n.i18nc("@action:button", "Deleted on Other Devices…")
+                    display: Controls.AbstractButton.IconOnly
+                    icon.name: "edit-undo-history"
+                    onClicked: root.deletedElsewhereRequested()
+                    Controls.ToolTip.visible: hovered || visualFocus
+                    Controls.ToolTip.text: text
+                }
+                Controls.ToolButton {
                     visible: !root.keysMode
                     checkable: true
                     checked: root.storeAdapter.sortDescending
@@ -190,6 +205,26 @@ Controls.Pane {
                     Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Change sort order")
                 }
             }
+        }
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.smallSpacing
+            visible: !root.keysMode && root.newlyDeleted > 0 && !root.storeAdapter.controller.locked
+            type: Kirigami.MessageType.Information
+            text: KI18n.i18np("Another device deleted %1 item.", "Another device deleted %1 items.", root.newlyDeleted)
+            actions: [
+                Kirigami.Action {
+                    text: KI18n.i18nc("@action:button", "Review…")
+                    icon.name: "edit-undo-history"
+                    enabled: !root.storeAdapter.controller.busy
+                    onTriggered: root.deletedElsewhereRequested()
+                },
+                Kirigami.Action {
+                    text: KI18n.i18nc("@action:button", "Dismiss")
+                    icon.name: "dialog-close"
+                    onTriggered: root.newlyDeletedSeen()
+                }
+            ]
         }
         Controls.Label {
             Layout.fillWidth: true

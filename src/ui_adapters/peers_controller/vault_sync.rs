@@ -7,6 +7,44 @@ fn sync_profile_message() -> String {
     i18n!("The sync settings could not be saved. Try again.")
 }
 
+fn certification_message(error: &anyhow::Error) -> String {
+    match error.downcast_ref::<kryptopass_openpgp::Error>() {
+        Some(kryptopass_openpgp::Error::Canceled) => {
+            i18n!("Sync needs the key's passphrase to authorize this computer.")
+        }
+        _ => i18n!("This computer could not be authorized with that key. Try again."),
+    }
+}
+
+fn sync_fingerprint(key: &str) -> Option<kryptopass_sync::Fingerprint> {
+    KeyFingerprint::parse(key)
+        .ok()
+        .and_then(|key| hex_bytes(key.as_str()))
+        .and_then(|bytes| kryptopass_sync::Fingerprint::new(bytes).ok())
+}
+
+/// Authorizes this computer with each key, then saves the choice: a key that
+/// did not certify it would sync nothing.
+fn select_keys(directory: &std::path::Path, peer: &str, keys: Vec<String>) -> Result<(), String> {
+    let certifying: Vec<_> = keys
+        .iter()
+        .filter_map(|key| sync_fingerprint(key))
+        .collect();
+    // Turning Sync off needs neither the vault nor a passphrase.
+    if !certifying.is_empty() {
+        crate::vault_access::certify_this_device(&certifying).map_err(|error| {
+            tracing::warn!(error = %format!("{error:#}"), "This computer was not certified for Sync");
+            certification_message(&error)
+        })?;
+    }
+    SyncSelection::in_profile(directory)
+        .set(peer, keys)
+        .map_err(|error| {
+            tracing::warn!(error = %format!("{error:#}"), "Vault sync selection not saved");
+            sync_profile_message()
+        })
+}
+
 fn indexing_failed_message() -> String {
     i18n!("Received changes could not be shown. KryptoPass will try again.")
 }
@@ -29,12 +67,7 @@ pub(super) fn sync_binding(
     }
     let keys: Vec<kryptopass_sync::Fingerprint> = keys
         .iter()
-        .filter_map(|key| {
-            KeyFingerprint::parse(key)
-                .ok()
-                .and_then(|key| hex_bytes(key.as_str()))
-                .and_then(|bytes| kryptopass_sync::Fingerprint::new(bytes).ok())
-        })
+        .filter_map(|key| sync_fingerprint(key))
         .collect();
     let binding = (|| -> anyhow::Result<_> {
         let identity = crate::vault_access::identity()?;
@@ -45,6 +78,7 @@ pub(super) fn sync_binding(
         Ok(kryptopass_devices::SyncSessionBinding::new(
             Box::new(crate::vault_access::open_sync_store()?),
             Box::new(trust),
+            Box::new(crate::vault_access::key_trust()),
             keys,
         )
         .with_automatic_rounds())
@@ -56,6 +90,41 @@ pub(super) fn sync_binding(
             None
         }
     }
+}
+
+/// Which keys certify this computer and each peer, as JSON for QML:
+/// `{"local": {...}, "devices": {"<id>": {"certified", "revoked", "setAside"}}, "recoverable"}`.
+fn sync_standing_json(peers: &[DeviceId]) -> Option<String> {
+    let standing = crate::vault_access::sync_standing(peers)
+        .inspect_err(|error| {
+            tracing::warn!(error = %format!("{error:#}"), "Sync certificates unreadable");
+        })
+        .ok()?;
+    let hex = |keys: &[kryptopass_sync::Fingerprint]| -> Vec<String> {
+        keys.iter()
+            .map(|key| kryptopass_peers::hex(key.as_bytes()).to_uppercase())
+            .collect()
+    };
+    let entry = |device: &crate::vault_access::DeviceStanding| {
+        serde_json::json!({
+            "certified": hex(&device.certified),
+            "revoked": hex(&device.revoked),
+            "setAside": device.set_aside,
+        })
+    };
+    let devices: serde_json::Map<String, serde_json::Value> = peers
+        .iter()
+        .map(DeviceId::to_string)
+        .zip(standing.devices.iter().map(entry))
+        .collect();
+    Some(
+        serde_json::json!({
+            "local": entry(&standing.local),
+            "devices": devices,
+            "recoverable": standing.recoverable,
+        })
+        .to_string(),
+    )
 }
 
 pub(super) fn sync_binder(directory: PathBuf) -> kryptopass_peers::SyncBinder {
@@ -87,6 +156,9 @@ impl qobject::PeersController {
         keys: Option<Vec<KeyFingerprint>>,
     ) {
         let enabled = keys.is_some();
+        if *self.vault_sync_busy() {
+            return;
+        }
         let Some(peer) = parse_device_id(&device_id.to_string()) else {
             return;
         };
@@ -98,6 +170,7 @@ impl qobject::PeersController {
         };
         self.as_mut().set_vault_sync_failed(false);
         self.as_mut().set_vault_sync_message(QString::default());
+        self.as_mut().set_vault_sync_busy(true);
         let thread = self.qt_thread();
         std::thread::spawn(move || {
             let keys = keys
@@ -105,12 +178,7 @@ impl qobject::PeersController {
                 .iter()
                 .map(|key| key.as_str().to_owned())
                 .collect();
-            let result = SyncSelection::in_profile(&directory)
-                .set(&peer.to_string(), keys)
-                .map_err(|error| {
-                    tracing::warn!(error = %format!("{error:#}"), "Vault sync selection not saved");
-                    sync_profile_message()
-                });
+            let result = select_keys(&directory, &peer.to_string(), keys);
             tracing::info!(
                 enabled,
                 failed = result.is_err(),
@@ -118,6 +186,7 @@ impl qobject::PeersController {
             );
             let failed = result.is_err();
             let _ = thread.queue(move |mut object| {
+                object.as_mut().set_vault_sync_busy(false);
                 object.as_mut().set_vault_sync_failed(failed);
                 object.as_mut().set_vault_sync_message(match result {
                     Ok(()) if enabled => QString::from(i18n!(
@@ -152,6 +221,8 @@ impl qobject::PeersController {
                 object.as_mut().set_vault_mirror_active(false);
                 match result {
                     Ok(report) => {
+                        // Certificates and set-aside changes arrive in the sessions too.
+                        object.as_mut().refresh_vault_sync_peers();
                         let indexed = report.indexed;
                         object.as_mut().set_vault_sync_failed(false);
                         if object.vault_sync_message().to_string() == indexing_failed_message() {
@@ -237,33 +308,40 @@ impl qobject::PeersController {
         else {
             return;
         };
+        self.as_mut().set_vault_sync_busy(true);
         let thread = self.qt_thread();
         std::thread::spawn(move || {
             let selection = SyncSelection::in_profile(&directory);
             let device = peer.to_string();
-            let result = selection.add(&device, key.as_str()).and_then(|added| {
-                // Not added: either it already syncs or the device does not sync yet.
-                let start = !added && sent.sync && selection.keys(&device)?.is_empty();
-                if start {
-                    selection.set(&device, vec![key.as_str().to_owned()])?;
-                }
-                Ok((added, start))
-            });
+            let result = selection
+                .keys(&device)
+                .map_err(|error| {
+                    tracing::warn!(error = %format!("{error:#}"), "Sync selection unreadable");
+                    sync_profile_message()
+                })
+                .and_then(|mut keys| {
+                    // Already synced, or the person left Sync out.
+                    let present = keys
+                        .iter()
+                        .any(|known| known.eq_ignore_ascii_case(key.as_str()));
+                    if present || (keys.is_empty() && !sent.sync) {
+                        return Ok(None);
+                    }
+                    let start = keys.is_empty();
+                    keys.push(key.as_str().to_owned());
+                    select_keys(&directory, &device, keys).map(|()| Some(start))
+                });
             tracing::info!(added = ?result.as_ref().ok(), failed = result.is_err(), "Vault sync: key added after sending it to the phone");
             let (started, message) = match result {
-                Ok((false, false)) => return,
-                Ok((_, started)) => (Some(started), String::new()),
-                Err(error) => {
-                    tracing::warn!(error = %format!("{error:#}"), "Vault sync selection not saved");
-                    (
-                        None,
-                        i18n!(
-                            "The key was sent, but sync was not turned on. Turn it on in this device."
-                        ),
-                    )
-                }
+                Ok(None) => (Some(false), String::new()),
+                Ok(Some(start)) => (Some(start), String::new()),
+                Err(message) => (
+                    None,
+                    i18n!("The key was sent, but sync was not turned on. %1", message),
+                ),
             };
             let _ = thread.queue(move |mut object| {
+                object.as_mut().set_vault_sync_busy(false);
                 object.as_mut().set_vault_sync_failed(started.is_none());
                 object
                     .as_mut()
@@ -337,6 +415,7 @@ impl qobject::PeersController {
             .collect();
         let thread = self.qt_thread();
         std::thread::spawn(move || {
+            let standing = sync_standing_json(&peers);
             let selections: Vec<(DeviceId, Vec<String>)> = peers
                 .into_iter()
                 .map(|peer| {
@@ -360,6 +439,11 @@ impl qobject::PeersController {
                 object
                     .as_mut()
                     .set_vault_sync_keys(QString::from(keys_json));
+                if let Some(standing) = standing {
+                    object
+                        .as_mut()
+                        .set_vault_sync_standing(QString::from(standing));
+                }
                 object.as_mut().set_vault_sync_peers(enabled);
             });
         });

@@ -9,8 +9,10 @@ comprueba en el código antes de anotarlo.
 
 ## P0. Lo que bloquea la v1.0
 
-1. **Verificación en verde**: dos pruebas aún esperan que Sync rechace a un
-   autor desconocido. Deben comprobar que se acepta (Core y Android).
+1. **Dispositivos certificados en Sync**: hoy un dispositivo vinculado puede
+   borrar o cambiar registros en nombre de un autor inventado. Diseño en
+   `sin-revisar/sync/contrato.md` §4 y §5.1. Hecho en Core y Desktop. Falta
+   Android, convertir la bóveda actual y probarlo entre dos dispositivos.
 2. **Revisión de seguridad dirigida**, un área cada vez, empezando por la
    transferencia de claves privadas (ya activa en las versiones instaladas).
    Después: emparejamiento, confianza entre dispositivos, bus de D-Bus y
@@ -24,6 +26,16 @@ comprueba en el código antes de anotarlo.
 5. **Caché de favicons**: guarda en disco la imagen de cada sitio con un nombre
    derivado del dominio sin sal, así que revela en qué sitios hay cuenta.
 6. **`unsafe` en Desktop con el mismo estándar que Core.**
+7. **Programas suplantados en D-Bus**: un programa podía mostrar la ruta de otro
+   desde un espacio de montaje propio. Core y KRunner ya comparan el archivo;
+   falta instalarlo y probarlo con la app en marcha. No frena `LD_PRELOAD`: falta
+   confirmar el primer uso de cada programa tras desbloquear, también los
+   propios, y separar copiar de leer.
+8. **Activar desde Ajustes la aprobación con el teléfono**: hoy hay que escribir
+   `pinentry-program` a mano en `gpg-agent.conf`. Al desactivar, o si se
+   desinstala KryptoPass, GnuPG debe seguir pidiendo la contraseña.
+9. **Saturación del relay y de TURN**: 256 conexiones o 128 salas sin autenticar
+   dejan fuera a los demás, y 16 peticiones lentas bloquean las credenciales.
 
 ## P1. Uso diario
 

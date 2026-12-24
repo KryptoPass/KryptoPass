@@ -71,6 +71,22 @@ Controls.ApplicationWindow {
             root.reloadVault();
         }
     }
+    // Items another device deleted while this window was running, until they are reviewed.
+    property int newlyDeleted: 0
+    property int knownRecoverable: -1
+    Connections {
+        target: devicesWindow
+        function onRecoverableCountChanged() {
+            const count = devicesWindow.recoverableCount;
+            if (count < 0)
+                return;
+            if (root.knownRecoverable >= 0 && count > root.knownRecoverable) {
+                root.newlyDeleted += count - root.knownRecoverable;
+                root.reloadVault();
+            }
+            root.knownRecoverable = count;
+        }
+    }
     BusApprovalWindow {
         id: busApprovalWindow
         shellController: shell
@@ -1347,6 +1363,13 @@ Controls.ApplicationWindow {
             focus: true
             onDetailRequested: panes.showPane(2)
             onScopeRequested: scopeId => root.selectScope(false, scopeId)
+            recoverableCount: Math.max(0, devicesWindow.recoverableCount)
+            newlyDeleted: root.newlyDeleted
+            onNewlyDeletedSeen: root.newlyDeleted = 0
+            onDeletedElsewhereRequested: {
+                root.newlyDeleted = 0;
+                deletedElsewhereDialog.open();
+            }
             contextMenuEnabled: !editor.opened && !root.mutationsBlocked
             entryDraggingEnabled: !root.keysMode && !root.mutationsBlocked && !store.controller.locked && !editor.opened && !editor.waitingForEditor
             searchEnabled: search.enabled
@@ -1527,7 +1550,7 @@ Controls.ApplicationWindow {
         keyStore: keys
         headerHeight: root.panelHeaderHeight
         focusedItem: root.activeFocusItem
-        externalModalOpen: devicesWindow.opened || passwordGenerator.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
+        externalModalOpen: devicesWindow.opened || passwordGenerator.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deletedElsewhereDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
         onSaveRequested: function (draftJson) {
             store.controller.saveEntry(draftJson);
         }
@@ -1574,6 +1597,11 @@ Controls.ApplicationWindow {
             root.beginOperation("removeEntry", entryId);
             store.removeEntry(entryId);
         }
+    }
+    DeletedElsewhereDialog {
+        id: deletedElsewhereDialog
+        storeAdapter: store
+        deviceNameFor: deviceId => devicesWindow.deviceNameById(deviceId)
     }
     PasswordGenerator {
         id: passwordGenerator

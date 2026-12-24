@@ -121,7 +121,7 @@ Controls.ScrollView {
                     }
                     Controls.Switch {
                         checked: deviceRow.vaultSyncOn
-                        enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.maintenanceBusy
+                        enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.vaultSyncBusy && !deviceRow.host.controller.maintenanceBusy
                         Accessible.name: KI18n.i18n("Sync the vault with this device")
                         onToggled: {
                             deviceRow.host.setVaultSync(deviceRow.deviceId, checked);
@@ -137,6 +137,20 @@ Controls.ScrollView {
                     wrapMode: Text.Wrap
                     color: Kirigami.Theme.disabledTextColor
                 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    visible: deviceRow.host.controller.vaultSyncBusy
+                    Controls.BusyIndicator {
+                        running: parent.visible
+                        implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                        implicitHeight: implicitWidth
+                    }
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        text: KI18n.i18nc("@info:progress", "Enter the key's passphrase in the GnuPG window.")
+                        wrapMode: Text.Wrap
+                    }
+                }
                 SyncKeyList {
                     id: keyList
                     Layout.fillWidth: true
@@ -144,6 +158,13 @@ Controls.ScrollView {
                     host: deviceRow.host
                     deviceId: deviceRow.deviceId
                     device: deviceRow.modelData
+                }
+                Kirigami.InlineMessage {
+                    readonly property int count: deviceRow.host.syncStanding(deviceRow.deviceId).setAside
+                    Layout.fillWidth: true
+                    visible: count > 0
+                    type: Kirigami.MessageType.Warning
+                    text: KI18n.i18np("%1 change from this device was not applied: it lacks authorization.", "%1 changes from this device were not applied: they lack authorization.", count)
                 }
                 Kirigami.InlineMessage {
                     id: newPhoneKeyMessage
@@ -268,7 +289,7 @@ Controls.ScrollView {
                         text: KI18n.i18nc("@action", "Forget Device…")
                         icon.name: "edit-delete"
                         Kirigami.Theme.textColor: deviceActions.Kirigami.Theme.negativeTextColor
-                        enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.aliasBusy
+                        enabled: !deviceRow.host.controller.busy && !deviceRow.host.controller.aliasBusy && !deviceRow.host.controller.vaultSyncBusy
                         onClicked: deviceRow.host.forgetDevice(deviceRow.modelData)
                     }
                 }

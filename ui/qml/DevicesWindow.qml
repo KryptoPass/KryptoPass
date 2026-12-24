@@ -151,6 +151,12 @@ Controls.ApplicationWindow {
         return String(device.alias || "").length > 0 ? String(device.alias) : String(device.displayName || KI18n.i18nc("@label fallback device name", "Device"));
     }
 
+    // A forgotten device has no name left.
+    function deviceNameById(deviceId) {
+        const device = devices.find(candidate => String(candidate.deviceId) === deviceId);
+        return device ? deviceName(device) : KI18n.i18nc("@label a device that is no longer paired", "Forgotten device");
+    }
+
     function connectionLabel(state) {
         switch (state) {
         case "connected":
@@ -336,6 +342,7 @@ Controls.ApplicationWindow {
         forgetTargetId = String(device.deviceId || "");
         forgetTargetName = deviceName(device);
         resetRequested = false;
+        revokeBox.checked = false;
         deleteDialog.open();
     }
 
@@ -362,6 +369,31 @@ Controls.ApplicationWindow {
             return JSON.parse(controller.vaultSyncKeys)[deviceId] || [];
         } catch (error) {
             return [];
+        }
+    }
+
+    // Which keys certify a device for Sync, or this computer without an identifier:
+    // `{certified, revoked, setAside}`, with upper-case fingerprints. Core verified them.
+    function syncStanding(deviceId) {
+        const none = {
+            certified: [],
+            revoked: [],
+            setAside: 0
+        };
+        try {
+            const all = JSON.parse(controller.vaultSyncStanding);
+            return (deviceId ? all.devices[deviceId] : all.local) || none;
+        } catch (error) {
+            return none;
+        }
+    }
+
+    // Items other devices deleted that can still be restored; -1 until it is known.
+    readonly property int recoverableCount: {
+        try {
+            return JSON.parse(controller.vaultSyncStanding).recoverable ?? -1;
+        } catch (error) {
+            return -1;
         }
     }
 
@@ -1098,10 +1130,31 @@ Controls.ApplicationWindow {
         title: dialog.resetRequested ? KI18n.i18nc("@title:window", "Unpair All Devices?") : KI18n.i18nc("@title:window", "Forget Device?")
         width: Math.min(Kirigami.Units.gridUnit * 24, dialog.width - Kirigami.Units.gridUnit * 2)
         standardButtons: Controls.Dialog.NoButton
-        contentItem: Controls.Label {
-            text: dialog.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. To pair again, first forget this computer on each one.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. To pair it again, first forget this computer on it.", dialog.forgetTargetName)
-            wrapMode: Text.WordWrap
-            textFormat: Text.PlainText
+        // Only a certificate whose private key is here can be taken back.
+        readonly property bool canRevoke: !dialog.resetRequested && dialog.syncStanding(dialog.forgetTargetId).certified.some(id => dialog.keyStore.entries.some(key => key.hasSecret && String(key.id).toUpperCase() === id))
+        contentItem: ColumnLayout {
+            spacing: Kirigami.Units.largeSpacing
+            Controls.Label {
+                Layout.fillWidth: true
+                text: dialog.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. To pair again, first forget this computer on each one.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. To pair it again, first forget this computer on it.", dialog.forgetTargetName)
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+            }
+            Controls.CheckBox {
+                id: revokeBox
+                objectName: "forgetRevoke"
+                Layout.fillWidth: true
+                visible: deleteDialog.canRevoke
+                text: KI18n.i18nc("@option:check", "Lost or stolen: revoke its access")
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                visible: revokeBox.visible && revokeBox.checked
+                text: KI18n.i18n("Your other devices will reject its changes too. This cannot be undone, and asks for your key's passphrase.")
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+                color: Kirigami.Theme.disabledTextColor
+            }
         }
         footer: Controls.DialogButtonBox {
             Controls.Button {
@@ -1115,8 +1168,10 @@ Controls.ApplicationWindow {
                 onClicked: {
                     if (dialog.resetRequested)
                         dialog.controller.resetPairingProfile();
-                    else
-                        dialog.controller.forgetDevice(dialog.forgetTargetId);
+                    else {
+                        dialog.syncMessageDeviceId = dialog.forgetTargetId;
+                        dialog.controller.forgetDevice(dialog.forgetTargetId, deleteDialog.canRevoke && revokeBox.checked);
+                    }
                     deleteDialog.close();
                 }
             }

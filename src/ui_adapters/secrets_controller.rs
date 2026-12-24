@@ -27,6 +27,7 @@ use crate::vault_access::{open_existing_session, open_session};
 
 mod clipboard;
 mod conflicts;
+mod deleted;
 mod detail;
 mod editor;
 mod generator;
@@ -70,6 +71,7 @@ pub mod qobject {
         #[qproperty(QString, version_json, cxx_name = "versionJson", READ, NOTIFY)]
         #[qproperty(QString, editor_json, cxx_name = "editorJson", READ, NOTIFY)]
         #[qproperty(QString, conflict_json, cxx_name = "conflictJson", READ, NOTIFY)]
+        #[qproperty(QString, deleted_json, cxx_name = "deletedJson", READ, NOTIFY)]
         #[qproperty(QString, error_message, cxx_name = "errorMessage", READ, NOTIFY)]
         #[qproperty(
             QString,
@@ -218,6 +220,18 @@ pub mod qobject {
         #[cxx_name = "removeFolder"]
         fn remove_folder(self: Pin<&mut Self>, id: &QString, delete_contents: bool);
         #[qinvokable]
+        #[cxx_name = "loadDeleted"]
+        fn load_deleted(self: Pin<&mut Self>);
+        #[qinvokable]
+        #[cxx_name = "closeDeleted"]
+        fn close_deleted(self: Pin<&mut Self>);
+        #[qinvokable]
+        #[cxx_name = "restoreDeleted"]
+        fn restore_deleted(self: Pin<&mut Self>, version: &QString);
+        #[qinvokable]
+        #[cxx_name = "forgetDeleted"]
+        fn forget_deleted(self: Pin<&mut Self>, version: &QString);
+        #[qinvokable]
         #[cxx_name = "openConflict"]
         fn open_conflict(self: Pin<&mut Self>, id: &QString);
         #[qinvokable]
@@ -327,6 +341,10 @@ pub struct SecretsControllerRust {
     history_item: Option<Item>,
     history_password_revealed: bool,
     conflict_json: QString,
+    /// What other devices deleted; empty while its dialog is closed.
+    deleted_json: QString,
+    /// Drops a listing that ends after its dialog closed or the vault locked.
+    deleted_operation: u64,
     /// The conflict open for merging; its dialog reads it through `conflict_json`.
     conflict: Option<Conflict>,
     conflict_revealed: std::collections::BTreeSet<String>,
@@ -382,6 +400,8 @@ impl Default for SecretsControllerRust {
             history_item: None,
             history_password_revealed: false,
             conflict_json: QString::default(),
+            deleted_json: QString::default(),
+            deleted_operation: 0,
             conflict: None,
             conflict_revealed: std::collections::BTreeSet::new(),
             password_revealed: false,
@@ -686,6 +706,7 @@ impl qobject::SecretsController {
     fn clear_sensitive_state_contents(mut self: Pin<&mut Self>) {
         crate::search::set_locked(true);
         self.as_mut().close_conflict();
+        self.as_mut().close_deleted();
         {
             let mut state = self.as_mut().rust_mut();
             state.selection_operation = state.selection_operation.wrapping_add(1);

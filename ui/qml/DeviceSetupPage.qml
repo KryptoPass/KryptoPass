@@ -23,8 +23,11 @@ Controls.ScrollView {
     property string chosenId: ""
     readonly property var chosenKey: keys.find(key => String(key.id) === chosenId) || keys.find(key => host.keyStore.isPrimary(String(key.id))) || keys[0] || null
     readonly property string fingerprint: chosenKey ? String(chosenKey.id) : ""
-    // The device declared that it already holds this key: only Sync is left.
+    // The device says it already holds this key: only Sync is left. A hint, never proof.
     readonly property bool alreadyThere: (modelData.vaultKeys || []).some(id => String(id).toUpperCase() === fingerprint.toUpperCase())
+    // Core verified the device's certificate for this key.
+    readonly property bool certified: host.syncStanding(deviceId).certified.indexOf(fingerprint.toUpperCase()) >= 0
+    readonly property bool authorizing: host.controller.vaultSyncBusy
     property bool wantsSync: true
     property bool detailsOpen: false
 
@@ -35,7 +38,7 @@ Controls.ScrollView {
     // A session carries one transfer: another one waits here for the new session.
     property bool waitingForSession: false
 
-    readonly property bool idle: !host.controller.busy && !host.controller.syncBusy && !host.controller.maintenanceBusy && !host.controller.syntheticTransferPreparing
+    readonly property bool idle: !host.controller.busy && !authorizing && !host.controller.syncBusy && !host.controller.maintenanceBusy && !host.controller.syntheticTransferPreparing
     readonly property bool canReceive: connected && Number(modelData.keyTransferVersion || 0) > 0
     readonly property bool transferEnded: isFinal(phase)
     readonly property bool sessionReady: canReceive && phase === "ready" && idle
@@ -136,7 +139,7 @@ Controls.ScrollView {
             Layout.margins: Kirigami.Units.gridUnit
             Layout.bottomMargin: 0
             level: 2
-            text: page.stage === "done" ? KI18n.i18nc("@title device setup finished", "%1 is ready", page.deviceName) : KI18n.i18nc("@title", "Set up %1", page.deviceName)
+            text: page.stage === "done" && page.certified && page.syncOn ? KI18n.i18nc("@title device setup finished", "%1 is ready", page.deviceName) : page.stage === "done" && !page.alreadyThere ? KI18n.i18nc("@title device setup, the key was sent", "Key sent to %1", page.deviceName) : KI18n.i18nc("@title", "Set up %1", page.deviceName)
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
         }
@@ -280,7 +283,7 @@ Controls.ScrollView {
             visible: page.stage === "done"
             spacing: Kirigami.Units.largeSpacing
             Repeater {
-                model: [KI18n.i18n("The phone has your key.")].concat(!page.sentWithSync || page.host.controller.vaultSyncFailed ? [] : page.connected ? [KI18n.i18n("Sync is on on this computer.")] : [KI18n.i18n("The vault will sync when the phone reconnects.")])
+                model: (page.certified ? [KI18n.i18n("The phone proved that it has your key.")] : []).concat(!page.sentWithSync || !page.syncOn || page.authorizing || page.host.controller.vaultSyncFailed ? [] : page.connected ? [KI18n.i18n("Sync is on on this computer.")] : [KI18n.i18n("The vault will sync when the phone reconnects.")])
                 delegate: RowLayout {
                     id: doneRow
                     required property string modelData
@@ -301,10 +304,25 @@ Controls.ScrollView {
                     }
                 }
             }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: page.authorizing
+                spacing: Kirigami.Units.largeSpacing
+                Controls.BusyIndicator {
+                    running: page.authorizing
+                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                    implicitHeight: implicitWidth
+                }
+                Controls.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info:progress", "Enter the key's passphrase in the GnuPG window.")
+                    wrapMode: Text.Wrap
+                }
+            }
             Controls.Label {
                 Layout.fillWidth: true
-                visible: page.sentWithSync && !page.host.controller.vaultSyncFailed
-                text: KI18n.i18n("If it is off on the phone, turn it on in Linked devices > this computer.")
+                visible: page.sentWithSync && !page.certified && !page.authorizing && !page.host.controller.vaultSyncFailed
+                text: KI18n.i18n("Now turn on sync on the phone, in Linked devices > this computer.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor

@@ -42,6 +42,8 @@ TestCase {
             property string vaultSyncLockedKey: ""
             property string vaultSyncMessage: ""
             property bool vaultSyncFailed: false
+            property bool vaultSyncBusy: false
+            property string vaultSyncStanding: "{}"
             property bool syntheticTransferPreparing: false
             property string syntheticTransferError: ""
             property string inboundKeyTransfer: "{}"

@@ -117,6 +117,14 @@ pub mod qobject {
             NOTIFY
         )]
         #[qproperty(bool, vault_sync_failed, cxx_name = "vaultSyncFailed", READ, NOTIFY)]
+        #[qproperty(bool, vault_sync_busy, cxx_name = "vaultSyncBusy", READ, NOTIFY)]
+        #[qproperty(
+            QString,
+            vault_sync_standing,
+            cxx_name = "vaultSyncStanding",
+            READ,
+            NOTIFY
+        )]
         #[qproperty(
             bool,
             synthetic_transfer_preparing,
@@ -196,7 +204,7 @@ pub mod qobject {
         fn save_device_alias(self: Pin<&mut Self>, device_id: QString, alias: QString);
         #[qinvokable]
         #[cxx_name = "forgetDevice"]
-        fn forget_device(self: Pin<&mut Self>, device_id: QString);
+        fn forget_device(self: Pin<&mut Self>, device_id: QString, revoke: bool);
         #[qinvokable]
         #[cxx_name = "resetPairingProfile"]
         fn reset_pairing_profile(self: Pin<&mut Self>);
@@ -296,6 +304,8 @@ pub struct PeersControllerRust {
     vault_sync_locked_key: QString,
     vault_sync_message: QString,
     vault_sync_failed: bool,
+    vault_sync_busy: bool,
+    vault_sync_standing: QString,
     vault_mirror_running: bool,
     synthetic_transfer_preparing: bool,
     synthetic_transfer_error: QString,
@@ -367,6 +377,8 @@ impl Default for PeersControllerRust {
             vault_sync_locked_key: QString::default(),
             vault_sync_message: QString::default(),
             vault_sync_failed: false,
+            vault_sync_busy: false,
+            vault_sync_standing: QString::default(),
             vault_mirror_running: false,
             synthetic_transfer_preparing: false,
             synthetic_transfer_error: QString::default(),
@@ -724,6 +736,18 @@ notifying_property!(
     QString
 );
 
+notifying_property!(
+    set_vault_sync_busy,
+    vault_sync_busy,
+    vault_sync_busy_changed,
+    bool
+);
+notifying_property!(
+    set_vault_sync_standing,
+    vault_sync_standing,
+    vault_sync_standing_changed,
+    QString
+);
 notifying_property!(
     set_vault_sync_failed,
     vault_sync_failed,

@@ -284,7 +284,10 @@ impl qobject::PeersController {
     }
 
     /// Explicit local authorization removal; the active peer session is drained first.
-    pub fn forget_device(mut self: Pin<&mut Self>, device_id: QString) {
+    ///
+    /// With `revoke`, its Sync certificates are taken back first: that is final, and the other
+    /// devices learn it. If that fails nothing is forgotten.
+    pub fn forget_device(mut self: Pin<&mut Self>, device_id: QString, revoke: bool) {
         let Some(id) = parse_device_id(&device_id.to_string()) else {
             return;
         };
@@ -297,7 +300,41 @@ impl qobject::PeersController {
             tracing::warn!(reason = "unknown_peer", "Forget device ignored");
             return;
         }
-        self.as_mut().maintain_profile(Some(id));
+        if !revoke {
+            self.as_mut().maintain_profile(Some(id));
+            return;
+        }
+        if *self.vault_sync_busy()
+            || self.rust().maintenance_busy
+            || self.rust().alias_busy
+            || self.rust().sync_busy
+            || self.rust().busy
+        {
+            return;
+        }
+        self.as_mut().set_vault_sync_busy(true);
+        self.as_mut().set_vault_sync_message(QString::default());
+        let thread = self.qt_thread();
+        std::thread::spawn(move || {
+            let result = crate::vault_access::revoke_device(id);
+            let _ = thread.queue(move |mut object| {
+                object.as_mut().set_vault_sync_busy(false);
+                match result {
+                    Ok(revoked) => {
+                        tracing::info!(revoked, "Sync access of a device revoked");
+                        object.as_mut().maintain_profile(Some(id));
+                    }
+                    Err(error) => {
+                        tracing::warn!(error = %format!("{error:#}"), "Sync access of a device not revoked");
+                        object.as_mut().refresh_vault_sync_peers();
+                        object.as_mut().set_vault_sync_failed(true);
+                        object.as_mut().set_vault_sync_message(QString::from(i18n!(
+                            "The access could not be revoked, so the device is still paired. Try again."
+                        )));
+                    }
+                }
+            });
+        });
     }
 
     /// Resets the isolated pairing identity and trust, never the password vault.

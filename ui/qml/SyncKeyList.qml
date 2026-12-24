@@ -18,6 +18,10 @@ ColumnLayout {
     readonly property var syncedKeys: host.vaultSyncKeyIds(deviceId)
     // Keys the phone declared for this connection; null while unknown.
     readonly property var phoneKeys: device.vaultKeys || null
+    // What the certificates say, checked by Core; the declared keys are only a hint.
+    readonly property var standing: host.syncStanding(deviceId)
+    readonly property var localStanding: host.syncStanding("")
+    readonly property bool ready: !host.controller.busy && !host.controller.vaultSyncBusy
     spacing: Kirigami.Units.smallSpacing
     // One row per key that matters for Sync with this device, with what is true of it and
     // what the user can do about it.
@@ -41,12 +45,26 @@ ColumnLayout {
             const onPhone = declared === null ? null : declared.indexOf(id) >= 0;
             let state = "idle";
             let text = "";
-            if (inSet && onPhone === false) {
+            const localRevoked = localStanding.revoked.indexOf(id) >= 0;
+            const authorize = inSet && onDesktop && !localRevoked && localStanding.certified.indexOf(id) < 0;
+            if (inSet && localRevoked) {
+                state = "warning";
+                text = KI18n.i18n("Access of this computer revoked");
+            } else if (inSet && standing.revoked.indexOf(id) >= 0) {
+                state = "warning";
+                text = KI18n.i18n("Access of the phone revoked");
+            } else if (authorize) {
+                state = "warning";
+                text = KI18n.i18n("This computer is not authorized");
+            } else if (inSet && standing.certified.indexOf(id) >= 0) {
+                state = "active";
+                text = KI18n.i18n("Syncing");
+            } else if (inSet && onPhone === false) {
                 state = "warning";
                 text = KI18n.i18n("Missing on the phone");
             } else if (inSet) {
-                state = "active";
-                text = onPhone === null ? KI18n.i18n("Syncing · not checked") : KI18n.i18n("Syncing");
+                state = "waiting";
+                text = KI18n.i18n("Waiting for the phone's authorization");
             } else if (onPhone) {
                 state = onDesktop ? "available" : "idle";
                 text = onDesktop ? KI18n.i18n("Not syncing") : KI18n.i18n("Only on the phone");
@@ -61,6 +79,7 @@ ColumnLayout {
                 state: state,
                 text: text,
                 inSet: inSet,
+                authorize: authorize,
                 canAdd: !inSet && onDesktop && onPhone !== false
             };
         });
@@ -114,17 +133,24 @@ ColumnLayout {
                 }
             }
             Controls.Button {
+                visible: keyRow.modelData.authorize
+                text: KI18n.i18nc("@action:button", "Authorize…")
+                icon.name: "dialog-password"
+                enabled: list.ready
+                onClicked: list.host.controller.enableVaultSync(list.deviceId, list.syncedKeys.join(","))
+            }
+            Controls.Button {
                 visible: keyRow.modelData.canAdd
                 text: KI18n.i18nc("@action:button", "Sync")
                 icon.name: "list-add"
-                enabled: !list.host.controller.busy
+                enabled: list.ready
                 onClicked: list.host.controller.enableVaultSync(list.deviceId, list.syncedKeys.concat([keyRow.modelData.id]).join(","))
             }
             Controls.Button {
                 visible: keyRow.modelData.inSet && list.syncedKeys.length > 1
                 text: KI18n.i18nc("@action:button", "Stop Syncing")
                 flat: true
-                enabled: !list.host.controller.busy
+                enabled: list.ready
                 onClicked: list.host.controller.enableVaultSync(list.deviceId, list.syncedKeys.filter(id => String(id).toUpperCase() !== keyRow.modelData.id).join(","))
             }
         }

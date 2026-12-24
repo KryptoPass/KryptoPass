@@ -24,6 +24,7 @@ TestCase {
             property string syntheticTransferError: ""
             property var vaultSyncPeers: []
             property bool vaultSyncFailed: false
+            property bool vaultSyncBusy: false
             property string vaultSyncMessage: ""
             property var calls: []
             function startVaultKeyTransfer(deviceId, generation, fingerprint, sync) {
@@ -77,6 +78,14 @@ TestCase {
             }
             function keyTransferUnavailableText(device) {
                 return "unavailable";
+            }
+            property var certified: []
+            function syncStanding(deviceId) {
+                return {
+                    certified: certified,
+                    revoked: [],
+                    setAside: 0
+                };
             }
             function vaultSyncKeyIds(deviceId) {
                 return [];
@@ -177,6 +186,10 @@ TestCase {
         press(page, "setupSend");
         compare(page.host.controller.calls, [["sync", "phone", mainKey]]);
         compare(page.stage, "done");
+        // What the phone says is not proof: only its verified certificate is.
+        verify(!page.certified);
+        page.host.certified = [mainKey];
+        verify(page.certified);
     }
 
     function test_lost_connection_and_errors_are_shown() {

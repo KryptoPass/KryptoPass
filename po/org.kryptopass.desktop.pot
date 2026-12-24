@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 11:58-0400\n"
+"POT-Creation-Date: 2026-12-24 14:47-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -836,9 +836,39 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
+msgid "Deleted on Other Devices"
+msgstr ""
+
+#, kde-format
+msgid "Nothing was deleted on another device in the last 30 days."
+msgstr ""
+
+#: src/ui_adapters/keyring_projection.rs:84
+#, kde-format
+msgid "No name"
+msgstr ""
+
+#, kde-format
+msgctxt "@info device and date of a deletion"
+msgid "%1 · %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Delete Permanently"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
 msgid "Delete Item Permanently?"
 msgstr ""
 
+#: src/ui_adapters/secrets_controller/deleted.rs:69
 #: src/ui_adapters/secrets_controller/organize.rs:225
 #, kde-format
 msgid "The item could not be deleted. Try again."
@@ -853,11 +883,6 @@ msgstr ""
 #, kde-format
 msgctxt "@info:progress"
 msgid "Deleting…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Delete Permanently"
 msgstr ""
 
 #, kde-format
@@ -958,6 +983,18 @@ msgid ""
 msgstr ""
 
 #, kde-format
+msgctxt "@info:progress"
+msgid "Enter the key's passphrase in the GnuPG window."
+msgstr ""
+
+#, kde-format
+msgid "%1 change from this device was not applied: it lacks authorization."
+msgid_plural ""
+"%1 changes from this device were not applied: they lack authorization."
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
 msgid ""
 "The phone has %1's key, but it is not syncing. Its new items will not reach "
 "the phone."
@@ -1055,6 +1092,11 @@ msgid "%1 is ready"
 msgstr ""
 
 #, kde-format
+msgctxt "@title device setup, the key was sent"
+msgid "Key sent to %1"
+msgstr ""
+
+#, kde-format
 msgctxt "@title"
 msgid "Set up %1"
 msgstr ""
@@ -1123,11 +1165,6 @@ msgstr ""
 
 #, kde-format
 msgctxt "@info:progress"
-msgid "Enter the key's passphrase in the GnuPG window."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
 msgid "Accept the key on %1."
 msgstr ""
 
@@ -1137,7 +1174,7 @@ msgid "%1 is storing the key…"
 msgstr ""
 
 #, kde-format
-msgid "The phone has your key."
+msgid "The phone proved that it has your key."
 msgstr ""
 
 #, kde-format
@@ -1149,8 +1186,7 @@ msgid "The vault will sync when the phone reconnects."
 msgstr ""
 
 #, kde-format
-msgid ""
-"If it is off on the phone, turn it on in Linked devices > this computer."
+msgid "Now turn on sync on the phone, in Linked devices > this computer."
 msgstr ""
 
 #, kde-format
@@ -1195,6 +1231,11 @@ msgstr ""
 #, kde-format
 msgctxt "@label fallback device name"
 msgid "Device"
+msgstr ""
+
+#, kde-format
+msgctxt "@label a device that is no longer paired"
+msgid "Forgotten device"
 msgstr ""
 
 #, kde-format
@@ -1543,6 +1584,17 @@ msgid ""
 msgstr ""
 
 #, kde-format
+msgctxt "@option:check"
+msgid "Lost or stolen: revoke its access"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Your other devices will reject its changes too. This cannot be undone, and "
+"asks for your key's passphrase."
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button"
 msgid "Unpair All"
 msgstr ""
@@ -1819,6 +1871,16 @@ msgid "Use Icon"
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Deleted on Other Devices (%1)…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Deleted on Other Devices…"
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button sort order"
 msgid "Z to A"
 msgstr ""
@@ -1839,6 +1901,22 @@ msgstr ""
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Change sort order"
+msgstr ""
+
+#, kde-format
+msgid "Another device deleted %1 item."
+msgid_plural "Another device deleted %1 items."
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Review…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Dismiss"
 msgstr ""
 
 #, kde-format
@@ -3736,11 +3814,6 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox key material"
 msgid "Private only"
-msgstr ""
-
-#: src/ui_adapters/keyring_projection.rs:84
-#, kde-format
-msgid "No name"
 msgstr ""
 
 #, kde-format
@@ -5723,15 +5796,27 @@ msgid "No value"
 msgstr ""
 
 #, kde-format
-msgid "Missing on the phone"
+msgid "Access of this computer revoked"
 msgstr ""
 
 #, kde-format
-msgid "Syncing · not checked"
+msgid "Access of the phone revoked"
+msgstr ""
+
+#, kde-format
+msgid "This computer is not authorized"
 msgstr ""
 
 #, kde-format
 msgid "Syncing"
+msgstr ""
+
+#, kde-format
+msgid "Missing on the phone"
+msgstr ""
+
+#, kde-format
+msgid "Waiting for the phone's authorization"
 msgstr ""
 
 #, kde-format
@@ -5762,6 +5847,11 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Sync Now"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Authorize…"
 msgstr ""
 
 #, kde-format
@@ -5805,7 +5895,7 @@ msgstr ""
 msgid "Sync: %1"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:537
+#: src/ui_adapters/peers_controller.rs:549
 #, kde-format
 msgid "Connected"
 msgstr ""
@@ -5825,7 +5915,7 @@ msgctxt "@info:status"
 msgid "Connecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:543
+#: src/ui_adapters/peers_controller.rs:555
 #, kde-format
 msgid "Connection interrupted"
 msgstr ""
@@ -7553,7 +7643,7 @@ msgstr ""
 #: src/ui_adapters/peers_controller/devices.rs:38
 #: src/ui_adapters/peers_controller/pairing.rs:76
 #: src/ui_adapters/peers_controller/resume.rs:157
-#: src/ui_adapters/peers_controller.rs:447
+#: src/ui_adapters/peers_controller.rs:459
 msgid "Could not load your devices."
 msgstr ""
 
@@ -7592,40 +7682,45 @@ msgstr ""
 msgid "Enter a shorter name on a single line."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:325
+#: src/ui_adapters/peers_controller/devices.rs:332
+msgid ""
+"The access could not be revoked, so the device is still paired. Try again."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/devices.rs:362
 msgid "Cancel the current pairing first."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:348
+#: src/ui_adapters/peers_controller/devices.rs:385
 msgid "Unpairing…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:423
+#: src/ui_adapters/peers_controller/devices.rs:460
 msgid "Now forget this computer on the phone too."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:440
+#: src/ui_adapters/peers_controller/devices.rs:477
 msgid "Could not finish unpairing."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:474
+#: src/ui_adapters/peers_controller/devices.rs:511
 msgid "Checking the connection…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:475
+#: src/ui_adapters/peers_controller/devices.rs:512
 #: src/ui_adapters/peers_controller/network.rs:15
 msgid "Local network"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:476
+#: src/ui_adapters/peers_controller/devices.rs:513
 msgid "Direct over the Internet"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:477
+#: src/ui_adapters/peers_controller/devices.rs:514
 msgid "Over the Internet, through the server"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/devices.rs:598
+#: src/ui_adapters/peers_controller/devices.rs:635
 msgid "Device %1"
 msgstr ""
 
@@ -7837,7 +7932,7 @@ msgid "Could not save the network settings. Nothing changed."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/network.rs:263
-#: src/ui_adapters/peers_controller.rs:473
+#: src/ui_adapters/peers_controller.rs:485
 msgid "Connection closed because the network settings changed."
 msgstr ""
 
@@ -7882,17 +7977,17 @@ msgid "Could not use the connection server. Check it in Connection Options."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/pairing.rs:281
-#: src/ui_adapters/peers_controller.rs:442
+#: src/ui_adapters/peers_controller.rs:454
 msgid "Pairing rejected."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/pairing.rs:303
-#: src/ui_adapters/peers_controller.rs:438
+#: src/ui_adapters/peers_controller.rs:450
 msgid "Canceled"
 msgstr ""
 
 #: src/ui_adapters/peers_controller/pairing/worker.rs:252
-#: src/ui_adapters/peers_controller.rs:531
+#: src/ui_adapters/peers_controller.rs:543
 msgid "Connecting…"
 msgstr ""
 
@@ -7902,67 +7997,67 @@ msgid ""
 "paired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:440
+#: src/ui_adapters/peers_controller.rs:452
 msgid "The pairing code expired."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:444
+#: src/ui_adapters/peers_controller.rs:456
 msgid "Could not open the system keyring."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:449
+#: src/ui_adapters/peers_controller.rs:461
 msgid "The device was paired but could not connect."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:450
+#: src/ui_adapters/peers_controller.rs:462
 msgid "Could not connect to the phone."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:452
+#: src/ui_adapters/peers_controller.rs:464
 msgid ""
 "The security check was not completed, so the device was not paired. Create a "
 "new code."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:456
+#: src/ui_adapters/peers_controller.rs:468
 msgid ""
 "Internet is paused: cannot check for a VPN. Use the local network or turn "
 "off “Internet only through a VPN”."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:460
+#: src/ui_adapters/peers_controller.rs:472
 msgid ""
 "“Internet only through a VPN” is on, and your Internet is not going through "
 "one. Connect your VPN."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:464
+#: src/ui_adapters/peers_controller.rs:476
 msgid ""
 "Local network paused because of the VPN. Turn on “Local network with VPN” or "
 "disconnect the VPN."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:469
+#: src/ui_adapters/peers_controller.rs:481
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:476
+#: src/ui_adapters/peers_controller.rs:488
 msgid "Connection closed because your network changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:480
+#: src/ui_adapters/peers_controller.rs:492
 msgid ""
 "Connection blocked: could not check your network. Check that you are online "
 "and try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:534
+#: src/ui_adapters/peers_controller.rs:546
 msgid "Reconnecting…"
 msgstr ""
 
-#: src/ui_adapters/peers_controller.rs:540
+#: src/ui_adapters/peers_controller.rs:552
 msgid "Disconnected"
 msgstr ""
 
@@ -8342,31 +8437,39 @@ msgstr ""
 msgid "The sync settings could not be saved. Try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:11
+#: src/ui_adapters/peers_controller/vault_sync.rs:13
+msgid "Sync needs the key's passphrase to authorize this computer."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/vault_sync.rs:15
+msgid "This computer could not be authorized with that key. Try again."
+msgstr ""
+
+#: src/ui_adapters/peers_controller/vault_sync.rs:49
 msgid "Received changes could not be shown. KryptoPass will try again."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:124
+#: src/ui_adapters/peers_controller/vault_sync.rs:193
 msgid "Turn it on on the phone too, in Linked devices > this computer."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:126
+#: src/ui_adapters/peers_controller/vault_sync.rs:195
 msgid "The phone keeps what it already received."
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:261
-msgid ""
-"The key was sent, but sync was not turned on. Turn it on in this device."
+#: src/ui_adapters/peers_controller/vault_sync.rs:340
+msgid "The key was sent, but sync was not turned on. %1"
 msgstr ""
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:319
+#: src/ui_adapters/peers_controller/vault_sync.rs:397
 msgid "The key was not unlocked. Try again."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:14
+#: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:447
+#: src/ui_adapters/secrets_controller.rs:467
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -8421,6 +8524,14 @@ msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:258
 msgid "Icon"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/deleted.rs:45
+msgid "The deleted items could not be read. Try again."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/deleted.rs:61
+msgid "The item could not be restored. Try again."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/detail.rs:36
@@ -8571,15 +8682,15 @@ msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:453
+#: src/ui_adapters/secrets_controller.rs:473
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:486
+#: src/ui_adapters/secrets_controller.rs:506
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:516
+#: src/ui_adapters/secrets_controller.rs:536
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
