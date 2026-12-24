@@ -127,14 +127,15 @@ Plan de OpenPGP y núcleo compartido con Android en
 7. Duplicados pequeños entre Desktop y Android.
 8. Código muerto en Android y la referencia Qt vieja.
 9. Separar en la documentación lo vigente de lo archivado.
-10. **QML de `ui/qml` a subcarpetas por rol** (`style/`, `primitives/`,
-    `panes/`, `editors/`, `dialogs/`, `keys/`, `identity/`, `windows/`): extraer
-    diálogos y delegados inline con la convención `host`. `build.rs` ya recorre
-    recursivo (el tipo es el `file_stem`, basenames únicos en todo el árbol).
-    Hecho el clúster de dispositivos (`windows/devices/`, DevicesWindow
-    1534→1157 líneas). Falta el resto, una carpeta por commit con `just smoke`
-    antes; siguiente grande: `Main.qml` (1660 líneas, 9 diálogos inline). El
-    singleton `Style` de tokens aún no existe (hoy solo `Kirigami.Units/Theme`).
+10. **QML de `ui/qml` en subcarpetas por rol** — hecho: `primitives/`,
+    `panes/`, `settings/`, `secrets/`, `keys/`, `dialogs/`, `identity/`,
+    `editors/`, `style/`, `sync/` y `windows/` (con `windows/devices/`).
+    `build.rs` recorre recursivo (el tipo es el `file_stem`, basenames únicos).
+    `Main.qml` queda plano a propósito: es el orquestador (lo carga Rust por
+    ruta en `src/main.rs`) y extraer sus ~45 `DesktopAction` inyectaría 18
+    colaboradores sin reducir el acoplamiento. Pendiente menor: los diálogos
+    inline solo se extrajeron en `windows/devices/` (DevicesWindow 1534→1157);
+    el singleton `Style` de tokens aún no existe (hoy solo `Kirigami.Units/Theme`).
 
 ## P4. Lanzamiento
 
