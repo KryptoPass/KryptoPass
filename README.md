@@ -23,7 +23,6 @@ Un gestor de contraseñas nativo de KDE Plasma que cifra cada secreto con tu pro
 ![Para KDE Plasma](https://img.shields.io/badge/Para-KDE%20Plasma-1D6FB0?style=for-the-badge&logo=kde&logoColor=white)
 ![Cifrado OpenPGP](https://img.shields.io/badge/Cifrado-OpenPGP-1D6FB0?style=for-the-badge&logo=gnuprivacyguard&logoColor=white)
 ![Hecho con Rust y Qt](https://img.shields.io/badge/Hecho%20con-Rust%20%2B%20Qt-1D6FB0?style=for-the-badge&logo=rust&logoColor=white)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KryptoPass/KryptoPass)
 
 [![Última release](https://img.shields.io/github/v/release/KryptoPass/KryptoPass?label=release&sort=semver)](https://github.com/KryptoPass/KryptoPass/releases)
 [![Licencia GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](COPYING)
