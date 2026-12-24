@@ -7,4 +7,7 @@ import QtQuick
 QtObject {
     // Fingerprints, device IDs and single-use codes render in one fixed-width family.
     readonly property string monospaceFamily: "monospace"
+
+    // The small round connection/status dot beside a device or peer.
+    readonly property int statusDotSize: 8
 }

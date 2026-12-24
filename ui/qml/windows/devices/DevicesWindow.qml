@@ -985,8 +985,8 @@ Controls.ApplicationWindow {
                             RowLayout {
                                 spacing: Kirigami.Units.smallSpacing
                                 Rectangle {
-                                    implicitWidth: 7
-                                    implicitHeight: 7
+                                    implicitWidth: Style.statusDotSize
+                                    implicitHeight: Style.statusDotSize
                                     radius: width / 2
                                     color: dialog.connectionColor(String(deviceRow.modelData.connection || ""))
                                     Accessible.ignored: true

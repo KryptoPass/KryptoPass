@@ -65,8 +65,8 @@ Controls.ScrollView {
                     RowLayout {
                         spacing: Kirigami.Units.smallSpacing
                         Rectangle {
-                            implicitWidth: 8
-                            implicitHeight: 8
+                            implicitWidth: Style.statusDotSize
+                            implicitHeight: Style.statusDotSize
                             radius: width / 2
                             color: deviceRow.host.connectionColor(deviceRow.connection)
                             Accessible.ignored: true
