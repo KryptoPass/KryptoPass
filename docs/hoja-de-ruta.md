@@ -124,7 +124,7 @@ Plan de OpenPGP y núcleo compartido con Android en
    de cuentas y la extensión funcionan con una bóveda real en Brave. Falta:
    revisión de seguridad antes de publicar, Firefox, empaquetar el host, ofrecer
    guardar o actualizar el inicio de sesión tras un registro o un acceso escrito a
-   mano, generar la contraseña en los registros y decidir si se escriben tests de `kp-sites`.
+   mano y generar la contraseña en los registros.
 4. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
 5. **Más idiomas** en Desktop.
 
