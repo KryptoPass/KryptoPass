@@ -1,7 +1,8 @@
 //! The notification that offers to save a login typed in the browser. It is the
 //! desktop's and not the page's, so it outlives redirects and reloads.
 
-use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 
 use kryptopass_bus::{KnownLogin, SaveAnswer, SaveQuestion};
@@ -11,6 +12,11 @@ use kryptopass_notify::{Notice, Notifier};
 const APP_ID: &str = "org.kryptopass.desktop";
 /// Longer than usual: the user is looking at the page that has just opened.
 const SHOWN: Duration = Duration::from_secs(60);
+
+/// Questions below this number are over.
+static OVER: AtomicU64 = AtomicU64::new(0);
+/// The question on screen.
+static SHOWN_NUMBER: Mutex<Option<u64>> = Mutex::new(None);
 
 /// Its own, so that a fill does not take the offer down.
 fn notifier() -> Option<&'static Notifier> {
@@ -53,7 +59,15 @@ pub fn ask(question: &SaveQuestion) -> Option<SaveAnswer> {
         ],
         shown: Some(SHOWN),
     };
-    match notifier()?.ask(&notice) {
+    let notifier = notifier()?;
+    {
+        let mut shown = SHOWN_NUMBER.lock().unwrap_or_else(PoisonError::into_inner);
+        if question.number < OVER.load(Ordering::Acquire) {
+            return None;
+        }
+        *shown = Some(question.number);
+    }
+    match notifier.ask(&notice) {
         Ok(answer) => match answer?.as_str() {
             "save" => Some(SaveAnswer::Save),
             "never" => Some(SaveAnswer::Never),
@@ -66,8 +80,13 @@ pub fn ask(question: &SaveQuestion) -> Option<SaveAnswer> {
     }
 }
 
-pub fn close() {
-    if let Some(notifier) = notifier() {
+/// Takes down the questions numbered below `before`.
+pub fn close(before: u64) {
+    let mut shown = SHOWN_NUMBER.lock().unwrap_or_else(PoisonError::into_inner);
+    OVER.fetch_max(before, Ordering::AcqRel);
+    if shown.take_if(|number| *number < before).is_some()
+        && let Some(notifier) = notifier()
+    {
         notifier.close_all();
     }
 }

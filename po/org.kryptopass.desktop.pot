@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 07:26-0400\n"
+"POT-Creation-Date: 2026-12-24 07:37-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7015,35 +7015,35 @@ msgstr ""
 msgid "[Image omitted]"
 msgstr ""
 
-#: src/save_prompt.rs:32
+#: src/save_prompt.rs:38
 msgid "Update the password for %1?"
 msgstr ""
 
-#: src/save_prompt.rs:33
+#: src/save_prompt.rs:39
 msgctxt "@action:button save a login"
 msgid "Update"
 msgstr ""
 
-#: src/save_prompt.rs:36
+#: src/save_prompt.rs:42
 msgid "Save the login for %1?"
 msgstr ""
 
-#: src/save_prompt.rs:37
+#: src/save_prompt.rs:43
 msgctxt "@action:button save a login"
 msgid "Save"
 msgstr ""
 
-#: src/save_prompt.rs:47
+#: src/save_prompt.rs:53
 msgctxt "@action:button save a login"
 msgid "Later"
 msgstr ""
 
-#: src/save_prompt.rs:51
+#: src/save_prompt.rs:57
 msgctxt "@action:button save a login"
 msgid "Never"
 msgstr ""
 
-#: src/save_prompt.rs:80
+#: src/save_prompt.rs:99
 msgid "The login was not saved"
 msgstr ""
 

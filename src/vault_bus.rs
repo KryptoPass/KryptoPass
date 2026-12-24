@@ -55,8 +55,8 @@ impl Host for UiHost {
         crate::save_prompt::ask(question)
     }
 
-    fn close_save_question(&self) {
-        crate::save_prompt::close();
+    fn close_save_questions(&self, before: u64) {
+        crate::save_prompt::close(before);
     }
 
     fn save_failed(&self) {
