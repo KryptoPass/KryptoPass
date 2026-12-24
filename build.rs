@@ -186,12 +186,15 @@ fn compile_catalogs(generated: &Path, app_id: &str) -> Result<PathBuf, Box<dyn s
     Ok(locale)
 }
 
-/// Every component in `ui/qml`, sorted. A file declaring `pragma Singleton` is
-/// registered as a singleton.
+/// Every component under `ui/qml`, recursively, sorted. Components may be grouped in
+/// subfolders; the registered type name is the file stem regardless of folder, so
+/// basenames must stay unique across the whole tree. A file declaring `pragma Singleton`
+/// is registered as a singleton.
 fn qml_files() -> Result<Vec<QmlFile>, Box<dyn std::error::Error>> {
-    // Rebuilds the module when a component is added or removed.
-    println!("cargo:rerun-if-changed=ui/qml");
-    sources("ui/qml", "qml")?
+    let mut paths = Vec::new();
+    collect_qml(Path::new("ui/qml"), &mut paths)?;
+    paths.sort();
+    paths
         .into_iter()
         .map(|path| {
             let singleton = fs::read_to_string(&path)?
@@ -200,6 +203,22 @@ fn qml_files() -> Result<Vec<QmlFile>, Box<dyn std::error::Error>> {
             Ok(QmlFile::from(path).singleton(singleton))
         })
         .collect()
+}
+
+/// Collects every `.qml` under `directory`, descending into subfolders, as paths relative
+/// to the crate. Each directory is watched so adding or removing a component rebuilds the
+/// module.
+fn collect_qml(directory: &Path, paths: &mut Vec<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
+    println!("cargo:rerun-if-changed={}", directory.display());
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            collect_qml(&path, paths)?;
+        } else if path.extension().is_some_and(|found| found == "qml") {
+            paths.push(path);
+        }
+    }
+    Ok(())
 }
 
 /// Every `.cpp` in `src/native`, plus the headers that declare a `Q_OBJECT`, which moc

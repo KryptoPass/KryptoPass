@@ -64,8 +64,11 @@ algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
 
 ## Bridge Rust/QML
 
-- `build.rs` registra solo cada `.qml` de `ui/qml` (singleton si declara
-  `pragma Singleton`), cada `.cpp` de `src/native` y los `.h` con `Q_OBJECT`.
+- `build.rs` registra cada `.qml` bajo `ui/qml` de forma recursiva (los
+  componentes pueden agruparse en subcarpetas; el nombre de tipo es el stem del
+  archivo, así que los basenames deben ser únicos en todo el árbol; singleton si
+  declara `pragma Singleton`), cada `.cpp` de `src/native` y los `.h` con
+  `Q_OBJECT`.
 - El C++ nativo compila con los warnings y defines de KDE; en debug, con
   `-Werror`. `just cxx-tidy` pasa clang-tidy con `.clang-tidy`.
 - Las opciones de línea de comandos se declaran solo en
