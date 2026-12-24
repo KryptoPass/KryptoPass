@@ -57,12 +57,10 @@ PlasmaCore.Window {
     readonly property bool above: !!fields && roomBelow < Math.min(fullHeight, Kirigami.Units.gridUnit * 14) && roomAbove > roomBelow
     readonly property real room: above ? roomAbove : roomBelow
     readonly property real fieldWidth: Math.max(Kirigami.Units.gridUnit * 20, Math.min(fields?.width ?? Kirigami.Units.gridUnit * 26, Kirigami.Units.gridUnit * 30))
-    // Wider than the field when the accounts need it, within reason. What a search
-    // finds does not count: the window would dance while typing.
+    // The field's width, and a little more if an account does not fit in it.
     readonly property real contentWidth: {
         const widest = Math.max(0, ...accounts.map(account => metrics.advanceWidth(account.name) + metrics.advanceWidth(root.detailOf(account))));
-        const wanted = everywhere ? Kirigami.Units.gridUnit * 28 : widest + Kirigami.Units.iconSizes.medium + Kirigami.Units.gridUnit * 4;
-        return Math.min(wanted, Kirigami.Units.gridUnit * 36);
+        return Math.min(widest + Kirigami.Units.iconSizes.medium + Kirigami.Units.gridUnit * 4, fieldWidth + Kirigami.Units.gridUnit * 5);
     }
     readonly property int rowHeight: Math.round(Kirigami.Units.gridUnit * 2.1)
     readonly property int left: Math.round(Math.max(area.x + gap, Math.min(fields?.x ?? 0, area.x + area.width - width - gap)))
