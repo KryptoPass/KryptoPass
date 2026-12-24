@@ -60,11 +60,30 @@ controla los textos que lee, así que puede engañarlo.
   15 MB en int8, con licencia Apache-2.0 ([codificador][ff-embed],
   [cabeza][ff-head]). Está hecho para direcciones: no distingue usuario, contraseña
   ni código.
-- **Jev** (TypeSafe, septiembre de 2026): preguntas con tipo y probabilidades en vez
-  de texto. Solo consta como servicio en la nube, así que sirve la idea y no el
-  producto: enviaría fuera el contenido de las páginas.
-- **[Jeva][jeva]**: versión académica. Lo útil es separar «ninguna de estas» de «dudo
-  entre dos». La publicada parte de un modelo de 4B, demasiado grande para esto.
+- **Los proyectos abiertos inspirados en Jev**: no se usarían ni Jev ni sus
+  modelos, solo la forma de entrenar. [Verdict][verdict] (Apache-2.0) publica el
+  código sobre ModernBERT, que es un BERT moderno; [Laya][laya] (Apache-2.0) usa la
+  misma familia; [Jeva][jeva] es un artículo.
+
+### Qué copiar del entrenamiento
+
+1. **Marcadores.** El formulario entero es una sola secuencia, con una marca delante
+   de cada campo y cada botón. Se lee una vez y se clasifica cada marca, así que cada
+   campo ve todo el formulario y no solo sus vecinos.
+2. **Probabilidades honestas.** Entropía cruzada más Brier: castiga estar muy seguro y
+   equivocarse. Después se ajusta una temperatura con datos aparte.
+3. **Aprender de la duda.** Un modelo grande etiqueta con porcentajes («70 % registro,
+   30 % entrar») y el pequeño aprende esos porcentajes, más una parte de etiquetas
+   revisadas a mano. Solo con páginas públicas.
+4. **Variantes gemelas.** Verdict baraja las opciones y castiga que cambie la
+   respuesta. Aquí las opciones son fijas; lo equivalente es el mismo formulario con
+   otros `id`, otro idioma o una palabra intercalada.
+5. **Saber abstenerse.** Laya fija el umbral según el error admitido. Aquí sería
+   estricto para rellenar y más suelto para ofrecer guardar. Jeva separa «ninguna de
+   estas» de «dudo entre dos».
+
+Los resultados que publican son suyos y sobre otras tareas: no dicen cómo irá con
+formularios.
 
 ### Lo que hay en `experimentos/`
 
@@ -82,8 +101,10 @@ controla los textos que lee, así que puede engañarlo.
 2. **Separar por dominio** entrenamiento y prueba, con las webs de una misma empresa
    juntas (hay decenas de `hertz.*`). Los 295 pasos ya sirvieron para ajustar las
    reglas: no valen como prueba final.
-3. **Punto de partida**: comparar un clasificador sencillo de palabras con el
-   codificador de Firefox. Si el sencillo basta, se queda.
+3. **Comparar tres**: un clasificador sencillo de palabras, el codificador de Firefox
+   y un BERT con marcadores. Gana el más pequeño que baste. ModernBERT solo está
+   entrenado en inglés; haría falta uno multilingüe con el vocabulario recortado,
+   como hizo Firefox.
 4. **Medir** contra las reglas solas: aciertos, rellenos equivocados, tamaño y
    tiempo. Ajustar las probabilidades con datos aparte.
 5. **Dónde corre**: probar primero el host nativo en Rust, que no carga el modelo en
@@ -127,3 +148,5 @@ campos visibles. Se corta al cambiar de sitio, cerrar la pestaña o bloquear.
 [ff-embed]: https://huggingface.co/rolf-mozilla/form-autofill-embed
 [ff-head]: https://huggingface.co/Mozilla/form-autofill-head
 [jeva]: https://arxiv.org/abs/2610.18773
+[laya]: https://github.com/NandhaKishorM/laya
+[verdict]: https://github.com/Heman10x-NGU/openJev-verdict-2.0
