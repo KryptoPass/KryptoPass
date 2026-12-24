@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 20:30-0400\n"
+"POT-Creation-Date: 2026-12-23 21:27-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -367,14 +367,54 @@ msgid "Choose Account"
 msgstr "Elegir cuenta"
 
 #, kde-format
+msgctxt "@info:placeholder"
+msgid "Search the whole vault"
+msgstr "Buscar en toda la bóveda"
+
+#, kde-format
 msgctxt "@label:textbox %1 is a web site"
 msgid "Filter the accounts for %1"
 msgstr "Filtrar las cuentas de %1"
 
 #, kde-format
+msgctxt "@info %1 is a web site"
+msgid "No accounts for %1"
+msgstr "Sin cuentas para %1"
+
+#, kde-format
 msgctxt "@info"
 msgid "No matches"
 msgstr "Sin coincidencias"
+
+#, kde-format
+msgctxt "@info %1 and %2 are web sites"
+msgid "This account is from %1. Fill it in %2?"
+msgstr "Esta cuenta es de %1. ¿Rellenarla en %2?"
+
+#, kde-format
+msgctxt "@info %1 is a web site"
+msgid "This account has no address. Fill it in %1?"
+msgstr "Esta cuenta no tiene dirección. ¿Rellenarla en %1?"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Fill"
+msgstr "Rellenar"
+
+#, kde-format
+msgctxt "@action:button %1 is a web site"
+msgid "Only Accounts for %1"
+msgstr "Sin cuentas para %1"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search the Whole Vault"
+msgstr "Buscar en toda la bóveda"
 
 #, kde-format
 msgctxt "@title:window"
@@ -500,11 +540,6 @@ msgstr "Copia guardada"
 msgctxt "@action:button"
 msgid "Close"
 msgstr "Cerrar"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Cancel"
-msgstr "Cancelar"
 
 #, kde-format
 msgctxt "@action:button"
@@ -7170,27 +7205,18 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/fill_prompt.rs:215
-msgid "No accounts for %1"
-msgstr "Sin cuentas para %1"
-
-#: src/fill_prompt.rs:216
+#: src/fill_prompt.rs:273
 msgid "No sign-in fields on this page"
 msgstr "No hay campos de acceso en esta página"
 
-#: src/fill_prompt.rs:217
+#: src/fill_prompt.rs:274
 msgid "The sign-in fields are not empty"
 msgstr "Los campos de acceso ya tienen contenido"
 
 #
-#: src/fill_prompt.rs:218
+#: src/fill_prompt.rs:275
 msgid "The browser does not allow filling this page"
 msgstr "El navegador no permite rellenar esta página"
-
-#: src/fill_prompt.rs:222
-msgctxt "@action:button"
-msgid "Search in KryptoPass"
-msgstr "Buscar en KryptoPass"
 
 #: src/keyring/online.rs:32
 msgid "You can configure up to 32 services or servers."
@@ -8886,6 +8912,10 @@ msgid ""
 msgstr ""
 "La clave quedó en GnuPG sin comprobar y el teléfono no recibirá "
 "confirmación. Envíala otra vez para comprobarla."
+
+#~ msgctxt "@action:button"
+#~ msgid "Search in KryptoPass"
+#~ msgstr "Buscar en KryptoPass"
 
 #~ msgctxt "@action:button more accounts"
 #~ msgid "More…"

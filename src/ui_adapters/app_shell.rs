@@ -151,6 +151,16 @@ pub mod qobject {
         #[cxx_name = "answerFillChoice"]
         fn answer_fill_choice(self: &Self, id: &QString, position: i32);
 
+        /// Logins of the whole vault while accounts are being chosen, as JSON.
+        #[qinvokable]
+        #[cxx_name = "searchFillAccounts"]
+        fn search_fill_accounts(self: &Self, text: &QString) -> QString;
+
+        /// Chooses one of them, by its UUID.
+        #[qinvokable]
+        #[cxx_name = "answerFillOther"]
+        fn answer_fill_other(self: &Self, id: &QString, item: &QString);
+
         /// `deny`, `reader`, `item` or `program`.
         #[qinvokable]
         #[cxx_name = "answerBusApproval"]
@@ -364,6 +374,14 @@ impl qobject::ShellController {
 
     pub fn fill_choice(&self) -> QString {
         QString::from(crate::fill_prompt::choice_json().as_str())
+    }
+
+    pub fn search_fill_accounts(&self, text: &QString) -> QString {
+        QString::from(crate::fill_prompt::search(&text.to_string()).as_str())
+    }
+
+    pub fn answer_fill_other(&self, id: &QString, item: &QString) {
+        crate::fill_prompt::answer_other(&id.to_string(), &item.to_string());
     }
 
     pub fn answer_fill_choice(&self, id: &QString, position: i32) {

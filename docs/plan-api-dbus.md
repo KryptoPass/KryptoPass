@@ -132,6 +132,9 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
   permiso, entra esa y no la última usada; si no, sale seleccionada en el panel. Si
   ninguna coincide, no se selecciona ni se rellena nada. `Continue` termina el login
   cuando la página muestra a otro usuario.
+- Desde el panel, `Alt+F` busca en toda la bóveda. Una cuenta de otro sitio se lee de su
+  contenido firmado, se confirma con las dos direcciones a la vista y vale solo para ese
+  login: no da permiso ni cuenta como última usada.
 - El vale vale dos minutos, para el mismo navegador, sitio y cuenta, y entrega
   cada campo una vez. El permiso sin preguntar es por navegador abierto, sitio y
   cuenta. Bloquear termina ambos.

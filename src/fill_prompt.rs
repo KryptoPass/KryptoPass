@@ -8,15 +8,18 @@ use std::sync::mpsc::SyncSender;
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Duration;
 
-use kryptopass_bus::{Closeness, FieldPlace, FillAccount, FillNotice, FillQuestion};
-use kryptopass_i18n::{i18n, i18nc};
+use kryptopass_bus::{
+    Closeness, FieldPlace, FillAccount, FillChoice, FillNotice, FillQuestion, SearchOptions, Vault,
+};
+use kryptopass_i18n::i18n;
 use kryptopass_kwin::{Rect, WindowPlace, window_of};
 use kryptopass_notify::{Notice, Notifier};
 
 const APP_ID: &str = "org.kryptopass.desktop";
 /// How long the accounts stay on screen without an answer.
 const PATIENCE: Duration = Duration::from_secs(60);
-const SEARCH: &str = "search";
+/// Items a search of the whole vault shows.
+const MAX_FOUND: u32 = 30;
 
 fn notifier() -> Option<&'static Notifier> {
     static NOTIFIER: OnceLock<Option<Notifier>> = OnceLock::new();
@@ -29,23 +32,17 @@ fn notifier() -> Option<&'static Notifier> {
         .as_ref()
 }
 
-fn ask(notice: &Notice) -> Option<String> {
-    notifier()?
-        .ask(notice)
-        .inspect_err(|error| tracing::warn!(phase = "fill", %error, "notification not shown"))
-        .ok()
-        .flatten()
-}
-
 /// A question for `AccountPicker.qml`. Dropping `reply` dismisses it.
 struct Choice {
     id: u64,
     site: String,
     accounts: Vec<Row>,
+    /// It only asks to confirm its account, which is of another site.
+    confirm: bool,
     /// The first account starts selected.
     first_is_likely: bool,
     fields: Option<Fields>,
-    reply: SyncSender<Option<usize>>,
+    reply: SyncSender<Option<FillChoice>>,
 }
 
 /// The page's fields on the desktop, and the screen they are on.
@@ -90,19 +87,34 @@ fn announce() {
     crate::ui_adapters::native_ffi::ffi::dispatch_bus_action("fillChoiceChanged", "");
 }
 
-/// The position of the chosen account, or `None` if the user dismisses it.
+/// The account the user chooses, or `None` if they dismiss the question.
 /// Blocks the calling thread, never the UI's.
-pub fn choose_account(question: &FillQuestion) -> Option<usize> {
+pub fn choose_account(question: &FillQuestion) -> Option<FillChoice> {
+    put(question, false)
+}
+
+/// Whether to fill the question's account, which is of another site.
+pub fn confirm_other(question: &FillQuestion) -> bool {
+    put(question, true) == Some(FillChoice::Listed(0))
+}
+
+fn put(question: &FillQuestion, confirm: bool) -> Option<FillChoice> {
     let fields = question
         .place
         .and_then(|place| on_screen(place, window_of(question.browser_pid)?));
-    tracing::info!(phase = "fill", placed = fields.is_some(), "accounts shown");
+    tracing::info!(
+        phase = "fill",
+        placed = fields.is_some(),
+        confirm,
+        "accounts shown"
+    );
     let (reply, answer) = std::sync::mpsc::sync_channel(1);
     let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
     *choice() = Some(Choice {
         id,
         site: question.site.clone(),
         accounts: rows(&question.accounts),
+        confirm,
         first_is_likely: question.first_is_likely,
         fields,
         reply,
@@ -113,7 +125,7 @@ pub fn choose_account(question: &FillQuestion) -> Option<usize> {
     if choice().take_if(|choice| choice.id == id).is_some() {
         announce();
     }
-    chosen.filter(|position| *position < question.accounts.len())
+    chosen
 }
 
 /// Adds where the fields are inside the browser's view to where its window is.
@@ -152,6 +164,7 @@ pub fn choice_json() -> String {
             "id": choice.id.to_string(),
             "site": choice.site,
             "accounts": choice.accounts,
+            "confirm": choice.confirm,
             "firstIsLikely": choice.first_is_likely,
             "fields": choice.fields,
         })
@@ -162,10 +175,55 @@ pub fn choice_json() -> String {
 
 /// The account at `position`, or none if it is negative.
 pub fn answer_choice(id: &str, position: i32) {
+    answer(id, usize::try_from(position).ok().map(FillChoice::Listed));
+}
+
+/// An item found with [`search`].
+pub fn answer_other(id: &str, item: &str) {
+    answer(id, Some(FillChoice::Other(item.to_owned())));
+}
+
+fn answer(id: &str, chosen: Option<FillChoice>) {
     let answered = choice().take_if(|choice| choice.id.to_string() == id);
     if let Some(choice) = answered {
-        let _ = choice.reply.try_send(usize::try_from(position).ok());
+        let _ = choice.reply.try_send(chosen);
     }
+}
+
+/// Logins of the whole vault as JSON for QML, in the rows' shape. Only while a
+/// question is on screen. Comes from the index: whatever is chosen is read
+/// again, signed, and confirmed.
+pub fn search(text: &str) -> String {
+    if text.trim().is_empty() || choice().is_none() {
+        return "[]".to_owned();
+    }
+    let options = SearchOptions {
+        limit: MAX_FOUND,
+        copyable: true,
+        folders: true,
+        kinds: false,
+    };
+    let found = match kryptopass_backend::bus_vault::BusVault.search(text, &options) {
+        Ok(found) => found,
+        Err(error) => {
+            tracing::warn!(phase = "fill", ?error, "vault not searched");
+            return "[]".to_owned();
+        }
+    };
+    let rows: Vec<_> = found
+        .into_iter()
+        .map(|item| {
+            serde_json::json!({
+                "id": item.id,
+                "name": if item.user.is_empty() { &item.title } else { &item.user },
+                "address": if item.domain.is_empty() { &item.title } else { &item.domain },
+                "detail": item.folder,
+                "title": item.title,
+                "exact": false,
+            })
+        })
+        .collect();
+    serde_json::Value::Array(rows).to_string()
 }
 
 /// Each account's user, and below it what tells it apart: the address if it is
@@ -175,7 +233,7 @@ fn rows(accounts: &[FillAccount]) -> Vec<Row> {
         .iter()
         .enumerate()
         .map(|(position, account)| {
-            let exact = account.closeness == Closeness::Exact;
+            let exact = account.closeness == Some(Closeness::Exact);
             let named = !account.user.is_empty();
             Row {
                 position,
@@ -209,29 +267,25 @@ fn rows(accounts: &[FillAccount]) -> Vec<Row> {
     rows
 }
 
-/// Shows why nothing was filled. The site to search for, if the user asks.
-pub fn tell(notice: &FillNotice) -> Option<String> {
-    let (title, site) = match notice {
-        FillNotice::NoAccounts { site } => (i18n!("No accounts for %1", site.as_str()), Some(site)),
-        FillNotice::NoFields => (i18n!("No sign-in fields on this page"), None),
-        FillNotice::FilledFields => (i18n!("The sign-in fields are not empty"), None),
-        FillNotice::BlockedPage => (i18n!("The browser does not allow filling this page"), None),
+/// Shows why nothing was filled.
+pub fn tell(notice: &FillNotice) {
+    let title = match notice {
+        FillNotice::NoFields => i18n!("No sign-in fields on this page"),
+        FillNotice::FilledFields => i18n!("The sign-in fields are not empty"),
+        FillNotice::BlockedPage => i18n!("The browser does not allow filling this page"),
     };
-    let buttons = site
-        .map(|_| {
-            let label = i18nc!("@action:button", "Search in KryptoPass");
-            (SEARCH.to_owned(), label)
-        })
-        .into_iter()
-        .collect();
     // Only the last one counts: repeating the gesture must not pile them up.
     close_notices();
-    let pressed = ask(&Notice {
+    let Some(notifier) = notifier() else {
+        return;
+    };
+    let shown = notifier.ask(&Notice {
         title,
-        body: String::new(),
-        buttons,
+        ..Notice::default()
     });
-    site.filter(|_| pressed.as_deref() == Some(SEARCH)).cloned()
+    if let Err(error) = shown {
+        tracing::warn!(phase = "fill", %error, "notification not shown");
+    }
 }
 
 /// Takes down whatever is on screen; a question counts as dismissed.

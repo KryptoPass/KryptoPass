@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 20:30-0400\n"
+"POT-Creation-Date: 2026-12-23 21:27-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -355,13 +355,53 @@ msgid "Choose Account"
 msgstr ""
 
 #, kde-format
+msgctxt "@info:placeholder"
+msgid "Search the whole vault"
+msgstr ""
+
+#, kde-format
 msgctxt "@label:textbox %1 is a web site"
 msgid "Filter the accounts for %1"
 msgstr ""
 
 #, kde-format
+msgctxt "@info %1 is a web site"
+msgid "No accounts for %1"
+msgstr ""
+
+#, kde-format
 msgctxt "@info"
 msgid "No matches"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 and %2 are web sites"
+msgid "This account is from %1. Fill it in %2?"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 is a web site"
+msgid "This account has no address. Fill it in %1?"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Fill"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a web site"
+msgid "Only Accounts for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search the Whole Vault"
 msgstr ""
 
 #, kde-format
@@ -477,11 +517,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Cancel"
 msgstr ""
 
 #, kde-format
@@ -6938,25 +6973,16 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr ""
 
-#: src/fill_prompt.rs:215
-msgid "No accounts for %1"
-msgstr ""
-
-#: src/fill_prompt.rs:216
+#: src/fill_prompt.rs:273
 msgid "No sign-in fields on this page"
 msgstr ""
 
-#: src/fill_prompt.rs:217
+#: src/fill_prompt.rs:274
 msgid "The sign-in fields are not empty"
 msgstr ""
 
-#: src/fill_prompt.rs:218
+#: src/fill_prompt.rs:275
 msgid "The browser does not allow filling this page"
-msgstr ""
-
-#: src/fill_prompt.rs:222
-msgctxt "@action:button"
-msgid "Search in KryptoPass"
 msgstr ""
 
 #: src/keyring/online.rs:32

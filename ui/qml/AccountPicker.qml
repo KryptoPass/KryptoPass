@@ -20,7 +20,17 @@ PlasmaCore.Window {
     required property Backend.ShellController shellController
     property var request: null
     readonly property var accounts: request?.accounts ?? []
+    // Looking in the whole vault instead of in this site's accounts.
+    property bool everywhere: false
+    property var found: []
+    // The only account, of another site, when all there is to do is to confirm it.
+    readonly property var confirming: request?.confirm ? accounts[0] : null
+    readonly property string site: request?.site ?? ""
     readonly property var matches: {
+        if (confirming)
+            return [];
+        if (everywhere)
+            return found;
         const words = search.text.toLocaleLowerCase().split(/\s+/).filter(word => word);
         return accounts.filter(account => {
             const text = [account.name, account.address, account.detail, account.title].join(" ").toLocaleLowerCase();
@@ -43,7 +53,7 @@ PlasmaCore.Window {
     readonly property real roomBelow: fields ? area.y + area.height - (fields.y + fields.height) - gap * 2 : area.height * 0.7
     readonly property real roomAbove: fields ? fields.y - area.y - gap * 2 : 0
     // The height it would like, so the side does not change while filtering.
-    readonly property real fullHeight: header.implicitHeight + accounts.length * rowHeight + Kirigami.Units.gridUnit * 3
+    readonly property real fullHeight: header.implicitHeight + Math.max(accounts.length, everywhere ? 8 : 1) * rowHeight + Kirigami.Units.gridUnit * 3
     readonly property bool above: !!fields && roomBelow < Math.min(fullHeight, Kirigami.Units.gridUnit * 14) && roomAbove > roomBelow
     readonly property real room: above ? roomAbove : roomBelow
     readonly property int rowHeight: Math.round(Kirigami.Units.gridUnit * 2.1)
@@ -63,14 +73,28 @@ PlasmaCore.Window {
         }
         if (next?.id === root.request?.id)
             return;
-        root.visible = false;
+        // Confirming goes on in the same window.
+        const stays = !!next?.confirm && root.focused;
         root.ready = false;
-        root.hadFocus = false;
         root.pointerMoved = false;
-        search.text = "";
+        if (!stays) {
+            root.visible = false;
+            root.hadFocus = false;
+        }
         root.request = next;
-        if (next)
+        root.setEverywhere(false);
+        search.text = "";
+        if (stays)
+            readyTimer.restart();
+        else if (next)
             root.open();
+    }
+    function setEverywhere(on) {
+        root.everywhere = on;
+        root.found = [];
+        if (on)
+            searchTimer.restart();
+        root.selectFirst();
     }
     function open() {
         // The previous question may still be giving the keyboard back.
@@ -86,7 +110,8 @@ PlasmaCore.Window {
     // KryptoPass says whether the first account is likely. While filtering, one of
     // another address is never chosen for the user.
     function selectFirst() {
-        const likely = search.text.length > 0 ? root.matches[0]?.exact : root.request?.firstIsLikely;
+        // Whatever is found in the whole vault asks to confirm afterwards.
+        const likely = everywhere ? root.found.length > 0 : search.text.length > 0 ? root.matches[0]?.exact : root.request?.firstIsLikely;
         list.currentIndex = likely ? 0 : -1;
         list.positionViewAtBeginning();
     }
@@ -107,8 +132,16 @@ PlasmaCore.Window {
     }
     function choose(index) {
         const account = root.matches[index];
-        if (root.ready && account)
+        if (!root.ready)
+            return;
+        if (confirming)
+            root.answer(0);
+        else if (account && everywhere)
+            root.shellController.answerFillOther(root.request.id, account.id);
+        else if (account)
             root.answer(account.position);
+        else if (accounts.length === 0 && !everywhere)
+            root.setEverywhere(true);
     }
 
     // On its own: a window with a parent waits for it, and the main one is
@@ -156,6 +189,11 @@ PlasmaCore.Window {
         }
     }
     Timer {
+        id: searchTimer
+        interval: 60
+        onTriggered: root.found = root.everywhere ? JSON.parse(root.shellController.searchFillAccounts(search.text)) : []
+    }
+    Timer {
         id: readyTimer
         interval: 200
         onTriggered: root.ready = root.focused
@@ -174,6 +212,11 @@ PlasmaCore.Window {
     Shortcut {
         sequences: [StandardKey.Cancel]
         onActivated: root.answer(-1)
+    }
+    Shortcut {
+        sequences: ["Alt+F"]
+        enabled: root.ready && !root.confirming
+        onActivated: root.setEverywhere(!root.everywhere)
     }
 
     mainItem: ColumnLayout {
@@ -207,10 +250,15 @@ PlasmaCore.Window {
             Controls.TextField {
                 id: search
                 Layout.fillWidth: true
-                placeholderText: root.request?.site ?? ""
-                Accessible.name: KI18n.i18nc("@label:textbox %1 is a web site", "Filter the accounts for %1", root.request?.site ?? "")
+                readOnly: !!root.confirming
+                placeholderText: root.everywhere ? KI18n.i18nc("@info:placeholder", "Search the whole vault") : root.site
+                Accessible.name: root.everywhere ? placeholderText : KI18n.i18nc("@label:textbox %1 is a web site", "Filter the accounts for %1", root.site)
                 background: null
 
+                onTextChanged: {
+                    if (root.everywhere)
+                        searchTimer.restart();
+                }
                 Keys.onDownPressed: list.incrementCurrentIndex()
                 Keys.onUpPressed: list.decrementCurrentIndex()
                 Keys.onPressed: event => {
@@ -224,8 +272,8 @@ PlasmaCore.Window {
             // The site stays in view while the field shows what is typed.
             Controls.Label {
                 Layout.maximumWidth: root.width / 2
-                visible: search.text.length > 0
-                text: root.request?.site ?? ""
+                visible: search.text.length > 0 || root.everywhere
+                text: root.site
                 textFormat: Text.PlainText
                 elide: Text.ElideMiddle
                 opacity: 0.6
@@ -321,10 +369,91 @@ PlasmaCore.Window {
         Controls.Label {
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.largeSpacing
-            visible: root.matches.length === 0
+            visible: root.matches.length === 0 && !root.confirming && (search.text.length > 0 || !root.everywhere)
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            textFormat: Text.PlainText
             opacity: 0.6
-            text: KI18n.i18nc("@info", "No matches")
+            text: root.accounts.length === 0 && !root.everywhere ? KI18n.i18nc("@info %1 is a web site", "No accounts for %1", root.site) : KI18n.i18nc("@info", "No matches")
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.largeSpacing
+            visible: !!root.confirming
+            spacing: Kirigami.Units.largeSpacing
+
+            Controls.Label {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font.bold: true
+                text: root.confirming?.name ?? ""
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: root.confirming?.address ? KI18n.i18nc("@info %1 and %2 are web sites", "This account is from %1. Fill it in %2?", root.confirming.address, root.site) : KI18n.i18nc("@info %1 is a web site", "This account has no address. Fill it in %1?", root.site)
+            }
+            RowLayout {
+                Layout.fillWidth: true
+
+                Controls.Button {
+                    focusPolicy: Qt.NoFocus
+                    text: KI18n.i18nc("@action:button", "Cancel")
+                    onClicked: root.answer(-1)
+                }
+                Item {
+                    Layout.fillWidth: true
+                }
+                Controls.Button {
+                    focusPolicy: Qt.NoFocus
+                    enabled: root.ready
+                    text: KI18n.i18nc("@action:button", "Fill")
+                    onClicked: root.choose(0)
+                }
+            }
+        }
+        Kirigami.Separator {
+            Layout.fillWidth: true
+            visible: footer.visible
+            opacity: 0.5
+        }
+        Controls.ItemDelegate {
+            id: footer
+            Layout.fillWidth: true
+            visible: !root.confirming
+            enabled: root.ready
+            focusPolicy: Qt.NoFocus
+            hoverEnabled: true
+            leftPadding: Kirigami.Units.mediumSpacing
+            rightPadding: Kirigami.Units.largeSpacing
+            topPadding: Kirigami.Units.smallSpacing
+            bottomPadding: Kirigami.Units.smallSpacing
+            text: root.everywhere ? KI18n.i18nc("@action:button %1 is a web site", "Only Accounts for %1", root.site) : KI18n.i18nc("@action:button", "Search the Whole Vault")
+            background: null
+            onClicked: root.setEverywhere(!root.everywhere)
+
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.largeSpacing
+                opacity: footer.hovered ? 1 : 0.7
+
+                Kirigami.Icon {
+                    source: root.everywhere ? "view-filter" : "search"
+                    implicitWidth: Kirigami.Units.iconSizes.small
+                    implicitHeight: implicitWidth
+                }
+                Controls.Label {
+                    Layout.fillWidth: true
+                    text: footer.text
+                    textFormat: Text.PlainText
+                    elide: Text.ElideMiddle
+                }
+                Controls.Label {
+                    text: "Alt+F"
+                    opacity: 0.7
+                }
+            }
         }
     }
 }
