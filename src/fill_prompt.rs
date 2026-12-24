@@ -42,6 +42,8 @@ struct Choice {
     id: u64,
     site: String,
     accounts: Vec<Row>,
+    /// The first account starts selected.
+    first_is_likely: bool,
     fields: Option<Fields>,
     reply: SyncSender<Option<usize>>,
 }
@@ -101,6 +103,7 @@ pub fn choose_account(question: &FillQuestion) -> Option<usize> {
         id,
         site: question.site.clone(),
         accounts: rows(&question.accounts),
+        first_is_likely: question.first_is_likely,
         fields,
         reply,
     });
@@ -149,6 +152,7 @@ pub fn choice_json() -> String {
             "id": choice.id.to_string(),
             "site": choice.site,
             "accounts": choice.accounts,
+            "firstIsLikely": choice.first_is_likely,
             "fields": choice.fields,
         })
         .to_string(),

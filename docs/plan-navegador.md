@@ -101,6 +101,7 @@ app.
 |---|---|---|
 | Exacta: esquema, host y puerto | `https://example.org` en los dos | Se ofrece y se recuerda |
 | Mismo dominio registrable | `admin.example.org` con `example.org` | Se ofrece con su dirección y nunca se recuerda |
+| Otro dominio del mismo dueño | `microsoft.com` con `microsoftonline.com` | Igual que la anterior; solo Microsoft |
 | Otra | `example.org.evil.com` | No se ofrece |
 
 - El dominio registrable sale de la Public Suffix List, con sus sufijos

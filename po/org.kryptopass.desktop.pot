@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 20:12-0400\n"
+"POT-Creation-Date: 2026-12-23 20:30-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6938,23 +6938,23 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr ""
 
-#: src/fill_prompt.rs:211
+#: src/fill_prompt.rs:215
 msgid "No accounts for %1"
 msgstr ""
 
-#: src/fill_prompt.rs:212
+#: src/fill_prompt.rs:216
 msgid "No sign-in fields on this page"
 msgstr ""
 
-#: src/fill_prompt.rs:213
+#: src/fill_prompt.rs:217
 msgid "The sign-in fields are not empty"
 msgstr ""
 
-#: src/fill_prompt.rs:214
+#: src/fill_prompt.rs:218
 msgid "The browser does not allow filling this page"
 msgstr ""
 
-#: src/fill_prompt.rs:218
+#: src/fill_prompt.rs:222
 msgctxt "@action:button"
 msgid "Search in KryptoPass"
 msgstr ""

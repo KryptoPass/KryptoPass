@@ -115,8 +115,8 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 
 | Método | Parámetros | Devuelve | Nivel |
 |---|---|---|---|
-| `Start(origin, fields, gesture, place)` | texto, lista, texto, diccionario | vale y descriptor de archivo | 3 |
-| `Continue(ticket, origin, fields)` | texto, texto, lista | descriptor de archivo | 3 · nunca pregunta |
+| `Start(origin, fields, gesture, hints)` | texto, lista, texto, diccionario | vale y descriptor de archivo | 3 |
+| `Continue(ticket, origin, fields, shown)` | texto, texto, lista, texto | descriptor de archivo | 3 · nunca pregunta |
 | `Cancel()` | — | — | 3 · retira la pregunta de ese navegador |
 | `Notice(reason)` | texto | — | 3 · `noFields`, `filledFields` o `blockedPage` |
 
@@ -124,10 +124,14 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
   una tubería; falta lo que la cuenta no tenga.
 - `gesture`: `login` rellena sin preguntar la última cuenta usada en ese sitio;
   `change` ofrece las cuentas; `guess` pregunta siempre y solo admite `username`.
-- `place`: dónde están los campos dentro de la vista del navegador (`x`, `y`, `width`,
-  `height`, `viewWidth`, `viewHeight`, en píxeles de pantalla), o vacío. Lo decide la
-  página, así que solo sirve para colocar el panel. La posición de la ventana la da
+- `hints` es lo que dice la página, y nunca da permiso. `x`, `y`, `width`, `height`,
+  `viewWidth` y `viewHeight`: dónde están los campos dentro de la vista del navegador,
+  en píxeles de pantalla; solo sirven para colocar el panel. La posición de la ventana la da
   KWin (`kp-kwin`); sin ella, el panel sale centrado como KRunner.
+- `user` (en `hints`) y `shown`: el usuario que la página ya muestra. Si su cuenta tiene
+  permiso, entra esa y no la última usada; si no, sale seleccionada en el panel. Si
+  ninguna coincide, no se selecciona ni se rellena nada. `Continue` termina el login
+  cuando la página muestra a otro usuario.
 - El vale vale dos minutos, para el mismo navegador, sitio y cuenta, y entrega
   cada campo una vez. El permiso sin preguntar es por navegador abierto, sitio y
   cuenta. Bloquear termina ambos.

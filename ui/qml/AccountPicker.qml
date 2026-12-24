@@ -83,9 +83,11 @@ PlasmaCore.Window {
         search.forceActiveFocus();
         focusTimer.restart();
     }
-    // Another host of the same domain is never chosen for the user.
+    // KryptoPass says whether the first account is likely. While filtering, one of
+    // another address is never chosen for the user.
     function selectFirst() {
-        list.currentIndex = root.matches[0]?.exact ? 0 : -1;
+        const likely = search.text.length > 0 ? root.matches[0]?.exact : root.request?.firstIsLikely;
+        list.currentIndex = likely ? 0 : -1;
         list.positionViewAtBeginning();
     }
     function answer(position) {
