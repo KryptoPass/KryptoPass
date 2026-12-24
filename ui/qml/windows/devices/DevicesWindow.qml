@@ -342,7 +342,6 @@ Controls.ApplicationWindow {
         forgetTargetId = String(device.deviceId || "");
         forgetTargetName = deviceName(device);
         resetRequested = false;
-        revokeBox.checked = false;
         deleteDialog.open();
     }
 
@@ -415,7 +414,6 @@ Controls.ApplicationWindow {
         aliasTargetId = String(device.deviceId || "");
         aliasDraft = String(device.alias || "");
         aliasDialog.open();
-        aliasField.forceActiveFocus();
     }
 
     function saveAlias() {
@@ -1122,92 +1120,14 @@ Controls.ApplicationWindow {
         }
     }
 
-    Controls.Dialog {
+    DeviceDeleteDialog {
         id: deleteDialog
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
-        title: dialog.resetRequested ? KI18n.i18nc("@title:window", "Unpair All Devices?") : KI18n.i18nc("@title:window", "Forget Device?")
-        width: Math.min(Kirigami.Units.gridUnit * 24, dialog.width - Kirigami.Units.gridUnit * 2)
-        standardButtons: Controls.Dialog.NoButton
-        // Only a certificate whose private key is here can be taken back.
-        readonly property bool canRevoke: !dialog.resetRequested && dialog.syncStanding(dialog.forgetTargetId).certified.some(id => dialog.keyStore.entries.some(key => key.hasSecret && String(key.id).toUpperCase() === id))
-        contentItem: ColumnLayout {
-            spacing: Kirigami.Units.largeSpacing
-            Controls.Label {
-                Layout.fillWidth: true
-                text: dialog.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. To pair again, first forget this computer on each one.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. To pair it again, first forget this computer on it.", dialog.forgetTargetName)
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-            }
-            Controls.CheckBox {
-                id: revokeBox
-                objectName: "forgetRevoke"
-                Layout.fillWidth: true
-                visible: deleteDialog.canRevoke
-                text: KI18n.i18nc("@option:check", "Lost or stolen: revoke its access")
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                visible: revokeBox.visible && revokeBox.checked
-                text: KI18n.i18n("Your other devices will reject its changes too. This cannot be undone, and asks for your key's passphrase.")
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-                color: Kirigami.Theme.disabledTextColor
-            }
-        }
-        footer: Controls.DialogButtonBox {
-            Controls.Button {
-                text: KI18n.i18nc("@action:button", "Cancel")
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-            }
-            Controls.Button {
-                text: dialog.resetRequested ? KI18n.i18nc("@action:button", "Unpair All") : KI18n.i18nc("@action:button", "Forget Device")
-                icon.name: "edit-delete"
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.DestructiveRole
-                onClicked: {
-                    if (dialog.resetRequested)
-                        dialog.controller.resetPairingProfile();
-                    else {
-                        dialog.syncMessageDeviceId = dialog.forgetTargetId;
-                        dialog.controller.forgetDevice(dialog.forgetTargetId, deleteDialog.canRevoke && revokeBox.checked);
-                    }
-                    deleteDialog.close();
-                }
-            }
-            onRejected: deleteDialog.close()
-        }
+        host: dialog
     }
 
-    Controls.Dialog {
+    ConnectionLimitDialog {
         id: connectionLimit
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
-        title: KI18n.i18nc("@title:window", "One Connection at a Time")
-        width: Math.min(Kirigami.Units.gridUnit * 24, dialog.width - Kirigami.Units.gridUnit * 2)
-        contentItem: Controls.Label {
-            text: KI18n.i18n("Disconnect “%1” to connect another device.", dialog.activeDeviceName)
-            textFormat: Text.PlainText
-            wrapMode: Text.Wrap
-        }
-        footer: Controls.DialogButtonBox {
-            Controls.Button {
-                text: KI18n.i18nc("@action:button dismiss", "Cancel")
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-            }
-            Controls.Button {
-                text: KI18n.i18nc("@action:button", "View Connection")
-                enabled: dialog.activeDevice !== null
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.AcceptRole
-            }
-            onAccepted: {
-                if (dialog.activeDevice)
-                    dialog.openDevice(dialog.activeDevice);
-                connectionLimit.close();
-            }
-            onRejected: connectionLimit.close()
-        }
+        host: dialog
     }
 
     SyncKeysPicker {
@@ -1220,315 +1140,18 @@ Controls.ApplicationWindow {
         }
     }
 
-    Controls.Dialog {
+    SyntheticTransferDialog {
         id: syntheticTransferApproval
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
-        padding: Kirigami.Units.largeSpacing
-        spacing: 0
-        title: KI18n.i18nc("@title:window", "Confirm Sending the Test Key")
-        width: Math.min(Kirigami.Units.gridUnit * 26, dialog.width - Kirigami.Units.gridUnit * 2)
-        standardButtons: Controls.Dialog.NoButton
-        property string deviceId: ""
-        property string connectionGeneration: ""
-        property string recipient: ""
-        property string fingerprint: ""
-        property bool approved: false
-        readonly property var transferDevice: dialog.devices.find(device => String(device.deviceId || "") === deviceId) || ({})
-        readonly property string transferPhase: String(transferDevice.syntheticTransferPhase || "ready")
-        readonly property bool canConfirm: transferDevice.connection === "connected" && String(transferDevice.connectionGeneration) === connectionGeneration && transferPhase === "ready" && !dialog.controller.busy && !dialog.controller.syncBusy && !dialog.controller.maintenanceBusy && !dialog.controller.syntheticTransferPreparing
-        readonly property bool transferPending: dialog.controller.syntheticTransferPreparing || ["waiting_acceptance", "sending", "waiting_receipt"].includes(transferPhase)
-
-        onClosed: {
-            if (approved && transferPending) {
-                approved = false;
-                console.info("Key transfer cancel from approval dialog closed");
-                dialog.controller.cancelSyntheticKeyTransfer();
-            }
-        }
-        onRejected: close()
-
-        contentItem: Controls.ScrollView {
-            id: approvalScroll
-            contentWidth: availableWidth
-            implicitHeight: Math.min(approvalContent.implicitHeight, Math.max(Kirigami.Units.gridUnit * 6, dialog.height - Kirigami.Units.gridUnit * 9))
-            clip: true
-            ColumnLayout {
-                id: approvalContent
-                width: approvalScroll.availableWidth
-                spacing: Kirigami.Units.largeSpacing
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: Kirigami.Units.smallSpacing
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: KI18n.i18n("Recipient: %1", syntheticTransferApproval.recipient)
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                    }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: KI18n.i18n("Full fingerprint of the synthetic OpenPGP identity:")
-                        textFormat: Text.PlainText
-                        wrapMode: Text.Wrap
-                    }
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: syntheticTransferApproval.fingerprint
-                        textFormat: Text.PlainText
-                        font.family: "monospace"
-                        wrapMode: Text.WrapAnywhere
-                        Accessible.name: KI18n.i18n("Full fingerprint of the test key")
-                    }
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: !syntheticTransferApproval.approved
-                    type: Kirigami.MessageType.Warning
-                    text: KI18n.i18n("Only the synthetic test key will be sent, after Android accepts it. This confirmation authorizes a single transfer for this session.")
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: !syntheticTransferApproval.approved && (syntheticTransferApproval.transferDevice.connection !== "connected" || String(syntheticTransferApproval.transferDevice.connectionGeneration) !== syntheticTransferApproval.connectionGeneration)
-                    type: Kirigami.MessageType.Warning
-                    text: KI18n.i18n("The connection or the key changed. Close this confirmation and choose the key again.")
-                }
-                Controls.BusyIndicator {
-                    Layout.alignment: Qt.AlignHCenter
-                    visible: dialog.controller.syntheticTransferPreparing || syntheticTransferApproval.transferPending
-                    running: visible
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    visible: syntheticTransferApproval.approved
-                    text: dialog.controller.syntheticTransferPreparing ? KI18n.i18nc("@info:progress", "Preparing the test key in GnuPG…") : dialog.syntheticTransferLabel(syntheticTransferApproval.transferPhase)
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                }
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: syntheticTransferApproval.approved && dialog.controller.syntheticTransferError.length > 0
-                    type: Kirigami.MessageType.Error
-                    text: dialog.controller.syntheticTransferError
-                }
-            }
-        }
-        footer: Controls.DialogButtonBox {
-            padding: syntheticTransferApproval.padding
-            spacing: Kirigami.Units.smallSpacing * 2
-            Controls.Button {
-                text: syntheticTransferApproval.approved ? (syntheticTransferApproval.transferPending ? KI18n.i18nc("@action:button", "Cancel Transfer") : KI18n.i18nc("@action:button", "Close")) : KI18n.i18nc("@action:button", "Cancel")
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-                onClicked: {
-                    if (syntheticTransferApproval.approved && syntheticTransferApproval.transferPending) {
-                        console.info("Key transfer cancel from approval dialog cancel button");
-                        dialog.controller.cancelSyntheticKeyTransfer();
-                    }
-                    syntheticTransferApproval.approved = false;
-                    syntheticTransferApproval.close();
-                }
-            }
-            Controls.Button {
-                enabled: syntheticTransferApproval.approved ? !syntheticTransferApproval.transferPending : syntheticTransferApproval.canConfirm
-                text: !syntheticTransferApproval.approved ? KI18n.i18nc("@action:button", "Confirm and Send") : dialog.controller.syntheticTransferPreparing ? KI18n.i18nc("@info:progress", "Preparing…") : syntheticTransferApproval.transferPending ? KI18n.i18nc("@info:progress", "Sending…") : syntheticTransferApproval.canConfirm ? KI18n.i18nc("@action:button", "Retry") : KI18n.i18nc("@action:button", "Back to Device")
-                icon.name: syntheticTransferApproval.approved && !syntheticTransferApproval.transferPending ? (syntheticTransferApproval.canConfirm ? "view-refresh" : "go-previous") : "mail-send"
-                // ActionRole keeps the dialog open: AcceptRole would close it, and closing
-                // an approved, pending transfer cancels it in onClosed.
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-                onClicked: {
-                    if (syntheticTransferApproval.approved && !syntheticTransferApproval.transferPending && !syntheticTransferApproval.canConfirm) {
-                        dialog.selectedDeviceId = syntheticTransferApproval.deviceId;
-                        syntheticTransferApproval.approved = false;
-                        syntheticTransferApproval.close();
-                        return;
-                    }
-                    if (!syntheticTransferApproval.canConfirm)
-                        return;
-                    syntheticTransferApproval.approved = true;
-                    dialog.controller.startSyntheticKeyTransfer(syntheticTransferApproval.deviceId, syntheticTransferApproval.connectionGeneration, syntheticTransferApproval.fingerprint);
-                }
-            }
-            onRejected: syntheticTransferApproval.close()
-        }
+        host: dialog
     }
 
-    Controls.Dialog {
+    InboundKeyDialog {
         id: inboundKeyDialog
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
-        closePolicy: Controls.Popup.NoAutoClose
-        title: KI18n.i18nc("@title:window", "Receive Key from Phone")
-        width: Math.min(Kirigami.Units.gridUnit * 28, dialog.width - Kirigami.Units.gridUnit * 2)
-        standardButtons: Controls.Dialog.NoButton
-        readonly property var transfer: dialog.inboundTransfer
-        readonly property string phase: String(transfer.phase || "")
-        readonly property bool working: ["assessing", "importing", "verifying", "confirming"].includes(phase)
-
-        contentItem: ColumnLayout {
-            spacing: Kirigami.Units.mediumSpacing
-            Controls.Label {
-                Layout.fillWidth: true
-                text: KI18n.i18n("From: %1", String(inboundKeyDialog.transfer.deviceName || ""))
-                textFormat: Text.PlainText
-                wrapMode: Text.Wrap
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                text: KI18n.i18n("Accept only if this fingerprint matches the one on the phone.")
-                textFormat: Text.PlainText
-                wrapMode: Text.Wrap
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                text: String(inboundKeyDialog.transfer.fingerprint || "")
-                textFormat: Text.PlainText
-                font.family: "monospace"
-                wrapMode: Text.WrapAnywhere
-                Accessible.name: KI18n.i18n("Key fingerprint")
-            }
-            Kirigami.InlineMessage {
-                Layout.fillWidth: true
-                visible: String(inboundKeyDialog.transfer.assessmentMessage || "").length > 0
-                type: ["new", "add_secret", "merge"].includes(String(inboundKeyDialog.transfer.assessment || "")) ? Kirigami.MessageType.Information : Kirigami.MessageType.Warning
-                text: String(inboundKeyDialog.transfer.assessmentMessage || "")
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                visible: inboundKeyDialog.transfer.canDecide === true
-                text: KI18n.i18n("The private key will be added to GnuPG on this computer. You may be asked for its passphrase.")
-                textFormat: Text.PlainText
-                wrapMode: Text.Wrap
-                color: Kirigami.Theme.disabledTextColor
-            }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.smallSpacing
-                Controls.BusyIndicator {
-                    running: inboundKeyDialog.working
-                    visible: running
-                    implicitWidth: Kirigami.Units.iconSizes.small
-                    implicitHeight: implicitWidth
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    visible: text.length > 0
-                    text: dialog.inboundPhaseLabel(inboundKeyDialog.transfer)
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    font.bold: true
-                }
-            }
-            Controls.ProgressBar {
-                Layout.fillWidth: true
-                visible: inboundKeyDialog.phase === "receiving"
-                from: 0
-                to: Math.max(1, Number(inboundKeyDialog.transfer.total || 0))
-                value: Number(inboundKeyDialog.transfer.received || 0)
-            }
-            Kirigami.InlineMessage {
-                Layout.fillWidth: true
-                visible: String(inboundKeyDialog.transfer.message || "").length > 0
-                type: inboundKeyDialog.transfer.error === true ? Kirigami.MessageType.Error : (inboundKeyDialog.phase === "complete" ? Kirigami.MessageType.Positive : Kirigami.MessageType.Information)
-                text: String(inboundKeyDialog.transfer.message || "")
-            }
-        }
-        footer: Controls.DialogButtonBox {
-            Controls.Button {
-                visible: inboundKeyDialog.transfer.canDecide === true || inboundKeyDialog.phase === "assessing"
-                text: KI18n.i18nc("@action:button", "Reject")
-                icon.name: "dialog-cancel"
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-                onClicked: dialog.controller.rejectInboundKeyTransfer()
-            }
-            Controls.Button {
-                visible: inboundKeyDialog.transfer.canDecide === true
-                text: KI18n.i18nc("@action:button", "Accept and Import")
-                icon.name: "document-import"
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-                onClicked: dialog.controller.acceptInboundKeyTransfer()
-            }
-            Controls.Button {
-                visible: inboundKeyDialog.transfer.finished === true
-                text: KI18n.i18nc("@action:button", "Close")
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-                onClicked: dialog.controller.dismissInboundKeyTransfer()
-            }
-        }
+        host: dialog
     }
 
-    Controls.Dialog {
+    DeviceAliasDialog {
         id: aliasDialog
-        parent: Controls.Overlay.overlay
-        anchors.centerIn: parent
-        modal: true
-        title: KI18n.i18nc("@title:window", "Rename Device")
-        width: Math.min(Kirigami.Units.gridUnit * 22, dialog.width - Kirigami.Units.gridUnit * 2)
-        standardButtons: Controls.Dialog.NoButton
-
-        contentItem: ColumnLayout {
-            spacing: Kirigami.Units.mediumSpacing
-            Controls.Label {
-                text: KI18n.i18nc("@label:textbox", "Name")
-            }
-            Controls.TextField {
-                id: aliasField
-                Layout.fillWidth: true
-                text: dialog.aliasDraft
-                maximumLength: 64
-                enabled: !dialog.controller.aliasBusy
-                selectByMouse: true
-                Accessible.name: KI18n.i18n("Device name")
-                onTextEdited: dialog.aliasDraft = text
-                onAccepted: {
-                    dialog.aliasDraft = text;
-                    dialog.saveAlias();
-                }
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                text: KI18n.i18n("Only saved on this computer.")
-                textFormat: Text.PlainText
-                wrapMode: Text.WordWrap
-                color: Kirigami.Theme.disabledTextColor
-            }
-            Controls.Label {
-                Layout.fillWidth: true
-                visible: dialog.controller.aliasError.length > 0
-                text: dialog.controller.aliasError
-                textFormat: Text.PlainText
-                wrapMode: Text.WordWrap
-                color: Kirigami.Theme.negativeTextColor
-            }
-        }
-        footer: Controls.DialogButtonBox {
-            Controls.Button {
-                text: KI18n.i18nc("@action:button", "Remove Name")
-                enabled: !dialog.controller.aliasBusy
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ResetRole
-                onClicked: {
-                    dialog.aliasDraft = "";
-                    aliasField.text = "";
-                    dialog.saveAlias();
-                }
-            }
-            Controls.Button {
-                text: KI18n.i18nc("@action:button", "Cancel")
-                enabled: !dialog.controller.aliasBusy
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-                onClicked: aliasDialog.close()
-            }
-            Controls.Button {
-                text: dialog.controller.aliasBusy ? KI18n.i18nc("@info:progress", "Saving…") : KI18n.i18nc("@action:button", "Save")
-                enabled: !dialog.controller.aliasBusy
-                // Not AcceptRole: the dialog closes only after aliasSaved confirms the write.
-                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-                onClicked: {
-                    dialog.aliasDraft = aliasField.text;
-                    dialog.saveAlias();
-                }
-            }
-        }
+        host: dialog
     }
 }
