@@ -211,7 +211,7 @@ Controls.ScrollView {
                 visible: page.detailsOpen && page.chosenKey !== null
                 text: page.fingerprint.replace(/(.{4})/g, "$1 ").trim()
                 textFormat: Text.PlainText
-                font.family: "monospace"
+                font.family: Style.monospaceFamily
                 wrapMode: Text.Wrap
                 Accessible.name: KI18n.i18n("Key fingerprint")
             }

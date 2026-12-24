@@ -252,7 +252,7 @@ Controls.ScrollView {
                 Layout.fillWidth: true
                 text: deviceRow.deviceId
                 textFormat: Text.PlainText
-                font.family: "monospace"
+                font.family: Style.monospaceFamily
                 wrapMode: Text.WrapAnywhere
             }
             Controls.ToolButton {

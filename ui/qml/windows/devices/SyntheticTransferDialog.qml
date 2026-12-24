@@ -64,7 +64,7 @@ Controls.Dialog {
                     Layout.fillWidth: true
                     text: root.fingerprint
                     textFormat: Text.PlainText
-                    font.family: "monospace"
+                    font.family: Style.monospaceFamily
                     wrapMode: Text.WrapAnywhere
                     Accessible.name: KI18n.i18n("Full fingerprint of the test key")
                 }

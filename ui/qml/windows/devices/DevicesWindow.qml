@@ -680,7 +680,7 @@ Controls.ApplicationWindow {
                     text: dialog.controller.bootstrap
                     readOnly: true
                     selectByMouse: true
-                    font.family: "monospace"
+                    font.family: Style.monospaceFamily
                     Accessible.name: KI18n.i18n("Single-use pairing code")
                 }
                 Controls.Button {

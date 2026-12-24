@@ -38,7 +38,7 @@ Controls.Dialog {
             Layout.fillWidth: true
             text: String(root.transfer.fingerprint || "")
             textFormat: Text.PlainText
-            font.family: "monospace"
+            font.family: Style.monospaceFamily
             wrapMode: Text.WrapAnywhere
             Accessible.name: KI18n.i18n("Key fingerprint")
         }
