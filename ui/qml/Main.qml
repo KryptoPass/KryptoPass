@@ -90,7 +90,7 @@ Controls.ApplicationWindow {
             if (!choice)
                 return;
             shell.answerFillChoice(choice.id, -1);
-            root.notify(KI18n.i18nc("@info", "Choosing an account needs KDE's layer-shell-qt package."), "error");
+            root.notify(KI18n.i18nc("@info", "Choosing an account needs KDE's layer-shell-qt and libplasma packages."), "error");
         }
     }
     DevicesWindow {

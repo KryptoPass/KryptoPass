@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use kryptopass_bus::{
-    Action, Answer, Config, CopyConfirmation, Device, FillAccount, FillNotice, Host, OwnProgram,
+    Action, Answer, Config, CopyConfirmation, Device, FillNotice, FillQuestion, Host, OwnProgram,
     Service,
 };
 use zeroize::Zeroizing;
@@ -35,8 +35,8 @@ impl Host for UiHost {
         CLIPBOARD_SECONDS.load(Ordering::Relaxed)
     }
 
-    fn choose_account(&self, site: &str, accounts: &[FillAccount]) -> Option<usize> {
-        crate::fill_prompt::choose_account(site, accounts)
+    fn choose_account(&self, question: &FillQuestion) -> Option<usize> {
+        crate::fill_prompt::choose_account(question)
     }
 
     fn fill_notice(&self, notice: FillNotice) {

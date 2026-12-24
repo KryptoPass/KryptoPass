@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 19:23-0400\n"
+"POT-Creation-Date: 2026-12-23 20:12-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4649,8 +4649,8 @@ msgstr "Notas"
 
 #, kde-format
 msgctxt "@info"
-msgid "Choosing an account needs KDE's layer-shell-qt package."
-msgstr "Elegir una cuenta necesita el paquete layer-shell-qt de KDE."
+msgid "Choosing an account needs KDE's layer-shell-qt and libplasma packages."
+msgstr "Elegir una cuenta necesita los paquetes layer-shell-qt y libplasma de KDE."
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:64
 #: src/ui_adapters/secrets_controller/lifecycle.rs:123
@@ -7169,24 +7169,24 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/fill_prompt.rs:152
+#: src/fill_prompt.rs:211
 msgid "No accounts for %1"
 msgstr "Sin cuentas para %1"
 
-#: src/fill_prompt.rs:153
+#: src/fill_prompt.rs:212
 msgid "No sign-in fields on this page"
 msgstr "No hay campos de acceso en esta página"
 
-#: src/fill_prompt.rs:154
+#: src/fill_prompt.rs:213
 msgid "The sign-in fields are not empty"
 msgstr "Los campos de acceso ya tienen contenido"
 
 #
-#: src/fill_prompt.rs:155
+#: src/fill_prompt.rs:214
 msgid "The browser does not allow filling this page"
 msgstr "El navegador no permite rellenar esta página"
 
-#: src/fill_prompt.rs:159
+#: src/fill_prompt.rs:218
 msgctxt "@action:button"
 msgid "Search in KryptoPass"
 msgstr "Buscar en KryptoPass"

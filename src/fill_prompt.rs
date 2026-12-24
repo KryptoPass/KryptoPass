@@ -8,8 +8,9 @@ use std::sync::mpsc::SyncSender;
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Duration;
 
-use kryptopass_bus::{Closeness, FillAccount, FillNotice};
+use kryptopass_bus::{Closeness, FieldPlace, FillAccount, FillNotice, FillQuestion};
 use kryptopass_i18n::{i18n, i18nc};
+use kryptopass_kwin::{Rect, WindowPlace, window_of};
 use kryptopass_notify::{Notice, Notifier};
 
 const APP_ID: &str = "org.kryptopass.desktop";
@@ -41,13 +42,35 @@ struct Choice {
     id: u64,
     site: String,
     accounts: Vec<Row>,
+    fields: Option<Fields>,
     reply: SyncSender<Option<usize>>,
+}
+
+/// The page's fields on the desktop, and the screen they are on.
+#[derive(serde::Serialize)]
+struct Fields {
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
+    screen: Screen,
+}
+
+#[derive(serde::Serialize)]
+struct Screen {
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
 }
 
 #[derive(serde::Serialize)]
 struct Row {
     position: usize,
     name: String,
+    /// Empty if it is the page's.
+    address: String,
+    /// The folder, and the title if two would still read the same.
     detail: String,
     title: String,
     exact: bool,
@@ -67,13 +90,18 @@ fn announce() {
 
 /// The position of the chosen account, or `None` if the user dismisses it.
 /// Blocks the calling thread, never the UI's.
-pub fn choose_account(site: &str, accounts: &[FillAccount]) -> Option<usize> {
+pub fn choose_account(question: &FillQuestion) -> Option<usize> {
+    let fields = question
+        .place
+        .and_then(|place| on_screen(place, window_of(question.browser_pid)?));
+    tracing::info!(phase = "fill", placed = fields.is_some(), "accounts shown");
     let (reply, answer) = std::sync::mpsc::sync_channel(1);
     let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
     *choice() = Some(Choice {
         id,
-        site: site.to_owned(),
-        accounts: rows(accounts),
+        site: question.site.clone(),
+        accounts: rows(&question.accounts),
+        fields,
         reply,
     });
     announce();
@@ -82,7 +110,36 @@ pub fn choose_account(site: &str, accounts: &[FillAccount]) -> Option<usize> {
     if choice().take_if(|choice| choice.id == id).is_some() {
         announce();
     }
-    chosen.filter(|position| *position < accounts.len())
+    chosen.filter(|position| *position < question.accounts.len())
+}
+
+/// Adds where the fields are inside the browser's view to where its window is.
+/// The view ends at the bottom right of the window: the toolbar is above it
+/// and vertical tabs, if any, on its left.
+fn on_screen(place: FieldPlace, window: WindowPlace) -> Option<Fields> {
+    let Rect {
+        x,
+        y,
+        width,
+        height,
+    } = window.content;
+    let (left, top) = (width - place.view_width, height - place.view_height);
+    // Another window, or one drawn at another scale.
+    if left < -2.0 || top < -2.0 {
+        return None;
+    }
+    Some(Fields {
+        x: x + left + place.x,
+        y: y + top + place.y,
+        width: place.width,
+        height: place.height,
+        screen: Screen {
+            x: window.screen.x,
+            y: window.screen.y,
+            width: window.screen.width,
+            height: window.screen.height,
+        },
+    })
 }
 
 /// The question on screen as JSON for QML, `null` if there is none.
@@ -92,6 +149,7 @@ pub fn choice_json() -> String {
             "id": choice.id.to_string(),
             "site": choice.site,
             "accounts": choice.accounts,
+            "fields": choice.fields,
         })
         .to_string(),
         None => "null".to_owned(),
@@ -118,24 +176,25 @@ fn rows(accounts: &[FillAccount]) -> Vec<Row> {
             Row {
                 position,
                 name: if named { &account.user } else { &account.title }.clone(),
-                detail: [if exact { "" } else { &account.address }, &account.folder]
-                    .into_iter()
-                    .filter(|text| !text.is_empty())
-                    .collect::<Vec<_>>()
-                    .join(" · "),
+                address: if exact {
+                    String::new()
+                } else {
+                    account.address.clone()
+                },
+                detail: account.folder.clone(),
                 title: account.title.clone(),
                 exact,
             }
         })
         .collect();
-    let mut times: HashMap<(String, String), usize> = HashMap::new();
+    let mut times: HashMap<(String, String, String), usize> = HashMap::new();
     for row in &rows {
         *times
-            .entry((row.name.clone(), row.detail.clone()))
+            .entry((row.name.clone(), row.address.clone(), row.detail.clone()))
             .or_default() += 1;
     }
     for row in &mut rows {
-        let repeated = times[&(row.name.clone(), row.detail.clone())] > 1;
+        let repeated = times[&(row.name.clone(), row.address.clone(), row.detail.clone())] > 1;
         if repeated && row.name != row.title {
             if !row.detail.is_empty() {
                 row.detail.push_str(" · ");

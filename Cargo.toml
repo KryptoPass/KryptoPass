@@ -88,6 +88,7 @@ kryptopass-net = { package = "kp-net", path = "../kryptopass-core/crates/kp-net"
 kryptopass-sync = { package = "kp-sync", path = "../kryptopass-core/crates/kp-sync" }
 kryptopass-bus = { package = "kp-bus", path = "../kryptopass-core/crates/kp-bus" }
 kryptopass-notify = { package = "kp-notify", path = "../kryptopass-core/crates/kp-notify" }
+kryptopass-kwin = { package = "kp-kwin", path = "../kryptopass-core/crates/kp-kwin" }
 kryptopass-krunner-settings = { package = "kp-krunner-settings", path = "../kryptopass-core/crates/kp-krunner-settings" }
 tokio = { version = "1", features = ["rt", "sync", "time", "macros", "net"] }
 rqrr = "0.11"
