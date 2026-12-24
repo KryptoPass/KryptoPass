@@ -208,7 +208,10 @@ fn qml_files() -> Result<Vec<QmlFile>, Box<dyn std::error::Error>> {
 /// Collects every `.qml` under `directory`, descending into subfolders, as paths relative
 /// to the crate. Each directory is watched so adding or removing a component rebuilds the
 /// module.
-fn collect_qml(directory: &Path, paths: &mut Vec<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
+fn collect_qml(
+    directory: &Path,
+    paths: &mut Vec<PathBuf>,
+) -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed={}", directory.display());
     for entry in fs::read_dir(directory)? {
         let path = entry?.path();
