@@ -128,7 +128,9 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
   `viewWidth` y `viewHeight`: dónde están los campos dentro de la vista del navegador,
   en píxeles de pantalla; solo sirven para colocar el panel. La posición de la ventana la da
   KWin (`kp-kwin`); sin ella, el panel sale centrado como KRunner.
-- `user` (en `hints`) y `shown`: el usuario que la página ya muestra. Si su cuenta tiene
+- `user` (en `hints`) y `shown`: el usuario que la página ya muestra o que la persona
+  escribió. Un campo con texto solo se reemplaza por una cuenta elegida, salvo que ese
+  texto ya sea su usuario. Si su cuenta tiene
   permiso, entra esa y no la última usada; si no, sale seleccionada en el panel. Si
   ninguna coincide, no se selecciona ni se rellena nada. `Continue` termina el login
   cuando la página muestra a otro usuario.
