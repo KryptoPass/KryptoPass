@@ -491,7 +491,7 @@ Controls.Pane {
                 ColumnLayout {
                     id: editorForm
                     width: formPane.availableWidth
-                    spacing: 24
+                    spacing: Style.spacing2xl
 
                     Kirigami.InlineMessage {
                         Layout.fillWidth: true

@@ -204,7 +204,7 @@ Controls.ApplicationWindow {
             background: null
 
             contentItem: ColumnLayout {
-                spacing: 20
+                spacing: Style.spacing2xl
 
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true

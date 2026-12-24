@@ -10,4 +10,15 @@ QtObject {
 
     // The small round connection/status dot beside a device or peer.
     readonly property int statusDotSize: 8
+
+    // Content spacing scale for app surfaces (forms, detail sections) where raw pixel
+    // gaps had drifted apart. General chrome keeps using Kirigami.Units; reach for these
+    // only for in-content layout, and always a named step so the same role gets one gap.
+    readonly property int spacingHairline: 2
+    readonly property int spacingXs: 4
+    readonly property int spacingS: 6
+    readonly property int spacingM: 8
+    readonly property int spacingL: 12
+    readonly property int spacingXl: 16
+    readonly property int spacing2xl: 24
 }
