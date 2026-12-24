@@ -94,7 +94,7 @@ Controls.ApplicationWindow {
     // Loaded apart: without KDE's layer-shell module only this window is missing.
     Loader {
         id: accountPicker
-        Component.onCompleted: setSource("AccountPicker.qml", {
+        Component.onCompleted: setSource("windows/AccountPicker.qml", {
             shellController: shell
         })
     }
