@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
+import QtQuick.Templates as Templates
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.ki18n
@@ -53,7 +54,7 @@ PlasmaCore.Window {
     readonly property real roomBelow: fields ? area.y + area.height - (fields.y + fields.height) - gap * 2 : area.height * 0.7
     readonly property real roomAbove: fields ? fields.y - area.y - gap * 2 : 0
     // The height it would like, so the side does not change while filtering.
-    readonly property real fullHeight: header.implicitHeight + Math.max(accounts.length, everywhere ? 8 : 1) * rowHeight + Kirigami.Units.gridUnit * 3
+    readonly property real fullHeight: header.implicitHeight + Math.min(maxRows, everywhere ? maxRows : Math.max(accounts.length, 1)) * rowHeight + Kirigami.Units.gridUnit * 3
     readonly property bool above: !!fields && roomBelow < Math.min(fullHeight, Kirigami.Units.gridUnit * 14) && roomAbove > roomBelow
     readonly property real room: above ? roomAbove : roomBelow
     readonly property real fieldWidth: Math.max(Kirigami.Units.gridUnit * 20, Math.min(fields?.width ?? Kirigami.Units.gridUnit * 26, Kirigami.Units.gridUnit * 30))
@@ -62,6 +63,8 @@ PlasmaCore.Window {
         const widest = Math.max(0, ...accounts.map(account => metrics.advanceWidth(account.name) + metrics.advanceWidth(root.detailOf(account))));
         return Math.min(widest + Kirigami.Units.iconSizes.medium + Kirigami.Units.gridUnit * 4, fieldWidth + Kirigami.Units.gridUnit * 5);
     }
+    // The rest scrolls.
+    readonly property int maxRows: 8
     readonly property int rowHeight: Math.round(Kirigami.Units.gridUnit * 2.1)
     readonly property int left: Math.round(Math.max(area.x + gap, Math.min(fields?.x ?? 0, area.x + area.width - width - gap)))
     readonly property int top: {
@@ -297,7 +300,7 @@ PlasmaCore.Window {
             id: list
             Layout.fillWidth: true
             Layout.fillHeight: true
-            implicitHeight: contentHeight
+            implicitHeight: Math.min(contentHeight, root.maxRows * root.rowHeight)
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             keyNavigationWraps: true
@@ -308,7 +311,22 @@ PlasmaCore.Window {
             // The view picks its first row by itself when the rows change.
             onModelChanged: root.selectFirst()
 
-            Controls.ScrollIndicator.vertical: Controls.ScrollIndicator {}
+            // Thin and over the margin, and always there when something is out of view.
+            // Without the desktop style, which draws a whole column.
+            Controls.ScrollBar.vertical: Templates.ScrollBar {
+                id: bar
+                visible: size < 1
+                hoverEnabled: true
+                minimumSize: 0.1
+                implicitWidth: Kirigami.Units.smallSpacing * 2
+                padding: 1
+                contentItem: Rectangle {
+                    implicitWidth: Kirigami.Units.smallSpacing
+                    radius: width / 2
+                    color: Kirigami.Theme.textColor
+                    opacity: bar.pressed ? 0.6 : bar.hovered ? 0.45 : 0.25
+                }
+            }
 
             delegate: Controls.ItemDelegate {
                 id: row
@@ -329,7 +347,7 @@ PlasmaCore.Window {
                 topPadding: 0
                 bottomPadding: 0
                 leftPadding: Kirigami.Units.mediumSpacing
-                rightPadding: Kirigami.Units.largeSpacing
+                rightPadding: bar.visible ? Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing : Kirigami.Units.largeSpacing
                 Accessible.name: [modelData.name, modelData.address, modelData.detail].filter(text => text).join(", ")
                 onHoveredChanged: point()
                 onClicked: root.choose(index)

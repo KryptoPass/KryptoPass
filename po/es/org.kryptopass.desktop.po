@@ -409,7 +409,7 @@ msgstr "Rellenar"
 #, kde-format
 msgctxt "@action:button %1 is a web site"
 msgid "Only Accounts for %1"
-msgstr "Sin cuentas para %1"
+msgstr "Solo cuentas de %1"
 
 #, kde-format
 msgctxt "@action:button"
