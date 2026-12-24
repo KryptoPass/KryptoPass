@@ -381,7 +381,7 @@ crate `kp-vault`.
 
 ## 9. Orden de implementación
 
-Los pasos 1 a 6 están hechos, sin probar aún entre dos dispositivos reales.
+Los pasos 1 a 7 están hechos, sin probar aún entre dos dispositivos reales.
 `VaultKeys` queda como pista: la interfaz solo da por probada una clave con el
 certificado del dispositivo verificado.
 

@@ -11,8 +11,8 @@ comprueba en el código antes de anotarlo.
 
 1. **Dispositivos certificados en Sync**: hoy un dispositivo vinculado puede
    borrar o cambiar registros en nombre de un autor inventado. Diseño en
-   `sin-revisar/sync/contrato.md` §4 y §5.1. Hecho en Core y Desktop. Falta
-   Android, convertir la bóveda actual y probarlo entre dos dispositivos.
+   `sin-revisar/sync/contrato.md` §4 y §5.1. Hecho en Core, Desktop y Android.
+   Falta convertir la bóveda actual y probarlo entre dos dispositivos.
 2. **Revisión de seguridad dirigida**, un área cada vez, empezando por la
    transferencia de claves privadas (ya activa en las versiones instaladas).
    Después: emparejamiento, confianza entre dispositivos, bus de D-Bus y
