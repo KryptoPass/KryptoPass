@@ -135,7 +135,8 @@ Plan de OpenPGP y núcleo compartido con Android en
     ruta en `src/main.rs`) y extraer sus ~45 `DesktopAction` inyectaría 18
     colaboradores sin reducir el acoplamiento. Pendiente menor: los diálogos
     inline solo se extrajeron en `windows/devices/` (DevicesWindow 1534→1157);
-    el singleton `Style` de tokens aún no existe (hoy solo `Kirigami.Units/Theme`).
+    el singleton `Style` de tokens ya existe (`style/Style.qml`) con un primer
+    token (`monospaceFamily`), a crecer según repitan valores propios de la app.
 
 ## P4. Lanzamiento
 
