@@ -32,6 +32,9 @@ Controls.ApplicationWindow {
     Backend.KRunnerSettingsController {
         id: krunnerSettingsController
     }
+    Backend.BrowsersController {
+        id: browsersController
+    }
     Backend.PeersController {
         id: deviceController
     }
@@ -1585,6 +1588,7 @@ Controls.ApplicationWindow {
         shellController: shell
         clipboard: secureClipboard
         krunnerSettings: krunnerSettingsController
+        browsers: browsersController
     }
     Backend.ImportController {
         id: importController

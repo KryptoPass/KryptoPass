@@ -12,6 +12,7 @@ KirigamiSettings.ConfigurationView {
     required property Backend.ShellController shellController
     required property Backend.SensitiveClipboard clipboard
     required property Backend.KRunnerSettingsController krunnerSettings
+    required property Backend.BrowsersController browsers
 
     title: KI18n.i18nc("@title:window", "Configure %1", Application.displayName)
     modules: [
@@ -42,6 +43,16 @@ KirigamiSettings.ConfigurationView {
             page: () => Qt.createComponent("org.kryptopass.desktop", "KRunnerSettingsPage")
             initialProperties: () => ({
                         controller: root.krunnerSettings
+                    })
+        },
+        KirigamiSettings.ConfigurationModule {
+            moduleId: "browsers"
+            visible: root.browsers.available
+            text: KI18n.i18nc("@title:tab settings module", "Browsers")
+            icon.name: "internet-web-browser"
+            page: () => Qt.createComponent("org.kryptopass.desktop", "BrowsersSettingsPage")
+            initialProperties: () => ({
+                        controller: root.browsers
                     })
         }
     ]

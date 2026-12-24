@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 07:37-0400\n"
+"POT-Creation-Date: 2026-12-24 11:58-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -550,6 +550,72 @@ msgstr ""
 
 #, kde-format
 msgid "Encrypted KryptoPass backup (*.kpb)"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Installed"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish installing"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish removing"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid ""
+"You removed it in the browser, which no longer lets KryptoPass install it"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Not installed"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "Browsers"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "KryptoPass extension"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No compatible browser found"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Brave, Chromium and Google Chrome are supported."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Remove"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Install"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Remove from %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Install in %1"
 msgstr ""
 
 #, kde-format
@@ -7118,6 +7184,10 @@ msgstr ""
 msgid ""
 "The restore could not be completed. Check the available space and the "
 "permissions of the KryptoPass data folder."
+msgstr ""
+
+#: src/ui_adapters/browsers_controller.rs:126
+msgid "The browser's folder could not be written."
 msgstr ""
 
 #: src/ui_adapters/contacts_controller.rs:99

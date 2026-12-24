@@ -134,6 +134,12 @@ KryptoPass (icono, Monitor del sistema, gestor de tareas). `just distro-check`
 configura CMake y valida lo que instalaría sin compilar; forma parte de
 `just verify`.
 
+KRunner y la extensión del navegador se instalan aparte, con su propio
+`CMakeLists.txt` y **el mismo prefijo**: KryptoPass solo confía en los programas
+que están junto a su binario. Con la extensión instalada aparece Ajustes → Navegadores,
+donde cada usuario la activa sin ser administrador (`kp-browsers`). Las recetas de
+las distribuciones están en `kryptopass-packaging`.
+
 ## Traducciones
 
 La lengua fuente es el inglés y las traducciones usan KI18n (gettext), como las

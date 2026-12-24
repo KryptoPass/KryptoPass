@@ -3,6 +3,7 @@
 pub mod app_shell;
 pub mod application;
 pub mod backup_controller;
+pub mod browsers_controller;
 pub mod contacts_controller;
 pub mod import_controller;
 mod item_issues;

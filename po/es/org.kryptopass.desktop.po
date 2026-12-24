@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 07:37-0400\n"
+"POT-Creation-Date: 2026-12-24 11:58-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -573,6 +573,72 @@ msgstr "Guardar copia de seguridad"
 #, kde-format
 msgid "Encrypted KryptoPass backup (*.kpb)"
 msgstr "Copia cifrada de KryptoPass (*.kpb)"
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Installed"
+msgstr "Instalada"
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish installing"
+msgstr "Reinicia el navegador para terminar de instalarla"
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish removing"
+msgstr "Reinicia el navegador para terminar de quitarla"
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid ""
+"You removed it in the browser, which no longer lets KryptoPass install it"
+msgstr "La quitaste desde el navegador, que ya no deja que KryptoPass la instale"
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Not installed"
+msgstr "Sin instalar"
+
+#, kde-format
+msgctxt "@title:tab settings module"
+msgid "Browsers"
+msgstr "Navegadores"
+
+#, kde-format
+msgctxt "@title:group"
+msgid "KryptoPass extension"
+msgstr "Extensión de KryptoPass"
+
+#, kde-format
+msgctxt "@info"
+msgid "No compatible browser found"
+msgstr "No hay ningún navegador compatible"
+
+#, kde-format
+msgctxt "@info"
+msgid "Brave, Chromium and Google Chrome are supported."
+msgstr "Funciona con Brave, Chromium y Google Chrome."
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Remove"
+msgstr "Quitar"
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Install"
+msgstr "Instalar"
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Remove from %1"
+msgstr "Quitar de %1"
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Install in %1"
+msgstr "Instalar en %1"
 
 #, kde-format
 msgctxt "@info"
@@ -7372,6 +7438,11 @@ msgstr ""
 "No se pudo completar la restauración. Comprueba el espacio disponible y los "
 "permisos de la carpeta de datos de KryptoPass."
 
+#: src/ui_adapters/browsers_controller.rs:126
+#
+msgid "The browser's folder could not be written."
+msgstr "No se pudo escribir en la carpeta del navegador."
+
 #: src/ui_adapters/contacts_controller.rs:99
 msgid "KDE Contacts could not be opened. Check that KAddressBook is installed."
 msgstr ""
@@ -8963,10 +9034,6 @@ msgstr ""
 #~ msgid "More…"
 #~ msgstr "Más…"
 
-#~ msgctxt "@title:notification %1 is a web site"
-#~ msgid "Fill in %1"
-#~ msgstr "Rellenar en %1"
-
 #, kde-format
 #~ msgctxt "@info:shell"
 #~ msgid "Serves the browser integration."
@@ -9929,9 +9996,6 @@ msgstr ""
 
 #~ msgid "Reordering folder…"
 #~ msgstr "Ordenando carpeta…"
-
-#~ msgid "The folder's order could not be changed."
-#~ msgstr "No se pudo cambiar el orden de la carpeta."
 
 #~ msgid "Moving folder…"
 #~ msgstr "Moviendo carpeta…"

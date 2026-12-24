@@ -71,23 +71,11 @@ const KRUNNER_BINARY: &str = "kryptopass-krunner";
 /// (kryptopass-extension).
 const EXTENSION_HOST_BINARY: &str = "kryptopass-extension-host";
 
-/// The programs behind the browsers' launch scripts, as `/proc` shows them.
-/// All of them are installed by the system, where only root can write.
-const BROWSERS: &[&str] = &[
-    "/opt/brave-origin-bin/brave",
-    "/opt/brave-bin/brave",
-    "/opt/brave.com/brave/brave",
-    "/usr/lib/brave-browser/brave",
-    "/usr/lib/chromium/chromium",
-    "/usr/lib64/chromium-browser/chromium-browser",
-    "/opt/google/chrome/chrome",
-];
-
 fn slot() -> &'static Mutex<Option<Service>> {
     SERVICE.get_or_init(|| Mutex::new(None))
 }
 
-fn installed_bin_dir() -> Option<PathBuf> {
+pub fn installed_bin_dir() -> Option<PathBuf> {
     std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(PathBuf::from))
@@ -128,7 +116,7 @@ fn config() -> Config {
         own_programs,
         grants_path: profile.map(|path| path.join("bus-grants-v1.json")),
         fill_host: installed_bin_dir().map(|directory| directory.join(EXTENSION_HOST_BINARY)),
-        browsers: BROWSERS.iter().map(PathBuf::from).collect(),
+        browsers: kryptopass_browsers::executables().collect(),
     }
 }
 
