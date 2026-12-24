@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 21:27-0400\n"
+"POT-Creation-Date: 2026-12-24 07:26-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5461,6 +5461,16 @@ msgid "Revoke search access for %1"
 msgstr ""
 
 #, kde-format
+msgctxt "@title:group web sites"
+msgid "Never save logins from"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a web site"
+msgid "Offer to save logins from %1 again"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure %1"
 msgstr ""
@@ -7003,6 +7013,38 @@ msgstr ""
 
 #: src/markdown.rs:237
 msgid "[Image omitted]"
+msgstr ""
+
+#: src/save_prompt.rs:32
+msgid "Update the password for %1?"
+msgstr ""
+
+#: src/save_prompt.rs:33
+msgctxt "@action:button save a login"
+msgid "Update"
+msgstr ""
+
+#: src/save_prompt.rs:36
+msgid "Save the login for %1?"
+msgstr ""
+
+#: src/save_prompt.rs:37
+msgctxt "@action:button save a login"
+msgid "Save"
+msgstr ""
+
+#: src/save_prompt.rs:47
+msgctxt "@action:button save a login"
+msgid "Later"
+msgstr ""
+
+#: src/save_prompt.rs:51
+msgctxt "@action:button save a login"
+msgid "Never"
+msgstr ""
+
+#: src/save_prompt.rs:80
+msgid "The login was not saved"
 msgstr ""
 
 #: src/ui_adapters/backup_controller.rs:86

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-23 21:27-0400\n"
+"POT-Creation-Date: 2026-12-24 07:26-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -5650,6 +5650,16 @@ msgid "Revoke search access for %1"
 msgstr "Revocar el acceso de búsqueda de %1"
 
 #, kde-format
+msgctxt "@title:group web sites"
+msgid "Never save logins from"
+msgstr "No guardar nunca cuentas de"
+
+#, kde-format
+msgctxt "@action:button %1 is a web site"
+msgid "Offer to save logins from %1 again"
+msgstr "Volver a ofrecer guardar cuentas de %1"
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure %1"
 msgstr "Configurar %1"
@@ -7237,6 +7247,38 @@ msgstr "El texto supera el máximo de 256 KiB."
 #: src/markdown.rs:237
 msgid "[Image omitted]"
 msgstr "[Imagen omitida]"
+
+#: src/save_prompt.rs:32
+msgid "Update the password for %1?"
+msgstr "¿Actualizar la contraseña de %1?"
+
+#: src/save_prompt.rs:33
+msgctxt "@action:button save a login"
+msgid "Update"
+msgstr "Actualizar"
+
+#: src/save_prompt.rs:36
+msgid "Save the login for %1?"
+msgstr "¿Guardar el inicio de sesión de %1?"
+
+#: src/save_prompt.rs:37
+msgctxt "@action:button save a login"
+msgid "Save"
+msgstr "Guardar"
+
+#: src/save_prompt.rs:47
+msgctxt "@action:button save a login"
+msgid "Later"
+msgstr "Más tarde"
+
+#: src/save_prompt.rs:51
+msgctxt "@action:button save a login"
+msgid "Never"
+msgstr "Nunca"
+
+#: src/save_prompt.rs:80
+msgid "The login was not saved"
+msgstr "No se guardó el inicio de sesión"
 
 #: src/ui_adapters/backup_controller.rs:86
 msgid "The backup destination is not a valid local path."

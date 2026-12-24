@@ -6,6 +6,7 @@ mod keyring;
 mod launch;
 mod markdown;
 mod qt;
+mod save_prompt;
 mod ui_adapters;
 mod vault_bus;
 

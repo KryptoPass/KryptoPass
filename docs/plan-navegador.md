@@ -74,9 +74,10 @@ rellenar      stdio ↔ D-Bus  bloqueo y avisos
 | Host nativo (Rust) | Traduce mensajes a D-Bus | Guardar estado, decidir ni abrir la bóveda |
 | KryptoPass | Casa el sitio, pregunta, recuerda y entrega | Fiarse de lo que diga la extensión sobre una cuenta |
 
-El icono necesita permiso para leer las páginas, y se pide aparte, como opcional.
-Sin él basta con `activeTab`, `scripting`, `nativeMessaging` y `contextMenus`, que
-solo tocan la pestaña del gesto. Manifest V3 y TypeScript. Extensión y host van en
+Rellenar solo toca la pestaña del gesto: `activeTab`, `scripting`,
+`nativeMessaging` y `contextMenus`. Ofrecer guardar necesita leer todas las webs,
+porque hay que estar antes de que se envíe el formulario; va activado de fábrica y
+el navegador permite limitarlo por sitio. Manifest V3 y TypeScript. Extensión y host van en
 un repo nuevo, `kryptopass-extension`; como KRunner, el host se instala junto a la
 app.
 
@@ -159,7 +160,7 @@ una cuenta en ese mismo sitio.
 | 1 | Crate de sitios, `Fill`, notificación, host y extensión con icono: usuario y contraseña | Un login real funciona en Brave con una y con varias cuentas, y bloqueado |
 | 2 | Código de verificación, logins en dos pasos y avisos | Un login con 2FA entra solo con el atajo |
 | 3 | Firefox | Igual que 1 y 2 en Firefox |
-| 4 | Guardar y actualizar cuentas; generar contraseña | Necesita `Items.Create` y `Update` (nivel 4) |
+| 4 | Guardar y actualizar cuentas; generar contraseña | Tras un registro o un acceso escrito a mano, una notificación ofrece guardarlo (`Save`) |
 
 Antes de publicar la extensión: revisión de seguridad de `Fill` y del host.
 

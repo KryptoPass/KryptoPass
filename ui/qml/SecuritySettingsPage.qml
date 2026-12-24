@@ -17,10 +17,12 @@ FormCard.FormCardPage {
     property var grants: ({
             readers: [],
             allEntries: [],
-            entries: []
+            entries: [],
+            neverSave: []
         })
     readonly property var allEntries: Array.isArray(grants.allEntries) ? grants.allEntries : []
     readonly property var entries: Array.isArray(grants.entries) ? grants.entries : []
+    readonly property var neverSave: Array.isArray(grants.neverSave) ? grants.neverSave : []
     readonly property var readers: Array.isArray(grants.readers) ? grants.readers : []
 
     readonly property var idleOptions: [
@@ -67,7 +69,8 @@ FormCard.FormCardPage {
             root.grants = {
                 readers: [],
                 allEntries: [],
-                entries: []
+                entries: [],
+                neverSave: []
             };
         }
     }
@@ -305,6 +308,46 @@ FormCard.FormCardPage {
                         display: Controls.AbstractButton.IconOnly
                         Accessible.name: text
                         onClicked: root.revoke("reader", readerRow.modelData.program, "")
+                        Controls.ToolTip.visible: hovered || visualFocus
+                        Controls.ToolTip.text: text
+                    }
+                }
+            }
+        }
+    }
+    FormCard.FormHeader {
+        visible: root.neverSave.length > 0
+        title: KI18n.i18nc("@title:group web sites", "Never save logins from")
+    }
+    FormCard.FormCard {
+        visible: root.neverSave.length > 0
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.largeSpacing
+            spacing: Kirigami.Units.smallSpacing
+
+            Repeater {
+                model: root.neverSave
+                delegate: RowLayout {
+                    id: siteRow
+                    required property string modelData
+                    readonly property string site: modelData.replace(/^https:\/\//, "")
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
+
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        text: siteRow.site
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WrapAnywhere
+                    }
+                    Controls.ToolButton {
+                        text: KI18n.i18nc("@action:button %1 is a web site", "Offer to save logins from %1 again", siteRow.site)
+                        icon.name: "edit-delete"
+                        display: Controls.AbstractButton.IconOnly
+                        Accessible.name: text
+                        onClicked: root.revoke("neverSave", siteRow.modelData, "")
                         Controls.ToolTip.visible: hovered || visualFocus
                         Controls.ToolTip.text: text
                     }

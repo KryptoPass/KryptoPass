@@ -45,7 +45,7 @@ Controls.ApplicationWindow {
     Timer {
         interval: 5000
         repeat: true
-        running: !store.controller.locked && deviceController.vaultSyncPeers.length > 0
+        running: !store.controller.locked && (root.vaultReloadPending || deviceController.vaultSyncPeers.length > 0)
         onTriggered: {
             if (root.mutationsBlocked || editor.opened)
                 return;
@@ -65,10 +65,7 @@ Controls.ApplicationWindow {
                 devicesWindow.open();
         }
         function onVaultMirrorPulled() {
-            if (root.mutationsBlocked || editor.opened)
-                root.vaultReloadPending = true;
-            else
-                store.controller.loadStore();
+            root.reloadVault();
         }
     }
     BusApprovalWindow {
@@ -375,6 +372,15 @@ Controls.ApplicationWindow {
     // program asked for it. `Window.AutomaticVisibility` leaves it open.
     property int afterUnlock: Window.AutomaticVisibility
     // org.kryptopass.Vault (kp-bus): the widget, KRunner and the CLI.
+    // The vault changed outside the window; whatever is being edited goes first.
+    function reloadVault() {
+        if (store.controller.locked)
+            return;
+        if (root.mutationsBlocked || store.controller.busy || editor.opened)
+            root.vaultReloadPending = true;
+        else
+            store.controller.loadStore();
+    }
     function handleBusAction(action, argument) {
         if (action === "requestUnlock") {
             const before = root.visible ? root.visibility : Window.Hidden;
@@ -402,6 +408,8 @@ Controls.ApplicationWindow {
                 store.controller.lockForSession();
         } else if (action === "syncNow")
             deviceController.retryVaultSync(argument);
+        else if (action === "vaultChanged")
+            root.reloadVault();
         else if (action === "approvalsChanged" || action === "showApproval") {
             busApprovalWindow.refresh();
             if (action === "showApproval" && busApprovalWindow.visible) {

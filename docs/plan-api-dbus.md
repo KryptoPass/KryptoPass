@@ -143,6 +143,24 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 - Qué cuenta va con qué sitio lo decide `kp-sites`. Otro subdominio se ofrece con
   su dirección y pregunta siempre.
 
+### `Save`: guardar lo escrito en el navegador
+
+| Método | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Offer(origin, user, password)` | texto, texto, descriptor | — | 4 · pregunta siempre |
+| `Withdraw()` | — | — | 0 · retira la pregunta: no se pudo entrar |
+
+- Solo para el host del navegador, como `Fill`.
+- `Offer` vuelve al leer la contraseña. Quien llama no sabe si la cuenta ya estaba
+  ni qué contestó la persona.
+- La contraseña queda en memoria mientras la notificación está en pantalla, como
+  mucho 65 segundos; bloquear la retira.
+- Si ya está guardada igual, no pregunta. Si cambió, actualiza solo la contraseña y
+  la versión anterior queda en el historial. Antes de escribir compara otra vez.
+- Con la bóveda bloqueada pregunta sin saber si ya está, y pide la frase al guardar.
+- «Nunca» guarda el origen en `bus-grants-v1.json`, sin cifrar: hay que poder leerlo
+  con la bóveda bloqueada. Se quita en Seguridad.
+
 ### `Devices`: dispositivos y sincronización
 
 | Método o señal | Parámetros | Devuelve | Nivel |

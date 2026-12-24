@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use kryptopass_bus::{
     Action, Answer, Config, CopyConfirmation, Device, FillChoice, FillNotice, FillQuestion, Host,
-    OwnProgram, Service,
+    OwnProgram, SaveAnswer, SaveQuestion, Service,
 };
 use zeroize::Zeroizing;
 
@@ -49,6 +49,18 @@ impl Host for UiHost {
 
     fn close_questions(&self) {
         crate::fill_prompt::close();
+    }
+
+    fn offer_save(&self, question: &SaveQuestion) -> Option<SaveAnswer> {
+        crate::save_prompt::ask(question)
+    }
+
+    fn close_save_question(&self) {
+        crate::save_prompt::close();
+    }
+
+    fn save_failed(&self) {
+        crate::save_prompt::tell_failed();
     }
 }
 
@@ -264,7 +276,7 @@ fn program_name(own: &[OwnProgram], program: &str) -> String {
 pub fn grants_json() -> String {
     let service = slot().lock().unwrap_or_else(PoisonError::into_inner);
     let Some(service) = service.as_ref() else {
-        return r#"{"readers":[],"allEntries":[],"entries":[]}"#.to_owned();
+        return r#"{"readers":[],"allEntries":[],"entries":[],"neverSave":[]}"#.to_owned();
     };
     let grants = service.grants();
     let own = own_programs();
@@ -292,11 +304,13 @@ pub fn grants_json() -> String {
         "readers": readers,
         "allEntries": all_entries,
         "entries": entries,
+        "neverSave": grants.never_save,
     })
     .to_string()
 }
 
-/// Revokes one permission: `reader`, `all` or `entry`.
+/// Revokes one permission: `reader`, `all` or `entry`; or `neverSave`, the
+/// choice for the site in `program`.
 pub fn revoke_grant(kind: &str, program: &str, item_id: &str) -> bool {
     let service = slot().lock().unwrap_or_else(PoisonError::into_inner);
     let Some(service) = service.as_ref() else {
@@ -306,6 +320,7 @@ pub fn revoke_grant(kind: &str, program: &str, item_id: &str) -> bool {
         "reader" => service.revoke_reader(program),
         "all" => service.revoke_all_entries(program),
         "entry" => service.revoke_entry(program, item_id),
+        "neverSave" => service.revoke_never_save(program),
         _ => false,
     }
 }
