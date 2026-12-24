@@ -36,6 +36,11 @@ comprueba en el código antes de anotarlo.
    desinstala KryptoPass, GnuPG debe seguir pidiendo la contraseña.
 9. **Saturación del relay y de TURN**: 256 conexiones o 128 salas sin autenticar
    dejan fuera a los demás, y 16 peticiones lentas bloquean las credenciales.
+10. **«Desbloquear» puede abrir sin pedir la contraseña**: al bloquear solo se
+   olvida la clave de la bóveda, y gpg-agent prueba con ella la última contraseña
+   que recuerda de otra clave (Git, SSH). Si es la misma, abre. Reproducido con
+   claves de prueba. Propuesta: olvidar todas las claves al desbloquear, porque
+   hacerlo al bloquear no cubre un uso posterior.
 
 ## P1. Uso diario
 
