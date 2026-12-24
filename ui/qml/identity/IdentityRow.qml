@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kryptopass.desktop
 
 /// One line of a settings list or checklist: icon, title, optional help, state and actions.
 RowLayout {

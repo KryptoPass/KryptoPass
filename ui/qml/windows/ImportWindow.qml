@@ -6,6 +6,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Dialogs as Dialogs
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 Controls.ApplicationWindow {
     id: dialog

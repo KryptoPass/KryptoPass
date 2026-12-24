@@ -4,6 +4,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 /// Where the public key is published, and the third-party certifications it carries.
 Controls.ScrollView {

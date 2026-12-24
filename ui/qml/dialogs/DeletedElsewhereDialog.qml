@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 // Items another device deleted, kept on this computer for 30 days. Restoring one creates a new item.
 Controls.Dialog {

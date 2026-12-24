@@ -1,4 +1,5 @@
 import QtQuick
+import org.kryptopass.desktop
 import org.kryptopass.desktop as Backend
 import org.kde.ki18n
 

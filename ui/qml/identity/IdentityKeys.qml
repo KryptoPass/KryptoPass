@@ -4,6 +4,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 /// KryptoPass settings of the identity, its real keys (primary and subkeys, once each)
 /// and its user IDs.

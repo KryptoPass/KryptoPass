@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import org.kryptopass.desktop
 import org.kryptopass.desktop as Desktop
 import QtQuick.Layouts
 import QtQuick.Controls as Controls

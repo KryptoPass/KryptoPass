@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 // The one screen after pairing: which key the device gets and whether the vault syncs with it.
 // Sending is the only confirmation here; the device asks for its own.

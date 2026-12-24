@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 // Confirms sending the synthetic test key to a phone, then tracks the single transfer.
 Controls.Dialog {

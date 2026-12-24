@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
+import org.kryptopass.desktop
 import org.kryptopass.desktop as Backend
 import org.kde.ki18n
 

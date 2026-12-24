@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 // Merges two diverging versions of an item: one side per difference. Concealed
 // conflicts come with nothing selected, so the person has to look at both.

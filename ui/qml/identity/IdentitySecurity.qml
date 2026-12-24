@@ -4,6 +4,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 /// Backup, passphrase and revocation as a one-line checklist, then the destructive actions.
 Controls.ScrollView {
