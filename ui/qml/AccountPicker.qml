@@ -56,6 +56,14 @@ PlasmaCore.Window {
     readonly property real fullHeight: header.implicitHeight + Math.max(accounts.length, everywhere ? 8 : 1) * rowHeight + Kirigami.Units.gridUnit * 3
     readonly property bool above: !!fields && roomBelow < Math.min(fullHeight, Kirigami.Units.gridUnit * 14) && roomAbove > roomBelow
     readonly property real room: above ? roomAbove : roomBelow
+    readonly property real fieldWidth: Math.max(Kirigami.Units.gridUnit * 20, Math.min(fields?.width ?? Kirigami.Units.gridUnit * 26, Kirigami.Units.gridUnit * 30))
+    // Wider than the field when the accounts need it, within reason. What a search
+    // finds does not count: the window would dance while typing.
+    readonly property real contentWidth: {
+        const widest = Math.max(0, ...accounts.map(account => metrics.advanceWidth(account.name) + metrics.advanceWidth(root.detailOf(account))));
+        const wanted = everywhere ? Kirigami.Units.gridUnit * 28 : widest + Kirigami.Units.iconSizes.medium + Kirigami.Units.gridUnit * 4;
+        return Math.min(wanted, Kirigami.Units.gridUnit * 36);
+    }
     readonly property int rowHeight: Math.round(Kirigami.Units.gridUnit * 2.1)
     readonly property int left: Math.round(Math.max(area.x + gap, Math.min(fields?.x ?? 0, area.x + area.width - width - gap)))
     readonly property int top: {
@@ -64,6 +72,9 @@ PlasmaCore.Window {
         return Math.round(above ? fields.y - gap - height : fields.y + fields.height + gap);
     }
 
+    function detailOf(account) {
+        return [account.address, account.detail].filter(text => text).join(" · ");
+    }
     function refresh() {
         let next = null;
         try {
@@ -119,9 +130,10 @@ PlasmaCore.Window {
         const id = root.request?.id;
         if (!id)
             return;
-        // Hidden first, so the keyboard is back in the browser when it fills.
-        root.request = null;
+        // Hidden first, so the keyboard is back in the browser when it fills, and so
+        // it fades as it was instead of shrinking to nothing.
         root.visible = false;
+        root.request = null;
         root.ready = false;
         search.text = "";
         root.shellController.answerFillChoice(id, position);
@@ -149,7 +161,7 @@ PlasmaCore.Window {
     transientParent: null
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     title: KI18n.i18nc("@title:window", "Choose Account")
-    width: Math.round(Math.max(Kirigami.Units.gridUnit * 20, Math.min(fields?.width ?? Kirigami.Units.gridUnit * 26, Kirigami.Units.gridUnit * 30)))
+    width: Math.round(Math.min(Math.max(fieldWidth, contentWidth), area.width - gap * 2))
     height: Math.round(Math.min(content.implicitHeight + topPadding + bottomPadding, room))
 
     LayerShell.Window.scope: "kryptopass-account-picker"
@@ -173,6 +185,10 @@ PlasmaCore.Window {
     }
     onClosing: answer(-1)
 
+    FontMetrics {
+        id: metrics
+        font: Kirigami.Theme.defaultFont
+    }
     Connections {
         target: root.shellController
         function onBusActionRequested(action) {
@@ -357,7 +373,7 @@ PlasmaCore.Window {
                         Layout.maximumWidth: row.width * 0.6
                         horizontalAlignment: Text.AlignRight
                         visible: text.length > 0
-                        text: [row.modelData.address, row.modelData.detail].filter(text => text).join(" · ")
+                        text: root.detailOf(row.modelData)
                         textFormat: Text.PlainText
                         elide: Text.ElideMiddle
                         opacity: 0.6
