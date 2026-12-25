@@ -26,6 +26,14 @@ Controls.SplitView {
         });
     }
 
+    /// Moves focus from `item` to the current pane, unless something else already took it.
+    function releaseFocus(item: Item) {
+        if (!item.activeFocus)
+            return;
+        const pane = currentPane === 0 ? navigationHost : currentPane === 1 ? listHost : detailHost;
+        pane.forceActiveFocus(Qt.MouseFocusReason);
+    }
+
     orientation: Qt.Horizontal
     handle: SplitterHandle {}
 

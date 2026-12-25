@@ -1160,6 +1160,19 @@ Controls.ApplicationWindow {
         storeAdapter: store
     }
 
+    // Panes swallow clicks on their empty areas, so this sits above them to see the
+    // press first. It only watches: the item under the pointer still gets the click.
+    Item {
+        anchors.fill: panes
+        z: 1
+        PointHandler {
+            enabled: search.activeFocus
+            onActiveChanged: {
+                if (active && !search.contains(search.mapFromItem(parent, point.position)))
+                    Qt.callLater(panes.releaseFocus, search);
+            }
+        }
+    }
     AdaptivePanes {
         id: panes
         anchors.fill: parent
@@ -1263,6 +1276,15 @@ Controls.ApplicationWindow {
                         onScopeSelected: function (folderId) {
                             store.searchScope = folderId;
                             search.forceActiveFocus();
+                        }
+                        // Escape clears a query first, then hands focus to the list, so the caret
+                        // does not stay parked in the field with nothing to type.
+                        Keys.onEscapePressed: function (event) {
+                            if (search.text.length > 0)
+                                search.clear();
+                            else
+                                panes.showPane(1);
+                            event.accepted = true;
                         }
                     }
                     Item {
