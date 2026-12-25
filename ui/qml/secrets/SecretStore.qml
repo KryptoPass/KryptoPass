@@ -10,6 +10,10 @@ QtObject {
     readonly property SearchController searchController: SearchController {}
     property string scope: "all"
     property string query: ""
+    // While a query is present the list searches the whole vault by default, so a
+    // folder selection is not a wall. "all" is the whole vault; a folder id limits
+    // the search to it. It resets when the query clears, returning to `scope`.
+    property string searchScope: "all"
     property string selectedId: ""
     property bool navigatingToEntry: false
     property bool sortDescending: false
@@ -36,12 +40,16 @@ QtObject {
     /// Matches of the current search across every item outside the trash.
     readonly property int matchesEverywhere: searchMatches ? entries.filter(entry => !entry.trashed && !!searchMatches.ids[entry.id]).length : 0
     readonly property var visibleEntries: {
+        // A query searches the whole vault by default, narrowed only by the search
+        // scope; the trash view keeps searching the trash. With no query the sidebar
+        // scope rules, as before.
+        const effectiveScope = searchMatches ? (scope === "trash" ? "trash" : searchScope) : scope;
         const filtered = entries.filter(entry => {
-            if (scope === "trash" ? !entry.trashed : entry.trashed)
+            if (effectiveScope === "trash" ? !entry.trashed : entry.trashed)
                 return false;
-            if (scope === "favorites" && !entry.favorite)
+            if (effectiveScope === "favorites" && !entry.favorite)
                 return false;
-            if (!["all", "favorites", "trash"].includes(scope) && entry.folder !== scope)
+            if (!["all", "favorites", "trash"].includes(effectiveScope) && entry.folder !== effectiveScope)
                 return false;
             return !searchMatches || !!searchMatches.ids[entry.id];
         });
@@ -217,6 +225,10 @@ QtObject {
     }
 
     onSelectedIdChanged: controller.selectEntry(selectedId)
+    // Clearing the search returns to the sidebar scope, so the next search starts
+    // vault-wide again rather than silently stuck in the last folder.
+    onQueryChanged: if (!query.trim())
+        searchScope = "all";
     /// A locked vault lists nothing: the scope and selection wait for the unlock.
     function keepSelectionVisible() {
         if (navigatingToEntry || controller.locked)

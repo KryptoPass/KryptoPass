@@ -1148,7 +1148,7 @@ Controls.ApplicationWindow {
             }
         }
     }
-    readonly property real panelHeaderHeight: Math.max(Kirigami.Units.gridUnit * 2.5, toolbarSizeHint.implicitHeight + Kirigami.Units.smallSpacing * 2)
+    readonly property real panelHeaderHeight: Math.max(Kirigami.Units.gridUnit * 2.8, toolbarSizeHint.implicitHeight + Kirigami.Units.largeSpacing * 2)
     Controls.ToolButton {
         id: toolbarSizeHint
         visible: false
@@ -1245,13 +1245,29 @@ Controls.ApplicationWindow {
                         Controls.ToolTip.visible: hovered || visualFocus
                         Controls.ToolTip.text: text
                     }
-                    Kirigami.SearchField {
+                    Item {
+                        Layout.fillWidth: true
+                    }
+                    ScopedSearchField {
                         id: search
                         enabled: !editor.opened
                         Layout.fillWidth: true
-                        Layout.maximumWidth: Kirigami.Units.gridUnit * 22
-                        placeholderText: root.keysMode ? KI18n.i18nc("@info:placeholder", "Search name, email or fingerprint…") : KI18n.i18nc("@info:placeholder", "Search this view…")
+                        Layout.maximumWidth: Kirigami.Units.gridUnit * 32
+                        // Keys keep their own scopes, so the folder selector only drives the vault.
+                        showScope: !root.keysMode
+                        folderRows: root.keysMode ? [] : store.folderRows
+                        scopeId: root.keysMode ? "all" : store.searchScope
+                        placeholderText: root.keysMode ? KI18n.i18nc("@info:placeholder", "Search name, email or fingerprint…") : store.searchScope === "all" ? KI18n.i18nc("@info:placeholder", "Search the whole vault…") : KI18n.i18nc("@info:placeholder %1 is a folder", "Search in “%1”…", store.folderName(store.searchScope))
+                        // The shortcut shows as a key-cap badge inside the field; it steps aside the moment you type.
+                        shortcutHint: findAction.sequences[0] || ""
                         onTextChanged: root.activeStore.query = text
+                        onScopeSelected: function (folderId) {
+                            store.searchScope = folderId;
+                            search.forceActiveFocus();
+                        }
+                    }
+                    Item {
+                        Layout.fillWidth: true
                     }
                     Controls.ToolButton {
                         text: KI18n.i18nc("@action:button", "Show Details")
@@ -1261,9 +1277,6 @@ Controls.ApplicationWindow {
                         display: Controls.AbstractButton.IconOnly
                         Controls.ToolTip.visible: hovered || visualFocus
                         Controls.ToolTip.text: text
-                    }
-                    Item {
-                        Layout.fillWidth: true
                     }
                     Controls.ToolButton {
                         action: newEntry

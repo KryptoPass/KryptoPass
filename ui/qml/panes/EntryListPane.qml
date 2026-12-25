@@ -426,6 +426,27 @@ Controls.Pane {
                                     font: entryDelegate.font
                                     subtitleFont: entryDelegate.font
                                 }
+                                // A whole-vault search spans folders, so each hit says where it lives;
+                                // dropped the rest of the time, since the list is already inside one folder.
+                                RowLayout {
+                                    visible: !root.keysMode && root.hasSearchQuery && root.activeStore.searchScope === "all" && !!entryDelegate.modelData.folder
+                                    spacing: Kirigami.Units.smallSpacing
+                                    Layout.maximumWidth: Kirigami.Units.gridUnit * 6
+                                    Kirigami.Icon {
+                                        source: root.storeAdapter.folderIcon(entryDelegate.modelData.folder)
+                                        selected: entryDelegate.highlighted || entryDelegate.down
+                                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                                        Layout.preferredHeight: width
+                                    }
+                                    Controls.Label {
+                                        Layout.fillWidth: true
+                                        text: root.storeAdapter.folderName(entryDelegate.modelData.folder)
+                                        textFormat: Text.PlainText
+                                        elide: Text.ElideRight
+                                        font: Kirigami.Theme.smallFont
+                                        color: entryDelegate.highlighted || entryDelegate.down ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.disabledTextColor
+                                    }
+                                }
                                 Kirigami.Icon {
                                     visible: !root.keysMode && !!entryDelegate.modelData.favorite
                                     source: "rating"
@@ -450,11 +471,11 @@ Controls.Pane {
         Controls.Button {
             Layout.alignment: Qt.AlignHCenter
             readonly property int matches: root.keysMode ? 0 : root.storeAdapter.matchesEverywhere
-            visible: !root.keysMode && root.hasSearchQuery && !root.loading && root.storeAdapter.scope !== "all" && matches > 0
-            text: KI18n.i18ncp("@action:button", "Search “%2” in All Items (%1)", "Search “%2” in All Items (%1)", matches, root.activeStore.query.trim())
+            visible: !root.keysMode && root.hasSearchQuery && !root.loading && root.storeAdapter.searchScope !== "all" && matches > 0
+            text: KI18n.i18ncp("@action:button", "Search “%2” in the whole vault (%1)", "Search “%2” in the whole vault (%1)", matches, root.activeStore.query.trim())
             icon.name: "edit-find"
             flat: true
-            onClicked: root.scopeRequested("all")
+            onClicked: root.storeAdapter.searchScope = "all"
         }
         explanation: root.keysMode ? (root.keyStore.controller.loadError ? KI18n.i18n("Retry loading or check the error details.") : root.keyStore.controller.busy ? KI18n.i18n("Reading the local GnuPG keyring.") : root.hasSearchQuery ? KI18n.i18n("Try another name, email or fingerprint.") : KI18n.i18n("Keys from the local GnuPG keyring will appear here.")) : root.storeAdapter.controller.loadError ? root.storeAdapter.controller.loadError : !root.storeAdapter.controller.busy && root.hasSearchQuery ? KI18n.i18n("Try another name, folder or type.") : ""
     }
