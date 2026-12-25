@@ -425,7 +425,7 @@ Controls.ApplicationWindow {
             handleTrayAction("devices");
         else if (action === "lock") {
             if (!store.controller.locked)
-                store.controller.lockForSession();
+                store.controller.lockOnRequest();
         } else if (action === "syncNow")
             deviceController.retryVaultSync(argument);
         else if (action === "vaultChanged")

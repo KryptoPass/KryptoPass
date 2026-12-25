@@ -127,8 +127,14 @@ impl qobject::SecretsController {
         self.as_mut().clear_sensitive_state_contents();
         self.as_mut().clear_error();
         self.as_mut().set_locked(true);
+        self.as_mut().rust_mut().ask_passphrase = true;
         crate::key_times::lock();
         self.as_mut().vault_locked();
+    }
+
+    pub fn lock_on_request(mut self: Pin<&mut Self>) {
+        self.as_mut().rust_mut().ask_passphrase = true;
+        self.lock_for_session();
     }
 
     pub fn unlock_vault(mut self: Pin<&mut Self>) {
@@ -153,10 +159,11 @@ impl qobject::SecretsController {
         };
         self.as_mut().set_unlocking(true);
         let primary = self.as_ref().rust().primary.clone();
+        let ask = self.as_ref().rust().ask_passphrase;
         // The vault stays covered until GnuPG proves access; pinentry may ask here.
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
-            move || unlock_index(primary.as_ref()),
+            move || unlock_index(primary.as_ref(), ask),
             move |mut controller, result| {
                 if controller.as_ref().rust().unlock_operation != operation {
                     // Cancelled: nothing stays open, unless a later unlock is under way.
@@ -174,6 +181,7 @@ impl qobject::SecretsController {
                     Ok(snapshot) => {
                         // Before unlocking, so search starts with the whole list.
                         controller.as_mut().publish_snapshot(snapshot);
+                        controller.as_mut().rust_mut().ask_passphrase = false;
                         controller.as_mut().set_locked(false);
                     }
                     Err(error) if error.is::<NoUnlockKey>() => controller.as_mut().fail(
@@ -303,12 +311,16 @@ impl std::error::Error for NoUnlockKey {}
 /// challenge: no stored data can block the vault. When the primary key is
 /// usable here the proof is asked of it alone, so another cached key cannot
 /// skip a forgotten passphrase. Without one, an empty vault has nothing to
-/// guard.
+/// guard. With `ask`, the passphrase is asked for even if gpg-agent could open
+/// the key without it.
 ///
 /// Returns the list to show. On failure the names are wiped again.
-pub(super) fn unlock_index(primary: Option<&KeyFingerprint>) -> anyhow::Result<StoreSnapshot> {
+pub(super) fn unlock_index(
+    primary: Option<&KeyFingerprint>,
+    ask: bool,
+) -> anyhow::Result<StoreSnapshot> {
     crate::vault_access::open_index()?;
-    let unlocked = prove_access(primary).and_then(|()| {
+    let unlocked = prove_access(primary, ask).and_then(|()| {
         // What arrived through Sync while locked becomes listable with the key open.
         let indexed = crate::vault_access::open_background()
             .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
@@ -323,14 +335,14 @@ pub(super) fn unlock_index(primary: Option<&KeyFingerprint>) -> anyhow::Result<S
     unlocked
 }
 
-fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
+fn prove_access(primary: Option<&KeyFingerprint>, ask: bool) -> anyhow::Result<()> {
     let crypto = GnuPgOpenPgp;
     let local = crypto.usable_secret_fingerprints()?;
     let session = open_session()?;
     let vault = session.vault();
     if let Some(primary) = primary.filter(|key| local.contains(key)) {
         if let Some(message) = vault.stored_index(primary)? {
-            match crypto.decrypt_unlock(&message, std::slice::from_ref(primary)) {
+            match decrypt_proof(&message, std::slice::from_ref(primary), ask) {
                 Ok(index) => return Ok(vault.accept_index(primary, index.as_slice())?),
                 Err(error) if error.is::<crate::infrastructure::PromptDismissed>() => {
                     return Err(error);
@@ -340,7 +352,7 @@ fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
                 }
             }
         }
-        return answer_challenge(vec![primary.clone()]);
+        return answer_challenge(vec![primary.clone()], ask);
     }
     if vault.is_empty()? {
         return Ok(());
@@ -351,17 +363,30 @@ fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
             .into_iter()
             .filter(|key| local.contains(key))
             .collect(),
+        ask,
     )
 }
 
-fn answer_challenge(owned: Vec<KeyFingerprint>) -> anyhow::Result<()> {
+fn decrypt_proof(
+    ciphertext: &[u8],
+    keys: &[KeyFingerprint],
+    ask: bool,
+) -> anyhow::Result<SensitiveBytes> {
+    if ask {
+        GnuPgOpenPgp.decrypt_unlock_asking(ciphertext, keys)
+    } else {
+        GnuPgOpenPgp.decrypt_unlock(ciphertext, keys)
+    }
+}
+
+fn answer_challenge(owned: Vec<KeyFingerprint>, ask: bool) -> anyhow::Result<()> {
     let crypto = GnuPgOpenPgp;
     let recipients = RecipientSet::new(owned).map_err(|_| NoUnlockKey)?;
     let mut challenge = Vec::with_capacity(32);
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     challenge.extend_from_slice(Uuid::new_v4().as_bytes());
     let ciphertext = crypto.encrypt(&challenge, &recipients)?;
-    let plaintext = crypto.decrypt_unlock(&ciphertext, recipients.as_slice())?;
+    let plaintext = decrypt_proof(&ciphertext, recipients.as_slice(), ask)?;
     anyhow::ensure!(
         plaintext.as_slice() == challenge.as_slice(),
         "unlock challenge mismatch"
