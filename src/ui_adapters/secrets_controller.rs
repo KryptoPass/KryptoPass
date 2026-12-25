@@ -350,7 +350,7 @@ pub struct SecretsControllerRust {
     /// Drops a listing that ends after its dialog closed or the vault locked.
     deleted_operation: u64,
     /// The conflict open for merging; its dialog reads it through `conflict_json`.
-    conflict: Option<Conflict>,
+    conflict: Option<std::sync::Arc<Conflict>>,
     conflict_revealed: std::collections::BTreeSet<String>,
     password_revealed: bool,
     revealed_fields: std::collections::BTreeSet<String>,
@@ -547,6 +547,8 @@ impl qobject::SecretsController {
                     match result.signal {
                         MutationSignal::None | MutationSignal::MetadataChanged(_, _) => {}
                         MutationSignal::EntrySaved(id) => {
+                            // The merge, if this saved one, is done.
+                            controller.as_mut().close_conflict();
                             if result.editor_operation
                                 == Some(controller.as_ref().rust().editor_operation)
                             {

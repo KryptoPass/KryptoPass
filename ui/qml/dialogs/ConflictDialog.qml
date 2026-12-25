@@ -28,7 +28,7 @@ Controls.Dialog {
     closePolicy: Controls.Popup.NoAutoClose
     title: KI18n.i18nc("@title:window", "Choose What to Keep")
 
-    // Accepting closes the dialog on its own, so visibility cannot be a binding.
+    // Open while there is a conflict to choose for: a save that fails keeps the choices.
     onConflictChanged: {
         if (conflict) {
             open();
@@ -51,14 +51,16 @@ Controls.Dialog {
     footer: Controls.DialogButtonBox {
         Controls.Button {
             text: KI18n.i18nc("@action:button", "Cancel")
+            enabled: !root.storeAdapter.controller.busy
             Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
         }
         Controls.Button {
             text: KI18n.i18nc("@action:button", "Save Choice")
             enabled: root.complete && !root.storeAdapter.controller.busy
-            Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.AcceptRole
+            // Not the accept role, which closes the dialog before the result is known.
+            Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
+            onClicked: root.storeAdapter.controller.resolveConflict(JSON.stringify(root.choices))
         }
-        onAccepted: root.storeAdapter.controller.resolveConflict(JSON.stringify(root.choices))
         onRejected: root.storeAdapter.controller.closeConflict()
     }
 
@@ -75,6 +77,13 @@ Controls.Dialog {
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 font.bold: true
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: !!root.storeAdapter.controller.errorMessage && !root.storeAdapter.controller.busy
+                type: Kirigami.MessageType.Error
+                text: root.storeAdapter.controller.errorMessage
             }
 
             Repeater {

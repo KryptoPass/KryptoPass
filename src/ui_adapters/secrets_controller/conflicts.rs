@@ -30,7 +30,8 @@ impl qobject::SecretsController {
                 }
                 match result {
                     Ok(Some(conflict)) => {
-                        controller.as_mut().rust_mut().conflict = Some(conflict);
+                        controller.as_mut().rust_mut().conflict =
+                            Some(std::sync::Arc::new(conflict));
                         controller.as_mut().publish_conflict();
                     }
                     Ok(None) => controller
@@ -73,6 +74,7 @@ impl qobject::SecretsController {
     }
 
     /// Saves the merge with one side per difference, as `{"key": "ours"|"theirs"}`.
+    /// The conflict stays open until it is saved, so a failure loses no choice.
     pub fn resolve_conflict(mut self: Pin<&mut Self>, choices_json: &QString) {
         if *self.busy() || self.as_ref().rust().conflict.is_none() {
             return;
@@ -102,11 +104,10 @@ impl qobject::SecretsController {
                 })
                 .collect::<std::collections::HashMap<_, _>>()
         };
-        let Some(conflict) = self.as_mut().rust_mut().conflict.take() else {
+        let Some(conflict) = self.as_ref().rust().conflict.clone() else {
             return;
         };
         let operation = self.as_ref().rust().editor_operation;
-        self.as_mut().set_conflict_json(QString::default());
         self.as_mut().start_mutation(
             true,
             i18n!("Your choice could not be saved. Both versions are still stored."),
