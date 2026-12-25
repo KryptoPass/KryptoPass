@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 20:31-0400\n"
+"POT-Creation-Date: 2026-12-24 22:42-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3335,12 +3335,20 @@ msgid "Choosing an account needs KDE's layer-shell-qt and libplasma packages."
 msgstr ""
 "Elegir una cuenta necesita los paquetes layer-shell-qt y libplasma de KDE."
 
+#, kde-format
+msgid "Close the open dialog to continue."
+msgstr "Cierra el diálogo abierto para continuar."
+
 #: src/ui_adapters/secrets_controller/lifecycle.rs:64
 #: src/ui_adapters/secrets_controller/lifecycle.rs:123
 #: src/ui_adapters/secrets_controller/lifecycle.rs:148
 #, kde-format
 msgid "Wait for the current operation to finish."
 msgstr "Espera a que termine la operación en curso."
+
+#, kde-format
+msgid "Save or discard the folder changes to quit."
+msgstr "Guarda o descarta los cambios de la carpeta para salir."
 
 #, kde-format
 msgctxt "@title key scope"
@@ -3366,10 +3374,6 @@ msgstr "Todos los elementos"
 msgctxt "@title vault scope"
 msgid "Trash"
 msgstr "Papelera"
-
-#, kde-format
-msgid "Save or discard the folder changes to quit."
-msgstr "Guarda o descarta los cambios de la carpeta para salir."
 
 #, kde-format
 msgid "The backup folder could not be opened."
@@ -8945,13 +8949,13 @@ msgstr "Elige el archivo de la clave SSH antes de guardar."
 msgid "Could not save. Check the fields and who has access."
 msgstr "No se pudo guardar. Revisa los campos y quién tiene acceso."
 
-#: src/ui_adapters/secrets_controller/editor.rs:241
-#: src/ui_adapters/secrets_controller/editor.rs:278
-#: src/ui_adapters/secrets_controller/editor.rs:352
+#: src/ui_adapters/secrets_controller/editor.rs:239
+#: src/ui_adapters/secrets_controller/editor.rs:276
+#: src/ui_adapters/secrets_controller/editor.rs:350
 msgid "Choose a file on this computer."
 msgstr "Elige un archivo de este equipo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:262
+#: src/ui_adapters/secrets_controller/editor.rs:260
 msgid ""
 "That image cannot be used. Choose a PNG, JPEG or WebP without animation, up "
 "to 4 MB and 2000 × 2000 pixels."
@@ -8959,16 +8963,16 @@ msgstr ""
 "No se pudo usar esa imagen. Elige un PNG, JPEG o WebP sin animación, de "
 "hasta 4 MB y 2000 × 2000 píxeles."
 
-#: src/ui_adapters/secrets_controller/editor.rs:335
+#: src/ui_adapters/secrets_controller/editor.rs:333
 msgid "The SSH key could not be imported. Choose an OpenSSH private key file."
 msgstr ""
 "No se pudo importar la clave SSH. Elige un archivo de clave privada OpenSSH."
 
-#: src/ui_adapters/secrets_controller/editor.rs:386
+#: src/ui_adapters/secrets_controller/editor.rs:384
 msgid "The QR code could not be read. Try again."
 msgstr "No se pudo leer el código QR. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:392
+#: src/ui_adapters/secrets_controller/editor.rs:390
 msgid ""
 "The QR code could not be read. Choose a PNG or JPEG image, up to 8 MB, with "
 "a single code."

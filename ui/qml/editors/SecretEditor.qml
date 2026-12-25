@@ -26,7 +26,11 @@ Controls.Pane {
     property bool waitingForEditor: false
     property bool savePending: false
     property bool dirty: false
+    /// A window or dialog of the application is over the editor.
     property bool externalModalOpen: false
+    /// One of the editor's own is: its icon, file or link pickers.
+    property bool ownModalOpen: false
+    readonly property bool modalOpen: externalModalOpen || ownModalOpen
     property bool preparingSecretMaterial: false
     DraftBaseline {
         id: draftBaseline
@@ -64,16 +68,16 @@ Controls.Pane {
     signal saveRequested(string draftJson)
     signal generatePasswordRequested
     signal windowCloseApproved
-    signal vaultLockApproved
-    signal vaultLockCancelled
     signal navigationCancelled
 
     visible: opened
     padding: 0
 
-    function guardNavigation(action) {
-        if (saving || savePending || waitingForEditor || externalModalOpen || preparingSecretMaterial || storeAdapter.controller.iconBusy)
-            return;
+    /// Runs `action` once nothing would be lost, asking first about unsaved changes.
+    /// Returns false when it cannot even ask now.
+    function guardNavigation(action): bool {
+        if (saving || savePending || waitingForEditor || modalOpen || preparingSecretMaterial || storeAdapter.controller.iconBusy)
+            return false;
         if (opened && dirty) {
             pendingNavigation = action;
             discardAction = "navigate";
@@ -83,6 +87,7 @@ Controls.Pane {
                 closeAndClear();
             action();
         }
+        return true;
     }
 
     function currentDraft() {
@@ -117,7 +122,7 @@ Controls.Pane {
 
     function openEntry(entry) {
         const nextId = entry ? entry.id : "";
-        if (saving || savePending || externalModalOpen || preparingSecretMaterial || storeAdapter.controller.iconBusy)
+        if (saving || savePending || modalOpen || preparingSecretMaterial || storeAdapter.controller.iconBusy)
             return;
         if (waitingForEditor) {
             requestEntry(nextId);
@@ -139,7 +144,7 @@ Controls.Pane {
     }
 
     function openRelatedEntry(entry) {
-        if (!entry || entry.trashed || entry.relatedEntryId || storeAdapter.relatedEntryFor(entry) || storeAdapter.controller.locked || saving || savePending || waitingForEditor || externalModalOpen || preparingSecretMaterial || storeAdapter.controller.busy || storeAdapter.controller.editorBusy || storeAdapter.controller.iconBusy)
+        if (!entry || entry.trashed || entry.relatedEntryId || storeAdapter.relatedEntryFor(entry) || storeAdapter.controller.locked || saving || savePending || waitingForEditor || modalOpen || preparingSecretMaterial || storeAdapter.controller.busy || storeAdapter.controller.editorBusy || storeAdapter.controller.iconBusy)
             return;
         const source = {
             id: entry.id,
@@ -251,9 +256,10 @@ Controls.Pane {
         }
     }
 
-    function requestWindowClose() {
-        if (saving || storeAdapter.controller.editorBusy || preparingSecretMaterial)
-            return;
+    /// Returns false when it cannot even ask about unsaved changes now.
+    function requestWindowClose(): bool {
+        if (saving || modalOpen || storeAdapter.controller.editorBusy || preparingSecretMaterial)
+            return false;
         if (dirty) {
             discardAction = "window";
             discardDialog.open();
@@ -261,18 +267,7 @@ Controls.Pane {
             closeAndClear();
             windowCloseApproved();
         }
-    }
-
-    function requestVaultLock() {
-        if (saving || savePending || waitingForEditor || storeAdapter.controller.editorBusy || preparingSecretMaterial)
-            return;
-        if (dirty) {
-            discardAction = "lock";
-            discardDialog.open();
-        } else {
-            closeAndClear();
-            vaultLockApproved();
-        }
+        return true;
     }
 
     function acceptDiscard() {
@@ -287,8 +282,6 @@ Controls.Pane {
             requestEntry(nextId);
         else if (action === "window")
             windowCloseApproved();
-        else if (action === "lock")
-            vaultLockApproved();
         else if (action === "navigate" && navigation)
             navigation();
     }
@@ -346,21 +339,21 @@ Controls.Pane {
     Shortcut {
         sequences: [StandardKey.Cancel]
         context: Qt.WindowShortcut
-        enabled: editor.opened && !editor.externalModalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened && !folderField.menuOpen
+        enabled: editor.opened && !editor.modalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened && !folderField.menuOpen
         onActivated: editor.requestClose()
     }
 
     Shortcut {
         sequences: [StandardKey.Save]
         context: Qt.WindowShortcut
-        enabled: editor.opened && editor.canSave && !editor.externalModalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened
+        enabled: editor.opened && editor.canSave && !editor.modalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened
         onActivated: editor.submit()
     }
 
     Shortcut {
         sequences: ["Ctrl+Return", "Ctrl+Enter"]
         context: Qt.WindowShortcut
-        enabled: editor.opened && editor.canSave && !editor.externalModalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened
+        enabled: editor.opened && editor.canSave && !editor.modalOpen && !discardDialog.opened && !iconWindow.opened && !iconMenu.opened
         onActivated: editor.submit()
     }
 
@@ -369,10 +362,10 @@ Controls.Pane {
         title: KI18n.i18nc("@title:window", "Choose Item Image")
         nameFilters: [KI18n.i18n("Images (*.png *.jpg *.jpeg *.webp)")]
         onAccepted: {
-            editor.externalModalOpen = false;
+            editor.ownModalOpen = false;
             editor.storeAdapter.controller.prepareEntryIcon(selectedFile);
         }
-        onRejected: editor.externalModalOpen = false
+        onRejected: editor.ownModalOpen = false
     }
 
     EntryIconWindow {
@@ -385,7 +378,7 @@ Controls.Pane {
             editor.draftIconSource = "";
             editor.updateDirty();
         }
-        onOpenedChanged: editor.externalModalOpen = opened
+        onOpenedChanged: editor.ownModalOpen = opened
     }
 
     Connections {
@@ -594,7 +587,7 @@ Controls.Pane {
                                     Controls.MenuItem {
                                         text: KI18n.i18nc("@action:inmenu", "Choose Image…")
                                         onTriggered: {
-                                            editor.externalModalOpen = true;
+                                            editor.ownModalOpen = true;
                                             iconFileDialog.open();
                                         }
                                     }
@@ -631,7 +624,7 @@ Controls.Pane {
                         onEdited: editor.updateDirty()
                         onGeneratePasswordRequested: editor.generatePasswordRequested()
                         onExternalModalRequested: function (opened) {
-                            editor.externalModalOpen = opened;
+                            editor.ownModalOpen = opened;
                         }
                         onPrepareSshKeyRequested: function (fileUrl, passphrase) {
                             editor.preparingSecretMaterial = true;
@@ -664,7 +657,7 @@ Controls.Pane {
                         entryId: editor.entryId
                         relatedEntryId: editor.relatedEntryId
                         onExternalModalRequested: function (opened) {
-                            editor.externalModalOpen = opened;
+                            editor.ownModalOpen = opened;
                         }
                         onSelectionChanged: function (relatedId) {
                             editor.relatedEntryId = relatedId;
@@ -735,8 +728,6 @@ Controls.Pane {
         onRejected: {
             if (editor.discardAction === "navigate")
                 editor.navigationCancelled();
-            if (editor.discardAction === "lock")
-                editor.vaultLockCancelled();
             editor.discardAction = "";
             editor.pendingEntryId = "";
             editor.pendingNavigation = null;

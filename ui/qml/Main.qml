@@ -158,9 +158,8 @@ Controls.ApplicationWindow {
         onPrimaryKeyRequested: fingerprint => store.controller.setPrimaryKey(fingerprint)
     }
     property bool keysMode: false
+    // Nothing is left to ask: the window may close and the application end.
     property bool allowClose: false
-    // Set by the tray's Quit entry so it goes through the save guards instead of hiding.
-    property bool forceQuit: false
     property string pendingOperation: ""
     property string pendingOperationId: ""
     property string pendingSensitiveAction: ""
@@ -237,13 +236,34 @@ Controls.ApplicationWindow {
         // The selection opens once GnuPG confirms access (onLockedChanged).
         store.controller.unlockVault();
     }
+    /// Shows the window, which may be in the tray, before asking or explaining something.
+    function revealWindow() {
+        if (!visible || visibility === Window.Minimized)
+            showNormal();
+        raise();
+        requestActivate();
+    }
+    /// Says why locking, switching vaults or quitting cannot go on now.
+    function refuseTransition() {
+        cancelSensitiveTransition();
+        revealWindow();
+        showCloseMessage(editor.modalOpen && !sensitiveTransitionBlocked ? KI18n.i18n("Close the open dialog to continue.") : KI18n.i18n("Wait for the current operation to finish."));
+    }
+    function closeSideWindows() {
+        if (passwordGenerator.opened)
+            passwordGenerator.clearSensitiveState();
+        for (const side of [moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, keyErrorDialog, importWindow, backupWindow, mainKeyOperationDialog, devicesWindow]) {
+            if (side.opened)
+                side.close();
+        }
+    }
     function requestLock() {
         if (store.controller.locked) {
             unlockVault();
             return;
         }
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
+            refuseTransition();
             return;
         }
         pendingSensitiveAction = "lock";
@@ -252,7 +272,7 @@ Controls.ApplicationWindow {
     }
     function requestActiveVault(path) {
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
+            refuseTransition();
             return;
         }
         pendingSensitiveAction = "switch";
@@ -260,6 +280,8 @@ Controls.ApplicationWindow {
         continueSensitiveTransition();
     }
     function continueSensitiveTransition() {
+        if ((folderEditor.opened && folderEditor.dirty) || (editor.opened && editor.dirty))
+            revealWindow();
         if (pendingSensitiveAction === "lock" && folderEditor.opened) {
             folderEditor.requestVaultLock();
             return;
@@ -269,37 +291,17 @@ Controls.ApplicationWindow {
             return;
         }
 
-        if (passwordGenerator.opened)
-            passwordGenerator.clearSensitiveState();
-        if (moveDialog.opened)
-            moveDialog.close();
-        if (folderMoveDialog.opened)
-            folderMoveDialog.close();
-        if (deleteEntryDialog.opened)
-            deleteEntryDialog.close();
-        if (deleteFolderDialog.opened)
-            deleteFolderDialog.close();
-        if (keyErrorDialog.opened)
-            keyErrorDialog.close();
-        if (importWindow.opened)
-            importWindow.close();
-        if (backupWindow.opened)
-            backupWindow.close();
-        if (mainKeyOperationDialog.opened)
-            mainKeyOperationDialog.close();
-
+        closeSideWindows();
         if (!editor.opened || editor.waitingForEditor) {
             completeSensitiveTransition();
             return;
         }
-        editor.guardNavigation(function () {
-            root.completeSensitiveTransition();
-        });
+        if (!editor.guardNavigation(() => root.completeSensitiveTransition()))
+            refuseTransition();
     }
     function completeSensitiveTransition() {
         if (sensitiveTransitionBlocked || passwordGenerator.generating) {
-            cancelSensitiveTransition();
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
+            refuseTransition();
             return;
         }
         const action = pendingSensitiveAction;
@@ -346,11 +348,34 @@ Controls.ApplicationWindow {
     function notify(message, severity, timeoutMs) {
         toastHost.show(message, severity, timeoutMs);
     }
-    function approveWindowClose() {
-        if (sensitiveTransitionBlocked) {
-            showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
-            return;
+    /// Whether the application may end now. If not, it asks about unsaved changes, which
+    /// ends in `approveWindowClose`, or says what is in the way.
+    function readyToQuit(): bool {
+        if (sensitiveTransitionBlocked || passwordGenerator.generating) {
+            refuseTransition();
+            return false;
         }
+        if (folderEditor.opened && folderEditor.dirty) {
+            revealWindow();
+            showCloseMessage(KI18n.i18n("Save or discard the folder changes to quit."));
+            return false;
+        }
+        closeSideWindows();
+        if (editor.waitingForEditor || !(editor.opened || editor.loaded))
+            return true;
+        if (editor.dirty)
+            revealWindow();
+        if (!editor.requestWindowClose())
+            refuseTransition();
+        return false;
+    }
+    function approveWindowClose() {
+        if (sensitiveTransitionBlocked)
+            refuseTransition();
+        else
+            finishQuit();
+    }
+    function finishQuit() {
         editor.closeAndClear();
         if (folderEditor.opened)
             folderEditor.clearAndClose();
@@ -359,11 +384,13 @@ Controls.ApplicationWindow {
         store.controller.clearSensitiveState();
         secureClipboard.clearOwned();
         allowClose = true;
-        close();
+        // quitOnLastWindowClosed is off (application.cpp), and a window that was never
+        // shown does not even report that it closes.
+        Qt.callLater(Qt.quit);
     }
     function requestQuit() {
-        forceQuit = true;
-        close();
+        if (readyToQuit())
+            finishQuit();
     }
     // Unlocking for another program shows only GnuPG's prompt; this window
     // appears when there is something to explain.
@@ -460,7 +487,8 @@ Controls.ApplicationWindow {
                 raise();
                 requestActivate();
             }
-            lockVaultAction.trigger();
+            // Not the action: disabled while something runs, it would do nothing.
+            requestLock();
         } else if (action === "devices") {
             showNormal();
             raise();
@@ -489,51 +517,17 @@ Controls.ApplicationWindow {
             });
     }
     onClosing: function (close) {
-        const quitting = root.forceQuit;
-        root.forceQuit = false;
-        if (root.allowClose) {
-            store.controller.clearSensitiveState();
-            secureClipboard.clearOwned();
-            Qt.callLater(Qt.quit);
+        if (root.allowClose)
             return;
-        }
         // Closing hides to the tray; state stays in memory and the idle lock still applies.
-        if (root.hasTraySurface && shell.closeToTray && !quitting) {
+        if (root.hasTraySurface && shell.closeToTray) {
             close.accepted = false;
             hide();
-            return;
-        }
-        if (root.sensitiveTransitionBlocked || passwordGenerator.generating) {
+        } else if (root.readyToQuit()) {
+            root.finishQuit();
+        } else {
             close.accepted = false;
-            root.showCloseMessage(KI18n.i18n("Wait for the current operation to finish."));
-            return;
         }
-        if (folderEditor.opened && folderEditor.dirty) {
-            close.accepted = false;
-            root.showCloseMessage(KI18n.i18n("Save or discard the folder changes to quit."));
-            return;
-        }
-        if (editor.waitingForEditor) {
-            close.accepted = false;
-            editor.closeAndClear();
-            root.approveWindowClose();
-            return;
-        }
-        if (editor.opened || editor.loaded) {
-            close.accepted = false;
-            if (passwordGenerator.opened)
-                passwordGenerator.close();
-            editor.requestWindowClose();
-            return;
-        }
-        if (folderEditor.opened)
-            folderEditor.clearAndClose();
-        if (passwordGenerator.opened)
-            passwordGenerator.close();
-        store.controller.clearSensitiveState();
-        secureClipboard.clearOwned();
-        // quitOnLastWindowClosed is off (application.cpp): the main window ends the app.
-        Qt.callLater(Qt.quit);
     }
     Timer {
         id: closeMessageTimer
