@@ -1258,7 +1258,6 @@ Controls.ApplicationWindow {
                         folderRows: root.keysMode ? [] : store.folderRows
                         scopeId: root.keysMode ? "all" : store.searchScope
                         placeholderText: root.keysMode ? KI18n.i18nc("@info:placeholder", "Search name, email or fingerprint…") : store.searchScope === "all" ? KI18n.i18nc("@info:placeholder", "Search the whole vault…") : KI18n.i18nc("@info:placeholder %1 is a folder", "Search in “%1”…", store.folderName(store.searchScope))
-                        // The shortcut shows as a key-cap badge inside the field; it steps aside the moment you type.
                         shortcutHint: findAction.sequences[0] || ""
                         onTextChanged: root.activeStore.query = text
                         onScopeSelected: function (folderId) {

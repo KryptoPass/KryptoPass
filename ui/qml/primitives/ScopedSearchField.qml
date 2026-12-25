@@ -15,8 +15,7 @@ Controls.TextField {
     property string scopeId: "all"
     // When false the field is a plain search box (no folder selector), e.g. for keys.
     property bool showScope: true
-    // The shortcut rides in a key-cap badge at the trailing edge, shown only while the
-    // field is empty and unfocused, so it reads as a shortcut and steps aside for typing.
+    // Shown dimmed after the placeholder; empty hides it.
     property string shortcutHint: ""
     signal scopeSelected(string folderId)
 
@@ -25,7 +24,7 @@ Controls.TextField {
     readonly property string scopeName: isAll ? KI18n.i18nc("@label search scope", "Whole vault") : selectedFolder ? selectedFolder.name : KI18n.i18nc("@label search scope", "Folder unavailable")
 
     leftPadding: (showScope ? leading.width + Kirigami.Units.smallSpacing : 0) + Kirigami.Units.largeSpacing
-    rightPadding: (clearIcon.visible ? clearIcon.width + Kirigami.Units.smallSpacing : shortcutBadge.visible ? shortcutBadge.width + Kirigami.Units.smallSpacing : 0) + Kirigami.Units.largeSpacing
+    rightPadding: (clearIcon.visible ? clearIcon.width + Kirigami.Units.smallSpacing : 0) + Kirigami.Units.largeSpacing
     verticalAlignment: Text.AlignVCenter
 
     RowLayout {
@@ -110,37 +109,22 @@ Controls.TextField {
         Accessible.name: KI18n.i18nc("@action:button", "Clear search")
     }
 
-    // The shortcut as one compact capsule, not two key caps: a faint pill with no border, a
-    // notch smaller than the placeholder, so it reads as a hint and not a button. Shown only
-    // while the field is empty and unfocused — it steps aside for typing and for the clear
-    // icon, which take the same corner, fading just enough to soften the swap.
-    Rectangle {
-        id: shortcutBadge
-        readonly property bool shown: field.shortcutHint.length > 0 && field.text.length === 0 && !field.activeFocus
-        visible: opacity > 0
-        opacity: shown ? 1 : 0
-        anchors.right: parent.right
+    TextMetrics {
+        id: placeholderMetrics
+        font: field.font
+        text: field.placeholderText
+    }
+    // Part of the prompt, so it follows the placeholder and leaves with it on typing.
+    Controls.Label {
+        id: shortcutLabel
+        x: field.leftPadding + Math.ceil(placeholderMetrics.advanceWidth) + Kirigami.Units.largeSpacing
         anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: Kirigami.Units.largeSpacing
-        implicitWidth: hintLabel.implicitWidth + Kirigami.Units.smallSpacing * 2
-        implicitHeight: hintLabel.implicitHeight + Math.round(Kirigami.Units.smallSpacing / 2)
-        radius: Kirigami.Units.cornerRadius
-        color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Kirigami.Units.veryShortDuration
-                easing.type: Easing.OutCubic
-            }
-        }
-
-        Controls.Label {
-            id: hintLabel
-            anchors.centerIn: parent
-            text: field.shortcutHint
-            font.pointSize: Kirigami.Theme.smallFont.pointSize
-            color: Kirigami.Theme.disabledTextColor
-        }
+        visible: text.length > 0 && field.text.length === 0 && x + width <= field.width - field.rightPadding
+        text: field.shortcutHint
+        textFormat: Text.PlainText
+        font: Kirigami.Theme.smallFont
+        color: Kirigami.Theme.disabledTextColor
+        opacity: 0.7
     }
 
     Controls.Menu {
