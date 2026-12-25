@@ -13,8 +13,11 @@
 
 namespace kryptopass::desktop::native
 {
-// Shared cache path for a host's normalized favicon PNG; empty if no cache directory.
-QString faviconCacheFile(const QString &cacheDirectory, const QString &cacheNamespace, const QString &host);
+// Where the normalized PNG of each host is kept between runs; both may do nothing.
+struct FaviconStorage {
+    std::function<QByteArray(const QString &host)> read;
+    std::function<void(const QString &host, const QByteArray &png)> write;
+};
 
 // Owned by the icon worker; all methods and completions run on that thread.
 class FaviconService final : public QObject
@@ -23,11 +26,7 @@ public:
     using Completion = std::function<void(QImage)>;
     static constexpr int MaxConcurrent = 6;
 
-    explicit FaviconService(QString cacheDirectory,
-                            QNetworkAccessManager *manager = nullptr,
-                            int retryDelayMs = 60000,
-                            int timeoutMs = 5000,
-                            QString cacheNamespace = {});
+    explicit FaviconService(FaviconStorage storage, QNetworkAccessManager *manager = nullptr, int retryDelayMs = 60000, int timeoutMs = 5000);
     void request(const QString &host, Completion completion = {});
     void shutdown();
 
@@ -45,10 +44,8 @@ private:
     void complete(const QString &host, const QImage &image, bool persist = true);
     QImage readCache(const QString &host);
     void writeCache(const QString &host, const QImage &image);
-    QString cacheFile(const QString &host) const;
 
-    const QString cacheDirectory_;
-    const QString cacheNamespace_;
+    const FaviconStorage storage_;
     QNetworkAccessManager *manager_;
     const int retryDelayMs_;
     const int timeoutMs_;

@@ -1,14 +1,10 @@
 #include "favicon_service.h"
 #include "entry_icon_image.h"
 
-#include <QCryptographicHash>
-#include <QDir>
-#include <QFile>
 #include <QMap>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QRegularExpression>
-#include <QSaveFile>
 #include <QScopedValueRollback>
 #include <QTimer>
 #include <memory>
@@ -93,9 +89,8 @@ QUrl siteIcon(const QByteArray &html, const QUrl &page)
 }
 }
 
-FaviconService::FaviconService(QString cacheDirectory, QNetworkAccessManager *manager, int retryDelayMs, int timeoutMs, QString cacheNamespace)
-    : cacheDirectory_(std::move(cacheDirectory))
-    , cacheNamespace_(std::move(cacheNamespace))
+FaviconService::FaviconService(FaviconStorage storage, QNetworkAccessManager *manager, int retryDelayMs, int timeoutMs)
+    : storage_(std::move(storage))
     , manager_(manager ? manager : new QNetworkAccessManager)
     , retryDelayMs_(qMax(0, retryDelayMs))
     , timeoutMs_(qMax(1, timeoutMs))
@@ -189,7 +184,8 @@ void FaviconService::download(const QString &host, const QUrl &url, int maxBytes
         return;
     }
     QNetworkRequest request(url);
-    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    // A site may only lead to another public site, never to an address of the local network.
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
     request.setMaximumRedirectsAllowed(5);
     request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
@@ -218,6 +214,12 @@ void FaviconService::download(const QString &host, const QUrl &url, int maxBytes
     timer->setSingleShot(true);
     timer->setTimerType(Qt::PreciseTimer);
     connect(timer, &QTimer::timeout, reply, &QNetworkReply::abort);
+    connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl &target) {
+        if (validUrl(target))
+            Q_EMIT reply->redirectAllowed();
+        else
+            reply->abort();
+    });
     connect(reply, &QIODevice::readyRead, this, drain);
     connect(reply, &QNetworkReply::finished, this, [reply, state, timer, drain, completion = std::move(completion)] {
         timer->stop();
@@ -270,47 +272,16 @@ void FaviconService::complete(const QString &host, const QImage &image, bool per
     pump();
 }
 
-QString faviconCacheFile(const QString &cacheDirectory, const QString &cacheNamespace, const QString &host)
-{
-    if (cacheDirectory.isEmpty())
-        return {};
-    QCryptographicHash hash(QCryptographicHash::Sha256);
-    hash.addData(cacheNamespace.toUtf8());
-    hash.addData(QByteArray(1, '\0'));
-    hash.addData(host.toUtf8());
-    return cacheDirectory + QLatin1Char('/') + QString::fromLatin1(hash.result().toHex()) + QStringLiteral(".png");
-}
-
-QString FaviconService::cacheFile(const QString &host) const
-{
-    return faviconCacheFile(cacheDirectory_, cacheNamespace_, host);
-}
-
 QImage FaviconService::readCache(const QString &host)
 {
-    const auto path = cacheFile(host);
-    if (path.isEmpty())
-        return {};
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly))
-        return {};
-    const auto image = decodeEntryIcon(file.read(512 * 1024 + 1), true);
-    if (image.isNull())
-        file.remove();
-    return image;
+    return storage_.read ? decodeEntryIcon(storage_.read(host), true) : QImage();
 }
 
 void FaviconService::writeCache(const QString &host, const QImage &image)
 {
-    const auto path = cacheFile(host);
-    if (path.isEmpty())
-        return;
     const auto bytes = encodeEntryIcon(image);
-    if (bytes.isEmpty() || !QDir().mkpath(cacheDirectory_))
-        return;
-    QSaveFile file(path);
-    if (file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size())
-        file.commit();
+    if (storage_.write && !bytes.isEmpty())
+        storage_.write(host, bytes);
 }
 
 void FaviconService::shutdown()

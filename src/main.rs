@@ -2,6 +2,7 @@ mod app_info;
 mod autostart;
 mod fill_prompt;
 mod i18n;
+mod icon_cache;
 mod keyring;
 mod launch;
 mod markdown;
@@ -42,14 +43,11 @@ fn main() {
     infrastructure::entry_icons::set_icon_rasterizer(
         ui_adapters::native_ffi::rasterize_icon_for_bus,
     );
-    infrastructure::entry_icons::set_favicon_cache_reader(
-        ui_adapters::native_ffi::cached_favicon_for_bus,
-    );
-    infrastructure::entry_icons::set_favicon_cache_stamp(
-        ui_adapters::native_ffi::cached_favicon_stamp_for_bus,
-    );
+    infrastructure::entry_icons::set_favicon_cache_reader(icon_cache::read_site_icon);
+    infrastructure::entry_icons::set_favicon_cache_stamp(icon_cache::site_icon_stamp);
     // Registers KAboutData, which sets the application identity in one place.
     ui_adapters::native_ffi::ffi::initialize_desktop();
+    icon_cache::install(&ui_adapters::native_ffi::ffi::cache_directory().to_string());
     let options = launch::process();
     let separate_instance = options.separate_instance();
     if !separate_instance && !ui_adapters::native_ffi::ffi::register_unique_application() {
@@ -74,10 +72,7 @@ fn main() {
     };
 
     ui_adapters::native_ffi::ffi::block_qml_network(engine.as_mut().upcast_pin());
-    ui_adapters::native_ffi::ffi::install_entry_icon_provider(
-        engine.as_mut().upcast_pin(),
-        &QString::from(APP.desktop_file_id),
-    );
+    ui_adapters::native_ffi::ffi::install_entry_icon_provider(engine.as_mut().upcast_pin());
 
     // Gives QML i18n() and i18nc(); `import org.kde.ki18n` adds the KI18n singleton.
     cxx_kde_frameworks::ki18n::setup_localized_context(engine.as_mut().upcast_pin());

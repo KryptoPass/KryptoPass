@@ -3,24 +3,36 @@
 #include <QBuffer>
 #include <QColor>
 #include <QCoreApplication>
-#include <QDir>
-#include <QFile>
 #include <QHash>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QStringList>
-#include <QTemporaryDir>
 #include <QTest>
 #include <QThread>
 #include <cstring>
 #include <memory>
 
 using kryptopass::desktop::native::FaviconService;
+using kryptopass::desktop::native::FaviconStorage;
 
 namespace
 {
+struct MemoryStorage {
+    QHash<QString, QByteArray> icons;
+
+    FaviconStorage storage()
+    {
+        return {[this](const QString &host) {
+                    return icons.value(host);
+                },
+                [this](const QString &host, const QByteArray &png) {
+                    icons.insert(host, png);
+                }};
+    }
+};
+
 struct Exchange {
     QUrl url;
     QPointer<QNetworkReply> reply;
@@ -166,12 +178,11 @@ class FaviconServiceTests final : public QObject
 private slots:
     void consumersJoinPrefetchAndReceiveItsResult()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
         bool callbacksOnOwnerThread = true;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         const auto collect = [&](QImage image) {
             callbacksOnOwnerThread &= QThread::currentThread() == service.thread();
             results.append(image);
@@ -197,11 +208,10 @@ private slots:
 
     void queuedHostsRespectConcurrencyLimit()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         const QStringList hosts = {QStringLiteral("alpha.org"),
                                    QStringLiteral("beta.org"),
                                    QStringLiteral("gamma.org"),
@@ -239,12 +249,11 @@ private slots:
 
     void failedHostCanRetryAfterNegativeCacheExpires()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
         constexpr int retryDelay = 100;
-        FaviconService service(cache.path(), manager, retryDelay);
+        FaviconService service(cache.storage(), manager, retryDelay);
         const auto collect = [&](QImage image) {
             results.append(image);
         };
@@ -276,11 +285,10 @@ private slots:
 
     void invalidDirectImageDiscoversDeclaredIcon()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         service.request(QStringLiteral("alpha.org"), [&](QImage image) {
             results.append(image);
         });
@@ -301,13 +309,34 @@ private slots:
             QCOMPARE(exchange->url.scheme(), QStringLiteral("https"));
     }
 
+    void redirectsOnlyLeadToPublicSites()
+    {
+        MemoryStorage cache;
+        auto *manager = new FakeManager;
+        FaviconService service(cache.storage(), manager);
+        const auto follow = [&](const QString &host, const QString &target) {
+            service.request(host);
+            auto *reply = manager->pending(host, QStringLiteral("/favicon.ico"));
+            bool allowed = false;
+            connect(reply, &QNetworkReply::redirectAllowed, this, [&allowed] {
+                allowed = true;
+            });
+            Q_EMIT reply->redirected(QUrl(target));
+            return allowed;
+        };
+        QVERIFY(follow(QStringLiteral("alpha.org"), QStringLiteral("https://www.alpha.org/favicon.ico")));
+        QVERIFY(!follow(QStringLiteral("beta.org"), QStringLiteral("https://192.168.1.1/favicon.ico")));
+        QVERIFY(!follow(QStringLiteral("gamma.org"), QStringLiteral("https://router.local/")));
+        QVERIFY(!follow(QStringLiteral("delta.org"), QStringLiteral("http://www.delta.org/favicon.ico")));
+        QVERIFY(!follow(QStringLiteral("epsilon.org"), QStringLiteral("https://www.epsilon.org:8443/")));
+    }
+
     void timeoutAbortsPartialRepliesAndReleasesCapacity()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QHash<QString, QImage> results;
-        FaviconService service(cache.path(), manager, 60000, 150);
+        FaviconService service(cache.storage(), manager, 60000, 150);
         const QStringList hosts = {QStringLiteral("alpha.org"),
                                    QStringLiteral("beta.org"),
                                    QStringLiteral("gamma.org"),
@@ -342,11 +371,10 @@ private slots:
     void closedAbortedRepliesCompleteFallbackAndReleaseCapacity()
     {
         QTest::failOnWarning(QRegularExpression(QStringLiteral("QIODevice::read.*device not open")));
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QHash<QString, QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         const QStringList hosts = {QStringLiteral("alpha.org"),
                                    QStringLiteral("beta.org"),
                                    QStringLiteral("gamma.org"),
@@ -393,11 +421,10 @@ private slots:
 
     void shutdownCompletesWaitersAndRejectsNewWork()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         const auto collect = [&](QImage image) {
             results.append(image);
         };
@@ -425,13 +452,12 @@ private slots:
 
     void successfulIconsAreNormalizedAndCachedAcrossInstances()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         QImage normalized;
         {
             auto *manager = new FakeManager;
             QList<QImage> results;
-            FaviconService service(cache.path(), manager);
+            FaviconService service(cache.storage(), manager);
             const auto collect = [&](QImage image) {
                 results.append(image);
             };
@@ -452,7 +478,7 @@ private slots:
         {
             auto *manager = new FakeManager;
             QList<QImage> results;
-            FaviconService service(cache.path(), manager);
+            FaviconService service(cache.storage(), manager);
             service.request(QStringLiteral("alpha.org"), [&](QImage image) {
                 results.append(image);
             });
@@ -464,15 +490,13 @@ private slots:
 
     void repeatedPrefetchAfterPixelEvictionLeavesRecoveryToConsumer()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         const QString firstHost = QStringLiteral("warm0.org");
         const QByteArray imageBytes = png(QSize(256, 256));
         QVERIFY(!imageBytes.isEmpty());
-        QString firstCacheFile;
 
         // Forty distinct icons exceed the 8 MiB pixel budget without keeping them alive in callers.
         for (int i = 0; i < 40; ++i) {
@@ -482,14 +506,11 @@ private slots:
             manager->pending(host, QStringLiteral("/favicon.ico"))->succeed(imageBytes);
             QTRY_COMPARE(manager->active, 0);
             if (i == 0) {
-                const QDir directory(cache.path());
-                const auto files = directory.entryList(QDir::Files);
-                QCOMPARE(files.size(), 1);
-                firstCacheFile = directory.absoluteFilePath(files.first());
+                QCOMPARE(cache.icons.size(), 1);
             }
         }
 
-        QVERIFY(QFile::remove(firstCacheFile));
+        QVERIFY(cache.icons.remove(firstHost));
         const qsizetype warmedRequests = manager->exchanges.size();
         service.request(firstHost);
         QCoreApplication::processEvents();
@@ -512,12 +533,11 @@ private slots:
 
     void oversizedImageIsRejectedAndNotCached()
     {
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         {
             auto *manager = new FakeManager;
             QList<QImage> results;
-            FaviconService service(cache.path(), manager);
+            FaviconService service(cache.storage(), manager);
             service.request(QStringLiteral("alpha.org"), [&](QImage image) {
                 results.append(image);
             });
@@ -530,7 +550,7 @@ private slots:
         }
         {
             auto *manager = new FakeManager;
-            FaviconService service(cache.path(), manager);
+            FaviconService service(cache.storage(), manager);
             service.request(QStringLiteral("alpha.org"));
             QTRY_COMPARE(manager->exchanges.size(), 1);
             QVERIFY(manager->pending(QStringLiteral("alpha.org"), QStringLiteral("/favicon.ico")));
@@ -549,11 +569,10 @@ private slots:
     {
         QFETCH(bool, html);
         QFETCH(int, limit);
-        QTemporaryDir cache;
-        QVERIFY(cache.isValid());
+        MemoryStorage cache;
         auto *manager = new FakeManager;
         QList<QImage> results;
-        FaviconService service(cache.path(), manager);
+        FaviconService service(cache.storage(), manager);
         service.request(QStringLiteral("alpha.org"), [&](QImage image) {
             results.append(image);
         });

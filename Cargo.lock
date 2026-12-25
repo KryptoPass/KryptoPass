@@ -2134,6 +2134,7 @@ dependencies = [
  "kp-devices",
  "kp-generator",
  "kp-i18n",
+ "kp-icon-cache",
  "kp-identity",
  "kp-krunner-settings",
  "kp-kwin",
@@ -2196,6 +2197,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "kp-icon-cache"
+version = "0.1.0"
+dependencies = [
+ "chacha20poly1305",
+ "getrandom 0.3.4",
+ "hmac",
+ "sha2",
+ "tempfile",
+ "tracing",
+ "zeroize",
+]
+
+[[package]]
 name = "kp-identity"
 version = "0.1.0"
 dependencies = [
@@ -2228,6 +2242,7 @@ dependencies = [
 name = "kp-index"
 version = "0.1.0"
 dependencies = [
+ "getrandom 0.3.4",
  "kp-core",
  "serde",
  "serde_json",

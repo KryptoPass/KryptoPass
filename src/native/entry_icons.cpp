@@ -3,8 +3,6 @@
 #include "favicon_service.h"
 
 #include <QCache>
-#include <QFile>
-#include <QFileInfo>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QQuickAsyncImageProvider>
@@ -67,10 +65,18 @@ private:
 class IconWorker final : public QObject
 {
 public:
-    explicit IconWorker(const QString &appId)
+    IconWorker()
     {
-        const auto base = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
-        favicons_ = new FaviconService(base.isEmpty() ? QString() : base + QStringLiteral("/favicons"), nullptr, 60000, 5000, appId);
+        favicons_ = new FaviconService({[](const QString &host) {
+                                            const auto name = host.toUtf8();
+                                            const auto png = read_site_icon(rust::Str(name.constData(), name.size()));
+                                            return QByteArray(reinterpret_cast<const char *>(png.data()), static_cast<qsizetype>(png.size()));
+                                        },
+                                        [](const QString &host, const QByteArray &png) {
+                                            const auto name = host.toUtf8();
+                                            store_site_icon(rust::Str(name.constData(), name.size()),
+                                                            {reinterpret_cast<const std::uint8_t *>(png.constData()), static_cast<std::size_t>(png.size())});
+                                        }});
         favicons_->setParent(this);
     }
 
@@ -117,8 +123,8 @@ IconWorker *activeWorker = nullptr;
 class EntryIconProvider final : public QQuickAsyncImageProvider
 {
 public:
-    explicit EntryIconProvider(const QString &appId)
-        : worker_(new IconWorker(appId))
+    EntryIconProvider()
+        : worker_(new IconWorker)
     {
         worker_->moveToThread(&thread_);
         QObject::connect(&thread_, &QThread::finished, worker_, &QObject::deleteLater);
@@ -175,9 +181,9 @@ bool valid_entry_icon(rust::Slice<const std::uint8_t> bytes)
     return !decodeEntryIcon(byteArray(bytes), true).isNull();
 }
 
-void install_entry_icon_provider(QQmlEngine &engine, const QString &appId)
+void install_entry_icon_provider(QQmlEngine &engine)
 {
-    engine.addImageProvider(QStringLiteral("org.kryptopass.entryicons"), new EntryIconProvider(appId));
+    engine.addImageProvider(QStringLiteral("org.kryptopass.entryicons"), new EntryIconProvider);
 }
 
 void prefetch_favicons(const QStringList &hosts)
@@ -224,47 +230,8 @@ rust::Vec<std::uint8_t> rasterize_entry_icon(rust::Slice<const std::uint8_t> byt
     return rustBytes(out);
 }
 
-namespace
+QString cache_directory()
 {
-QString cachedFaviconPath(rust::Str hostValue, rust::Str appIdValue)
-{
-    const auto host = QString::fromUtf8(hostValue.data(), static_cast<qsizetype>(hostValue.size()));
-    const auto appId = QString::fromUtf8(appIdValue.data(), static_cast<qsizetype>(appIdValue.size()));
-    const auto base = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
-    if (base.isEmpty())
-        return {};
-    return faviconCacheFile(base + QStringLiteral("/favicons"), appId, host);
-}
-}
-
-rust::Vec<std::uint8_t> cached_favicon_png(rust::Str hostValue, rust::Str appIdValue)
-{
-    constexpr qsizetype kMaxIconBytes = qsizetype(512) * 1024;
-    const auto path = cachedFaviconPath(hostValue, appIdValue);
-    if (path.isEmpty())
-        return {};
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly))
-        return {};
-    const auto bytes = file.read(kMaxIconBytes + 1);
-    if (bytes.isEmpty() || bytes.size() > kMaxIconBytes)
-        return {};
-    if (decodeEntryIcon(bytes, true).isNull())
-        return {};
-    return rustBytes(bytes);
-}
-
-std::uint64_t favicon_cache_stamp(rust::Str hostValue, rust::Str appIdValue)
-{
-    const auto path = cachedFaviconPath(hostValue, appIdValue);
-    if (path.isEmpty())
-        return 0;
-    const QFileInfo info(path);
-    if (!info.exists() || !info.isFile() || info.isSymLink())
-        return 0;
-    const auto modified = static_cast<std::uint64_t>(info.lastModified().toMSecsSinceEpoch());
-    const auto size = static_cast<std::uint64_t>(info.size());
-    const auto stamp = (((modified << 17) | (modified >> (64 - 17))) ^ size);
-    return stamp == 0 ? 1 : stamp;
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
 }
 }

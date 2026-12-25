@@ -1,3 +1,4 @@
+use crate::icon_cache::{read_site_icon, store_site_icon};
 use crate::infrastructure::entry_icons::{IconRaster, entry_icon_bytes};
 
 // Shared native C++ functions used by the small Qt adapters.
@@ -17,21 +18,15 @@ pub(crate) fn rasterize_icon_for_bus(png: &[u8]) -> Option<IconRaster> {
     })
 }
 
-/// Reads a cached favicon PNG for `host`; never touches the network.
-pub(crate) fn cached_favicon_for_bus(host: &str) -> Vec<u8> {
-    ffi::cached_favicon_png(host, crate::app_info::APP.desktop_file_id)
-}
-
-/// Cheap mtime + size stamp of the cached favicon; zero when absent.
-pub(crate) fn cached_favicon_stamp_for_bus(host: &str) -> u64 {
-    ffi::favicon_cache_stamp(host, crate::app_info::APP.desktop_file_id)
-}
-
 #[cxx::bridge]
 pub(crate) mod ffi {
     extern "Rust" {
         #[namespace = "kryptopass::desktop::native"]
         fn entry_icon_bytes(source: &str) -> Vec<u8>;
+        #[namespace = "kryptopass::desktop::native"]
+        fn read_site_icon(host: &str) -> Vec<u8>;
+        #[namespace = "kryptopass::desktop::native"]
+        fn store_site_icon(host: &str, png: &[u8]);
     }
     unsafe extern "C++" {
         include!("cxx-qt-lib/qstring.h");
@@ -56,7 +51,7 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         fn normalize_entry_icon(bytes: &[u8]) -> Vec<u8>;
         #[namespace = "kryptopass::desktop::native"]
-        fn install_entry_icon_provider(engine: Pin<&mut QQmlEngine>, app_id: &QString);
+        fn install_entry_icon_provider(engine: Pin<&mut QQmlEngine>);
         #[namespace = "kryptopass::desktop::native"]
         fn block_qml_network(engine: Pin<&mut QQmlEngine>);
         #[namespace = "kryptopass::desktop::native"]
@@ -64,9 +59,7 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         fn rasterize_entry_icon(bytes: &[u8]) -> Vec<u8>;
         #[namespace = "kryptopass::desktop::native"]
-        fn cached_favicon_png(host: &str, app_id: &str) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn favicon_cache_stamp(host: &str, app_id: &str) -> u64;
+        fn cache_directory() -> QString;
 
         type QString = cxx_qt_lib::QString;
         #[namespace = "kryptopass::desktop::native"]
