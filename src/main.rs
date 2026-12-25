@@ -73,6 +73,7 @@ fn main() {
         return;
     };
 
+    ui_adapters::native_ffi::ffi::block_qml_network(engine.as_mut().upcast_pin());
     ui_adapters::native_ffi::ffi::install_entry_icon_provider(
         engine.as_mut().upcast_pin(),
         &QString::from(APP.desktop_file_id),

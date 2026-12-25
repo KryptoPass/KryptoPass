@@ -23,9 +23,10 @@ Controls.ItemDelegate {
     Keys.onReturnPressed: clicked()
     Keys.onEnterPressed: clicked()
 
-    Controls.ToolTip.visible: (hovered || visualFocus) && (nameLabel.truncated || emailLabel.truncated)
-    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
-    Controls.ToolTip.text: text + "\n" + (entry.email || KI18n.i18n("No email"))
+    PlainToolTip {
+        visible: (root.hovered || root.visualFocus) && (nameLabel.truncated || emailLabel.truncated)
+        plainText: root.text + "\n" + (root.entry.email || KI18n.i18n("No email"))
+    }
 
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing

@@ -127,13 +127,25 @@ Controls.Dialog {
                             Layout.fillWidth: true
                             checked: root.chosen(row.modelData) === modelData.side
                             onClicked: root.choose(row.modelData.key, modelData.side)
-                            text: {
+                            text: modelData.label
+                            readonly property string shownValue: {
                                 let value = modelData.value;
                                 if (row.modelData.concealed && !row.modelData.revealed)
                                     value = "••••••••";
                                 else if (!value)
                                     value = KI18n.i18nc("@label field value", "Empty");
                                 return modelData.label + ": " + value;
+                            }
+                            Accessible.name: shownValue
+                            // As it is: a button's text loses its “&” and may read markup.
+                            contentItem: Controls.Label {
+                                leftPadding: choice.mirrored ? 0 : choice.indicator.width + choice.spacing
+                                rightPadding: choice.mirrored ? choice.indicator.width + choice.spacing : 0
+                                text: choice.shownValue
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                                verticalAlignment: Text.AlignVCenter
+                                Accessible.ignored: true
                             }
                         }
                     }

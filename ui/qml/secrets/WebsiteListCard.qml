@@ -80,6 +80,7 @@ Controls.Frame {
                         }
                     }
                     Controls.ToolButton {
+                        id: openWebsiteButton
                         text: KI18n.i18nc("@action:button", "Open Website")
                         icon.name: "external-link-symbolic"
                         display: Controls.AbstractButton.IconOnly
@@ -87,8 +88,11 @@ Controls.Frame {
                         Accessible.name: KI18n.i18n("Open %1 in the browser", websiteDelegate.domain)
                         Accessible.description: websiteDelegate.modelData
                         onClicked: Qt.openUrlExternally(websiteDelegate.webUrl)
-                        Controls.ToolTip.visible: hovered || visualFocus
-                        Controls.ToolTip.text: websiteDelegate.modelData
+                        PlainToolTip {
+                            visible: openWebsiteButton.hovered || openWebsiteButton.visualFocus
+                            delay: 0
+                            plainText: websiteDelegate.modelData
+                        }
                     }
                     Controls.ToolButton {
                         text: KI18n.i18nc("@action:button", "Copy Website")

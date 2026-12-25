@@ -63,8 +63,11 @@ Controls.TextField {
             }
             Accessible.role: Accessible.ButtonDropDown
             Accessible.name: KI18n.i18nc("@label label and value", "Search scope: %1", field.scopeName)
-            Controls.ToolTip.visible: scopeHover.hovered && !scopeMenu.visible
-            Controls.ToolTip.text: field.isAll ? KI18n.i18nc("@info:tooltip", "Searching the whole vault — pick a folder to narrow it") : KI18n.i18nc("@info:tooltip %1 is a folder", "Searching in “%1” — click to change", field.scopeName)
+            PlainToolTip {
+                visible: scopeHover.hovered && !scopeMenu.visible
+                delay: 0
+                plainText: field.isAll ? KI18n.i18nc("@info:tooltip", "Searching the whole vault — pick a folder to narrow it") : KI18n.i18nc("@info:tooltip %1 is a folder", "Searching in “%1” — click to change", field.scopeName)
+            }
         }
         Kirigami.Separator {
             Layout.fillHeight: true

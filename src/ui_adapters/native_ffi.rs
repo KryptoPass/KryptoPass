@@ -49,6 +49,7 @@ pub(crate) mod ffi {
         include!("native/system_tray.h");
         include!("native/file_manager.h");
         include!("native/command_line.h");
+        include!("native/qml_network.h");
         include!("cxx-qt-lib/qqmlengine.h");
         type QQmlEngine = cxx_qt_lib::QQmlEngine;
 
@@ -56,6 +57,8 @@ pub(crate) mod ffi {
         fn normalize_entry_icon(bytes: &[u8]) -> Vec<u8>;
         #[namespace = "kryptopass::desktop::native"]
         fn install_entry_icon_provider(engine: Pin<&mut QQmlEngine>, app_id: &QString);
+        #[namespace = "kryptopass::desktop::native"]
+        fn block_qml_network(engine: Pin<&mut QQmlEngine>);
         #[namespace = "kryptopass::desktop::native"]
         fn prefetch_favicons(hosts: &QStringList);
         #[namespace = "kryptopass::desktop::native"]

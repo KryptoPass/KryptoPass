@@ -167,19 +167,19 @@ Controls.ScrollView {
                     type: Kirigami.MessageType.Warning
                     text: KI18n.i18np("%1 change from this device was not applied: it lacks authorization.", "%1 changes from this device were not applied: they lack authorization.", count)
                 }
-                Kirigami.InlineMessage {
+                PlainInlineMessage {
                     id: newPhoneKeyMessage
                     readonly property var offered: deviceRow.syncKeyRows.filter(row => row.canAdd && row.state === "available")
                     Layout.fillWidth: true
                     visible: deviceRow.vaultSyncOn && offered.length > 0
                     type: Kirigami.MessageType.Information
-                    text: offered.length > 0 ? KI18n.i18n("The phone has %1's key, but it is not syncing. Its new items will not reach the phone.", offered.map(row => row.title).join(", ")) : ""
+                    plainText: offered.length > 0 ? KI18n.i18n("The phone has %1's key, but it is not syncing. Its new items will not reach the phone.", offered.map(row => row.title).join(", ")) : ""
                 }
-                Kirigami.InlineMessage {
+                PlainInlineMessage {
                     Layout.fillWidth: true
                     visible: deviceRow.vaultSyncOn && deviceRow.host.controller.vaultSyncLockedKey.length > 0
                     type: Kirigami.MessageType.Information
-                    text: KI18n.i18n("Unlock %1's key to see the items that use it.", deviceRow.host.keyTitle(deviceRow.host.controller.vaultSyncLockedKey))
+                    plainText: KI18n.i18n("Unlock %1's key to see the items that use it.", deviceRow.host.keyTitle(deviceRow.host.controller.vaultSyncLockedKey))
                     actions: [
                         Kirigami.Action {
                             text: KI18n.i18nc("@action:button", "Unlock Key…")

@@ -42,10 +42,6 @@ Item {
         }
     }
 
-    function escapedMessage(value) {
-        return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
     function close() {
         hideTimer.stop();
         if (popup.visible && !closing) {
@@ -118,15 +114,14 @@ Item {
             transform: Translate {
                 id: toastTranslate
             }
-            Kirigami.InlineMessage {
+            PlainInlineMessage {
                 id: messageView
                 anchors.fill: parent
-                text: "<span>" + root.escapedMessage(root.message).replace(/\n/g, "<br/>") + "</span>"
+                plainText: root.message
                 type: root.messageType
                 visible: true
                 showCloseButton: false
                 rightPadding: closeButton.implicitWidth + Kirigami.Units.smallSpacing
-                Accessible.name: root.message
             }
             Controls.ToolButton {
                 id: closeButton

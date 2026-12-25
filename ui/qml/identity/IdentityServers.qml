@@ -170,9 +170,10 @@ Controls.ScrollView {
                     text: signatureRow.modelData.signer || KI18n.i18n("Unknown signer")
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
-                    Controls.ToolTip.visible: signerHover.hovered
-                    Controls.ToolTip.delay: Kirigami.Units.toolTipDelay
-                    Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Signed UID: %1", signatureRow.modelData.identity)
+                    PlainToolTip {
+                        visible: signerHover.hovered
+                        plainText: KI18n.i18nc("@info:tooltip", "Signed UID: %1", signatureRow.modelData.identity)
+                    }
                     HoverHandler {
                         id: signerHover
                     }
