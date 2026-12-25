@@ -120,6 +120,12 @@ fn put(question: &FillQuestion, confirm: bool) -> Option<FillChoice> {
         reply,
     });
     announce();
+    // Locked in between: the lock already closed the questions there were.
+    if !crate::search::is_unlocked() {
+        choice().take_if(|choice| choice.id == id);
+        announce();
+        return None;
+    }
     let chosen = answer.recv_timeout(PATIENCE).ok().flatten();
     // Still there only if nobody answered; a newer question is not ours.
     if choice().take_if(|choice| choice.id == id).is_some() {

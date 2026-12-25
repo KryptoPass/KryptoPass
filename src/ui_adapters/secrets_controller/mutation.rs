@@ -95,23 +95,50 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
         .inspect_err(|error| tracing::warn!(error = %error, "secret keys unavailable for the list"))
         .ok();
     let items = vault.list_items()?;
-    // The identifier under each title comes from the index summary, which is
-    // cached once written; a never-summarized item opens once and is then cached.
+    // The text under each title comes from the index. Nothing is opened here:
+    // it could ask for a passphrase; `complete_summaries` does it apart.
     let mut identifiers = std::collections::HashMap::new();
-    for meta in &items {
-        let summary = kryptopass_app::summary_of(vault, meta).unwrap_or_default();
+    let mut incomplete = false;
+    for meta in items.iter().filter(|meta| has_identifier(meta)) {
+        let Some(summary) = vault.summary(meta.head) else {
+            incomplete = true;
+            continue;
+        };
         if let Some(identifier) = list_identifier(meta.state.template.as_str(), &summary) {
             identifiers.insert(meta.id, identifier);
         }
     }
-    Ok(store_snapshot(
+    let mut snapshot = store_snapshot(
         vault.list_folders()?,
         items,
         vault.list_links()?,
         vault.opaque_items()?,
         secret_keys.as_ref(),
         &identifiers,
-    ))
+    );
+    snapshot.incomplete = incomplete;
+    Ok(snapshot)
+}
+
+fn has_identifier(meta: &ItemMeta) -> bool {
+    matches!(meta.state.template.as_str(), "login" | "server")
+}
+
+/// Opens the items whose text under the title is not in the index yet, only
+/// with keys gpg-agent has open. Returns the list again if that found any.
+pub(super) fn complete_summaries() -> Result<Option<StoreSnapshot>> {
+    let vault = crate::vault_access::open_background()?;
+    let mut found = false;
+    for meta in vault.list_items()? {
+        if !crate::search::is_unlocked() {
+            return Ok(None);
+        }
+        if has_identifier(&meta) && vault.summary(meta.head).is_none() {
+            found |= kryptopass_app::summary_of(&vault, &meta).is_ok();
+        }
+    }
+    drop(vault);
+    found.then(read_store_snapshot).transpose()
 }
 
 pub(super) fn read_store_snapshot() -> Result<StoreSnapshot> {

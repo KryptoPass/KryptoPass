@@ -14,6 +14,7 @@ impl qobject::SecretsController {
             state.load_operation = state.load_operation.wrapping_add(1);
             state.load_operation
         };
+        let epoch = self.as_ref().rust().lock_epoch;
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
 
@@ -41,7 +42,7 @@ impl qobject::SecretsController {
                     Ok((snapshot, setup, primary)) => {
                         controller.as_mut().apply_setup_state(setup.is_some());
                         controller.as_mut().apply_primary_key(primary);
-                        controller.as_mut().publish_snapshot(snapshot);
+                        controller.as_mut().publish_if_current(snapshot, epoch);
                         controller.as_mut().set_load_error(QString::default());
                     }
                     Err(error) => {
@@ -83,10 +84,7 @@ impl qobject::SecretsController {
             state.load_operation = state.load_operation.wrapping_add(1);
             state.active_vault_operation
         };
-        self.as_mut().cancel_unlock();
-        self.as_mut().clear_sensitive_state_contents();
-        self.as_mut().set_locked(true);
-        self.as_mut().vault_locked();
+        self.as_mut().close_vault();
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
 
@@ -123,12 +121,17 @@ impl qobject::SecretsController {
                 .fail(i18n!("Wait for the current operation to finish."));
             return;
         }
-        self.as_mut().cancel_unlock();
-        self.as_mut().clear_sensitive_state_contents();
         self.as_mut().clear_error();
+        self.close_vault();
+    }
+
+    /// Everything that locking means, whoever asks for it.
+    fn close_vault(mut self: Pin<&mut Self>) {
+        self.as_mut().cancel_unlock();
         self.as_mut().set_locked(true);
         crate::key_times::lock();
-        self.as_mut().vault_locked();
+        self.as_mut().clear_sensitive_state_contents();
+        self.vault_locked();
     }
 
     pub fn unlock_vault(mut self: Pin<&mut Self>) {
@@ -159,7 +162,7 @@ impl qobject::SecretsController {
             move || unlock_index(primary.as_ref()),
             move |mut controller, result| {
                 if controller.as_ref().rust().unlock_operation != operation {
-                    // Cancelled: nothing stays open, unless a later unlock is under way.
+                    // Cancelled: nothing stays open, unless a later unlock needs it.
                     if *controller.locked() && !*controller.unlocking() {
                         crate::vault_access::close_index();
                     }
@@ -170,11 +173,18 @@ impl qobject::SecretsController {
                     crate::vault_access::close_index();
                     return;
                 }
+                if result.is_err() {
+                    crate::vault_access::close_index();
+                }
                 match result {
                     Ok(snapshot) => {
                         // Before unlocking, so search starts with the whole list.
-                        controller.as_mut().publish_snapshot(snapshot);
+                        let incomplete = snapshot.incomplete;
+                        controller.as_mut().show_snapshot(snapshot);
                         controller.as_mut().set_locked(false);
+                        if incomplete {
+                            controller.as_mut().complete_list();
+                        }
                     }
                     Err(error) if error.is::<NoUnlockKey>() => controller.as_mut().fail(
                         i18n!("This computer does not have the key for this vault. Import it to unlock the vault."),
@@ -264,24 +274,16 @@ impl qobject::SecretsController {
 
     pub fn lock_for_session(mut self: Pin<&mut Self>) {
         // In-flight writes may finish, but access and read projections expire now.
-        self.as_mut().cancel_unlock();
-        self.as_mut().set_locked(true);
-        crate::key_times::lock();
-        self.as_mut().clear_sensitive_state_contents();
         unsafe { super::super::native_ffi::ffi::clear_owned() };
         self.as_mut().clear_error();
-        self.as_mut().vault_locked();
+        self.close_vault();
     }
 
-    pub fn clear_sensitive_state(mut self: Pin<&mut Self>) {
+    pub fn clear_sensitive_state(self: Pin<&mut Self>) {
         if *self.busy() || *self.saving() {
             return;
         }
-        self.as_mut().cancel_unlock();
-        self.as_mut().clear_sensitive_state_contents();
-        self.as_mut().set_locked(true);
-        crate::key_times::lock();
-        self.as_mut().vault_locked();
+        self.close_vault();
     }
 }
 
@@ -306,22 +308,18 @@ impl std::error::Error for NoUnlockKey {}
 /// guard. The passphrase is asked for even if gpg-agent could open the key
 /// without it: git may have cached it while KryptoPass was closed or locked.
 ///
-/// Returns the list to show. On failure the names are wiped again.
+/// Returns the list to show. On failure the caller closes the index, since only
+/// it knows whether another unlock already uses it.
 pub(super) fn unlock_index(primary: Option<&KeyFingerprint>) -> anyhow::Result<StoreSnapshot> {
     crate::vault_access::open_index()?;
-    let unlocked = prove_access(primary).and_then(|()| {
-        // What arrived through Sync while locked becomes listable with the key open.
-        let indexed = crate::vault_access::open_background()
-            .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
-        if let Err(error) = indexed {
-            tracing::warn!(error = %format!("{error:#}"), "versions were not indexed after unlocking");
-        }
-        read_store_snapshot()
-    });
-    if unlocked.is_err() {
-        crate::vault_access::close_index();
+    prove_access(primary)?;
+    // What arrived through Sync while locked becomes listable with the key open.
+    let indexed = crate::vault_access::open_background()
+        .and_then(|mut vault| Ok(kryptopass_app::index_received(&mut vault)?));
+    if let Err(error) = indexed {
+        tracing::warn!(error = %format!("{error:#}"), "versions were not indexed after unlocking");
     }
-    unlocked
+    read_store_snapshot()
 }
 
 fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
@@ -336,6 +334,8 @@ fn prove_access(primary: Option<&KeyFingerprint>) -> anyhow::Result<()> {
                 Err(error) if error.is::<crate::infrastructure::PromptDismissed>() => {
                     return Err(error);
                 }
+                // It is rebuilt with the key that is now open.
+                Err(error) if error.is::<crate::infrastructure::AccessProven>() => return Ok(()),
                 Err(error) => {
                     tracing::warn!(error = %format!("{error:#}"), "the index did not open; asking with a challenge");
                 }

@@ -132,24 +132,16 @@ Controls.ApplicationWindow {
         controller: deviceController
         host: devicesWindow
     }
-    // Views that must stay closed while the vault is locked (one guard each). The first-run
+    // Views that must stay closed while the vault is locked. The first-run
     // setup counts as locked too, but it must still be able to restore a backup.
     readonly property bool viewsLocked: store.controller.locked && !store.controller.setupRequired
-    LockGuard {
-        target: devicesWindow
-        locked: root.viewsLocked
-    }
-    LockGuard {
-        target: backupWindow
-        locked: root.viewsLocked
-    }
-    LockGuard {
-        target: importWindow
-        locked: root.viewsLocked
-    }
-    LockGuard {
-        target: syncPopover
-        locked: root.viewsLocked
+    Repeater {
+        model: [devicesWindow, backupWindow, importWindow, syncPopover, moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, addIdentity, mainKeyOperationDialog, keyErrorDialog]
+        LockGuard {
+            required property var modelData
+            target: modelData
+            locked: root.viewsLocked
+        }
     }
     KeyStore {
         id: keys

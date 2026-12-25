@@ -17,13 +17,17 @@ impl qobject::SecretsController {
         self.as_mut().close_conflict();
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
+        let epoch = self.as_ref().rust().lock_epoch;
         crate::qt::jobs::run_blocking(
             self.qt_thread(),
             move || -> anyhow::Result<Option<Conflict>> {
                 Ok(open_session()?.vault().open_conflict(id)?)
             },
-            |mut controller, result| {
+            move |mut controller, result| {
                 controller.as_mut().set_busy(false);
+                if controller.as_ref().rust().lock_epoch != epoch {
+                    return;
+                }
                 match result {
                     Ok(Some(conflict)) => {
                         controller.as_mut().rust_mut().conflict = Some(conflict);

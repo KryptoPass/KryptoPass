@@ -44,8 +44,8 @@ use super::secrets_projection::{
 };
 use lifecycle::read_primary_key;
 use mutation::{
-    MutationFailure, MutationResult, MutationSignal, classify_failure, item_meta,
-    metadata_revision, parse_folder_id, parse_secret_id, read_store_snapshot,
+    MutationFailure, MutationResult, MutationSignal, classify_failure, complete_summaries,
+    item_meta, metadata_revision, parse_folder_id, parse_secret_id, read_store_snapshot,
     snapshot_after_mutation, snapshot_of,
 };
 
@@ -331,6 +331,10 @@ pub struct SecretsControllerRust {
     primary: Option<KeyFingerprint>,
     /// Invalidates an in-flight unlock check when the vault is locked again.
     unlock_operation: u64,
+    /// Grows on every lock, so what was read before one is never shown after.
+    lock_epoch: u64,
+    /// Grows with every list shown, so completing an older one is dropped.
+    list_operation: u64,
     session_blocked: bool,
     selected_entry: Option<SecretId>,
     selected_revision: Option<u64>,
@@ -392,6 +396,8 @@ impl Default for SecretsControllerRust {
             primary_key: QString::default(),
             primary: None,
             unlock_operation: 0,
+            lock_epoch: 0,
+            list_operation: 0,
             session_blocked: false,
             selected_entry: None,
             selected_revision: None,
@@ -512,6 +518,7 @@ impl qobject::SecretsController {
         self.as_mut().clear_error();
         self.as_mut().set_busy(true);
         self.as_mut().set_saving(saving);
+        let epoch = self.as_ref().rust().lock_epoch;
 
         crate::qt::jobs::run_blocking(self.qt_thread(), work, move |mut controller, result| {
             controller.as_mut().set_busy(false);
@@ -529,7 +536,7 @@ impl qobject::SecretsController {
                     }
                     match result.snapshot {
                         Ok(snapshot) => {
-                            controller.as_mut().publish_snapshot(snapshot);
+                            controller.as_mut().publish_if_current(snapshot, epoch);
                         }
                         Err(()) => {
                             controller.as_mut().set_operation_error(QString::from(i18n!(
@@ -579,7 +586,48 @@ impl qobject::SecretsController {
         });
     }
 
+    /// Shows a list read since `epoch`, unless the vault locked meanwhile.
+    fn publish_if_current(self: Pin<&mut Self>, snapshot: StoreSnapshot, epoch: u64) {
+        if self.as_ref().rust().lock_epoch == epoch {
+            self.publish_snapshot(snapshot);
+        }
+    }
+
+    /// Shows the list at once and completes it apart: opening the items it
+    /// lacks takes time, and must never ask for a passphrase.
     fn publish_snapshot(mut self: Pin<&mut Self>, snapshot: StoreSnapshot) {
+        let incomplete = snapshot.incomplete;
+        self.as_mut().show_snapshot(snapshot);
+        if incomplete {
+            self.complete_list();
+        }
+    }
+
+    fn complete_list(self: Pin<&mut Self>) {
+        let operation = self.as_ref().rust().list_operation;
+        crate::qt::jobs::run_blocking(
+            self.qt_thread(),
+            complete_summaries,
+            move |controller: Pin<&mut Self>, result| {
+                if controller.as_ref().rust().list_operation != operation {
+                    return;
+                }
+                match result {
+                    Ok(Some(snapshot)) => controller.show_snapshot(snapshot),
+                    Ok(None) => {}
+                    Err(error) => {
+                        tracing::warn!(error = %format!("{error:#}"), "the list stays without some details");
+                    }
+                }
+            },
+        );
+    }
+
+    fn show_snapshot(mut self: Pin<&mut Self>, snapshot: StoreSnapshot) {
+        {
+            let mut state = self.as_mut().rust_mut();
+            state.list_operation = state.list_operation.wrapping_add(1);
+        }
         let hosts = snapshot
             .favicon_hosts
             .into_iter()
@@ -811,7 +859,13 @@ impl qobject::SecretsController {
     fn set_locked(mut self: Pin<&mut Self>, value: bool) {
         if *self.locked() != value {
             crate::search::set_locked(value);
-            self.as_mut().rust_mut().locked = value;
+            {
+                let mut state = self.as_mut().rust_mut();
+                state.locked = value;
+                if value {
+                    state.lock_epoch = state.lock_epoch.wrapping_add(1);
+                }
+            }
             self.as_mut().locked_changed();
             if value {
                 // After the change, so views keep their place for the unlock.

@@ -25,6 +25,8 @@ pub(super) struct StoreSnapshot {
     pub(super) entries: Vec<String>,
     pub(super) folders: Vec<String>,
     pub(super) favicon_hosts: Vec<String>,
+    /// Some rows miss the text under the title: their item was never opened.
+    pub(super) incomplete: bool,
 }
 
 #[derive(Deserialize)]
@@ -300,6 +302,7 @@ pub(super) fn store_snapshot(
         entries,
         folders,
         favicon_hosts,
+        incomplete: false,
     }
 }
 
