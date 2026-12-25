@@ -4,7 +4,7 @@ use kryptopass_i18n::i18n;
 mod content;
 mod expanded;
 
-use kryptopass_core::vault::{ItemMeta, OpaqueItem, VersionId, VersionInfo};
+use kryptopass_core::vault::{ItemMeta, OpaqueItem, Summary, VersionId, VersionInfo};
 use kryptopass_core::{
     EntryIcon, Folder, FolderId, ItemContent, KeyFingerprint, RecipientSet, SecretId, SecretLink,
     generate_totp, otp::TotpAlgorithm, otp::TotpConfig,
@@ -175,6 +175,29 @@ fn history_projection(versions: &[EarlierVersion]) -> HistoryProjection {
     }
 }
 
+/// The value shown under an item's title in the list: what tells apart items
+/// that share a title, such as the username of a login or the host of a server.
+/// Drawn from the index summary, so no payload is opened to build the list; the
+/// scope is deliberately `login` and `server` for now, and every other type
+/// falls back to its type name in QML.
+pub(super) fn list_identifier(template: &str, summary: &Summary) -> Option<String> {
+    let value = match template {
+        "login" => summary
+            .user
+            .clone()
+            .or_else(|| summary.terms.first().cloned())
+            .or_else(|| summary.domains.first().cloned()),
+        "server" => summary
+            .terms
+            .first()
+            .cloned()
+            .or_else(|| summary.user.clone())
+            .or_else(|| summary.domains.first().cloned()),
+        _ => None,
+    };
+    value.filter(|text| !text.is_empty())
+}
+
 /// Projects list data without copying encrypted payload bytes into QML.
 pub(super) fn store_snapshot(
     folders: Vec<Folder>,
@@ -182,6 +205,7 @@ pub(super) fn store_snapshot(
     links: Vec<SecretLink>,
     opaque: Vec<OpaqueItem>,
     secret_keys: Option<&std::collections::HashSet<KeyFingerprint>>,
+    identifiers: &std::collections::HashMap<SecretId, String>,
 ) -> StoreSnapshot {
     let mut companions = std::collections::HashMap::new();
     for link in links {
@@ -223,6 +247,7 @@ pub(super) fn store_snapshot(
                 "title": state.title,
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
+                "identifier": identifiers.get(&item.id),
                 "iconSource": crate::infrastructure::entry_icons::source_for(display_icon),
                 "icon": state.icon,
                 "revision": item.revision,

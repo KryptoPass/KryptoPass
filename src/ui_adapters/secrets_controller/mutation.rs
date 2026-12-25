@@ -9,7 +9,9 @@ use kryptopass_i18n::i18n;
 use uuid::Uuid;
 
 use super::super::item_issues;
-use super::super::secrets_projection::{StoreSnapshot, snapshot_revision, store_snapshot};
+use super::super::secrets_projection::{
+    StoreSnapshot, list_identifier, snapshot_revision, store_snapshot,
+};
 use crate::vault_access::open_session;
 
 pub(super) struct MutationResult {
@@ -92,12 +94,23 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
         .secret_keys()
         .inspect_err(|error| tracing::warn!(error = %error, "secret keys unavailable for the list"))
         .ok();
+    let items = vault.list_items()?;
+    // The identifier under each title comes from the index summary, which is
+    // cached once written; a never-summarized item opens once and is then cached.
+    let mut identifiers = std::collections::HashMap::new();
+    for meta in &items {
+        let summary = kryptopass_app::summary_of(vault, meta).unwrap_or_default();
+        if let Some(identifier) = list_identifier(meta.state.template.as_str(), &summary) {
+            identifiers.insert(meta.id, identifier);
+        }
+    }
     Ok(store_snapshot(
         vault.list_folders()?,
-        vault.list_items()?,
+        items,
         vault.list_links()?,
         vault.opaque_items()?,
         secret_keys.as_ref(),
+        &identifiers,
     ))
 }
 

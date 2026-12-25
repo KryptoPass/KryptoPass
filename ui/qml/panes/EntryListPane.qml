@@ -306,7 +306,11 @@ Controls.Pane {
                             focus: true
                             readonly property var modelData: rowLoader.modelData
                             readonly property var relatedEntry: root.storeAdapter.relatedEntryFor(modelData)
-                            readonly property string subtitleText: KI18n.i18nc("@label two parts of a subtitle", "%1 · %2", root.storeAdapter.folderName(modelData.folder), root.storeAdapter.kindName(modelData.kind)) + (relatedEntry ? KI18n.i18nc("@label suffix of an item subtitle", " · Linked to %1", relatedEntry.title) : modelData.relatedEntryId ? KI18n.i18nc("@label suffix of an item subtitle", " · Linked") : "")
+                            // The identifier (a login's username, a server's host) tells apart items
+                            // that share a title; without one the type name stands in, since the icon
+                            // already carries it and the folder lives in the sidebar.
+                            readonly property string subtitleBase: modelData.identifier && modelData.identifier.length > 0 ? modelData.identifier : root.storeAdapter.kindName(modelData.kind)
+                            readonly property string subtitleText: subtitleBase + (relatedEntry ? KI18n.i18nc("@label suffix of an item subtitle", " · Linked to %1", relatedEntry.title) : modelData.relatedEntryId ? KI18n.i18nc("@label suffix of an item subtitle", " · Linked") : "")
                             text: modelData.title
                             Accessible.name: modelData.title
                             Accessible.description: subtitleText
