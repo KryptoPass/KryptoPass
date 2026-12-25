@@ -23,19 +23,25 @@ comprueba en el código antes de anotarlo.
 4. **Probar instalado**: desbloqueo, búsqueda y bloqueo con el índice cifrado;
    reconexión al conectar y desconectar la VPN; KRunner y las aprobaciones del
    bus.
-5. **Caché de favicons**: guarda en disco la imagen de cada sitio con un nombre
-   derivado del dominio sin sal, así que revela en qué sitios hay cuenta.
-6. **`unsafe` en Desktop con el mismo estándar que Core.**
-7. **Programas suplantados en D-Bus**: un programa podía mostrar la ruta de otro
+5. **`unsafe` en Desktop con el mismo estándar que Core.**
+6. **Programas suplantados en D-Bus**: un programa podía mostrar la ruta de otro
    desde un espacio de montaje propio. Core y KRunner ya comparan el archivo;
    falta instalarlo y probarlo con la app en marcha. No frena `LD_PRELOAD`: falta
    confirmar el primer uso de cada programa tras desbloquear, también los
    propios, y separar copiar de leer.
-8. **Activar desde Ajustes la aprobación con el teléfono**: hoy hay que escribir
+7. **Activar desde Ajustes la aprobación con el teléfono**: hoy hay que escribir
    `pinentry-program` a mano en `gpg-agent.conf`. Al desactivar, o si se
    desinstala KryptoPass, GnuPG debe seguir pidiendo la contraseña.
-9. **Saturación del relay y de TURN**: 256 conexiones o 128 salas sin autenticar
+8. **Saturación del relay y de TURN**: 256 conexiones o 128 salas sin autenticar
    dejan fuera a los demás, y 16 peticiones lentas bloquean las credenciales.
+9. **Sync sin tope de historial**: `freeze_local_snapshot` (`kp-sync`) y su
+    copia en Android cuentan todas las versiones guardadas y, al pasar de
+    `SYNC_MAX_OBJECTS` (100.000), Sync falla siempre y sin explicarlo. No se
+    pierde nada, pero deja de funcionar. El historial propio no debe tener tope;
+    el freno va por ronda, que manda una parte y sigue en la siguiente. Para lo
+    que anuncia el otro equipo queda un tope por elementos y carpetas, con aviso
+    claro. Probar con un tope pequeño y con más de 100.000 versiones, midiendo
+    memoria y tiempo. Nunca borrar historial sin que la persona lo pida.
 
 ## P1. Uso diario
 
@@ -50,9 +56,9 @@ Conexión:
 4. **El listener LAN del teléfono** se reinicia en bucle con Proton.
 
 Dispositivos:
-1. **Quitar dispositivo** (un solo botón, sustituye a «Olvidar»): lo bloquea
-   aquí y le pide que borre lo de conexión de quien lo quitó; nunca contraseñas
-   ni claves, y no se propaga.
+1. **Quitar un dispositivo que no está conectado**: hoy solo se entera el que
+   está conectado en ese momento; los demás conservan este equipo hasta que se
+   olvide allí. Falta avisarle cuando vuelva a conectarse.
 2. **Ficha del dispositivo** en el saludo de sesión, solo para mostrar: tipo,
    sistema, versión, huella corta, último contacto y última vía.
 
@@ -237,6 +243,15 @@ Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
   bloqueo automático. Si gpg-agent abre con otra contraseña que recuerda, se
   olvidan todas las claves (también las de SSH) y se pide de nuevo. No cambia
   para las claves dejadas a GnuPG ni para las que no tienen contraseña.
+- Quitar un dispositivo se aplica en los dos lados si está conectado: el otro
+  borra lo de conexión y nada más (motivo de cierre 6). Desktop y Android.
+- «Desvincular todos» funciona con un perfil en uso; antes fallaba siempre que
+  existiera un archivo que no conocía. Conserva los ajustes de red y permisos.
+- Los iconos de sitios se guardan cifrados (`kp-icon-cache`) con una clave que
+  vive en el índice de la bóveda. La caché legible anterior se borra al abrir.
+- Lista: Suprimir dos veces ya no manda otro elemento a la papelera; el título
+  y el selector dicen dónde se busca; flechas y botones de búsqueda funcionan
+  con teclado. Un conflicto que no se guarda conserva lo elegido.
 
 ## Hecho el 2026-12-22
 
