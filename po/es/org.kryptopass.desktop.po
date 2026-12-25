@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 22:27-0400\n"
+"POT-Creation-Date: 2026-12-24 23:55-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -669,7 +669,7 @@ msgctxt "@title:group"
 msgid "Icon"
 msgstr "Icono"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:228
+#: src/ui_adapters/secrets_controller/conflicts.rs:233
 #, kde-format
 msgid "Chosen icon"
 msgstr "Icono elegido"
@@ -3339,9 +3339,9 @@ msgstr ""
 msgid "Close the open dialog to continue."
 msgstr "Cierra el diálogo abierto para continuar."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:64
-#: src/ui_adapters/secrets_controller/lifecycle.rs:123
-#: src/ui_adapters/secrets_controller/lifecycle.rs:142
+#: src/ui_adapters/secrets_controller/lifecycle.rs:65
+#: src/ui_adapters/secrets_controller/lifecycle.rs:121
+#: src/ui_adapters/secrets_controller/lifecycle.rs:145
 #, kde-format
 msgid "Wait for the current operation to finish."
 msgstr "Espera a que termine la operación en curso."
@@ -3435,6 +3435,16 @@ msgstr "Volver a la lista"
 msgctxt "@info:placeholder"
 msgid "Search name, email or fingerprint…"
 msgstr "Buscar nombre, email o huella…"
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search the trash…"
+msgstr "Buscar en la papelera…"
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search your favorites…"
+msgstr "Buscar en tus favoritos…"
 
 #, kde-format
 msgctxt "@info:placeholder"
@@ -5011,7 +5021,7 @@ msgstr "Gris"
 msgid "Sync: %1"
 msgstr "Sincronización: %1"
 
-#: src/ui_adapters/peers_controller.rs:549
+#: src/ui_adapters/peers_controller.rs:554
 #, kde-format
 msgid "Connected"
 msgstr "Conectado"
@@ -5036,7 +5046,7 @@ msgctxt "@info:status"
 msgid "Connecting…"
 msgstr "Conectando…"
 
-#: src/ui_adapters/peers_controller.rs:555
+#: src/ui_adapters/peers_controller.rs:560
 #, kde-format
 msgid "Connection interrupted"
 msgstr "Conexión interrumpida"
@@ -5439,18 +5449,22 @@ msgstr "¿Olvidar dispositivo?"
 #, kde-format
 msgid ""
 "The names you gave them will be lost, and your phones keep what they already "
-"received. To pair again, first forget this computer on each one."
+"received. The ones connected now forget this computer too; on the others, "
+"forget it before pairing again."
 msgstr ""
 "Perderás los nombres que les pusiste y los teléfonos conservarán lo que ya "
-"recibieron. Para volver a vincularlos, olvida antes este equipo en cada uno."
+"recibieron. Los que están conectados ahora olvidarán también este equipo; en "
+"los demás, olvídalo antes de volver a vincularlos."
 
 #, kde-format
 msgid ""
 "“%1” will no longer connect or sync, but it keeps what it already received. "
-"To pair it again, first forget this computer on it."
+"If it is connected now, it forgets this computer too; if not, do it there "
+"before pairing again."
 msgstr ""
 "«%1» dejará de conectarse y sincronizarse, pero conserva lo que ya recibió. "
-"Para volver a vincularlo, olvida antes este equipo en él."
+"Si está conectado ahora, olvidará también este equipo; si no, hazlo allí antes "
+"de volver a vincularlo."
 
 #, kde-format
 msgctxt "@option:check"
@@ -7419,15 +7433,15 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/fill_prompt.rs:273
+#: src/fill_prompt.rs:279
 msgid "No sign-in fields on this page"
 msgstr "No hay campos de acceso en esta página"
 
-#: src/fill_prompt.rs:274
+#: src/fill_prompt.rs:280
 msgid "The sign-in fields are not empty"
 msgstr "Los campos de acceso ya tienen contenido"
 
-#: src/fill_prompt.rs:275
+#: src/fill_prompt.rs:281
 msgid "The browser does not allow filling this page"
 msgstr "El navegador no permite rellenar esta página"
 
@@ -7950,91 +7964,99 @@ msgstr "Elige un programa existente con una ruta absoluta."
 msgid "The formatted text could not be shown."
 msgstr "No se pudo mostrar el texto con formato."
 
-#: src/ui_adapters/peers_controller/devices.rs:38
+#: src/ui_adapters/peers_controller/devices.rs:48
 #: src/ui_adapters/peers_controller/pairing.rs:76
-#: src/ui_adapters/peers_controller/resume.rs:157
-#: src/ui_adapters/peers_controller.rs:459
+#: src/ui_adapters/peers_controller/resume.rs:161
+#: src/ui_adapters/peers_controller.rs:464
 msgid "Could not load your devices."
 msgstr "No se pudieron cargar los dispositivos."
 
-#: src/ui_adapters/peers_controller/devices.rs:47
+#: src/ui_adapters/peers_controller/devices.rs:57
 #: src/ui_adapters/peers_controller/pairing.rs:193
 msgid "Could not prepare reconnection."
 msgstr "No se pudo preparar la reconexión."
 
-#: src/ui_adapters/peers_controller/devices.rs:99
+#: src/ui_adapters/peers_controller/devices.rs:109
 msgid "Could not load your device names. The devices are still paired."
 msgstr ""
 "No se pudieron cargar los nombres que pusiste. Los dispositivos siguen "
 "vinculados."
 
-#: src/ui_adapters/peers_controller/devices.rs:179
+#: src/ui_adapters/peers_controller/devices.rs:189
 msgid "Disconnecting…"
 msgstr "Desconectando…"
 
-#: src/ui_adapters/peers_controller/devices.rs:223
+#: src/ui_adapters/peers_controller/devices.rs:233
 msgid "Wait for the connection to finish, then rename."
 msgstr "Espera a que termine de conectarse para cambiar el nombre."
 
-#: src/ui_adapters/peers_controller/devices.rs:229
+#: src/ui_adapters/peers_controller/devices.rs:239
 msgid "Choose a paired device."
 msgstr "Elige un dispositivo vinculado."
 
-#: src/ui_adapters/peers_controller/devices.rs:239
-#: src/ui_adapters/peers_controller/devices.rs:275
+#: src/ui_adapters/peers_controller/devices.rs:249
+#: src/ui_adapters/peers_controller/devices.rs:285
 msgid "This device is no longer paired."
 msgstr "Este dispositivo ya no está vinculado."
 
-#: src/ui_adapters/peers_controller/devices.rs:245
-#: src/ui_adapters/peers_controller/devices.rs:277
+#: src/ui_adapters/peers_controller/devices.rs:255
+#: src/ui_adapters/peers_controller/devices.rs:287
 msgid "Could not save the name. Try again."
 msgstr "No se pudo guardar el nombre. Inténtalo de nuevo."
 
-#: src/ui_adapters/peers_controller/devices.rs:272
+#: src/ui_adapters/peers_controller/devices.rs:282
 msgid "Enter a shorter name on a single line."
 msgstr "Escribe un nombre más corto, en una sola línea."
 
-#: src/ui_adapters/peers_controller/devices.rs:332
+#: src/ui_adapters/peers_controller/devices.rs:342
 msgid ""
 "The access could not be revoked, so the device is still paired. Try again."
 msgstr ""
 "No se pudo revocar el acceso, así que el dispositivo sigue vinculado. "
 "Inténtalo de nuevo."
 
-#: src/ui_adapters/peers_controller/devices.rs:362
+#: src/ui_adapters/peers_controller/devices.rs:372
 msgid "Cancel the current pairing first."
 msgstr "Primero cancela la vinculación en curso."
 
-#: src/ui_adapters/peers_controller/devices.rs:385
+#: src/ui_adapters/peers_controller/devices.rs:413
 msgid "Unpairing…"
 msgstr "Desvinculando…"
 
-#: src/ui_adapters/peers_controller/devices.rs:460
+#: src/ui_adapters/peers_controller/devices.rs:494
+msgid "%1 removed this computer, so it is no longer paired."
+msgstr "%1 quitó este equipo, así que ya no está vinculado."
+
+#: src/ui_adapters/peers_controller/devices.rs:497
 msgid "Now forget this computer on the phone too."
 msgstr "Olvida también este equipo en el teléfono."
 
-#: src/ui_adapters/peers_controller/devices.rs:477
+#: src/ui_adapters/peers_controller/devices.rs:511
+msgid "Now forget this computer on the devices that were not connected."
+msgstr "Olvida también este equipo en los dispositivos que no estaban conectados."
+
+#: src/ui_adapters/peers_controller/devices.rs:527
 msgid "Could not finish unpairing."
 msgstr "No se pudo terminar de desvincular."
 
-#: src/ui_adapters/peers_controller/devices.rs:511
+#: src/ui_adapters/peers_controller/devices.rs:611
 msgid "Checking the connection…"
 msgstr "Comprobando la conexión…"
 
-#: src/ui_adapters/peers_controller/devices.rs:512
+#: src/ui_adapters/peers_controller/devices.rs:612
 #: src/ui_adapters/peers_controller/network.rs:15
 msgid "Local network"
 msgstr "Red local"
 
-#: src/ui_adapters/peers_controller/devices.rs:513
+#: src/ui_adapters/peers_controller/devices.rs:613
 msgid "Direct over the Internet"
 msgstr "Directo por Internet"
 
-#: src/ui_adapters/peers_controller/devices.rs:514
+#: src/ui_adapters/peers_controller/devices.rs:614
 msgid "Over the Internet, through the server"
 msgstr "Por Internet, a través del servidor"
 
-#: src/ui_adapters/peers_controller/devices.rs:635
+#: src/ui_adapters/peers_controller/devices.rs:735
 msgid "Device %1"
 msgstr "Dispositivo %1"
 
@@ -8272,7 +8294,7 @@ msgid "Could not save the network settings. Nothing changed."
 msgstr "No se pudo guardar la configuración de red. No cambió nada."
 
 #: src/ui_adapters/peers_controller/network.rs:263
-#: src/ui_adapters/peers_controller.rs:485
+#: src/ui_adapters/peers_controller.rs:490
 msgid "Connection closed because the network settings changed."
 msgstr "Conexión cerrada porque cambió la configuración de red."
 
@@ -8320,21 +8342,21 @@ msgstr ""
 "No se pudo usar el servidor de conexión. Revísalo en «Opciones de conexión»."
 
 #: src/ui_adapters/peers_controller/pairing.rs:281
-#: src/ui_adapters/peers_controller.rs:454
+#: src/ui_adapters/peers_controller.rs:459
 msgid "Pairing rejected."
 msgstr "Vinculación rechazada."
 
 #: src/ui_adapters/peers_controller/pairing.rs:303
-#: src/ui_adapters/peers_controller.rs:450
+#: src/ui_adapters/peers_controller.rs:455
 msgid "Canceled"
 msgstr "Cancelado"
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:252
-#: src/ui_adapters/peers_controller.rs:543
+#: src/ui_adapters/peers_controller/pairing/worker.rs:254
+#: src/ui_adapters/peers_controller.rs:548
 msgid "Connecting…"
 msgstr "Conectando…"
 
-#: src/ui_adapters/peers_controller/pairing/worker.rs:290
+#: src/ui_adapters/peers_controller/pairing/worker.rs:292
 msgid ""
 "Connection stopped because a security check failed. The device is still "
 "paired."
@@ -8342,23 +8364,23 @@ msgstr ""
 "Se detuvo la conexión porque falló una comprobación de seguridad. El "
 "dispositivo sigue vinculado."
 
-#: src/ui_adapters/peers_controller.rs:452
+#: src/ui_adapters/peers_controller.rs:457
 msgid "The pairing code expired."
 msgstr "El código de vinculación caducó."
 
-#: src/ui_adapters/peers_controller.rs:456
+#: src/ui_adapters/peers_controller.rs:461
 msgid "Could not open the system keyring."
 msgstr "No se pudo abrir el llavero del sistema."
 
-#: src/ui_adapters/peers_controller.rs:461
+#: src/ui_adapters/peers_controller.rs:466
 msgid "The device was paired but could not connect."
 msgstr "El dispositivo quedó vinculado, pero no se pudo conectar."
 
-#: src/ui_adapters/peers_controller.rs:462
+#: src/ui_adapters/peers_controller.rs:467
 msgid "Could not connect to the phone."
 msgstr "No se pudo conectar con el teléfono."
 
-#: src/ui_adapters/peers_controller.rs:464
+#: src/ui_adapters/peers_controller.rs:469
 msgid ""
 "The security check was not completed, so the device was not paired. Create a "
 "new code."
@@ -8366,7 +8388,7 @@ msgstr ""
 "No se completó la comprobación de seguridad y el dispositivo no se vinculó. "
 "Crea un código nuevo."
 
-#: src/ui_adapters/peers_controller.rs:468
+#: src/ui_adapters/peers_controller.rs:473
 msgid ""
 "Internet is paused: cannot check for a VPN. Use the local network or turn "
 "off “Internet only through a VPN”."
@@ -8374,7 +8396,7 @@ msgstr ""
 "Internet en pausa: no se puede comprobar la VPN. Usa la red local o "
 "desactiva «Internet solo por VPN»."
 
-#: src/ui_adapters/peers_controller.rs:472
+#: src/ui_adapters/peers_controller.rs:477
 msgid ""
 "“Internet only through a VPN” is on, and your Internet is not going through "
 "one. Connect your VPN."
@@ -8382,7 +8404,7 @@ msgstr ""
 "«Internet solo por VPN» está activado y tu Internet no pasa por una VPN. "
 "Conecta la VPN."
 
-#: src/ui_adapters/peers_controller.rs:476
+#: src/ui_adapters/peers_controller.rs:481
 msgid ""
 "Local network paused because of the VPN. Turn on “Local network with VPN” or "
 "disconnect the VPN."
@@ -8390,7 +8412,7 @@ msgstr ""
 "Red local en pausa por la VPN. Activa «Red local con VPN» o desconecta la "
 "VPN."
 
-#: src/ui_adapters/peers_controller.rs:481
+#: src/ui_adapters/peers_controller.rs:486
 msgid ""
 "Hiding your IP address turns off the local network: everything goes through "
 "the relay server."
@@ -8398,11 +8420,11 @@ msgstr ""
 "Ocultar tu dirección IP desactiva la red local: todo pasa por el servidor de "
 "retransmisión."
 
-#: src/ui_adapters/peers_controller.rs:488
+#: src/ui_adapters/peers_controller.rs:493
 msgid "Connection closed because your network changed. Try again."
 msgstr "Conexión cerrada porque cambió la red. Inténtalo de nuevo."
 
-#: src/ui_adapters/peers_controller.rs:492
+#: src/ui_adapters/peers_controller.rs:497
 msgid ""
 "Connection blocked: could not check your network. Check that you are online "
 "and try again."
@@ -8410,11 +8432,11 @@ msgstr ""
 "Conexión bloqueada: no se pudo comprobar la red. Revisa la conexión e "
 "inténtalo de nuevo."
 
-#: src/ui_adapters/peers_controller.rs:546
+#: src/ui_adapters/peers_controller.rs:551
 msgid "Reconnecting…"
 msgstr "Reconectando…"
 
-#: src/ui_adapters/peers_controller.rs:552
+#: src/ui_adapters/peers_controller.rs:557
 msgid "Disconnected"
 msgstr "Desconectado"
 
@@ -8841,15 +8863,15 @@ msgstr "No se desbloqueó la clave. Inténtalo de nuevo."
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:467
+#: src/ui_adapters/secrets_controller.rs:473
 msgid "The item was not found. Reload the vault."
 msgstr "No se encontró el elemento. Recarga la bóveda."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:34
+#: src/ui_adapters/secrets_controller/conflicts.rs:39
 msgid "The differences were already resolved."
 msgstr "Las diferencias ya se resolvieron."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:39
+#: src/ui_adapters/secrets_controller/conflicts.rs:44
 msgid ""
 "This computer does not have the key for one of the versions. Choose from a "
 "device that has it."
@@ -8857,46 +8879,46 @@ msgstr ""
 "Este equipo no tiene la clave de una de las versiones. Elige desde un "
 "dispositivo que la tenga."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:41
-#: src/ui_adapters/secrets_controller/conflicts.rs:141
+#: src/ui_adapters/secrets_controller/conflicts.rs:46
+#: src/ui_adapters/secrets_controller/conflicts.rs:146
 msgid "The two versions could not be opened. Try again."
 msgstr "No se pudieron abrir las dos versiones. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:80
+#: src/ui_adapters/secrets_controller/conflicts.rs:86
 msgid "Choose which version to keep for each field."
 msgstr "Elige qué versión conservar en cada campo."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:108
+#: src/ui_adapters/secrets_controller/conflicts.rs:113
 msgid "Your choice could not be saved. Both versions are still stored."
 msgstr "No se pudo guardar tu elección. Las dos versiones siguen guardadas."
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:216
+#: src/ui_adapters/secrets_controller/conflicts.rs:221
 #: src/ui_adapters/secrets_projection/expanded.rs:93
 msgid "Yes"
 msgstr "Sí"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:216
+#: src/ui_adapters/secrets_controller/conflicts.rs:221
 #: src/ui_adapters/secrets_projection/expanded.rs:95
 msgid "No"
 msgstr "No"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:254
+#: src/ui_adapters/secrets_controller/conflicts.rs:259
 msgid "Name"
 msgstr "Nombre"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:255
+#: src/ui_adapters/secrets_controller/conflicts.rs:260
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:256
+#: src/ui_adapters/secrets_controller/conflicts.rs:261
 msgid "Favorite"
 msgstr "Favorito"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:257
+#: src/ui_adapters/secrets_controller/conflicts.rs:262
 msgid "In the trash"
 msgstr "En la papelera"
 
-#: src/ui_adapters/secrets_controller/conflicts.rs:258
+#: src/ui_adapters/secrets_controller/conflicts.rs:263
 msgid "Icon"
 msgstr "Icono"
 
@@ -8988,45 +9010,45 @@ msgstr "Desbloquea la bóveda para generar una contraseña."
 msgid "That version could not be opened. Try again."
 msgstr "No se pudo abrir esa versión. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:50
-#: src/ui_adapters/secrets_controller/lifecycle.rs:54
+#: src/ui_adapters/secrets_controller/lifecycle.rs:51
+#: src/ui_adapters/secrets_controller/lifecycle.rs:55
 msgid "The vault could not be opened. Try again."
 msgstr "No se pudo abrir la bóveda. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:70
-#: src/ui_adapters/secrets_controller/lifecycle.rs:76
+#: src/ui_adapters/secrets_controller/lifecycle.rs:71
+#: src/ui_adapters/secrets_controller/lifecycle.rs:77
 msgid "Choose a vault file on this computer."
 msgstr "Elige un archivo de bóveda de este equipo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:113
+#: src/ui_adapters/secrets_controller/lifecycle.rs:111
 msgid "The restored vault could not be opened. Try another backup."
 msgstr ""
 "No se pudo abrir la bóveda restaurada. Prueba con otra copia de seguridad."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:137
+#: src/ui_adapters/secrets_controller/lifecycle.rs:140
 msgid "Unlock your computer session to open the vault."
 msgstr "Desbloquea la sesión del equipo para abrir la bóveda."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:180
+#: src/ui_adapters/secrets_controller/lifecycle.rs:190
 msgid ""
 "This computer does not have the key for this vault. Import it to unlock the "
 "vault."
 msgstr ""
 "Este equipo no tiene la clave de esta bóveda. Impórtala para desbloquearla."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:191
+#: src/ui_adapters/secrets_controller/lifecycle.rs:201
 msgid "The vault could not be unlocked. Try again."
 msgstr "No se pudo desbloquear la bóveda. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:210
+#: src/ui_adapters/secrets_controller/lifecycle.rs:220
 msgid "Could not save the settings. Try again."
 msgstr "No se pudo guardar la configuración. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:224
+#: src/ui_adapters/secrets_controller/lifecycle.rs:234
 msgid "That key cannot be used. Choose another one."
 msgstr "No se puede usar esa clave. Elige otra."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:229
+#: src/ui_adapters/secrets_controller/lifecycle.rs:239
 msgid "Could not change the vault key. Try again."
 msgstr "No se pudo cambiar la clave de la bóveda. Inténtalo de nuevo."
 
@@ -9069,15 +9091,15 @@ msgstr ""
 "No se pudo mover la carpeta. No puede ir dentro de sí misma ni de sus "
 "subcarpetas."
 
-#: src/ui_adapters/secrets_controller.rs:473
+#: src/ui_adapters/secrets_controller.rs:479
 msgid "The item could not be changed. Try again."
 msgstr "No se pudo cambiar el elemento. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller.rs:506
+#: src/ui_adapters/secrets_controller.rs:512
 msgid "Unlock the vault to make changes."
 msgstr "Desbloquea la bóveda para hacer cambios."
 
-#: src/ui_adapters/secrets_controller.rs:536
+#: src/ui_adapters/secrets_controller.rs:543
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr "Cambio guardado, pero la lista no se actualizó. Recarga la bóveda."
 
@@ -9102,11 +9124,11 @@ msgstr "Caducidad"
 msgid "Algorithm"
 msgstr "Algoritmo"
 
-#: src/ui_adapters/secrets_projection.rs:279
+#: src/ui_adapters/secrets_projection.rs:281
 msgid "Not opened yet"
 msgstr "Aún sin abrir"
 
-#: src/ui_adapters/secrets_projection.rs:281
+#: src/ui_adapters/secrets_projection.rs:283
 msgid "Key missing"
 msgstr "Falta la clave"
 
@@ -9172,11 +9194,6 @@ msgid ""
 msgstr ""
 "La clave quedó en GnuPG sin comprobar y el teléfono no recibirá "
 "confirmación. Envíala otra vez para comprobarla."
-
-#, kde-format
-#~ msgctxt "@info:placeholder"
-#~ msgid "Search this view…"
-#~ msgstr "Buscar en esta vista…"
 
 #, kde-format
 #~ msgid ""
