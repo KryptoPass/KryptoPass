@@ -188,19 +188,17 @@ impl qobject::SecretsController {
                         let mut edit = ItemEdit::new(id, revision)
                             .title(prepared.title)
                             .folder(prepared.folder)
-                            .content(prepared.content);
+                            .content(prepared.content)
+                            .recipients(prepared.recipients);
                         if let Some(icon) = icon {
                             edit = edit.icon(icon);
                         }
                         if let Some(link) = prepared.link_update {
                             edit = edit.link(link);
                         }
-                        let meta = vault
+                        vault
                             .update_item(edit)
                             .map_err(|error| item_issues::explain(error, &template))?;
-                        if meta.state.recipients != prepared.recipients {
-                            vault.change_recipients(id, meta.revision, prepared.recipients)?;
-                        }
                         id
                     }
                     _ => {
