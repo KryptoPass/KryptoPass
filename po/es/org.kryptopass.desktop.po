@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 22:42-0400\n"
+"POT-Creation-Date: 2026-12-24 22:27-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3341,7 +3341,7 @@ msgstr "Cierra el diálogo abierto para continuar."
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:64
 #: src/ui_adapters/secrets_controller/lifecycle.rs:123
-#: src/ui_adapters/secrets_controller/lifecycle.rs:148
+#: src/ui_adapters/secrets_controller/lifecycle.rs:142
 #, kde-format
 msgid "Wait for the current operation to finish."
 msgstr "Espera a que termine la operación en curso."
@@ -8841,7 +8841,7 @@ msgstr "No se desbloqueó la clave. Inténtalo de nuevo."
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:475
+#: src/ui_adapters/secrets_controller.rs:467
 msgid "The item was not found. Reload the vault."
 msgstr "No se encontró el elemento. Recarga la bóveda."
 
@@ -9003,30 +9003,30 @@ msgid "The restored vault could not be opened. Try another backup."
 msgstr ""
 "No se pudo abrir la bóveda restaurada. Prueba con otra copia de seguridad."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:143
+#: src/ui_adapters/secrets_controller/lifecycle.rs:137
 msgid "Unlock your computer session to open the vault."
 msgstr "Desbloquea la sesión del equipo para abrir la bóveda."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:188
+#: src/ui_adapters/secrets_controller/lifecycle.rs:180
 msgid ""
 "This computer does not have the key for this vault. Import it to unlock the "
 "vault."
 msgstr ""
 "Este equipo no tiene la clave de esta bóveda. Impórtala para desbloquearla."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:199
+#: src/ui_adapters/secrets_controller/lifecycle.rs:191
 msgid "The vault could not be unlocked. Try again."
 msgstr "No se pudo desbloquear la bóveda. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:218
+#: src/ui_adapters/secrets_controller/lifecycle.rs:210
 msgid "Could not save the settings. Try again."
 msgstr "No se pudo guardar la configuración. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:232
+#: src/ui_adapters/secrets_controller/lifecycle.rs:224
 msgid "That key cannot be used. Choose another one."
 msgstr "No se puede usar esa clave. Elige otra."
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:237
+#: src/ui_adapters/secrets_controller/lifecycle.rs:229
 msgid "Could not change the vault key. Try again."
 msgstr "No se pudo cambiar la clave de la bóveda. Inténtalo de nuevo."
 
@@ -9069,15 +9069,15 @@ msgstr ""
 "No se pudo mover la carpeta. No puede ir dentro de sí misma ni de sus "
 "subcarpetas."
 
-#: src/ui_adapters/secrets_controller.rs:481
+#: src/ui_adapters/secrets_controller.rs:473
 msgid "The item could not be changed. Try again."
 msgstr "No se pudo cambiar el elemento. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller.rs:514
+#: src/ui_adapters/secrets_controller.rs:506
 msgid "Unlock the vault to make changes."
 msgstr "Desbloquea la bóveda para hacer cambios."
 
-#: src/ui_adapters/secrets_controller.rs:544
+#: src/ui_adapters/secrets_controller.rs:536
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr "Cambio guardado, pero la lista no se actualizó. Recarga la bóveda."
 

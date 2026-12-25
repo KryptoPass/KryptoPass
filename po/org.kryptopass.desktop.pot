@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 22:42-0400\n"
+"POT-Creation-Date: 2026-12-24 22:27-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3222,7 +3222,7 @@ msgstr ""
 
 #: src/ui_adapters/secrets_controller/lifecycle.rs:64
 #: src/ui_adapters/secrets_controller/lifecycle.rs:123
-#: src/ui_adapters/secrets_controller/lifecycle.rs:148
+#: src/ui_adapters/secrets_controller/lifecycle.rs:142
 #, kde-format
 msgid "Wait for the current operation to finish."
 msgstr ""
@@ -8513,7 +8513,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:475
+#: src/ui_adapters/secrets_controller.rs:467
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -8664,29 +8664,29 @@ msgstr ""
 msgid "The restored vault could not be opened. Try another backup."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:143
+#: src/ui_adapters/secrets_controller/lifecycle.rs:137
 msgid "Unlock your computer session to open the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:188
+#: src/ui_adapters/secrets_controller/lifecycle.rs:180
 msgid ""
 "This computer does not have the key for this vault. Import it to unlock the "
 "vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:199
+#: src/ui_adapters/secrets_controller/lifecycle.rs:191
 msgid "The vault could not be unlocked. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:218
+#: src/ui_adapters/secrets_controller/lifecycle.rs:210
 msgid "Could not save the settings. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:232
+#: src/ui_adapters/secrets_controller/lifecycle.rs:224
 msgid "That key cannot be used. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:237
+#: src/ui_adapters/secrets_controller/lifecycle.rs:229
 msgid "Could not change the vault key. Try again."
 msgstr ""
 
@@ -8726,15 +8726,15 @@ msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:481
+#: src/ui_adapters/secrets_controller.rs:473
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:514
+#: src/ui_adapters/secrets_controller.rs:506
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:544
+#: src/ui_adapters/secrets_controller.rs:536
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 

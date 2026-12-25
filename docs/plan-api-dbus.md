@@ -80,7 +80,8 @@ Approval        // petición esperando respuesta en la ventana del dueño
 | Método o propiedad | Parámetros | Devuelve | Nivel |
 |---|---|---|---|
 | `Locked` (propiedad, avisa al cambiar) | — | bool | 0 |
-| `Lock()` | — | — | 0 |
+| `Lock()` | — | — | 0 · bloquea al instante; se pierde lo que se esté editando |
+| `RequestLock()` | — | — | 0 · como `Lock`, pero antes pregunta si hay cambios sin guardar; la usa el widget |
 | `RequestUnlock()` | — | — | 0 · solo muestra la pantalla de desbloqueo; la frase de paso no pasa por el bus |
 
 ### `Window`: interfaz del dueño

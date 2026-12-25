@@ -150,7 +150,7 @@ PlasmoidItem {
                 icon.name: "object-locked"
                 text: KI18n.i18nd("org.kryptopass.desktop", "Lock Vault")
                 enabled: root.unlocked
-                onClicked: root.invokeAndClose("Session", "Lock")
+                onClicked: root.invokeAndClose("Session", "RequestLock")
             }
             Item {
                 Layout.fillHeight: true
