@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 14:47-0400\n"
+"POT-Creation-Date: 2026-12-24 20:31-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -351,396 +351,12 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Choose Account"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Search the whole vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox %1 is a web site"
-msgid "Filter the accounts for %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 is a web site"
-msgid "No accounts for %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "No matches"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 and %2 are web sites"
-msgid "This account is from %1. Fill it in %2?"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 is a web site"
-msgid "This account has no address. Fill it in %1?"
+msgid "Choose What to Keep"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Fill"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is a web site"
-msgid "Only Accounts for %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Search the Whole Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Export Backup"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Restore Backup"
-msgstr ""
-
-#, kde-format
-msgctxt "@label suffix after a key name"
-msgid " (your key)"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Destination"
-msgstr ""
-
-#, kde-format
-msgid "No destination"
-msgstr ""
-
-#, kde-format
-msgid "Choose a folder outside this computer if you can"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Choose…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Change…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Encrypt with"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Looking for your keys…"
-msgstr ""
-
-#, kde-format
-msgid ""
-"There are no valid keys to encrypt with. Create or import a key from Keys "
-"and try again."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The backup does not include your private keys. Keep them separately so you "
-"can restore it on another computer."
-msgstr ""
-
-#, kde-format
-msgid ""
-"You do not have the private key of the chosen keys here. To restore, you "
-"will need to import it or use the computer where it is."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back Up Private Key…"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Did you change computers? First import the private key that protects the "
-"backup; without it, the backup cannot be recovered."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Import Private Key…"
-msgstr ""
-
-#, kde-format
-msgid "Drop a KryptoPass backup here"
-msgstr ""
-
-#, kde-format
-msgid "Supported files: .kpb, .gpg, .pgp"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Browse…"
-msgstr ""
-
-#, kde-format
-msgid "The backup is restored without overwriting the current vault."
-msgstr ""
-
-#, kde-format
-msgid ""
-"A new vault will be created from this backup, and GnuPG will ask for your "
-"private key's passphrase."
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Backup saved"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Close"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Create Backup"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Restore and Open"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Select Backup"
-msgstr ""
-
-#, kde-format
-msgid "Encrypted KryptoPass backup (*.kpb *.gpg *.pgp)"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:103
-#, kde-format
-msgid "All files (*)"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Save Backup"
-msgstr ""
-
-#, kde-format
-msgid "Encrypted KryptoPass backup (*.kpb)"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:status extension"
-msgid "Installed"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:status extension"
-msgid "Restart the browser to finish installing"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:status extension"
-msgid "Restart the browser to finish removing"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:status extension"
-msgid ""
-"You removed it in the browser, which no longer lets KryptoPass install it"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:status extension"
-msgid "Not installed"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:tab settings module"
-msgid "Browsers"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "KryptoPass extension"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "No compatible browser found"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Brave, Chromium and Google Chrome are supported."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button extension"
-msgid "Remove"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button extension"
-msgid "Install"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button accessible, %1 is a browser"
-msgid "Remove from %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button accessible, %1 is a browser"
-msgid "Install in %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Search the vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 item title"
-msgid "Copy the username of “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 item title"
-msgid "Copy the verification code of “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 item title"
-msgid "Copy the password of “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Access to the Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 program"
-msgid "%1 · until you lock the vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@info %1 program"
-msgid "%1 · always allowed from now on"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Allowing an item includes its password, username and verification code."
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Titles, usernames, sites and folders; never passwords."
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "%1 more request waiting"
-msgid_plural "%1 more requests waiting"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Deny"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow All Items"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow This Item"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Allow"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Holder"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Card number"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Expiration month"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder month"
-msgid "1–12"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Expiration year"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder year"
-msgid "YYYY"
-msgstr ""
-
-#, kde-format
-msgid "Enter the year with four digits."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "CVV"
-msgstr ""
-
-#, kde-format
-msgid "Use 3 or 4 digits."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "PIN"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose What to Keep"
 msgstr ""
 
 #, kde-format
@@ -771,67 +387,6 @@ msgstr ""
 #, kde-format
 msgctxt "@label field value"
 msgid "Empty"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Custom fields"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Field name"
-msgstr ""
-
-#, kde-format
-msgid "Field name %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Move Field Up"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Move Field Down"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Remove Field %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Value"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Allow multiple lines"
-msgstr ""
-
-#, kde-format
-msgid "unnamed field"
-msgstr ""
-
-#, kde-format
-msgid "Allow multiple lines in %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Hide the value"
-msgstr ""
-
-#, kde-format
-msgid "Hide the value of %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add Field"
 msgstr ""
 
 #, kde-format
@@ -916,1105 +471,6 @@ msgid "Delete Folder"
 msgstr ""
 
 #, kde-format
-msgid "Item actions"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Remove from Favorites"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add to Favorites"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "More Actions"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Create Linked Item"
-msgstr ""
-
-#, kde-format
-msgid "Create an item linked to this one"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is a field name"
-msgid "Copy %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is a field name"
-msgid "Show %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is a field name"
-msgid "Hide %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Rename"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Vault sync"
-msgstr ""
-
-#, kde-format
-msgid "Sync the vault with this device"
-msgstr ""
-
-#, kde-format
-msgid "Waiting for the phone to connect"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Keeps items up to date on this computer and the phone. The phone needs your "
-"key and sync turned on."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Enter the key's passphrase in the GnuPG window."
-msgstr ""
-
-#, kde-format
-msgid "%1 change from this device was not applied: it lacks authorization."
-msgid_plural ""
-"%1 changes from this device were not applied: they lack authorization."
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgid ""
-"The phone has %1's key, but it is not syncing. Its new items will not reach "
-"the phone."
-msgstr ""
-
-#, kde-format
-msgid "Unlock %1's key to see the items that use it."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Unlock Key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Send a Key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Copies one of your private keys to this device, still protected by its "
-"passphrase."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reconnect to Send"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Send Key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Connection details"
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "Device identifier"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy Identifier"
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Disconnect"
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Reconnect"
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Forget Device…"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder icon"
-msgid "Development"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Debug test with a protected synthetic key. It never uses or sends real "
-"OpenPGP keys."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Send Test Key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Cancel Transfer"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Connection lost. Check whether the phone has the key before sending it again."
-msgstr ""
-
-#, kde-format
-msgctxt "@title device setup finished"
-msgid "%1 is ready"
-msgstr ""
-
-#, kde-format
-msgctxt "@title device setup, the key was sent"
-msgid "Key sent to %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Set up %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Private key"
-msgstr ""
-
-#, kde-format
-msgid "A copy goes to %1, still protected by its passphrase."
-msgstr ""
-
-#, kde-format
-msgid "There is no key that can be sent. Create or import one in Keys."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Sync the vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Key Fingerprint"
-msgstr ""
-
-#, kde-format
-msgid "Key fingerprint"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Waiting for the connection…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Retry"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Sync the Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Send and Sync"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Send Key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Not Now"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Reconnecting with the phone…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Accept the key on %1."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "%1 is storing the key…"
-msgstr ""
-
-#, kde-format
-msgid "The phone proved that it has your key."
-msgstr ""
-
-#, kde-format
-msgid "Sync is on on this computer."
-msgstr ""
-
-#, kde-format
-msgid "The vault will sync when the phone reconnects."
-msgstr ""
-
-#, kde-format
-msgid "Now turn on sync on the phone, in Linked devices > this computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Done"
-msgstr ""
-
-#, kde-format
-msgid "another device"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Devices"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Checking the key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Receiving the key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Importing the key into GnuPG…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Checking the key… GnuPG may ask for its passphrase."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Confirming to the phone…"
-msgstr ""
-
-#, kde-format
-msgctxt "@label fallback device name"
-msgid "Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@label a device that is no longer paired"
-msgid "Forgotten device"
-msgstr ""
-
-#, kde-format
-msgctxt "@info connection status"
-msgid "Connected"
-msgstr ""
-
-#, kde-format
-msgctxt "@info connection status"
-msgid "Connecting…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info connection status"
-msgid "Reconnecting…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info connection status"
-msgid "Connection interrupted"
-msgstr ""
-
-#, kde-format
-msgctxt "@info connection status"
-msgid "Disconnected"
-msgstr ""
-
-#: src/ui_adapters/peers_controller/key_transfer.rs:98
-#, kde-format
-msgid "This phone cannot receive keys."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Sending the key…"
-msgstr ""
-
-#, kde-format
-msgid "The phone rejected the key and did not store it."
-msgstr ""
-
-#, kde-format
-msgid "The phone canceled and did not store the key."
-msgstr ""
-
-#, kde-format
-msgid "Time ran out. The phone did not store the key."
-msgstr ""
-
-#, kde-format
-msgid "The phone may have stored the key. Check there before sending it again."
-msgstr ""
-
-#, kde-format
-msgid "The key could not be sent. The phone did not store it."
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Transfer test available"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Waiting for Android to accept"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Sending test key"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Waiting for storage confirmation"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "Android confirmed storage and the challenge"
-msgstr ""
-
-#, kde-format
-msgctxt "@info key transfer status"
-msgid "This session does not support the test"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Checking the connection…"
-msgstr ""
-
-#, kde-format
-msgid "On your phone, open KryptoPass and scan this QR code."
-msgstr ""
-
-#, kde-format
-msgid ""
-"Your phone should show these seven emojis in the same order. Confirm on both "
-"only if all match."
-msgstr ""
-
-#, kde-format
-msgid "Waiting for you to confirm on your phone…"
-msgstr ""
-
-#, kde-format
-msgid "Select “Pair Device” to get a new one."
-msgstr ""
-
-#, kde-format
-msgid "Close KryptoPass, open it again and retry."
-msgstr ""
-
-#, kde-format
-msgid "Unlock it and try again."
-msgstr ""
-
-#, kde-format
-msgid "The device was not paired."
-msgstr ""
-
-#, kde-format
-msgid "Check the network on both devices and try again."
-msgstr ""
-
-#, kde-format
-msgid "To receive the key, add a fingerprint in the phone's Android settings."
-msgstr ""
-
-#, kde-format
-msgid "The phone cannot store more keys. Remove one there first."
-msgstr ""
-
-#, kde-format
-msgid "The phone cannot receive keys right now."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back to Devices"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Devices"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "More Options"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Connection Options"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Refresh"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Unpair All Devices…"
-msgstr ""
-
-#, kde-format
-msgid "Pairing QR code"
-msgstr ""
-
-#, kde-format
-msgid "Emulator mode: only for Android on this computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide Code"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Code"
-msgstr ""
-
-#, kde-format
-msgid "Single-use pairing code"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Compare the Emojis"
-msgstr ""
-
-#, kde-format
-msgctxt "@info SAS emoji position and emoji"
-msgid "Emoji %1: %2"
-msgstr ""
-
-#, kde-format
-msgid "If even one is different, select “They Do Not Match”."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The emojis could not be shown. Select “They Do Not Match” and pair again."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "They Do Not Match"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "All 7 Match"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Network"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Internet only through a VPN"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Local network with VPN"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Connection server"
-msgstr ""
-
-#, kde-format
-msgid "Connection server"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Check"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Advanced"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Local network adapter:"
-msgstr ""
-
-#, kde-format
-msgid "Local network adapter"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Refresh Networks"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Relay only (debug)"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Android emulator on this computer (debug)"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Paired Devices"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Loading devices…"
-msgstr ""
-
-#, kde-format
-msgid "More actions for “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "More actions"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "View Details"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Rename…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "No paired devices"
-msgstr ""
-
-#, kde-format
-msgid "Pair your phone to sync your vault or send it a key."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Pair Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Unpair All Devices?"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Forget Device?"
-msgstr ""
-
-#, kde-format
-msgid ""
-"The names you gave them will be lost, and your phones keep what they already "
-"received. To pair again, first forget this computer on each one."
-msgstr ""
-
-#, kde-format
-msgid ""
-"“%1” will no longer connect or sync, but it keeps what it already received. "
-"To pair it again, first forget this computer on it."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Lost or stolen: revoke its access"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Your other devices will reject its changes too. This cannot be undone, and "
-"asks for your key's passphrase."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Unpair All"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Forget Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "One Connection at a Time"
-msgstr ""
-
-#, kde-format
-msgid "Disconnect “%1” to connect another device."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button dismiss"
-msgid "Cancel"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "View Connection"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Confirm Sending the Test Key"
-msgstr ""
-
-#, kde-format
-msgid "Recipient: %1"
-msgstr ""
-
-#, kde-format
-msgid "Full fingerprint of the synthetic OpenPGP identity:"
-msgstr ""
-
-#, kde-format
-msgid "Full fingerprint of the test key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Only the synthetic test key will be sent, after Android accepts it. This "
-"confirmation authorizes a single transfer for this session."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The connection or the key changed. Close this confirmation and choose the "
-"key again."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Preparing the test key in GnuPG…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Confirm and Send"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Preparing…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Sending…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back to Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Receive Key from Phone"
-msgstr ""
-
-#, kde-format
-msgid "From: %1"
-msgstr ""
-
-#, kde-format
-msgid "Accept only if this fingerprint matches the one on the phone."
-msgstr ""
-
-#, kde-format
-msgid ""
-"The private key will be added to GnuPG on this computer. You may be asked "
-"for its passphrase."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Reject"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Accept and Import"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Rename Device"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Name"
-msgstr ""
-
-#, kde-format
-msgid "Device name"
-msgstr ""
-
-#, kde-format
-msgid "Only saved on this computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Remove Name"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Saving…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Save"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:102
-#, kde-format
-msgctxt "@title"
-msgid "Identity"
-msgstr ""
-
-#, kde-format
-msgctxt "@title key scope"
-msgid "People"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Identities"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Details"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back to Key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "All People"
-msgstr ""
-
-#, kde-format
-msgid "Back to the key details"
-msgstr ""
-
-#, kde-format
-msgid "View all people"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add Identity…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info placeholder"
-msgid "Choose an item from the list"
-msgstr ""
-
-#, kde-format
-msgctxt "@label two parts of a subtitle"
-msgid "%1 · %2"
-msgstr ""
-
-#, kde-format
-msgid "Unlock the vault to see this item."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Opening item…"
-msgstr ""
-
-#, kde-format
-msgid ""
-"This item was edited on two devices. You see this computer's version until "
-"you choose what to keep."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Review Differences…"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/detail.rs:125
-#, kde-format
-msgid "This computer does not have this item's key. Import the key to open it."
-msgstr ""
-
-#, kde-format
-msgid ""
-"This item could not be opened yet. KryptoPass will try again when its key is "
-"unlocked."
-msgstr ""
-
-#, kde-format
-msgid "Linked item %1, in the trash"
-msgstr ""
-
-#, kde-format
-msgid "Open linked item %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label %1 is the item type"
-msgid "Linked item · %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label %1 is the item type"
-msgid "Linked item · %1 · In the trash"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "View in Trash"
-msgstr ""
-
-#, kde-format
-msgid "The linked item is not available. Edit this item to choose another one."
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "Choose an item from the list"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose Icon"
-msgstr ""
-
-#, kde-format
-msgid "Unnamed item"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Use Icon"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Deleted on Other Devices (%1)…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Deleted on Other Devices…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button sort order"
-msgid "Z to A"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button sort order"
-msgid "A to Z"
-msgstr ""
-
-#, kde-format
-msgid "Descending order"
-msgstr ""
-
-#, kde-format
-msgid "Ascending order"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Change sort order"
-msgstr ""
-
-#, kde-format
-msgid "Another device deleted %1 item."
-msgid_plural "Another device deleted %1 items."
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Review…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Dismiss"
-msgstr ""
-
-#, kde-format
-msgid "That text cannot be searched. Try another one."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Preparing the search…"
-msgstr ""
-
-#, kde-format
-msgid "Some results may be missing."
-msgstr ""
-
-#, kde-format
-msgctxt "@label suffix of an item subtitle"
-msgid " · Linked to %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label suffix of an item subtitle"
-msgid " · Linked"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Loading keys…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "Keys unavailable"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "No matches"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "No keys in this view"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Loading items…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "The vault could not be opened"
-msgstr ""
-
-#, kde-format
-msgctxt "@title placeholder"
-msgid "No items here"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Search “%2” in All Items (%1)"
-msgid_plural "Search “%2” in All Items (%1)"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgid "Retry loading or check the error details."
-msgstr ""
-
-#, kde-format
-msgid "Reading the local GnuPG keyring."
-msgstr ""
-
-#, kde-format
-msgid "Try another name, email or fingerprint."
-msgstr ""
-
-#, kde-format
-msgid "Keys from the local GnuPG keyring will appear here."
-msgstr ""
-
-#, kde-format
-msgid "Try another name, folder or type."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Clear Search"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Create Item…"
-msgstr ""
-
-#, kde-format
 msgid "Items to link"
 msgstr ""
 
@@ -2062,186 +518,6 @@ msgstr ""
 
 #, kde-format
 msgid "Filter by folder"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:98
-#, kde-format
-msgctxt "@item item type"
-msgid "Login"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:99
-#, kde-format
-msgctxt "@item item type"
-msgid "Note"
-msgstr ""
-
-#, kde-format
-msgctxt "@item item type"
-msgid "Custom Item"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:100
-#, kde-format
-msgctxt "@item item type"
-msgid "Payment Card"
-msgstr ""
-
-#, kde-format
-msgctxt "@item item type"
-msgid "Verification Code"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:103
-#, kde-format
-msgctxt "@item item type"
-msgid "Wi-Fi Network"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:104
-#, kde-format
-msgctxt "@item item type"
-msgid "Software License"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:105
-#, kde-format
-msgctxt "@item item type"
-msgid "SSH Key"
-msgstr ""
-
-#, kde-format
-msgid "The import returned no key."
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Welcome to %1"
-msgstr ""
-
-#, kde-format
-msgid "Passwords and notes encrypted with OpenPGP, only on your computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Create New Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Restore Backup…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Vault key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Everything you save is encrypted with this key. Only someone who holds its "
-"private part and knows its passphrase can open the vault."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:radio"
-msgid "Create a key for %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@label key option"
-msgid "Recommended"
-msgstr ""
-
-#, kde-format
-msgid ""
-"A key only for your passwords. When locking, %1 closes it completely without "
-"affecting anything else."
-msgstr ""
-
-#, kde-format
-msgctxt "@option:radio"
-msgid "Use one of my keys"
-msgstr ""
-
-#, kde-format
-msgid "There are no private keys on this computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Existing key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Creating the key…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Continue"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Review the imported key"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Review the selected key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Verify your key's fingerprint and mark it as your own to use it in your "
-"vault."
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Save a backup of your key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Without it you will not be able to open the vault if you lose this computer."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Save Key Backup…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Open Vault"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Later"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Need help?"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Select OpenPGP Key to Import"
-msgstr ""
-
-#, kde-format
-msgid "OpenPGP files (*.asc *.gpg *.pgp *.key)"
 msgstr ""
 
 #, kde-format
@@ -2331,6 +607,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@item folder icon"
+msgid "Development"
+msgstr ""
+
+#, kde-format
+msgctxt "@item folder icon"
 msgid "Terminal"
 msgstr ""
 
@@ -2382,113 +663,6 @@ msgid "Choose icon"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Edit Folder"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "New Folder"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:58
-#, kde-format
-msgid "The folder could not be saved. Try again."
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "Name"
-msgstr ""
-
-#, kde-format
-msgid "Folder name"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox parent folder"
-msgid "Inside:"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox"
-msgid "No folder"
-msgstr ""
-
-#, kde-format
-msgid "Parent folder"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Discard Changes?"
-msgstr ""
-
-#, kde-format
-msgid "Unsaved changes will be lost."
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "No color"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Red"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Coral"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Orange"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Amber"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Green"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Turquoise"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Blue"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Indigo"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Violet"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Pink"
-msgstr ""
-
-#, kde-format
-msgctxt "@item folder color"
-msgid "Gray"
-msgstr ""
-
-#, kde-format
 msgid "Folder unavailable"
 msgstr ""
 
@@ -2511,58 +685,707 @@ msgid "Choose folder"
 msgstr ""
 
 #, kde-format
+msgctxt "@title:window"
+msgid "Move Item"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/organize.rs:185
+#, kde-format
+msgid "The item could not be moved. Try again."
+msgstr ""
+
+#, kde-format
+msgid "Destination folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Moving…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Move"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Move Folder"
+msgstr ""
+
+#, kde-format
+msgid "It will be moved with everything in it."
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "No folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "OpenPGP Online Services"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Enable online lookups"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Lookups happen only when you request them. The service receives the key's "
+"fingerprint or ID."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Lookup services in the browser"
+msgstr ""
+
+#, kde-format
+msgid "Online service URLs, one per line"
+msgstr ""
+
+#, kde-format
+msgid ""
+"One HTTP or HTTPS URL per line. Add, edit, remove or reorder the lines; the "
+"first one is the default. KGpg placeholders: $$FPR$$, $$ID16$$ and $$ID8$$; "
+"in lowercase: $$fpr$$, $$id16$$ and $$id8$$."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Servers for fetching and refreshing keys"
+msgstr ""
+
+#, kde-format
+msgid "Key servers, one per line"
+msgstr ""
+
+#, kde-format
+msgid ""
+"One HKP, HKPS, HTTP or HTTPS address per line. The first server is the "
+"default. If the list is empty, GnuPG's configuration is used."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Save Settings"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Generate Password"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/generator.rs:23
+#: src/ui_adapters/secrets_controller/generator.rs:40
+#, kde-format
+msgid ""
+"The password could not be generated. Choose more character types or exclude "
+"fewer."
+msgstr ""
+
+#, kde-format
+msgid "The password will have at least one character of each chosen type."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Length"
+msgstr ""
+
+#, kde-format
+msgid "Password length"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Lowercase"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Uppercase"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Digits"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Symbols"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Excluded characters"
+msgstr ""
+
+#, kde-format
+msgid "Excluded characters"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "0O1l"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Generating…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Generate"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Linked item"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr ""
+
+#, kde-format
+msgctxt "@label two parts of a subtitle"
+msgid "%1 · %2"
+msgstr ""
+
+#, kde-format
+msgid "Linked item unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox %1 title, %2 item type"
+msgid "%1 · %2 — In the trash"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox %1 title, %2 item type"
+msgid "%1 · %2 — Unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@label item type"
+msgid "Unknown type"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Change Item…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link Item…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Link"
+msgstr ""
+
+#, kde-format
+msgid "Both items will show the link."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Configure %1"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:tab settings module"
 msgid "General"
 msgstr ""
 
 #, kde-format
-msgctxt "@title:group"
-msgid "Startup and background"
+msgctxt "@title:tab settings module"
+msgid "Security"
 msgstr ""
 
 #, kde-format
-msgctxt "@option:check"
-msgid "Start with the session"
+msgctxt "@title:tab settings module"
+msgid "KRunner"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Starts hidden, with the vault locked."
+msgctxt "@title:tab settings module"
+msgid "Browsers"
 msgstr ""
 
 #, kde-format
-msgctxt "@option:check"
-msgid "Show icon in the system tray"
+msgid "Unknown date"
 msgstr ""
 
 #, kde-format
-msgctxt "@option:check"
-msgid "Keep running when the window is closed"
+msgctxt "@title"
+msgid "Previous Version"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Devices stay connected and keep syncing."
+msgid "%1 · Version %2 of %3"
 msgstr ""
 
 #, kde-format
-msgctxt "@info"
-msgid "Needs the system tray."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Keyboard"
+msgctxt "@label"
+msgid "Name"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Configure Keyboard Shortcuts…"
+msgid "Copy Name"
+msgstr ""
+
+#, kde-format
+msgctxt "@label badge"
+msgid "Changed"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Email or username"
+msgstr ""
+
+#, kde-format
+msgid "No username"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "More Information"
+msgid "Copy Username"
+msgstr ""
+
+#, kde-format
+msgctxt "@label"
+msgid "Password"
+msgstr ""
+
+#, kde-format
+msgid "No password"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Previous Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide Previous Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@label"
+msgid "Verification code"
+msgstr ""
+
+#, kde-format
+msgid "Setup key saved"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Setup Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Notes"
+msgstr ""
+
+#, kde-format
+msgid "Notes of the previous version"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Previous Notes"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Previous"
+msgstr ""
+
+#, kde-format
+msgid "Version %1 of %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Next"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Close"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Edit Folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "New Folder"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/organize.rs:58
+#, kde-format
+msgid "The folder could not be saved. Try again."
+msgstr ""
+
+#, kde-format
+msgid "Folder name"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox parent folder"
+msgid "Inside:"
+msgstr ""
+
+#, kde-format
+msgid "Parent folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Saving…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Discard Changes?"
+msgstr ""
+
+#, kde-format
+msgid "Unsaved changes will be lost."
+msgstr ""
+
+#, kde-format
+msgid "Note text"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Write here"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Undo"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Redo"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Bold"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Bold · Ctrl+B"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Italic"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Italic · Ctrl+I"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Strikethrough"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Heading"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Level 2 heading"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Bulleted List"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Numbered List"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Task List"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Quote"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Inline Code"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Code Block"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Insert Link"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Insert Link · Ctrl+K"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Insert Hidden Text"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Highlight"
+msgstr ""
+
+#, kde-format
+msgid "Editor view"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button markdown mode"
+msgid "Edit"
+msgstr ""
+
+#, kde-format
+msgid "Edit the text"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button markdown mode"
+msgid "Preview"
+msgstr ""
+
+#, kde-format
+msgid "View formatted"
+msgstr ""
+
+#, kde-format
+msgid "Nothing to show"
+msgstr ""
+
+#, kde-format
+msgid "Formatted text"
+msgstr ""
+
+#, kde-format
+msgid "Hide hidden text %1"
+msgstr ""
+
+#, kde-format
+msgid "Show hidden text %1"
+msgstr ""
+
+#, kde-format
+msgid "Item notes"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Edit Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "New Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Preparing image…"
+msgstr ""
+
+#, kde-format
+msgctxt "@label item icon"
+msgid "Custom image"
+msgstr ""
+
+#, kde-format
+msgctxt "@label item icon"
+msgid "Automatic"
+msgstr ""
+
+#, kde-format
+msgid "Missing: %1."
+msgstr ""
+
+#, kde-format
+msgid "Missing: %1 and %2."
+msgstr ""
+
+#, kde-format
+msgid "Choose who can open this item."
+msgstr ""
+
+#, kde-format
+msgid "This version of KryptoPass cannot edit this item."
+msgstr ""
+
+#, kde-format
+msgid "The linked item could not be created. Try again."
+msgstr ""
+
+#, kde-format
+msgctxt "@label default title %1 is the original item"
+msgid "Linked to %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Item Image"
+msgstr ""
+
+#, kde-format
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/editor.rs:105
+#: src/ui_adapters/secrets_controller/editor.rs:122
+#: src/ui_adapters/secrets_controller/editor.rs:175
+#, kde-format
+msgid "The item could not be saved. Try again."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Editor"
+msgstr ""
+
+#, kde-format
+msgctxt "@label item type"
+msgid "Type"
+msgstr ""
+
+#, kde-format
+msgid "Item type"
+msgstr ""
+
+#, kde-format
+msgid "The type can only be chosen when creating the item."
+msgstr ""
+
+#, kde-format
+msgid "Item folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Change Item Icon"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Use Automatic Icon"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Choose Image…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Choose Icon…"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox required field"
+msgid "Name *"
+msgstr ""
+
+#, kde-format
+msgid "Item name"
+msgstr ""
+
+#, kde-format
+msgid "Required"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Personal email"
+msgstr ""
+
+#, kde-format
+msgid "Saving item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Save Changes"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Create Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button list entry"
+msgid "Add"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Move %1 Up"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Move %1 Down"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is the entry label, %2 its position"
+msgid "Remove %1 %2"
 msgstr ""
 
 #, kde-format
@@ -3064,6 +1887,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
+msgid "Check"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
 msgid "Update…"
 msgstr ""
 
@@ -3343,137 +2171,6 @@ msgid "Last check: %1"
 msgstr ""
 
 #, kde-format
-msgid "Choose a manager to continue"
-msgstr ""
-
-#, kde-format
-msgid "Choose the exported file to continue"
-msgstr ""
-
-#, kde-format
-msgid "Choose at least one key"
-msgstr ""
-
-#, kde-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Import from Another Password Manager"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Select %1 Export"
-msgstr ""
-
-#, kde-format
-msgctxt "@title %1 is a password manager"
-msgid "From %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Which manager are you importing from?"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Change Manager"
-msgstr ""
-
-#, kde-format
-msgid "Unlock the vault to import the items."
-msgstr ""
-
-#, kde-format
-msgid "Available managers"
-msgstr ""
-
-#, kde-format
-msgid "No import integrations are available."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "File"
-msgstr ""
-
-#, kde-format
-msgid "Drop the %1 export here"
-msgstr ""
-
-#, kde-format
-msgid "Drop the export here"
-msgstr ""
-
-#, kde-format
-msgid "Supported files: %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Will be imported"
-msgstr ""
-
-#, kde-format
-msgctxt "@title sidebar section"
-msgid "Folders"
-msgstr ""
-
-#, kde-format
-msgid "Includes %1 in the trash · %2 skipped"
-msgstr ""
-
-#, kde-format
-msgid "To read the data you will need the private key of someone with access."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Conversion details (%1)"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Import complete"
-msgstr ""
-
-#, kde-format
-msgid "The items are now in the current vault."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Import"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox when to ask for a passphrase"
-msgid "Every time"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox when to ask for a passphrase"
-msgid "After %1 minute"
-msgid_plural "After %1 minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgctxt "@item:inlistbox when to ask for a passphrase"
-msgid "When the vault locks"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox when to ask for a passphrase"
-msgid "As GnuPG decides"
-msgstr ""
-
-#, kde-format
 msgctxt "@title"
 msgid "Contacts with an OpenPGP fingerprint"
 msgstr ""
@@ -3608,6 +2305,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:inmenu"
+msgid "Rename…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
 msgid "Remove Person…"
 msgstr ""
 
@@ -3647,6 +2349,10 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Change"
+msgstr ""
+
+#, kde-format
+msgid "Key fingerprint"
 msgstr ""
 
 #, kde-format
@@ -3962,6 +2668,11 @@ msgid "Delete from Keyring"
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Continue"
+msgstr ""
+
+#, kde-format
 msgid "Operation complete."
 msgstr ""
 
@@ -4171,6 +2882,16 @@ msgid "Supported files: .asc, .gpg, .pgp"
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Change…"
+msgstr ""
+
+#, kde-format
 msgid "No file chosen."
 msgstr ""
 
@@ -4221,7 +2942,21 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
+msgid "Select OpenPGP Key to Import"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
 msgid "Choose OpenPGP File Destination"
+msgstr ""
+
+#, kde-format
+msgid "OpenPGP files (*.asc *.gpg *.pgp *.key)"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:103
+#, kde-format
+msgid "All files (*)"
 msgstr ""
 
 #, kde-format
@@ -4234,6 +2969,11 @@ msgid "Verify the fingerprint and mark the key as your own to use it."
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Back"
+msgstr ""
+
+#, kde-format
 msgid "Not recorded"
 msgstr ""
 
@@ -4242,6 +2982,1437 @@ msgid "%1 identity"
 msgid_plural "%1 identities"
 msgstr[0] ""
 msgstr[1] ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Who has access"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Contact"
+msgstr ""
+
+#, kde-format
+msgid "Only contacts linked to one of these keys appear."
+msgstr ""
+
+#, kde-format
+msgid "Choose contact %1, fingerprint %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder recipients"
+msgid "Search name, email or fingerprint…"
+msgstr ""
+
+#, kde-format
+msgid "Search people"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Key"
+msgstr ""
+
+#, kde-format
+msgid "Add a key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Refresh Contacts"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Import Key from File…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Find Key on a Server…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Choose from Contacts…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Updating contacts…"
+msgstr ""
+
+#, kde-format
+msgid "No matches"
+msgstr ""
+
+#, kde-format
+msgid "Give access to %1, %2, fingerprint %3"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide Key Details"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "View Key Details"
+msgstr ""
+
+#, kde-format
+msgid "OpenPGP fingerprint: %1"
+msgstr ""
+
+#, kde-format
+msgid "Linked contacts: %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a contact"
+msgid "Edit %1"
+msgstr ""
+
+#, kde-format
+msgid "Edit contact %1 linked to %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Link to a Contact…"
+msgstr ""
+
+#, kde-format
+msgid "Link key %1 to a contact"
+msgstr ""
+
+#, kde-format
+msgid "Key unavailable, fingerprint %1"
+msgstr ""
+
+#, kde-format
+msgid "%1 · Key unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Loading keys…"
+msgstr ""
+
+#, kde-format
+msgid "There are no keys that can open items. Add a key."
+msgstr ""
+
+#, kde-format
+msgid ""
+"To save, uncheck the unavailable keys. Anyone using them will not be able to "
+"open new changes."
+msgstr ""
+
+#, kde-format
+msgid "Access of this computer revoked"
+msgstr ""
+
+#, kde-format
+msgid "Access of the phone revoked"
+msgstr ""
+
+#, kde-format
+msgid "This computer is not authorized"
+msgstr ""
+
+#, kde-format
+msgid "Syncing"
+msgstr ""
+
+#, kde-format
+msgid "Missing on the phone"
+msgstr ""
+
+#, kde-format
+msgid "Waiting for the phone's authorization"
+msgstr ""
+
+#, kde-format
+msgid "Not syncing"
+msgstr ""
+
+#, kde-format
+msgid "Only on the phone"
+msgstr ""
+
+#, kde-format
+msgid "Only on this computer"
+msgstr ""
+
+#, kde-format
+msgid "Phone not checked"
+msgstr ""
+
+#, kde-format
+msgid "Unknown key"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Synced keys (%1 of %2)"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Sync Now"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Authorize…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Sync"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Stop Syncing"
+msgstr ""
+
+#, kde-format
+msgid "There are no private keys on this computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Keys to Sync"
+msgstr ""
+
+#, kde-format
+msgid "To: %1"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Items that use any checked key are synced. Check only keys the phone has, or "
+"it cannot open them."
+msgstr ""
+
+#, kde-format
+msgid "Items that use any checked key are synced."
+msgstr ""
+
+#, kde-format
+msgid "There is no valid private key on this computer."
+msgstr ""
+
+#, kde-format
+msgid "The phone has none of your keys. Send it one first."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Choosing an account needs KDE's layer-shell-qt and libplasma packages."
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/lifecycle.rs:64
+#: src/ui_adapters/secrets_controller/lifecycle.rs:123
+#: src/ui_adapters/secrets_controller/lifecycle.rs:148
+#, kde-format
+msgid "Wait for the current operation to finish."
+msgstr ""
+
+#, kde-format
+msgctxt "@title key scope"
+msgid "My Identities"
+msgstr ""
+
+#, kde-format
+msgctxt "@title key scope"
+msgid "People"
+msgstr ""
+
+#, kde-format
+msgctxt "@title key scope"
+msgid "All Keys"
+msgstr ""
+
+#, kde-format
+msgctxt "@title vault scope"
+msgid "All Items"
+msgstr ""
+
+#, kde-format
+msgctxt "@title vault scope"
+msgid "Trash"
+msgstr ""
+
+#, kde-format
+msgid "Save or discard the folder changes to quit."
+msgstr ""
+
+#, kde-format
+msgid "The backup folder could not be opened."
+msgstr ""
+
+#, kde-format
+msgid ""
+"One of your keys is still unlocked in GnuPG. KryptoPass will try to lock it "
+"again."
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Reload Vault"
+msgstr ""
+
+#, kde-format
+msgid "The bug tracker could not be opened."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:menu"
+msgid "&File"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Edit"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:menu"
+msgid "&View"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Settings"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Help"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Navigation"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Back to List"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search name, email or fingerprint…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search the whole vault…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder %1 is a folder"
+msgid "Search in “%1”…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Details"
+msgstr ""
+
+#, kde-format
+msgid "Processing OpenPGP operation"
+msgstr ""
+
+#, kde-format
+msgid "Updating GnuPG keys"
+msgstr ""
+
+#, kde-format
+msgid "The GnuPG keys could not be loaded."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Retry"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "View Details…"
+msgstr ""
+
+#, kde-format
+msgid "%1 key"
+msgid_plural "%1 keys"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "Item actions"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "More Actions"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Create Linked Item"
+msgstr ""
+
+#, kde-format
+msgid "Create an item linked to this one"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:102
+#, kde-format
+msgctxt "@title"
+msgid "Identity"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Identities"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Details"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Back to Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "All People"
+msgstr ""
+
+#, kde-format
+msgid "Back to the key details"
+msgstr ""
+
+#, kde-format
+msgid "View all people"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Identity…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info placeholder"
+msgid "Choose an item from the list"
+msgstr ""
+
+#, kde-format
+msgid "Unlock the vault to see this item."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Opening item…"
+msgstr ""
+
+#, kde-format
+msgid ""
+"This item was edited on two devices. You see this computer's version until "
+"you choose what to keep."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Review Differences…"
+msgstr ""
+
+#: src/ui_adapters/secrets_controller/detail.rs:125
+#, kde-format
+msgid "This computer does not have this item's key. Import the key to open it."
+msgstr ""
+
+#, kde-format
+msgid ""
+"This item could not be opened yet. KryptoPass will try again when its key is "
+"unlocked."
+msgstr ""
+
+#, kde-format
+msgid "Linked item %1, in the trash"
+msgstr ""
+
+#, kde-format
+msgid "Open linked item %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label %1 is the item type"
+msgid "Linked item · %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label %1 is the item type"
+msgid "Linked item · %1 · In the trash"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "View in Trash"
+msgstr ""
+
+#, kde-format
+msgid "The linked item is not available. Edit this item to choose another one."
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "Choose an item from the list"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Deleted on Other Devices (%1)…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Deleted on Other Devices…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button sort order"
+msgid "Z to A"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button sort order"
+msgid "A to Z"
+msgstr ""
+
+#, kde-format
+msgid "Descending order"
+msgstr ""
+
+#, kde-format
+msgid "Ascending order"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Change sort order"
+msgstr ""
+
+#, kde-format
+msgid "Another device deleted %1 item."
+msgid_plural "Another device deleted %1 items."
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Review…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Dismiss"
+msgstr ""
+
+#, kde-format
+msgid "That text cannot be searched. Try another one."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Preparing the search…"
+msgstr ""
+
+#, kde-format
+msgid "Some results may be missing."
+msgstr ""
+
+#, kde-format
+msgctxt "@label suffix of an item subtitle"
+msgid " · Linked to %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label suffix of an item subtitle"
+msgid " · Linked"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "Keys unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "No matches"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "No keys in this view"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Loading items…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "The vault could not be opened"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "No items here"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search “%2” in the whole vault (%1)"
+msgid_plural "Search “%2” in the whole vault (%1)"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "Retry loading or check the error details."
+msgstr ""
+
+#, kde-format
+msgid "Reading the local GnuPG keyring."
+msgstr ""
+
+#, kde-format
+msgid "Try another name, email or fingerprint."
+msgstr ""
+
+#, kde-format
+msgid "Keys from the local GnuPG keyring will appear here."
+msgstr ""
+
+#, kde-format
+msgid "Try another name, folder or type."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Clear Search"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Create Item…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title sidebar section"
+msgid "Keys"
+msgstr ""
+
+#, kde-format
+msgctxt "@title sidebar section"
+msgid "Folders"
+msgstr ""
+
+#, kde-format
+msgid "Section: %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label drop target"
+msgid "Move out of folder"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "My Folders"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Edit Folder…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move Folder Up"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move Folder Down"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move Folder…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Delete Folder…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Switch between folders and keys"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a field name"
+msgid "Copy %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a field name"
+msgid "Show %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a field name"
+msgid "Hide %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "More Information"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "Every time"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "When the vault locks"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox when to ask for a passphrase"
+msgid "As GnuPG decides"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip drop target"
+msgid "Move into “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip drop target"
+msgid "Place before “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip drop target"
+msgid "Place after “%1” and its subfolders"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Drag to move. Drop in the middle to put it inside another folder, or on an "
+"edge to reorder."
+msgstr ""
+
+#, kde-format
+msgctxt "@label search scope"
+msgid "Whole vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@label search scope"
+msgid "Folder unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@label label and value"
+msgid "Search scope: %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Searching the whole vault — pick a folder to narrow it"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip %1 is a folder"
+msgid "Searching in “%1” — click to change"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Clear search"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu search scope"
+msgid "Whole vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Notification"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Holder"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Card number"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Expiration month"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder month"
+msgid "1–12"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Expiration year"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder year"
+msgid "YYYY"
+msgstr ""
+
+#, kde-format
+msgid "Enter the year with four digits."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "CVV"
+msgstr ""
+
+#, kde-format
+msgid "Use 3 or 4 digits."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "PIN"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Custom fields"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Field name"
+msgstr ""
+
+#, kde-format
+msgid "Field name %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Move Field Up"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Move Field Down"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove Field %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Value"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Allow multiple lines"
+msgstr ""
+
+#, kde-format
+msgid "unnamed field"
+msgstr ""
+
+#, kde-format
+msgid "Allow multiple lines in %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide the value"
+msgstr ""
+
+#, kde-format
+msgid "Hide the value of %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Field"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Product or service"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "License key"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Version"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Purchase date"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Verification Code"
+msgstr ""
+
+#, kde-format
+msgid "Renews in %1 s"
+msgstr ""
+
+#, kde-format
+msgid "Temporary code that renews automatically."
+msgstr ""
+
+#, kde-format
+msgid "More verification code options"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Copy Next Code"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Sign-in details"
+msgstr ""
+
+#, kde-format
+msgid "Check this field."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox required field"
+msgid "Password *"
+msgstr ""
+
+#, kde-format
+msgid "Required. Check this field."
+msgstr ""
+
+#, kde-format
+msgid "Required."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Two-step verification"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Setup key or otpauth:// link"
+msgstr ""
+
+#, kde-format
+msgid "Setup key, hidden"
+msgstr ""
+
+#, kde-format
+msgid "Check the setup key. %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide Setup Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Setup Key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"The website gives it to you when you turn on verification. Leave it empty to "
+"not use codes."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Websites"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Website"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Website"
+msgstr ""
+
+#, kde-format
+msgid "Check the websites. %1"
+msgstr ""
+
+#, kde-format
+msgid "The first address is the main website."
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:123
+#: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:29
+#, kde-format
+msgid "Notes"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Content"
+msgstr ""
+
+#, kde-format
+msgid "Empty note"
+msgstr ""
+
+#, kde-format
+msgid "Note content"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Write the note"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on this computer"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited; %1 is a device name"
+msgid "Edited on %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on a paired device"
+msgstr ""
+
+#, kde-format
+msgctxt "@info where a version was edited"
+msgid "Edited on another device"
+msgstr ""
+
+#, kde-format
+msgid "This version of KryptoPass cannot show this item."
+msgstr ""
+
+#, kde-format
+msgctxt "@label recipient"
+msgid "Key unavailable"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Previous versions"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button previous version"
+msgid "View"
+msgstr ""
+
+#, kde-format
+msgid "View the version from %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Import OpenSSH Private Key"
+msgstr ""
+
+#, kde-format
+msgid "OpenSSH private keys (*)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Private key"
+msgstr ""
+
+#, kde-format
+msgid "If the SSH key has a passphrase, enter it before choosing the file."
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "SSH key passphrase"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose Key File…"
+msgstr ""
+
+#, kde-format
+msgid "Key ready to save"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Public key"
+msgstr ""
+
+#, kde-format
+msgid "Algorithm: %1"
+msgstr ""
+
+#, kde-format
+msgid "Fingerprint: %1"
+msgstr ""
+
+#, kde-format
+msgid "SSH key fingerprint"
+msgstr ""
+
+#, kde-format
+msgid "SSH public key"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "User"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Servers"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Server"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Server"
+msgstr ""
+
+#, kde-format
+msgid "Service: %1"
+msgstr ""
+
+#, kde-format
+msgid "Account: %1"
+msgstr ""
+
+#, kde-format
+msgid "Digits: %1"
+msgstr ""
+
+#, kde-format
+msgid "Period: %1 s"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide QR Code"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show QR Code"
+msgstr ""
+
+#, kde-format
+msgid "QR code"
+msgstr ""
+
+#, kde-format
+msgctxt "@label fallback field name"
+msgid "Field"
+msgstr ""
+
+#, kde-format
+msgid "No value"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose QR Code Image"
+msgstr ""
+
+#, kde-format
+msgid "PNG or JPEG images (*.png *.jpg *.jpeg)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Setup key"
+msgstr ""
+
+#, kde-format
+msgid "The website gives it to you when you turn on two-step verification."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Read QR Image…"
+msgstr ""
+
+#, kde-format
+msgid "Invalid link"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Website"
+msgstr ""
+
+#, kde-format
+msgid "Open %1 in the browser"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Website"
+msgstr ""
+
+#, kde-format
+msgid "No websites"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Network name"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox Wi-Fi security"
+msgid "Open"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox Wi-Fi security"
+msgid "WEP"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox Wi-Fi security"
+msgid "WPA / WPA2"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inlistbox Wi-Fi security"
+msgid "WPA3"
+msgstr ""
+
+#, kde-format
+msgid "Wi-Fi security type"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Network password"
+msgstr ""
+
+#: src/ui_adapters/secrets_projection/expanded.rs:190
+#, kde-format
+msgid "WPA3 networks have no QR code to connect."
+msgstr ""
+
+#, kde-format
+msgid "Leave it empty for an open network."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Hidden network"
+msgstr ""
+
+#, kde-format
+msgid "Hidden network"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Installed"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish installing"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Restart the browser to finish removing"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid ""
+"You removed it in the browser, which no longer lets KryptoPass install it"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:status extension"
+msgid "Not installed"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "KryptoPass extension"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No compatible browser found"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Brave, Chromium and Google Chrome are supported."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Remove"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button extension"
+msgid "Install"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Remove from %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button accessible, %1 is a browser"
+msgid "Install in %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Startup and background"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Start with the session"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Starts hidden, with the vault locked."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show icon in the system tray"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep running when the window is closed"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Devices stay connected and keep syncing."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Needs the system tray."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Keyboard"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Keyboard Shortcuts…"
+msgstr ""
 
 #, kde-format
 msgctxt "@item:inlistbox KRunner priority"
@@ -4366,11 +4537,6 @@ msgid ""
 msgstr ""
 
 #, kde-format
-msgctxt "@title:tab settings module"
-msgid "KRunner"
-msgstr ""
-
-#, kde-format
 msgctxt "@title:group"
 msgid "General"
 msgstr ""
@@ -4451,1024 +4617,6 @@ msgid "Restore KRunner Defaults"
 msgstr ""
 
 #, kde-format
-msgctxt "@label:textbox"
-msgid "Product or service"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "License key"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Version"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Purchase date"
-msgstr ""
-
-#, kde-format
-msgid "%1 is locked"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Unlocking…"
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:62
-#, kde-format
-msgctxt "@action:button"
-msgid "Unlock"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Email or username"
-msgstr ""
-
-#, kde-format
-msgid "No username"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy Username"
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "Password"
-msgstr ""
-
-#, kde-format
-msgid "No password"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy Password"
-msgstr ""
-
-#, kde-format
-msgctxt "@label"
-msgid "Verification code"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy Verification Code"
-msgstr ""
-
-#, kde-format
-msgid "Renews in %1 s"
-msgstr ""
-
-#, kde-format
-msgid "Temporary code that renews automatically."
-msgstr ""
-
-#, kde-format
-msgid "More verification code options"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Copy Next Code"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Notes"
-msgstr ""
-
-#, kde-format
-msgid "Item notes"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Sign-in details"
-msgstr ""
-
-#, kde-format
-msgid "Check this field."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox required field"
-msgid "Password *"
-msgstr ""
-
-#, kde-format
-msgid "Required. Check this field."
-msgstr ""
-
-#, kde-format
-msgid "Required."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide Password"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Password"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Generate"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Generate Password"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Two-step verification"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Setup key or otpauth:// link"
-msgstr ""
-
-#, kde-format
-msgid "Setup key, hidden"
-msgstr ""
-
-#, kde-format
-msgid "Check the setup key. %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide Setup Key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Setup Key"
-msgstr ""
-
-#, kde-format
-msgid ""
-"The website gives it to you when you turn on verification. Leave it empty to "
-"not use codes."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Websites"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Website"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add Website"
-msgstr ""
-
-#, kde-format
-msgid "Check the websites. %1"
-msgstr ""
-
-#, kde-format
-msgid "The first address is the main website."
-msgstr ""
-
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:123
-#: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:29
-#, kde-format
-msgid "Notes"
-msgstr ""
-
-#, kde-format
-msgctxt "@info"
-msgid "Choosing an account needs KDE's layer-shell-qt and libplasma packages."
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/lifecycle.rs:64
-#: src/ui_adapters/secrets_controller/lifecycle.rs:123
-#: src/ui_adapters/secrets_controller/lifecycle.rs:142
-#, kde-format
-msgid "Wait for the current operation to finish."
-msgstr ""
-
-#, kde-format
-msgctxt "@title key scope"
-msgid "My Identities"
-msgstr ""
-
-#, kde-format
-msgctxt "@title key scope"
-msgid "All Keys"
-msgstr ""
-
-#, kde-format
-msgctxt "@title vault scope"
-msgid "All Items"
-msgstr ""
-
-#, kde-format
-msgctxt "@title vault scope"
-msgid "Trash"
-msgstr ""
-
-#, kde-format
-msgid "Save or discard the folder changes to quit."
-msgstr ""
-
-#, kde-format
-msgid "The backup folder could not be opened."
-msgstr ""
-
-#, kde-format
-msgid ""
-"One of your keys is still unlocked in GnuPG. KryptoPass will try to lock it "
-"again."
-msgstr ""
-
-#, kde-format
-msgctxt "@action"
-msgid "Reload Vault"
-msgstr ""
-
-#, kde-format
-msgid "The bug tracker could not be opened."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:menu"
-msgid "&File"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:menu"
-msgid "&Edit"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:menu"
-msgid "&View"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:menu"
-msgid "&Settings"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:menu"
-msgid "&Help"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Navigation"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Back to List"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Search name, email or fingerprint…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Search this view…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show Details"
-msgstr ""
-
-#, kde-format
-msgid "Processing OpenPGP operation"
-msgstr ""
-
-#, kde-format
-msgid "Updating GnuPG keys"
-msgstr ""
-
-#, kde-format
-msgid "The GnuPG keys could not be loaded."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "View Details…"
-msgstr ""
-
-#, kde-format
-msgid "%1 key"
-msgid_plural "%1 keys"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgid "Note text"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Write here"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Undo"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Redo"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Bold"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Bold · Ctrl+B"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Italic"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Italic · Ctrl+I"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Strikethrough"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Heading"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Level 2 heading"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Bulleted List"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Numbered List"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Task List"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Quote"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Inline Code"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Code Block"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Insert Link"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Insert Link · Ctrl+K"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Insert Hidden Text"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Highlight"
-msgstr ""
-
-#, kde-format
-msgid "Editor view"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button markdown mode"
-msgid "Edit"
-msgstr ""
-
-#, kde-format
-msgid "Edit the text"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button markdown mode"
-msgid "Preview"
-msgstr ""
-
-#, kde-format
-msgid "View formatted"
-msgstr ""
-
-#, kde-format
-msgid "Nothing to show"
-msgstr ""
-
-#, kde-format
-msgid "Formatted text"
-msgstr ""
-
-#, kde-format
-msgid "Hide hidden text %1"
-msgstr ""
-
-#, kde-format
-msgid "Show hidden text %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Move Item"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/organize.rs:185
-#, kde-format
-msgid "The item could not be moved. Try again."
-msgstr ""
-
-#, kde-format
-msgid "Destination folder"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Moving…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Move"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Move Folder"
-msgstr ""
-
-#, kde-format
-msgid "It will be moved with everything in it."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip drop target"
-msgid "Move into “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip drop target"
-msgid "Place before “%1”"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip drop target"
-msgid "Place after “%1” and its subfolders"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"Drag to move. Drop in the middle to put it inside another folder, or on an "
-"edge to reorder."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Content"
-msgstr ""
-
-#, kde-format
-msgid "Empty note"
-msgstr ""
-
-#, kde-format
-msgid "Note content"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Write the note"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "OpenPGP Online Services"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Enable online lookups"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Lookups happen only when you request them. The service receives the key's "
-"fingerprint or ID."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Lookup services in the browser"
-msgstr ""
-
-#, kde-format
-msgid "Online service URLs, one per line"
-msgstr ""
-
-#, kde-format
-msgid ""
-"One HTTP or HTTPS URL per line. Add, edit, remove or reorder the lines; the "
-"first one is the default. KGpg placeholders: $$FPR$$, $$ID16$$ and $$ID8$$; "
-"in lowercase: $$fpr$$, $$id16$$ and $$id8$$."
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Servers for fetching and refreshing keys"
-msgstr ""
-
-#, kde-format
-msgid "Key servers, one per line"
-msgstr ""
-
-#, kde-format
-msgid ""
-"One HKP, HKPS, HTTP or HTTPS address per line. The first server is the "
-"default. If the list is empty, GnuPG's configuration is used."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Save Settings"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/generator.rs:23
-#: src/ui_adapters/secrets_controller/generator.rs:40
-#, kde-format
-msgid ""
-"The password could not be generated. Choose more character types or exclude "
-"fewer."
-msgstr ""
-
-#, kde-format
-msgid "The password will have at least one character of each chosen type."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Length"
-msgstr ""
-
-#, kde-format
-msgid "Password length"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Lowercase"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Uppercase"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Digits"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Symbols"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Excluded characters"
-msgstr ""
-
-#, kde-format
-msgid "Excluded characters"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "0O1l"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Generating…"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Who has access"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose Contact"
-msgstr ""
-
-#, kde-format
-msgid "Only contacts linked to one of these keys appear."
-msgstr ""
-
-#, kde-format
-msgid "Choose contact %1, fingerprint %2"
-msgstr ""
-
-#, kde-format
-msgid "Choose who can open this item."
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder recipients"
-msgid "Search name, email or fingerprint…"
-msgstr ""
-
-#, kde-format
-msgid "Search people"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add Key"
-msgstr ""
-
-#, kde-format
-msgid "Add a key"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Refresh Contacts"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Import Key from File…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Find Key on a Server…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Choose from Contacts…"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Updating contacts…"
-msgstr ""
-
-#, kde-format
-msgid "No matches"
-msgstr ""
-
-#, kde-format
-msgid "Give access to %1, %2, fingerprint %3"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide Key Details"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "View Key Details"
-msgstr ""
-
-#, kde-format
-msgid "OpenPGP fingerprint: %1"
-msgstr ""
-
-#, kde-format
-msgid "Linked contacts: %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is a contact"
-msgid "Edit %1"
-msgstr ""
-
-#, kde-format
-msgid "Edit contact %1 linked to %2"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Link to a Contact…"
-msgstr ""
-
-#, kde-format
-msgid "Link key %1 to a contact"
-msgstr ""
-
-#, kde-format
-msgid "Key unavailable, fingerprint %1"
-msgstr ""
-
-#, kde-format
-msgid "%1 · Key unavailable"
-msgstr ""
-
-#, kde-format
-msgid "There are no keys that can open items. Add a key."
-msgstr ""
-
-#, kde-format
-msgid ""
-"To save, uncheck the unavailable keys. Anyone using them will not be able to "
-"open new changes."
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Linked item"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox"
-msgid "None"
-msgstr ""
-
-#, kde-format
-msgid "Linked item unavailable"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox %1 title, %2 item type"
-msgid "%1 · %2 — In the trash"
-msgstr ""
-
-#, kde-format
-msgctxt "@item:inlistbox %1 title, %2 item type"
-msgid "%1 · %2 — Unavailable"
-msgstr ""
-
-#, kde-format
-msgctxt "@label item type"
-msgid "Unknown type"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Change Item…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Link Item…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Remove Link"
-msgstr ""
-
-#, kde-format
-msgid "Both items will show the link."
-msgstr ""
-
-#, kde-format
-msgctxt "@info where a version was edited"
-msgid "Edited on this computer"
-msgstr ""
-
-#, kde-format
-msgctxt "@info where a version was edited; %1 is a device name"
-msgid "Edited on %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@info where a version was edited"
-msgid "Edited on a paired device"
-msgstr ""
-
-#, kde-format
-msgctxt "@info where a version was edited"
-msgid "Edited on another device"
-msgstr ""
-
-#, kde-format
-msgid "This version of KryptoPass cannot show this item."
-msgstr ""
-
-#, kde-format
-msgctxt "@label recipient"
-msgid "Key unavailable"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Previous versions"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Previous Version"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button previous version"
-msgid "View"
-msgstr ""
-
-#, kde-format
-msgid "View the version from %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "Edit Item"
-msgstr ""
-
-#, kde-format
-msgctxt "@title"
-msgid "New Item"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:progress"
-msgid "Preparing image…"
-msgstr ""
-
-#, kde-format
-msgctxt "@label item icon"
-msgid "Custom image"
-msgstr ""
-
-#, kde-format
-msgctxt "@label item icon"
-msgid "Automatic"
-msgstr ""
-
-#, kde-format
-msgid "Missing: %1."
-msgstr ""
-
-#, kde-format
-msgid "Missing: %1 and %2."
-msgstr ""
-
-#, kde-format
-msgid "This version of KryptoPass cannot edit this item."
-msgstr ""
-
-#, kde-format
-msgid "The linked item could not be created. Try again."
-msgstr ""
-
-#, kde-format
-msgctxt "@label default title %1 is the original item"
-msgid "Linked to %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Choose Item Image"
-msgstr ""
-
-#, kde-format
-msgid "Images (*.png *.jpg *.jpeg *.webp)"
-msgstr ""
-
-#: src/ui_adapters/secrets_controller/editor.rs:105
-#: src/ui_adapters/secrets_controller/editor.rs:122
-#: src/ui_adapters/secrets_controller/editor.rs:175
-#, kde-format
-msgid "The item could not be saved. Try again."
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Close Editor"
-msgstr ""
-
-#, kde-format
-msgctxt "@label item type"
-msgid "Type"
-msgstr ""
-
-#, kde-format
-msgid "Item type"
-msgstr ""
-
-#, kde-format
-msgid "The type can only be chosen when creating the item."
-msgstr ""
-
-#, kde-format
-msgid "Item folder"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Change Item Icon"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Use Automatic Icon"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Choose Image…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Choose Icon…"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox required field"
-msgid "Name *"
-msgstr ""
-
-#, kde-format
-msgid "Item name"
-msgstr ""
-
-#, kde-format
-msgid "Required"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:placeholder"
-msgid "Personal email"
-msgstr ""
-
-#, kde-format
-msgid "Saving item"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Save Changes"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Create Item"
-msgstr ""
-
-#, kde-format
 msgctxt "@item:inlistbox idle lock"
 msgid "Off"
 msgstr ""
@@ -5506,11 +4654,6 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox clipboard clearing"
 msgid "60 seconds"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:tab settings module"
-msgid "Security"
 msgstr ""
 
 #, kde-format
@@ -5609,286 +4752,110 @@ msgctxt "@action:button %1 is a web site"
 msgid "Offer to save logins from %1 again"
 msgstr ""
 
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:98
 #, kde-format
-msgctxt "@title:window"
-msgid "Configure %1"
+msgctxt "@item item type"
+msgid "Login"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:99
+#, kde-format
+msgctxt "@item item type"
+msgid "Note"
 msgstr ""
 
 #, kde-format
-msgctxt "@title sidebar section"
-msgid "Keys"
+msgctxt "@item item type"
+msgid "Custom Item"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:100
+#, kde-format
+msgctxt "@item item type"
+msgid "Payment Card"
 msgstr ""
 
 #, kde-format
-msgid "Section: %1"
+msgctxt "@item item type"
+msgid "Verification Code"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:103
+#, kde-format
+msgctxt "@item item type"
+msgid "Wi-Fi Network"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:104
+#, kde-format
+msgctxt "@item item type"
+msgid "Software License"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-backend/src/search/catalog.rs:105
+#, kde-format
+msgctxt "@item item type"
+msgid "SSH Key"
 msgstr ""
 
 #, kde-format
-msgctxt "@label drop target"
-msgid "Move out of folder"
+msgctxt "@item folder color"
+msgid "No color"
 msgstr ""
 
 #, kde-format
-msgctxt "@title"
-msgid "My Folders"
+msgctxt "@item folder color"
+msgid "Red"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Edit Folder…"
+msgctxt "@item folder color"
+msgid "Coral"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Move Folder Up"
+msgctxt "@item folder color"
+msgid "Orange"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Move Folder Down"
+msgctxt "@item folder color"
+msgid "Amber"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Move Folder…"
+msgctxt "@item folder color"
+msgid "Green"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:inmenu"
-msgid "Delete Folder…"
+msgctxt "@item folder color"
+msgid "Turquoise"
 msgstr ""
 
 #, kde-format
-msgctxt "@info:tooltip"
-msgid "Switch between folders and keys"
+msgctxt "@item folder color"
+msgid "Blue"
 msgstr ""
 
 #, kde-format
-msgctxt "@title:window"
-msgid "Import OpenSSH Private Key"
+msgctxt "@item folder color"
+msgid "Indigo"
 msgstr ""
 
 #, kde-format
-msgid "OpenSSH private keys (*)"
+msgctxt "@item folder color"
+msgid "Violet"
 msgstr ""
 
 #, kde-format
-msgctxt "@title:group"
-msgid "Private key"
+msgctxt "@item folder color"
+msgid "Pink"
 msgstr ""
 
 #, kde-format
-msgid "If the SSH key has a passphrase, enter it before choosing the file."
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "SSH key passphrase"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Choose Key File…"
-msgstr ""
-
-#, kde-format
-msgid "Key ready to save"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Public key"
-msgstr ""
-
-#, kde-format
-msgid "Algorithm: %1"
-msgstr ""
-
-#, kde-format
-msgid "Fingerprint: %1"
-msgstr ""
-
-#, kde-format
-msgid "SSH key fingerprint"
-msgstr ""
-
-#, kde-format
-msgid "SSH public key"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "User"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Servers"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Server"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Add Server"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button list entry"
-msgid "Add"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Move %1 Up"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Move %1 Down"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button %1 is the entry label, %2 its position"
-msgid "Remove %1 %2"
-msgstr ""
-
-#, kde-format
-msgid "Service: %1"
-msgstr ""
-
-#, kde-format
-msgid "Account: %1"
-msgstr ""
-
-#, kde-format
-msgid "Digits: %1"
-msgstr ""
-
-#, kde-format
-msgid "Period: %1 s"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide QR Code"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Show QR Code"
-msgstr ""
-
-#, kde-format
-msgid "QR code"
-msgstr ""
-
-#, kde-format
-msgctxt "@label fallback field name"
-msgid "Field"
-msgstr ""
-
-#, kde-format
-msgid "No value"
-msgstr ""
-
-#, kde-format
-msgid "Access of this computer revoked"
-msgstr ""
-
-#, kde-format
-msgid "Access of the phone revoked"
-msgstr ""
-
-#, kde-format
-msgid "This computer is not authorized"
-msgstr ""
-
-#, kde-format
-msgid "Syncing"
-msgstr ""
-
-#, kde-format
-msgid "Missing on the phone"
-msgstr ""
-
-#, kde-format
-msgid "Waiting for the phone's authorization"
-msgstr ""
-
-#, kde-format
-msgid "Not syncing"
-msgstr ""
-
-#, kde-format
-msgid "Only on the phone"
-msgstr ""
-
-#, kde-format
-msgid "Only on this computer"
-msgstr ""
-
-#, kde-format
-msgid "Phone not checked"
-msgstr ""
-
-#, kde-format
-msgid "Unknown key"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Synced keys (%1 of %2)"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Sync Now"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Authorize…"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Sync"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Stop Syncing"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Keys to Sync"
-msgstr ""
-
-#, kde-format
-msgid "To: %1"
-msgstr ""
-
-#, kde-format
-msgid ""
-"Items that use any checked key are synced. Check only keys the phone has, or "
-"it cannot open them."
-msgstr ""
-
-#, kde-format
-msgid "Items that use any checked key are synced."
-msgstr ""
-
-#, kde-format
-msgid "There is no valid private key on this computer."
-msgstr ""
-
-#, kde-format
-msgid "The phone has none of your keys. Send it one first."
+msgctxt "@item folder color"
+msgid "Gray"
 msgstr ""
 
 #, kde-format
@@ -5903,6 +4870,11 @@ msgstr ""
 #, kde-format
 msgctxt "@info %1 is a relative time such as 5 min ago"
 msgid "Synced %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info connection status"
+msgid "Connected"
 msgstr ""
 
 #, kde-format
@@ -5993,169 +4965,1237 @@ msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
+msgid "Pair Device"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
 msgid "Choose Keys"
 msgstr ""
 
 #, kde-format
+msgctxt "@title:window"
+msgid "Choose Account"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search the whole vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:textbox %1 is a web site"
+msgid "Filter the accounts for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 is a web site"
+msgid "No accounts for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "No matches"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 and %2 are web sites"
+msgid "This account is from %1. Fill it in %2?"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 is a web site"
+msgid "This account has no address. Fill it in %1?"
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button"
-msgid "Close Notification"
+msgid "Fill"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button %1 is a web site"
+msgid "Only Accounts for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Search the Whole Vault"
 msgstr ""
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Choose QR Code Image"
+msgid "Export Backup"
 msgstr ""
 
 #, kde-format
-msgid "PNG or JPEG images (*.png *.jpg *.jpeg)"
+msgctxt "@title:window"
+msgid "Restore Backup"
+msgstr ""
+
+#, kde-format
+msgctxt "@label suffix after a key name"
+msgid " (your key)"
 msgstr ""
 
 #, kde-format
 msgctxt "@title:group"
-msgid "Setup key"
+msgid "Destination"
 msgstr ""
 
 #, kde-format
-msgid "The website gives it to you when you turn on two-step verification."
+msgid "No destination"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Read QR Image…"
-msgstr ""
-
-#, kde-format
-msgid "Unknown date"
-msgstr ""
-
-#, kde-format
-msgid "%1 · Version %2 of %3"
+msgid "Choose a folder outside this computer if you can"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Copy Name"
+msgid "Choose…"
 msgstr ""
 
 #, kde-format
-msgctxt "@label badge"
-msgid "Changed"
+msgctxt "@title:group"
+msgid "Encrypt with"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Show Previous Password"
+msgctxt "@info:progress"
+msgid "Looking for your keys…"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Hide Previous Password"
+msgid ""
+"There are no valid keys to encrypt with. Create or import a key from Keys "
+"and try again."
 msgstr ""
 
 #, kde-format
-msgid "Setup key saved"
+msgid ""
+"The backup does not include your private keys. Keep them separately so you "
+"can restore it on another computer."
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Copy Setup Key"
-msgstr ""
-
-#, kde-format
-msgid "Notes of the previous version"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy Previous Notes"
+msgid ""
+"You do not have the private key of the chosen keys here. To restore, you "
+"will need to import it or use the computer where it is."
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Previous"
+msgid "Back Up Private Key…"
 msgstr ""
 
 #, kde-format
-msgid "Version %1 of %2"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Next"
-msgstr ""
-
-#, kde-format
-msgid "Invalid link"
+msgid ""
+"Did you change computers? First import the private key that protects the "
+"backup; without it, the backup cannot be recovered."
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Open Website"
+msgid "Import Private Key…"
 msgstr ""
 
 #, kde-format
-msgid "Open %1 in the browser"
+msgid "Drop a KryptoPass backup here"
+msgstr ""
+
+#, kde-format
+msgid "Supported files: .kpb, .gpg, .pgp"
+msgstr ""
+
+#, kde-format
+msgid "The backup is restored without overwriting the current vault."
+msgstr ""
+
+#, kde-format
+msgid ""
+"A new vault will be created from this backup, and GnuPG will ask for your "
+"private key's passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Backup saved"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Copy Website"
+msgid "Create Backup"
 msgstr ""
 
 #, kde-format
-msgid "No websites"
+msgctxt "@action:button"
+msgid "Restore and Open"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Select Backup"
+msgstr ""
+
+#, kde-format
+msgid "Encrypted KryptoPass backup (*.kpb *.gpg *.pgp)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Backup"
+msgstr ""
+
+#, kde-format
+msgid "Encrypted KryptoPass backup (*.kpb)"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Search the vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Copy the username of “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Copy the verification code of “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 item title"
+msgid "Copy the password of “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Access to the Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 program"
+msgid "%1 · until you lock the vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@info %1 program"
+msgid "%1 · always allowed from now on"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Allowing an item includes its password, username and verification code."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Titles, usernames, sites and folders; never passwords."
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "%1 more request waiting"
+msgid_plural "%1 more requests waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Deny"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow All Items"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow This Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Allow"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "One Connection at a Time"
+msgstr ""
+
+#, kde-format
+msgid "Disconnect “%1” to connect another device."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button dismiss"
+msgid "Cancel"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "View Connection"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Rename Device"
 msgstr ""
 
 #, kde-format
 msgctxt "@label:textbox"
-msgid "Network name"
+msgid "Name"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inlistbox Wi-Fi security"
-msgid "Open"
+msgid "Device name"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inlistbox Wi-Fi security"
-msgid "WEP"
+msgid "Only saved on this computer."
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inlistbox Wi-Fi security"
-msgid "WPA / WPA2"
+msgctxt "@action:button"
+msgid "Remove Name"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inlistbox Wi-Fi security"
-msgid "WPA3"
+msgctxt "@title:window"
+msgid "Unpair All Devices?"
 msgstr ""
 
 #, kde-format
-msgid "Wi-Fi security type"
+msgctxt "@title:window"
+msgid "Forget Device?"
 msgstr ""
 
 #, kde-format
-msgctxt "@label:textbox"
-msgid "Network password"
-msgstr ""
-
-#: src/ui_adapters/secrets_projection/expanded.rs:190
-#, kde-format
-msgid "WPA3 networks have no QR code to connect."
+msgid ""
+"The names you gave them will be lost, and your phones keep what they already "
+"received. To pair again, first forget this computer on each one."
 msgstr ""
 
 #, kde-format
-msgid "Leave it empty for an open network."
+msgid ""
+"“%1” will no longer connect or sync, but it keeps what it already received. "
+"To pair it again, first forget this computer on it."
 msgstr ""
 
 #, kde-format
 msgctxt "@option:check"
-msgid "Hidden network"
+msgid "Lost or stolen: revoke its access"
 msgstr ""
 
 #, kde-format
-msgid "Hidden network"
+msgid ""
+"Your other devices will reject its changes too. This cannot be undone, and "
+"asks for your key's passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Unpair All"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Forget Device"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Vault sync"
+msgstr ""
+
+#, kde-format
+msgid "Sync the vault with this device"
+msgstr ""
+
+#, kde-format
+msgid "Waiting for the phone to connect"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Keeps items up to date on this computer and the phone. The phone needs your "
+"key and sync turned on."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Enter the key's passphrase in the GnuPG window."
+msgstr ""
+
+#, kde-format
+msgid "%1 change from this device was not applied: it lacks authorization."
+msgid_plural ""
+"%1 changes from this device were not applied: they lack authorization."
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid ""
+"The phone has %1's key, but it is not syncing. Its new items will not reach "
+"the phone."
+msgstr ""
+
+#, kde-format
+msgid "Unlock %1's key to see the items that use it."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Unlock Key…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Send a Key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Copies one of your private keys to this device, still protected by its "
+"passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Reconnect to Send"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send Key…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Connection details"
+msgstr ""
+
+#, kde-format
+msgctxt "@label"
+msgid "Device identifier"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy Identifier"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Disconnect"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Reconnect"
+msgstr ""
+
+#, kde-format
+msgctxt "@action"
+msgid "Forget Device…"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Debug test with a protected synthetic key. It never uses or sends real "
+"OpenPGP keys."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send Test Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel Transfer"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Connection lost. Check whether the phone has the key before sending it again."
+msgstr ""
+
+#, kde-format
+msgctxt "@title device setup finished"
+msgid "%1 is ready"
+msgstr ""
+
+#, kde-format
+msgctxt "@title device setup, the key was sent"
+msgid "Key sent to %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Set up %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Private key"
+msgstr ""
+
+#, kde-format
+msgid "A copy goes to %1, still protected by its passphrase."
+msgstr ""
+
+#, kde-format
+msgid "There is no key that can be sent. Create or import one in Keys."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Sync the vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Key Fingerprint"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Waiting for the connection…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Sync the Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send and Sync"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Send Key"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Not Now"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reconnecting with the phone…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Accept the key on %1."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "%1 is storing the key…"
+msgstr ""
+
+#, kde-format
+msgid "The phone proved that it has your key."
+msgstr ""
+
+#, kde-format
+msgid "Sync is on on this computer."
+msgstr ""
+
+#, kde-format
+msgid "The vault will sync when the phone reconnects."
+msgstr ""
+
+#, kde-format
+msgid "Now turn on sync on the phone, in Linked devices > this computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Done"
+msgstr ""
+
+#, kde-format
+msgid "another device"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Devices"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Checking the key…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Receiving the key…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Importing the key into GnuPG…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Checking the key… GnuPG may ask for its passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Confirming to the phone…"
+msgstr ""
+
+#, kde-format
+msgctxt "@label fallback device name"
+msgid "Device"
+msgstr ""
+
+#, kde-format
+msgctxt "@label a device that is no longer paired"
+msgid "Forgotten device"
+msgstr ""
+
+#, kde-format
+msgctxt "@info connection status"
+msgid "Connecting…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info connection status"
+msgid "Reconnecting…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info connection status"
+msgid "Connection interrupted"
+msgstr ""
+
+#, kde-format
+msgctxt "@info connection status"
+msgid "Disconnected"
+msgstr ""
+
+#: src/ui_adapters/peers_controller/key_transfer.rs:98
+#, kde-format
+msgid "This phone cannot receive keys."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Sending the key…"
+msgstr ""
+
+#, kde-format
+msgid "The phone rejected the key and did not store it."
+msgstr ""
+
+#, kde-format
+msgid "The phone canceled and did not store the key."
+msgstr ""
+
+#, kde-format
+msgid "Time ran out. The phone did not store the key."
+msgstr ""
+
+#, kde-format
+msgid "The phone may have stored the key. Check there before sending it again."
+msgstr ""
+
+#, kde-format
+msgid "The key could not be sent. The phone did not store it."
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "Transfer test available"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "Waiting for Android to accept"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "Sending test key"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "Waiting for storage confirmation"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "Android confirmed storage and the challenge"
+msgstr ""
+
+#, kde-format
+msgctxt "@info key transfer status"
+msgid "This session does not support the test"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Checking the connection…"
+msgstr ""
+
+#, kde-format
+msgid "On your phone, open KryptoPass and scan this QR code."
+msgstr ""
+
+#, kde-format
+msgid ""
+"Your phone should show these seven emojis in the same order. Confirm on both "
+"only if all match."
+msgstr ""
+
+#, kde-format
+msgid "Waiting for you to confirm on your phone…"
+msgstr ""
+
+#, kde-format
+msgid "Select “Pair Device” to get a new one."
+msgstr ""
+
+#, kde-format
+msgid "Close KryptoPass, open it again and retry."
+msgstr ""
+
+#, kde-format
+msgid "Unlock it and try again."
+msgstr ""
+
+#, kde-format
+msgid "The device was not paired."
+msgstr ""
+
+#, kde-format
+msgid "Check the network on both devices and try again."
+msgstr ""
+
+#, kde-format
+msgid "To receive the key, add a fingerprint in the phone's Android settings."
+msgstr ""
+
+#, kde-format
+msgid "The phone cannot store more keys. Remove one there first."
+msgstr ""
+
+#, kde-format
+msgid "The phone cannot receive keys right now."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Back to Devices"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Devices"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "More Options"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Connection Options"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unpair All Devices…"
+msgstr ""
+
+#, kde-format
+msgid "Pairing QR code"
+msgstr ""
+
+#, kde-format
+msgid "Emulator mode: only for Android on this computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Hide Code"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Show Code"
+msgstr ""
+
+#, kde-format
+msgid "Single-use pairing code"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Compare the Emojis"
+msgstr ""
+
+#, kde-format
+msgctxt "@info SAS emoji position and emoji"
+msgid "Emoji %1: %2"
+msgstr ""
+
+#, kde-format
+msgid "If even one is different, select “They Do Not Match”."
+msgstr ""
+
+#, kde-format
+msgid ""
+"The emojis could not be shown. Select “They Do Not Match” and pair again."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "They Do Not Match"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "All 7 Match"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Network"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Internet only through a VPN"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Local network with VPN"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Connection server"
+msgstr ""
+
+#, kde-format
+msgid "Connection server"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Advanced"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Local network adapter:"
+msgstr ""
+
+#, kde-format
+msgid "Local network adapter"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Refresh Networks"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Relay only (debug)"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Android emulator on this computer (debug)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Paired Devices"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Loading devices…"
+msgstr ""
+
+#, kde-format
+msgid "More actions for “%1”"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "More actions"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "View Details"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "No paired devices"
+msgstr ""
+
+#, kde-format
+msgid "Pair your phone to sync your vault or send it a key."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Receive Key from Phone"
+msgstr ""
+
+#, kde-format
+msgid "From: %1"
+msgstr ""
+
+#, kde-format
+msgid "Accept only if this fingerprint matches the one on the phone."
+msgstr ""
+
+#, kde-format
+msgid ""
+"The private key will be added to GnuPG on this computer. You may be asked "
+"for its passphrase."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Reject"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Accept and Import"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Confirm Sending the Test Key"
+msgstr ""
+
+#, kde-format
+msgid "Recipient: %1"
+msgstr ""
+
+#, kde-format
+msgid "Full fingerprint of the synthetic OpenPGP identity:"
+msgstr ""
+
+#, kde-format
+msgid "Full fingerprint of the test key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Only the synthetic test key will be sent, after Android accepts it. This "
+"confirmation authorizes a single transfer for this session."
+msgstr ""
+
+#, kde-format
+msgid ""
+"The connection or the key changed. Close this confirmation and choose the "
+"key again."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Preparing the test key in GnuPG…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Confirm and Send"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Preparing…"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Sending…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Back to Device"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Icon"
+msgstr ""
+
+#, kde-format
+msgid "Unnamed item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Use Icon"
+msgstr ""
+
+#, kde-format
+msgid "The import returned no key."
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Welcome to %1"
+msgstr ""
+
+#, kde-format
+msgid "Passwords and notes encrypted with OpenPGP, only on your computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Create New Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore Backup…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Vault key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Everything you save is encrypted with this key. Only someone who holds its "
+"private part and knows its passphrase can open the vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:radio"
+msgid "Create a key for %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@label key option"
+msgid "Recommended"
+msgstr ""
+
+#, kde-format
+msgid ""
+"A key only for your passwords. When locking, %1 closes it completely without "
+"affecting anything else."
+msgstr ""
+
+#, kde-format
+msgctxt "@option:radio"
+msgid "Use one of my keys"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Existing key"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Creating the key…"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Review the imported key"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Review the selected key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Verify your key's fingerprint and mark it as your own to use it in your "
+"vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Save a backup of your key"
+msgstr ""
+
+#, kde-format
+msgid ""
+"Without it you will not be able to open the vault if you lose this computer."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Save Key Backup…"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Later"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Need help?"
+msgstr ""
+
+#, kde-format
+msgid "Choose a manager to continue"
+msgstr ""
+
+#, kde-format
+msgid "Choose the exported file to continue"
+msgstr ""
+
+#, kde-format
+msgid "Choose at least one key"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Import from Another Password Manager"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Select %1 Export"
+msgstr ""
+
+#, kde-format
+msgctxt "@title %1 is a password manager"
+msgid "From %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Which manager are you importing from?"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Change Manager"
+msgstr ""
+
+#, kde-format
+msgid "Unlock the vault to import the items."
+msgstr ""
+
+#, kde-format
+msgid "Available managers"
+msgstr ""
+
+#, kde-format
+msgid "No import integrations are available."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "File"
+msgstr ""
+
+#, kde-format
+msgid "Drop the %1 export here"
+msgstr ""
+
+#, kde-format
+msgid "Drop the export here"
+msgstr ""
+
+#, kde-format
+msgid "Supported files: %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Will be imported"
+msgstr ""
+
+#, kde-format
+msgid "Includes %1 in the trash · %2 skipped"
+msgstr ""
+
+#, kde-format
+msgid "To read the data you will need the private key of someone with access."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group"
+msgid "Conversion details (%1)"
+msgstr ""
+
+#, kde-format
+msgctxt "@title"
+msgid "Import complete"
+msgstr ""
+
+#, kde-format
+msgid "The items are now in the current vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Import"
+msgstr ""
+
+#, kde-format
+msgid "%1 is locked"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Unlocking…"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:62
+#, kde-format
+msgctxt "@action:button"
+msgid "Unlock"
 msgstr ""
 
 #, kde-format
@@ -7350,7 +7390,7 @@ msgid ""
 msgstr ""
 
 #: src/ui_adapters/item_issues.rs:79
-#: src/ui_adapters/secrets_controller/mutation.rs:56
+#: src/ui_adapters/secrets_controller/mutation.rs:58
 msgid "Could not save. Check the fields."
 msgstr ""
 
@@ -8469,7 +8509,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:467
+#: src/ui_adapters/secrets_controller.rs:475
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -8557,7 +8597,7 @@ msgid "The item is too large. Shorten the notes or fields."
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/editor.rs:129
-#: src/ui_adapters/secrets_controller/mutation.rs:58
+#: src/ui_adapters/secrets_controller/mutation.rs:60
 msgid ""
 "This item changed while you were editing it. Copy your changes and open it "
 "again."
@@ -8620,37 +8660,37 @@ msgstr ""
 msgid "The restored vault could not be opened. Try another backup."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:137
+#: src/ui_adapters/secrets_controller/lifecycle.rs:143
 msgid "Unlock your computer session to open the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:180
+#: src/ui_adapters/secrets_controller/lifecycle.rs:188
 msgid ""
 "This computer does not have the key for this vault. Import it to unlock the "
 "vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:191
+#: src/ui_adapters/secrets_controller/lifecycle.rs:199
 msgid "The vault could not be unlocked. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:210
+#: src/ui_adapters/secrets_controller/lifecycle.rs:218
 msgid "Could not save the settings. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:224
+#: src/ui_adapters/secrets_controller/lifecycle.rs:232
 msgid "That key cannot be used. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/lifecycle.rs:229
+#: src/ui_adapters/secrets_controller/lifecycle.rs:237
 msgid "Could not change the vault key. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/mutation.rs:51
+#: src/ui_adapters/secrets_controller/mutation.rs:53
 msgid "That item is already linked to another. Choose a different one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/mutation.rs:54
+#: src/ui_adapters/secrets_controller/mutation.rs:56
 msgid ""
 "The linked item is no longer available. Choose another one or remove the "
 "link."
@@ -8682,15 +8722,15 @@ msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:473
+#: src/ui_adapters/secrets_controller.rs:481
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:506
+#: src/ui_adapters/secrets_controller.rs:514
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:536
+#: src/ui_adapters/secrets_controller.rs:544
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
@@ -8715,11 +8755,11 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:254
+#: src/ui_adapters/secrets_projection.rs:279
 msgid "Not opened yet"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:256
+#: src/ui_adapters/secrets_projection.rs:281
 msgid "Key missing"
 msgstr ""
 
