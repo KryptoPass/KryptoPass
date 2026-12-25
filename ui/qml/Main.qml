@@ -452,7 +452,7 @@ Controls.ApplicationWindow {
             handleTrayAction("devices");
         else if (action === "lock") {
             if (!store.controller.locked)
-                store.controller.lockOnRequest();
+                store.controller.lockForSession();
         } else if (action === "syncNow")
             deviceController.retryVaultSync(argument);
         else if (action === "vaultChanged")

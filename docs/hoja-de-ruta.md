@@ -1,6 +1,6 @@
 # Hoja de ruta hacia la v1.0
 
-Estado al 2026-12-22, común a Core, Desktop y Android. Ordenada por prioridad,
+Estado al 2026-12-24, común a Core, Desktop y Android. Ordenada por prioridad,
 de arriba abajo dentro de cada nivel. Lo anterior sin revisar sigue en
 [`sin-revisar/pendientes.md`](sin-revisar/pendientes.md).
 
@@ -36,11 +36,6 @@ comprueba en el código antes de anotarlo.
    desinstala KryptoPass, GnuPG debe seguir pidiendo la contraseña.
 9. **Saturación del relay y de TURN**: 256 conexiones o 128 salas sin autenticar
    dejan fuera a los demás, y 16 peticiones lentas bloquean las credenciales.
-10. **«Desbloquear» puede abrir sin pedir la contraseña**: al bloquear solo se
-   olvida la clave de la bóveda, y gpg-agent prueba con ella la última contraseña
-   que recuerda de otra clave (Git, SSH). Si es la misma, abre. Reproducido con
-   claves de prueba. Propuesta: olvidar todas las claves al desbloquear, porque
-   hacerlo al bloquear no cubre un uso posterior.
 
 ## P1. Uso diario
 
@@ -235,6 +230,13 @@ siguen teniendo que confirmar.
 
 Descartado por ahora: Secret Service, porque KWallet ya cumple ese papel en
 Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
+
+## Hecho el 2026-12-24
+
+- Desbloquear siempre pide la contraseña, también al abrir la app y tras un
+  bloqueo automático. Si gpg-agent abre con otra contraseña que recuerda, se
+  olvidan todas las claves (también las de SSH) y se pide de nuevo. No cambia
+  para las claves dejadas a GnuPG ni para las que no tienen contraseña.
 
 ## Hecho el 2026-12-22
 

@@ -104,11 +104,6 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "lockForSession"]
         fn lock_for_session(self: Pin<&mut Self>);
-        /// The person asked to lock from outside the window; unlike
-        /// `lockVault`, it does not wait for the current operation.
-        #[qinvokable]
-        #[cxx_name = "lockOnRequest"]
-        fn lock_on_request(self: Pin<&mut Self>);
         #[qinvokable]
         #[cxx_name = "setSessionBlocked"]
         fn set_session_blocked(self: Pin<&mut Self>, blocked: bool);
@@ -337,8 +332,6 @@ pub struct SecretsControllerRust {
     /// Invalidates an in-flight unlock check when the vault is locked again.
     unlock_operation: u64,
     session_blocked: bool,
-    /// The person locked the vault, so unlocking must ask for the passphrase.
-    ask_passphrase: bool,
     selected_entry: Option<SecretId>,
     selected_revision: Option<u64>,
     detail_content: Option<ItemContent>,
@@ -400,7 +393,6 @@ impl Default for SecretsControllerRust {
             primary: None,
             unlock_operation: 0,
             session_blocked: false,
-            ask_passphrase: false,
             selected_entry: None,
             selected_revision: None,
             detail_content: None,
