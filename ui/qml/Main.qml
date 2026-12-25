@@ -172,7 +172,7 @@ Controls.ApplicationWindow {
         });
     }
     function selectScope(showKeys, scopeId) {
-        if (keysMode === showKeys && activeStore.scope === scopeId) {
+        if (keysMode === showKeys && (showKeys ? keys.scope : store.listScope) === scopeId) {
             panes.showPane(1);
             return;
         }
@@ -498,7 +498,7 @@ Controls.ApplicationWindow {
     readonly property bool selectedEntryActionsEnabled: !root.keysMode && !store.controller.locked && !editor.opened && !editor.waitingForEditor && !root.mutationsBlocked && !store.controller.detailBusy && !!store.selected
     readonly property var selectedDetailForActions: store.selected && store.detail && store.detail.id === store.selected.id && !store.controller.detailBusy ? store.detail : null
     readonly property bool selectedDetailCopyActionsEnabled: root.selectedEntryActionsEnabled && !store.controller.detailBusy && !!root.selectedDetailForActions && !store.selected.trashed
-    readonly property string scopeTitle: keysMode ? (keys.scope === "own" ? KI18n.i18nc("@title key scope", "My Identities") : keys.scope === "contacts" ? KI18n.i18nc("@title key scope", "People") : KI18n.i18nc("@title key scope", "All Keys")) : store.scope === "all" ? KI18n.i18nc("@title vault scope", "All Items") : store.scope === "favorites" ? KI18n.i18nc("@title vault scope", "Favorites") : store.scope === "trash" ? KI18n.i18nc("@title vault scope", "Trash") : store.folderName(store.scope)
+    readonly property string scopeTitle: keysMode ? (keys.scope === "own" ? KI18n.i18nc("@title key scope", "My Identities") : keys.scope === "contacts" ? KI18n.i18nc("@title key scope", "People") : KI18n.i18nc("@title key scope", "All Keys")) : store.listScope === "all" ? KI18n.i18nc("@title vault scope", "All Items") : store.listScope === "favorites" ? KI18n.i18nc("@title vault scope", "Favorites") : store.listScope === "trash" ? KI18n.i18nc("@title vault scope", "Trash") : store.folderName(store.listScope)
     Component.onCompleted: {
         deviceController.startResumeOwner();
         store.controller.loadStore();
@@ -1256,10 +1256,11 @@ Controls.ApplicationWindow {
                         Layout.fillWidth: true
                         Layout.maximumWidth: Kirigami.Units.gridUnit * 32
                         // Keys keep their own scopes, so the folder selector only drives the vault.
-                        showScope: !root.keysMode
+                        // The trash is always searched on its own.
+                        showScope: !root.keysMode && store.scope !== "trash"
                         folderRows: root.keysMode ? [] : store.folderRows
                         scopeId: root.keysMode ? "all" : store.searchScope
-                        placeholderText: root.keysMode ? KI18n.i18nc("@info:placeholder", "Search name, email or fingerprint…") : store.searchScope === "all" ? KI18n.i18nc("@info:placeholder", "Search the whole vault…") : KI18n.i18nc("@info:placeholder %1 is a folder", "Search in “%1”…", store.folderName(store.searchScope))
+                        placeholderText: root.keysMode ? KI18n.i18nc("@info:placeholder", "Search name, email or fingerprint…") : store.scope === "trash" ? KI18n.i18nc("@info:placeholder", "Search the trash…") : store.searchScope === "favorites" ? KI18n.i18nc("@info:placeholder", "Search your favorites…") : store.searchScope === "all" ? KI18n.i18nc("@info:placeholder", "Search the whole vault…") : KI18n.i18nc("@info:placeholder %1 is a folder", "Search in “%1”…", store.folderName(store.searchScope))
                         shortcutHint: findAction.sequences[0] || ""
                         onTextChanged: root.activeStore.query = text
                         onScopeSelected: function (folderId) {

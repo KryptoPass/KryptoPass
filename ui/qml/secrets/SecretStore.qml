@@ -16,6 +16,12 @@ QtObject {
     property string searchScope: "all"
     property string selectedId: ""
     property bool navigatingToEntry: false
+    // The selected item left the list, trashed or moved: nothing takes its place, so a second
+    // Delete has no target. `departedIndex` is where it was, for the arrow keys to go on.
+    property bool selectionDeparted: false
+    property int departedIndex: -1
+    property int selectedIndex: -1
+    property string listedPlace: ""
     property bool sortDescending: false
     readonly property string errorMessage: controller.errorMessage
     readonly property bool busy: controller.busy || controller.detailBusy || controller.editorBusy || controller.saving
@@ -37,19 +43,19 @@ QtObject {
             ids: ids
         };
     }
+    /// The place the list shows: where a search looks while there is one, else `scope`. The
+    /// trash is always searched on its own.
+    readonly property string listScope: searchMatches && scope !== "trash" ? searchScope : scope
     /// Matches of the current search across every item outside the trash.
     readonly property int matchesEverywhere: searchMatches ? entries.filter(entry => !entry.trashed && !!searchMatches.ids[entry.id]).length : 0
     readonly property var visibleEntries: {
-        // A query searches the whole vault by default, narrowed only by the search
-        // scope; the trash view keeps searching the trash. With no query the sidebar
-        // scope rules, as before.
-        const effectiveScope = searchMatches ? (scope === "trash" ? "trash" : searchScope) : scope;
+        const place = listScope;
         const filtered = entries.filter(entry => {
-            if (effectiveScope === "trash" ? !entry.trashed : entry.trashed)
+            if (place === "trash" ? !entry.trashed : entry.trashed)
                 return false;
-            if (effectiveScope === "favorites" && !entry.favorite)
+            if (place === "favorites" && !entry.favorite)
                 return false;
-            if (!["all", "favorites", "trash"].includes(effectiveScope) && entry.folder !== effectiveScope)
+            if (!["all", "favorites", "trash"].includes(place) && entry.folder !== place)
                 return false;
             return !searchMatches || !!searchMatches.ids[entry.id];
         });
@@ -188,9 +194,17 @@ QtObject {
         }).length;
     }
 
+    /// Goes to a place; with a search in progress, the search moves there.
     function selectScope(id) {
+        searchScope = query.trim() && id !== "trash" ? id : "all";
         scope = id;
         selectedId = visibleEntries.length ? visibleEntries[0].id : "";
+    }
+
+    function searchWholeVault() {
+        if (scope === "trash")
+            scope = "all";
+        searchScope = "all";
     }
 
     function navigateToEntry(entry) {
@@ -224,7 +238,13 @@ QtObject {
         controller.removeEntry(id);
     }
 
-    onSelectedIdChanged: controller.selectEntry(selectedId)
+    onSelectedIdChanged: {
+        if (selectedId) {
+            selectionDeparted = false;
+            selectedIndex = visibleEntries.findIndex(entry => entry.id === selectedId);
+        }
+        controller.selectEntry(selectedId);
+    }
     // Clearing the search returns to the sidebar scope, so the next search starts
     // vault-wide again rather than silently stuck in the last folder.
     onQueryChanged: if (!query.trim())
@@ -233,14 +253,38 @@ QtObject {
     function keepSelectionVisible() {
         if (navigatingToEntry || controller.locked)
             return;
-        if (!visibleEntries.some(entry => entry.id === selectedId))
+        const place = listScope + "\n" + query;
+        const samePlace = place === listedPlace;
+        listedPlace = place;
+        if (!samePlace)
+            selectionDeparted = false;
+        const index = visibleEntries.findIndex(entry => entry.id === selectedId);
+        if (index >= 0) {
+            selectedIndex = index;
+            return;
+        }
+        if (samePlace && selectedId && entries.length) {
+            departedIndex = selectedIndex;
+            selectionDeparted = true;
+            selectedId = "";
+        }
+        if (!selectionDeparted)
             selectedId = visibleEntries.length ? visibleEntries[0].id : "";
+    }
+    /// The item an arrow key goes to after the selected one left, or null.
+    function besideDeparted(step) {
+        if (!selectionDeparted || selectedId || !visibleEntries.length)
+            return null;
+        const index = step > 0 ? departedIndex : departedIndex - 1;
+        return visibleEntries[Math.max(0, Math.min(index, visibleEntries.length - 1))];
     }
     function keepScopeValid() {
         if (controller.locked)
             return;
         if (!["all", "favorites", "trash"].includes(scope) && !folders.some(folder => folder.id === scope))
             selectScope("all");
+        if (!["all", "favorites"].includes(searchScope) && !folders.some(folder => folder.id === searchScope))
+            searchScope = "all";
     }
     onVisibleEntriesChanged: keepSelectionVisible()
     onFoldersChanged: keepScopeValid()

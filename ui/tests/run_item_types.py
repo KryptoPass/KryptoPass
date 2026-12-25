@@ -46,12 +46,11 @@ def prepare_module(destination: Path) -> None:
         ):
             continue
         lines.append(line)
-    shutil.copy2(
-        Path(__file__).resolve().parent / "fixtures" / "MarkdownDocument.qml",
-        destination / "MarkdownDocument.qml",
-    )
-    if not any(line.split()[:1] == ["MarkdownDocument"] for line in lines):
-        lines.append("MarkdownDocument 1.0 MarkdownDocument.qml\n")
+    # Stand-ins for the types that live in Rust.
+    for fixture in sorted((Path(__file__).resolve().parent / "fixtures").glob("*.qml")):
+        shutil.copy2(fixture, destination / fixture.name)
+        if not any(line.split()[:1] == [fixture.stem] for line in lines):
+            lines.append(f"{fixture.stem} 1.0 {fixture.name}\n")
     (destination / "qmldir").write_text("".join(lines), encoding="utf-8")
 
 

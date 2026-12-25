@@ -240,19 +240,35 @@ Controls.Pane {
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
+            // Each scope up to the list passes the focus on, so the arrows work after Escape.
+            focus: true
             AppListView {
                 id: entryList
                 model: root.activeStore.visibleEntries
                 currentIndex: root.activeStore.visibleEntries.findIndex(e => e.id === root.activeStore.selectedId)
                 focus: true
                 activeFocusOnTab: true
-                keyNavigationEnabled: true
+                // The view sets its own index to the first row whenever the list changes, so the
+                // selection follows the keys and never the index.
+                keyNavigationEnabled: false
                 Accessible.role: Accessible.List
-                onCurrentIndexChanged: {
-                    if (activeFocus && currentIndex >= 0 && currentIndex < root.activeStore.visibleEntries.length)
-                        root.selectionRequested(root.activeStore.visibleEntries[currentIndex].id);
+                function moveSelection(step: int) {
+                    const entries = root.activeStore.visibleEntries;
+                    if (!entries.length)
+                        return;
+                    const selected = entries.findIndex(entry => entry.id === root.activeStore.selectedId);
+                    const beside = selected < 0 && !root.keysMode ? root.storeAdapter.besideDeparted(step) : null;
+                    const next = beside || entries[Math.max(0, Math.min(selected + step, entries.length - 1))];
+                    root.selectionRequested(next.id);
                 }
                 Keys.onPressed: function (event) {
+                    if (event.modifiers === Qt.NoModifier || event.modifiers === Qt.KeypadModifier) {
+                        if (event.key === Qt.Key_Down || event.key === Qt.Key_Up) {
+                            entryList.moveSelection(event.key === Qt.Key_Down ? 1 : -1);
+                            event.accepted = true;
+                            return;
+                        }
+                    }
                     if (!root.contextMenuEnabled || !root.isContextMenuKey(event))
                         return;
                     const entries = root.activeStore.visibleEntries;
@@ -429,7 +445,7 @@ Controls.Pane {
                                 // A whole-vault search spans folders, so each hit says where it lives;
                                 // dropped the rest of the time, since the list is already inside one folder.
                                 RowLayout {
-                                    visible: !root.keysMode && root.hasSearchQuery && root.activeStore.searchScope === "all" && !!entryDelegate.modelData.folder
+                                    visible: !root.keysMode && root.hasSearchQuery && ["all", "favorites"].includes(root.storeAdapter.listScope) && !!entryDelegate.modelData.folder
                                     spacing: Kirigami.Units.smallSpacing
                                     Layout.maximumWidth: Kirigami.Units.gridUnit * 6
                                     Kirigami.Icon {
@@ -471,11 +487,11 @@ Controls.Pane {
         Controls.Button {
             Layout.alignment: Qt.AlignHCenter
             readonly property int matches: root.keysMode ? 0 : root.storeAdapter.matchesEverywhere
-            visible: !root.keysMode && root.hasSearchQuery && !root.loading && root.storeAdapter.searchScope !== "all" && matches > 0
+            visible: !root.keysMode && root.hasSearchQuery && !root.loading && root.storeAdapter.listScope !== "all" && matches > 0
             text: KI18n.i18ncp("@action:button", "Search “%2” in the whole vault (%1)", "Search “%2” in the whole vault (%1)", matches, root.activeStore.query.trim())
             icon.name: "edit-find"
             flat: true
-            onClicked: root.storeAdapter.searchScope = "all"
+            onClicked: root.storeAdapter.searchWholeVault()
         }
         explanation: root.keysMode ? (root.keyStore.controller.loadError ? KI18n.i18n("Retry loading or check the error details.") : root.keyStore.controller.busy ? KI18n.i18n("Reading the local GnuPG keyring.") : root.hasSearchQuery ? KI18n.i18n("Try another name, email or fingerprint.") : KI18n.i18n("Keys from the local GnuPG keyring will appear here.")) : root.storeAdapter.controller.loadError ? root.storeAdapter.controller.loadError : !root.storeAdapter.controller.busy && root.hasSearchQuery ? KI18n.i18n("Try another name, folder or type.") : ""
     }
