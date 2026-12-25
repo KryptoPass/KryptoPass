@@ -103,7 +103,7 @@ are fixed-width byte strings. Repeated entries must be unique where stated.
 | SessionHello (19) | session_version = 1; device_id: 32 non-zero bytes; optional reconnect_port: 0..65535. | Control; only after local persisted trust. |
 | SessionPing (20) | Non-zero uint64 nonce. | Control; active-session keepalive request. |
 | SessionPong (21) | Non-zero uint64 nonce. | Control; exact echo of the outstanding ping. |
-| SessionClose (22) | reason in 1–5. | Control; bounded authenticated close. |
+| SessionClose (22) | reason in 1–6; 6 means the person removed the pairing, and the receiver forgets the sender. | Control; bounded authenticated close. |
 
 The key-transfer types are schema and codec definitions only. No Phase 1
 component exports, imports, persists, or authorizes private-key material.

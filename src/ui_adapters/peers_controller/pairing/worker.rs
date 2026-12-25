@@ -165,7 +165,10 @@ impl PairingJob {
                 break;
             }
             tokio::select! {
-                () = handle.wait_closed() => return,
+                () = handle.wait_closed() => {
+                    self.owner.session_ended(peer.device_id, handle);
+                    return;
+                }
                 _ = cancelled.changed() => break,
                 () = self.renegotiate.notified() => {
                     tracing::info!("Renegotiating the first session after pairing");
@@ -190,8 +193,7 @@ impl PairingJob {
                 }
             }
         }
-        let _ = handle.disconnect(SessionCloseReason::UserRequested);
-        handle.wait_closed().await;
+        self.owner.close_session(peer.device_id, handle).await;
     }
 }
 

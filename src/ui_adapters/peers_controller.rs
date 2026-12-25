@@ -16,7 +16,7 @@ use kryptopass_net::{
 use kryptopass_pairing::LocalDecision;
 use kryptopass_peers::{
     HostEvent, NetworkPrivacySettings, PeerHost, PeerNetwork, ResumeOwnerSnapshot,
-    ResumeProcessOwner, load_network_privacy_settings, save_network_privacy_settings,
+    ResumeProcessOwner, Unpairing, load_network_privacy_settings, save_network_privacy_settings,
     spawn_resume_process_owner,
 };
 use std::{
@@ -325,6 +325,9 @@ pub struct PeersControllerRust {
     draining_worker: Option<Arc<AtomicBool>>,
     devices: Option<DeviceDirectory>,
     known_peers: Vec<PublicIdentity>,
+    /// Devices that removed this computer and are still to be forgotten here.
+    departed: std::collections::BTreeSet<DeviceId>,
+    departed_waiting: bool,
     generation: u64,
     devices_revision: u64,
     resume_owner: Option<ResumeProcessOwner>,
@@ -396,6 +399,8 @@ impl Default for PeersControllerRust {
             draining_worker: None,
             devices: None,
             known_peers: Vec::new(),
+            departed: std::collections::BTreeSet::new(),
+            departed_waiting: false,
             generation: 0,
             devices_revision: 0,
             resume_owner: None,

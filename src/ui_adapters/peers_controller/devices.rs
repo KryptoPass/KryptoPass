@@ -3,6 +3,16 @@
 use super::*;
 use kryptopass_i18n::i18n;
 
+/// Whose pairing is being removed, and on which side the person did it.
+#[derive(Clone, Copy, Debug)]
+enum Removal {
+    All,
+    /// Here; the device is told if it is connected.
+    Here(DeviceId),
+    /// On the device, which told this computer.
+    There(DeviceId),
+}
+
 impl qobject::PeersController {
     pub fn load_devices(mut self: Pin<&mut Self>) {
         if self
@@ -301,7 +311,7 @@ impl qobject::PeersController {
             return;
         }
         if !revoke {
-            self.as_mut().maintain_profile(Some(id));
+            self.as_mut().maintain_profile(Removal::Here(id));
             return;
         }
         if *self.vault_sync_busy()
@@ -322,7 +332,7 @@ impl qobject::PeersController {
                 match result {
                     Ok(revoked) => {
                         tracing::info!(revoked, "Sync access of a device revoked");
-                        object.as_mut().maintain_profile(Some(id));
+                        object.as_mut().maintain_profile(Removal::Here(id));
                     }
                     Err(error) => {
                         tracing::warn!(error = %format!("{error:#}"), "Sync access of a device not revoked");
@@ -339,12 +349,12 @@ impl qobject::PeersController {
 
     /// Resets the isolated pairing identity and trust, never the password vault.
     pub fn reset_pairing_profile(self: Pin<&mut Self>) {
-        self.maintain_profile(None);
+        self.maintain_profile(Removal::All);
     }
 
-    fn maintain_profile(mut self: Pin<&mut Self>, forget: Option<DeviceId>) {
+    fn maintain_profile(mut self: Pin<&mut Self>, removal: Removal) {
         tracing::info!(
-            forget = forget.is_some(),
+            ?removal,
             maintenance_busy = self.rust().maintenance_busy,
             alias_busy = self.rust().alias_busy,
             sync_busy = self.rust().sync_busy,
@@ -364,6 +374,24 @@ impl qobject::PeersController {
         }
         let Ok(directory) = peers_directory() else {
             return;
+        };
+        // Before anything closes: the devices connected now are told, and forget this computer.
+        if let Some(owner) = self.rust().resume_owner.as_ref() {
+            match removal {
+                Removal::All => owner.unpair_on_shutdown(Unpairing::All),
+                Removal::Here(peer) => owner.unpair_on_shutdown(Unpairing::One(peer)),
+                Removal::There(_) => {}
+            }
+        }
+        let known: Vec<DeviceId> = self
+            .rust()
+            .known_peers
+            .iter()
+            .map(|peer| peer.device_id)
+            .collect();
+        let name = match removal {
+            Removal::There(peer) => self.device_name(peer),
+            _ => String::new(),
         };
         let completed = self
             .as_mut()
@@ -387,6 +415,7 @@ impl qobject::PeersController {
         self.as_mut().set_sas_emojis(QString::from("[]"));
         let thread = self.qt_thread();
         std::thread::spawn(move || {
+            let mut told = std::collections::HashSet::new();
             let result = (|| {
                 let deadline = std::time::Instant::now() + Duration::from_secs(8);
                 if let Some(done) = completed {
@@ -402,9 +431,13 @@ impl qobject::PeersController {
                     if !owner.shutdown_and_wait(remaining) {
                         return Err(kryptopass_peers::PeerError::Session);
                     }
+                    told = owner.told_unpaired();
                 }
-                let Some(peer) = forget else {
+                let (Removal::Here(peer) | Removal::There(peer)) = removal else {
                     PeerHost::reset_system_profile(&directory)?;
+                    if let Err(error) = SyncSelection::in_profile(&directory).clear() {
+                        tracing::warn!(error = %format!("{error:#}"), "Sync selection kept after unpairing all");
+                    }
                     // The reset may have replaced the identity this process cached.
                     crate::vault_access::forget_identity();
                     return Ok(None);
@@ -456,13 +489,30 @@ impl qobject::PeersController {
                         object
                             .as_mut()
                             .set_status_code(QString::from("disconnected"));
-                        object.as_mut().set_status(QString::from(i18n!(
-                            "Now forget this computer on the phone too."
-                        )));
+                        object.as_mut().set_status(QString::from(match removal {
+                            Removal::There(_) => {
+                                i18n!("%1 removed this computer, so it is no longer paired.", name)
+                            }
+                            Removal::Here(peer) if !told.contains(&peer) => {
+                                i18n!("Now forget this computer on the phone too.")
+                            }
+                            _ => String::new(),
+                        }));
                     }
                     Ok(None) => {
-                        object.as_mut().set_status_code(QString::from("idle"));
-                        object.as_mut().set_status(QString::default());
+                        let untold = known.iter().any(|peer| !told.contains(peer));
+                        object.as_mut().set_status_code(QString::from(if untold {
+                            "disconnected"
+                        } else {
+                            "idle"
+                        }));
+                        object.as_mut().set_status(QString::from(if untold {
+                            i18n!(
+                                "Now forget this computer on the devices that were not connected."
+                            )
+                        } else {
+                            String::new()
+                        }));
                     }
                     Err(error) => {
                         tracing::warn!(
@@ -478,8 +528,58 @@ impl qobject::PeersController {
                     }
                 }
                 object.as_mut().start_resume_owner();
+                object.as_mut().forget_departed();
             });
         });
+    }
+
+    /// Forgets the devices that removed this computer on their side, one at a
+    /// time, once nothing else is changing the profile.
+    pub(super) fn forget_departed(mut self: Pin<&mut Self>) {
+        let known: Vec<DeviceId> = self
+            .rust()
+            .known_peers
+            .iter()
+            .map(|peer| peer.device_id)
+            .collect();
+        self.as_mut()
+            .rust_mut()
+            .departed
+            .retain(|peer| known.contains(peer));
+        let Some(peer) = self.rust().departed.first().copied() else {
+            return;
+        };
+        let occupied = self.rust().maintenance_busy
+            || self.rust().alias_busy
+            || self.rust().sync_busy
+            || self.rust().busy;
+        if !occupied {
+            self.as_mut().rust_mut().departed.remove(&peer);
+            self.maintain_profile(Removal::There(peer));
+            return;
+        }
+        if self.rust().departed_waiting {
+            return;
+        }
+        self.as_mut().rust_mut().departed_waiting = true;
+        let thread = self.qt_thread();
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_secs(1));
+            let _ = thread.queue(|mut object| {
+                object.as_mut().rust_mut().departed_waiting = false;
+                object.forget_departed();
+            });
+        });
+    }
+
+    /// The person's name for a device, or a short form of its id.
+    fn device_name(&self, peer: DeviceId) -> String {
+        let alias = self.rust().aliases.get(&peer).cloned().unwrap_or_default();
+        let snapshot = self.rust().devices.as_ref().map(DeviceDirectory::snapshot);
+        let own = snapshot
+            .as_ref()
+            .and_then(|snapshot| snapshot.peer_names.get(&peer));
+        device_label(&alias, own, &peer.to_string())
     }
 
     pub(super) fn apply_devices_snapshot(

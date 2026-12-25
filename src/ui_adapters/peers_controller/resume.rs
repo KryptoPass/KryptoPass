@@ -150,6 +150,10 @@ impl qobject::PeersController {
                 }
             }
             self.as_mut().apply_devices_snapshot(&snapshot);
+            if !state.unpaired.is_empty() {
+                self.as_mut().rust_mut().departed.extend(state.unpaired);
+                self.forget_departed();
+            }
         } else if state.profile_error && !self.rust().busy && !self.rust().maintenance_busy {
             self.as_mut()
                 .set_status_code(QString::from("profile_error"));

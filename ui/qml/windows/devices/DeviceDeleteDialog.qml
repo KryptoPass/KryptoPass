@@ -23,7 +23,7 @@ Controls.Dialog {
         spacing: Kirigami.Units.largeSpacing
         Controls.Label {
             Layout.fillWidth: true
-            text: root.host.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. To pair again, first forget this computer on each one.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. To pair it again, first forget this computer on it.", root.host.forgetTargetName)
+            text: root.host.resetRequested ? KI18n.i18n("The names you gave them will be lost, and your phones keep what they already received. The ones connected now forget this computer too; on the others, forget it before pairing again.") : KI18n.i18n("“%1” will no longer connect or sync, but it keeps what it already received. If it is connected now, it forgets this computer too; if not, do it there before pairing again.", root.host.forgetTargetName)
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
         }
