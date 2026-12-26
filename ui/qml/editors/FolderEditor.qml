@@ -37,10 +37,16 @@ Controls.ApplicationWindow {
 
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowCloseButtonHint
     modality: Qt.WindowModal
-    width: Kirigami.Units.gridUnit * 20
-    height: Kirigami.Units.gridUnit * 28
-    minimumWidth: Kirigami.Units.gridUnit * 18
+    width: Kirigami.Units.gridUnit * 23
+    height: Kirigami.Units.gridUnit * 32
+    minimumWidth: Kirigami.Units.gridUnit * 20
     minimumHeight: Kirigami.Units.gridUnit * 20
+    // Just enough for everything to show without scrolling, if the screen allows it.
+    readonly property real fittedHeight: Math.min(screen.height * 0.85, Math.ceil(basicsPane.implicitHeight + appearancePane.implicitHeight + footer.implicitHeight))
+    onFittedHeightChanged: {
+        if (visible)
+            height = fittedHeight;
+    }
     title: folderId ? KI18n.i18nc("@action:inmenu", "Edit Folder") : KI18n.i18nc("@title", "New Folder")
 
     function currentFolderDraft() {
@@ -66,6 +72,7 @@ Controls.ApplicationWindow {
         saveError = "";
         baselineJson = JSON.stringify(currentFolderDraft());
         if (!visible) {
+            height = fittedHeight;
             x = screen.virtualX + Math.round((screen.width - width) / 2);
             y = screen.virtualY + Math.round((screen.height - height) / 2);
         }
@@ -171,36 +178,16 @@ Controls.ApplicationWindow {
         }
     }
 
-    header: PanelHeader {
-        headerHeight: Kirigami.Units.gridUnit * 2.5
-        RowLayout {
-            anchors.fill: parent
-            spacing: Kirigami.Units.largeSpacing
-            FolderIcon {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-                iconName: folderEditor.folderIcon
-                colorValue: folderEditor.folderColor
-            }
-            Kirigami.Heading {
-                Layout.fillWidth: true
-                level: 4
-                text: folderNameField.text.trim() || folderEditor.title
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-            }
-        }
-    }
-
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
         Controls.Pane {
+            id: basicsPane
             Layout.fillWidth: true
             leftPadding: 20
             rightPadding: 20
-            topPadding: 8
+            topPadding: 20
             bottomPadding: 20
             background: null
 
@@ -240,17 +227,19 @@ Controls.ApplicationWindow {
                             Layout.alignment: Qt.AlignVCenter
                             iconName: folderEditor.folderIcon
                             colorValue: folderEditor.folderColor
+                            monochrome: true
+                            alwaysCircled: true
                         }
                     }
                 }
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: !folderEditor.folderId
+                    visible: !folderEditor.folderId && folderEditor.storeAdapter.folderRows.length > 0
                     spacing: 8
 
                     Controls.Label {
-                        text: KI18n.i18nc("@label:listbox parent folder", "Inside:")
+                        text: KI18n.i18nc("@label:listbox parent folder", "Inside")
                     }
                     FolderPicker {
                         id: parentField
@@ -258,7 +247,7 @@ Controls.ApplicationWindow {
                         enabled: !folderEditor.pending && !folderEditor.storeAdapter.controller.busy
                         folderRows: folderEditor.storeAdapter.folderRows
                         selectedId: folderEditor.selectedParentId
-                        emptyLabel: KI18n.i18nc("@item:inlistbox", "No folder")
+                        emptyLabel: KI18n.i18nc("@item:inlistbox folder outside any other", "Top level")
                         accessibleLabel: KI18n.i18n("Parent folder")
                         onFolderSelected: function (folderId) {
                             folderEditor.selectedParentId = folderId;
@@ -332,14 +321,16 @@ Controls.ApplicationWindow {
                 Layout.fillWidth: true
             }
             Controls.Button {
+                id: cancelButton
                 text: KI18n.i18nc("@action:button", "Cancel")
                 icon.name: "dialog-cancel"
                 enabled: !folderEditor.pending && !folderEditor.storeAdapter.controller.busy
                 onClicked: folderEditor.requestClose()
             }
-            Controls.Button {
-                text: folderEditor.pending ? KI18n.i18nc("@info:progress", "Saving…") : KI18n.i18nc("@action:button", "Save")
-                icon.name: "document-save"
+            AccentButton {
+                Layout.preferredHeight: cancelButton.implicitHeight
+                text: folderEditor.pending ? KI18n.i18nc("@info:progress", "Saving…") : folderEditor.folderId ? KI18n.i18nc("@action:button", "Save") : KI18n.i18nc("@action:button", "Create Folder")
+                icon.name: folderEditor.folderId ? "document-save" : "folder-new"
                 enabled: folderEditor.canSave
                 onClicked: folderEditor.submit()
             }

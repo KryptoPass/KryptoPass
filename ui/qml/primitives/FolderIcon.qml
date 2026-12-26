@@ -10,6 +10,9 @@ Item {
     property string colorValue: "transparent"
     property bool highlighted: false
     property bool monochrome: false
+    /// Keeps a gray circle without a color, so the icon does not change shape.
+    property bool alwaysCircled: false
+    property real iconSize: Kirigami.Units.iconSizes.smallMedium
     readonly property bool darkTheme: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
     readonly property color foregroundColor: darkTheme ? "#ffffff" : "#000000"
     readonly property color displayColor: Desktop.FolderPalette.displayColor(colorValue, darkTheme)
@@ -80,13 +83,15 @@ Item {
         height: width
         anchors.centerIn: parent
         radius: width / 2
-        visible: root.hasTint
-        color: root.hasTint ? root.displayColor : "transparent"
+        visible: root.hasTint || root.alwaysCircled
+        color: root.hasTint ? root.displayColor : Kirigami.Theme.alternateBackgroundColor
+        border.width: root.hasTint ? 0 : 1
+        border.color: Qt.alpha(Kirigami.Theme.textColor, 0.2)
     }
 
     Kirigami.Icon {
         anchors.centerIn: parent
-        width: Kirigami.Units.iconSizes.smallMedium
+        width: root.iconSize
         height: width
         source: root.sourceName
         fallback: "folder-symbolic"

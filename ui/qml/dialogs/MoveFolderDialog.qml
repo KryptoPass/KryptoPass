@@ -42,7 +42,7 @@ Controls.Dialog {
             enabled: !dialog.pending
             folderRows: dialog.storeAdapter.folderRows.filter(folder => dialog.storeAdapter.canMoveFolder(dialog.folderId, folder.id))
             selectedId: dialog.destinationId
-            emptyLabel: KI18n.i18nc("@item:inlistbox", "No folder")
+            emptyLabel: KI18n.i18nc("@item:inlistbox folder outside any other", "Top level")
             accessibleLabel: KI18n.i18n("Destination folder")
             onFolderSelected: function (id) {
                 dialog.destinationId = id;

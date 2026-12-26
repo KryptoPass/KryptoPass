@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 Controls.Button {
     id: picker
@@ -38,8 +39,11 @@ Controls.Button {
     onClicked: folderMenu.open()
 
     contentItem: RowLayout {
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Kirigami.Units.mediumSpacing
 
+        PickerIcon {
+            folder: picker.selectedFolder
+        }
         Controls.Label {
             Layout.fillWidth: true
             text: picker.selectedName
@@ -54,6 +58,16 @@ Controls.Button {
             Layout.preferredHeight: width
             color: Kirigami.Theme.textColor
         }
+    }
+
+    component PickerIcon: FolderIcon {
+        property var folder: null
+        iconName: folder?.icon || "folder"
+        colorValue: folder?.color || "transparent"
+        monochrome: true
+        iconSize: Kirigami.Units.iconSizes.small
+        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
     }
 
     Controls.Menu {
@@ -73,15 +87,36 @@ Controls.Button {
                 Accessible.name: modelData.name
                 Accessible.description: checked ? KI18n.i18nc("@info folder", "Chosen") : KI18n.i18n("Choose folder")
 
-                contentItem: Controls.Label {
-                    leftPadding: folderMenuItem.mirrored ? 0 : folderMenuItem.indicator.width + Kirigami.Units.smallSpacing
-                    rightPadding: folderMenuItem.mirrored ? folderMenuItem.indicator.width + Kirigami.Units.smallSpacing : 0
-                    text: folderMenuItem.modelData.id === "" ? folderMenuItem.modelData.name : "\u00a0".repeat(Math.min(12, folderMenuItem.modelData.depth || 0) * 2) + folderMenuItem.modelData.name
-                    textFormat: Text.PlainText
-                    font: folderMenuItem.font
-                    color: !folderMenuItem.enabled ? Kirigami.Theme.disabledTextColor : folderMenuItem.pressed ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
-                    elide: Text.ElideRight
-                    verticalAlignment: Text.AlignVCenter
+                // The checkmark at the end replaces the checkbox of the style.
+                indicator: Item {}
+                leftPadding: Kirigami.Units.largeSpacing
+                rightPadding: Kirigami.Units.largeSpacing
+                background: Rectangle {
+                    radius: Kirigami.Units.cornerRadius
+                    color: folderMenuItem.checked ? Qt.alpha(Kirigami.Theme.highlightColor, folderMenuItem.highlighted ? 0.25 : 0.15) : folderMenuItem.highlighted ? Qt.alpha(Kirigami.Theme.textColor, 0.08) : "transparent"
+                }
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.mediumSpacing
+
+                    PickerIcon {
+                        Layout.leftMargin: Math.min(12, folderMenuItem.modelData.depth || 0) * Kirigami.Units.largeSpacing * 2
+                        folder: folderMenuItem.modelData
+                    }
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        text: folderMenuItem.modelData.name
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        Accessible.ignored: true
+                    }
+                    Kirigami.Icon {
+                        opacity: folderMenuItem.checked ? 1 : 0
+                        source: "checkmark"
+                        color: Kirigami.Theme.highlightColor
+                        isMask: true
+                        implicitWidth: Kirigami.Units.iconSizes.small
+                        implicitHeight: Kirigami.Units.iconSizes.small
+                    }
                 }
 
                 onTriggered: {

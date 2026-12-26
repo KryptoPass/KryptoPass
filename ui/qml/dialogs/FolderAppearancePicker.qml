@@ -17,7 +17,10 @@ ColumnLayout {
     property bool themeNames: false
 
     readonly property real cellSize: Kirigami.Units.gridUnit * 2.5
+    readonly property int columnCount: 6
     readonly property real cellSpacing: Kirigami.Units.largeSpacing
+    // The columns take the width there is, up to a point.
+    readonly property real columnGap: Math.max(cellSpacing, Math.min(cellSpacing * 2.5, Math.floor((width - cellSize * columnCount) / (columnCount - 1))))
     readonly property color selectionAccent: Kirigami.Theme.highlightColor
 
     component SelectionBackground: Rectangle {
@@ -145,15 +148,14 @@ ColumnLayout {
     Controls.Label {
         visible: picker.showColors
         text: KI18n.i18nc("@title:group", "Color")
-        font.weight: Font.DemiBold
     }
 
     GridLayout {
         visible: picker.showColors
         Layout.alignment: Qt.AlignLeft
-        columns: 6
+        columns: picker.columnCount
         rowSpacing: picker.cellSpacing
-        columnSpacing: picker.cellSpacing
+        columnSpacing: picker.columnGap
 
         Repeater {
             model: picker.colorOptions
@@ -226,14 +228,13 @@ ColumnLayout {
     Controls.Label {
         Layout.topMargin: picker.showColors ? Kirigami.Units.largeSpacing : 0
         text: KI18n.i18nc("@title:group", "Icon")
-        font.weight: Font.DemiBold
     }
 
     GridLayout {
         Layout.alignment: Qt.AlignLeft
-        columns: 6
+        columns: picker.columnCount
         rowSpacing: picker.cellSpacing
-        columnSpacing: picker.cellSpacing
+        columnSpacing: picker.columnGap
 
         Repeater {
             model: picker.iconOptions
