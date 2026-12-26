@@ -320,6 +320,27 @@ uninstall:
 
 #
 # Integraciones
+# Instala en ~/.local lo mismo que `just install`, pero con el build de desarrollo, que tarda mucho menos.
+[group('Empaquetado y distribución')]
+install-dev:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    build={{ quote(target_dir / "cmake-dev") }}
+    widget={{ quote(app_id + ".plasmoid") }}
+    installed="$HOME/.local/share/plasma/plasmoids/$widget"
+    diff -rq "plasmoids/$widget" "$installed" >/dev/null 2>&1 && widget_changed=0 || widget_changed=1
+    cmake -S . -B "$build" -Wno-dev -DCMAKE_INSTALL_PREFIX="$HOME/.local" -DKRYPTOPASS_CARGO_TARGET_DIR={{ quote(target_dir) }} -DKRYPTOPASS_DEV_BUILD=ON >/dev/null
+    cmake --build "$build"
+    cmake --install "$build" >/dev/null
+    echo "Instalado en ~/.local (build de desarrollo)."
+    # A running copy may hold unsaved changes: the person closes it.
+    if pgrep -f "^([^ ]*/)?{{ app_binary }}( |$)" >/dev/null; then
+        echo "KryptoPass está abierto con la versión anterior: usa «Salir» y ábrelo de nuevo."
+    fi
+    if [ "$widget_changed" -eq 1 ]; then
+        echo "El widget cambió: systemctl --user restart plasma-plasmashell"
+    fi
+
 #
 
 # Construye el pinentry de aprobaciones (docs/sin-revisar/aprobacion-desde-telefono.md).

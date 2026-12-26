@@ -44,9 +44,20 @@ set(KRYPTOPASS_CARGO_ARGS "--locked" CACHE STRING
     "Extra cargo build arguments; packagers can add --offline or --frozen")
 set(KRYPTOPASS_CARGO_TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/cargo CACHE PATH
     "Cargo target directory; point it at an existing one to reuse its build")
-set(KRYPTOPASS_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/${KRYPTOPASS_BINARY})
+# `just install-dev` installs the development build; packages always use release.
+option(KRYPTOPASS_DEV_BUILD "Install the unoptimized development build" OFF)
+if(KRYPTOPASS_DEV_BUILD)
+    set(KRYPTOPASS_CARGO_OUTPUT debug)
+    set(KRYPTOPASS_CARGO_PROFILE_ARGS "")
+    # The same features as `cargo build`, so both share what is already compiled.
+    set(KRYPTOPASS_CARGO_FEATURES "")
+else()
+    set(KRYPTOPASS_CARGO_OUTPUT release)
+    set(KRYPTOPASS_CARGO_PROFILE_ARGS --release)
+endif()
+set(KRYPTOPASS_BINARY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/${KRYPTOPASS_CARGO_OUTPUT}/${KRYPTOPASS_BINARY})
 # Pinentry for gpg-agent that lets a paired phone answer (docs/sin-revisar/aprobacion-desde-telefono.md).
-set(KRYPTOPASS_PINENTRY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/release/kryptopass-pinentry)
+set(KRYPTOPASS_PINENTRY_PATH ${KRYPTOPASS_CARGO_TARGET_DIR}/${KRYPTOPASS_CARGO_OUTPUT}/kryptopass-pinentry)
 # Crates without UI, in the sibling kryptopass-core checkout; the pinentry is built from there.
 set(KRYPTOPASS_CORE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../kryptopass-core CACHE PATH
     "Checkout of kryptopass-core")
@@ -55,9 +66,9 @@ separate_arguments(KRYPTOPASS_CARGO_ARGS_LIST UNIX_COMMAND "${KRYPTOPASS_CARGO_A
 # Cargo tracks its own inputs, so the target always runs and rebuilds incrementally.
 add_custom_target(kryptopass-desktop ALL
     COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${KRYPTOPASS_CARGO_TARGET_DIR}
-            ${CARGO_EXECUTABLE} build --release -p kp-desktop ${KRYPTOPASS_CARGO_FEATURES} ${KRYPTOPASS_CARGO_ARGS_LIST}
+            ${CARGO_EXECUTABLE} build ${KRYPTOPASS_CARGO_PROFILE_ARGS} -p kp-desktop ${KRYPTOPASS_CARGO_FEATURES} ${KRYPTOPASS_CARGO_ARGS_LIST}
     COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${KRYPTOPASS_CARGO_TARGET_DIR}
-            ${CARGO_EXECUTABLE} build --release --manifest-path ${KRYPTOPASS_CORE_DIR}/Cargo.toml
+            ${CARGO_EXECUTABLE} build ${KRYPTOPASS_CARGO_PROFILE_ARGS} --manifest-path ${KRYPTOPASS_CORE_DIR}/Cargo.toml
             -p kp-pinentry ${KRYPTOPASS_CARGO_ARGS_LIST}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     BYPRODUCTS ${KRYPTOPASS_BINARY_PATH} ${KRYPTOPASS_PINENTRY_PATH}
