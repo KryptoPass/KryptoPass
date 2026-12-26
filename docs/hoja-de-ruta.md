@@ -170,6 +170,15 @@ Plan de OpenPGP y núcleo compartido con Android en
    (gpg-agent y bus) en la ventana local y en el teléfono.
 6. **Vincular tocando un equipo detectado**, sin QR: revisión del protocolo de
    emparejamiento, detallada abajo.
+7. **Recordar los permisos de relleno** más allá del bloqueo. Hoy el permiso
+   (navegador, sitio y cuenta) termina al bloquear la bóveda o cerrar el
+   navegador, y la primera vez se vuelve a preguntar aunque sea la única cuenta
+   del sitio. Por eso la extensión solo recuerda en memoria lo que el usuario
+   respondió sobre un formulario dudoso. Si los permisos llegan a durar, esas
+   respuestas deben guardarse con ellos, cifradas: en claro serían una lista de
+   los sitios donde hay cuenta. «Nunca guardar» ya va en claro en
+   `bus-grants-v1.json`. Es cambio de formato y necesita revisión de seguridad:
+   cuánto dura, cómo se quita en Seguridad y si se sincroniza.
 
 ### Revisión del protocolo: vincular sin QR
 
