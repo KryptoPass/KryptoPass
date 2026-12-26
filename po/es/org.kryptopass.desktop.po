@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-24 23:55-0400\n"
+"POT-Creation-Date: 2026-12-25 21:57-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -734,9 +734,9 @@ msgid "It will be moved with everything in it."
 msgstr "Se moverá con todo su contenido."
 
 #, kde-format
-msgctxt "@item:inlistbox"
-msgid "No folder"
-msgstr "Sin carpeta"
+msgctxt "@item:inlistbox folder outside any other"
+msgid "Top level"
+msgstr "Nivel principal"
 
 #, kde-format
 msgctxt "@title:window"
@@ -1081,7 +1081,7 @@ msgstr "Nombre de la carpeta"
 
 #, kde-format
 msgctxt "@label:listbox parent folder"
-msgid "Inside:"
+msgid "Inside"
 msgstr "Dentro de"
 
 #, kde-format
@@ -1097,6 +1097,11 @@ msgstr "Guardando…"
 msgctxt "@action:button"
 msgid "Save"
 msgstr "Guardar"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Create Folder"
+msgstr "Crear carpeta"
 
 #, kde-format
 msgctxt "@title:window"
@@ -1240,6 +1245,16 @@ msgstr "Nada que mostrar"
 #, kde-format
 msgid "Formatted text"
 msgstr "Texto con formato"
+
+#, kde-format
+msgctxt "@info task in a note"
+msgid "Done"
+msgstr "Hecha"
+
+#, kde-format
+msgctxt "@info task in a note"
+msgid "Pending"
+msgstr "Pendiente"
 
 #, kde-format
 msgid "Hide hidden text %1"
@@ -1772,7 +1787,7 @@ msgstr "Confirmar confianza…"
 #, kde-format
 msgctxt "@title"
 msgid "Private key backup"
-msgstr "Respaldo de clave privada"
+msgstr "Copia de seguridad de la clave privada"
 
 #, kde-format
 msgctxt "@action:button"
@@ -1962,6 +1977,11 @@ msgid "No third-party certifications."
 msgstr "Sin certificaciones de terceros."
 
 #, kde-format
+msgctxt "@info key type and size"
+msgid "RSA · %1 bits"
+msgstr "RSA · %1 bits"
+
+#, kde-format
 msgid "Expires on %1"
 msgstr "Caduca el %1"
 
@@ -2025,7 +2045,7 @@ msgstr "Sin confianza absoluta en GnuPG"
 
 #, kde-format
 msgid "Backup saved on %1"
-msgstr "Respaldo guardado el %1"
+msgstr "Copia de seguridad guardada el %1"
 
 #, kde-format
 msgid "Not exported yet"
@@ -2311,6 +2331,20 @@ msgid "Fetch Key by Fingerprint…"
 msgstr "Obtener clave por huella…"
 
 #, kde-format
+msgctxt "@label:listbox"
+msgid "Keys that can open the backup"
+msgstr "Claves que pueden abrir la copia"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Existing key"
+msgstr "Clave existente"
+
+#, kde-format
+msgid "No email"
+msgstr "Sin correo electrónico"
+
+#, kde-format
 msgctxt "@title:window"
 msgid "Rename Person"
 msgstr "Cambiar nombre de la persona"
@@ -2415,6 +2449,7 @@ msgctxt "@action:button"
 msgid "Edit Alias in KryptoPass"
 msgstr "Editar alias en KryptoPass"
 
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:55
 #, kde-format
 msgctxt "@action:button"
 msgid "Change"
@@ -2442,7 +2477,7 @@ msgstr "Exportar clave pública (.asc)…"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Back Up Private Key (.asc)…"
-msgstr "Respaldar clave privada (.asc)…"
+msgstr "Guardar copia de seguridad de la clave privada (.asc)…"
 
 #, kde-format
 msgid "This person's keys"
@@ -2521,10 +2556,6 @@ msgstr "Esta bóveda usa otra clave"
 #, kde-format
 msgid "This key is not valid for use with the vault."
 msgstr "Esta clave no es válida para usarla con la bóveda."
-
-#, kde-format
-msgid "No email"
-msgstr "Sin correo electrónico"
 
 #, kde-format
 msgctxt "@info accessible description: email, status, fingerprint"
@@ -2608,8 +2639,8 @@ msgstr "Exportar clave pública"
 
 #, kde-format
 msgctxt "@title:window"
-msgid "Back Up Private Key"
-msgstr "Respaldar clave privada"
+msgid "Save Private Key"
+msgstr "Guardar clave privada"
 
 #, kde-format
 msgctxt "@title:window"
@@ -2681,6 +2712,7 @@ msgctxt "@title:window"
 msgid "OpenPGP Operation"
 msgstr "Operación OpenPGP"
 
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:51
 #, kde-format
 msgctxt "@action:button"
 msgid "Create Key"
@@ -2703,8 +2735,8 @@ msgstr "Copiar pública"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Save Private Backup"
-msgstr "Guardar respaldo privado"
+msgid "Save Key…"
+msgstr "Guardar clave…"
 
 #, kde-format
 msgctxt "@action:button"
@@ -2736,6 +2768,8 @@ msgctxt "@action:button"
 msgid "Delete from Keyring"
 msgstr "Eliminar del llavero"
 
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:47
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:67
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue"
@@ -2803,25 +2837,6 @@ msgid ""
 msgstr ""
 "Se exportará la clave pública completa, incluidas sus identidades y "
 "subclaves públicas."
-
-#, kde-format
-msgid ""
-"The file will contain private key material. It keeps GnuPG's current "
-"protection; if the key has no passphrase, the backup will not be protected "
-"by one either. Store it somewhere private."
-msgstr ""
-"El archivo contendrá material de clave privada. Conserva la protección "
-"actual de GnuPG; si la clave no tiene frase de contraseña, el respaldo "
-"tampoco estará protegido por una. Guárdalo en un lugar privado."
-
-#, kde-format
-msgctxt "@option:check"
-msgid ""
-"I understand that the file contains private material and keeps the key's "
-"current protection"
-msgstr ""
-"Entiendo que el archivo contiene material privado y conserva la protección "
-"actual de la clave"
 
 #, kde-format
 msgid ""
@@ -2974,8 +2989,8 @@ msgid ""
 "without a backup, you will lose access to this key's secrets."
 msgstr ""
 "El borrado afecta solo al llavero local y no revoca la clave ni retira "
-"copias que otras personas ya tengan. Si borras la parte privada sin "
-"respaldo, perderás acceso a los secretos de esta clave."
+"copias que otras personas ya tengan. Si borras la parte privada sin copia de "
+"seguridad, perderás acceso a los secretos de esta clave."
 
 #, kde-format
 msgid "Material to delete from the keyring"
@@ -3046,9 +3061,9 @@ msgid ""
 "Local deletion does not revoke the key, and a backup can restore it."
 msgstr ""
 "Se eliminará la parte privada de la clave %1 y se conservará la parte "
-"pública. Sin respaldo no podrás volver a usar esta clave para descifrar o "
-"firmar. El borrado local no revoca la clave y una copia de respaldo puede "
-"restaurarla."
+"pública. Sin una copia de seguridad no podrás volver a usar esta clave para "
+"descifrar o firmar. El borrado local no revoca la clave y una copia de "
+"seguridad puede restaurarla."
 
 #, kde-format
 msgid "%1 of key %2 will be deleted from the local keyring."
@@ -3068,7 +3083,7 @@ msgstr "Elegir destino de archivo OpenPGP"
 msgid "OpenPGP files (*.asc *.gpg *.pgp *.key)"
 msgstr "Archivos OpenPGP (*.asc *.gpg *.pgp *.key)"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:103
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:126
 #, kde-format
 msgid "All files (*)"
 msgstr "Todos los archivos (*)"
@@ -3096,6 +3111,36 @@ msgid "%1 identity"
 msgid_plural "%1 identities"
 msgstr[0] "%1 identidad"
 msgstr[1] "%1 identidades"
+
+#, kde-format
+msgctxt "@item file name, without spaces; %1 is a date"
+msgid "KryptoPass_private-key_%1"
+msgstr "KryptoPass_clave-privada_%1"
+
+#, kde-format
+msgid "With this file you can open your backups on another computer."
+msgstr "Con este archivo puedes abrir tus copias de seguridad en otro equipo."
+
+#, kde-format
+msgid "It keeps the passphrase of the key; store it somewhere private."
+msgstr ""
+"Conserva la frase de contraseña de la clave; guárdalo en un lugar privado."
+
+#, kde-format
+msgid "Store it somewhere private."
+msgstr "Guárdalo en un lugar privado."
+
+#, kde-format
+msgid ""
+"This key has no passphrase: anyone who gets the file will be able to use it."
+msgstr ""
+"Esta clave no tiene frase de contraseña: cualquiera que consiga el archivo "
+"podrá usarla."
+
+#, kde-format
+msgctxt "@option:check"
+msgid "I understand that I must store this file somewhere private"
+msgstr "Entiendo que debo guardar este archivo en un lugar privado"
 
 #, kde-format
 msgctxt "@title:group"
@@ -3377,7 +3422,7 @@ msgstr "Papelera"
 
 #, kde-format
 msgid "The backup folder could not be opened."
-msgstr "No se pudo abrir la carpeta del respaldo."
+msgstr "No se pudo abrir la carpeta de la copia de seguridad."
 
 #, kde-format
 msgid ""
@@ -3494,6 +3539,20 @@ msgid "%1 item"
 msgid_plural "%1 items"
 msgstr[0] "%1 elemento"
 msgstr[1] "%1 elementos"
+
+#, kde-format
+msgid "%1 item imported."
+msgid_plural "%1 items imported."
+msgstr[0] "%1 elemento importado."
+msgstr[1] "%1 elementos importados."
+
+#, kde-format
+msgid "Delete the exported file: it has all your passwords."
+msgstr "Borra el archivo exportado: contiene todas tus contraseñas."
+
+#, kde-format
+msgid "Backup saved"
+msgstr "Copia de seguridad guardada"
 
 #, kde-format
 msgid "Item actions"
@@ -4179,7 +4238,7 @@ msgstr "Revisa los sitios web. %1"
 msgid "The first address is the main website."
 msgstr "La primera dirección es el sitio principal."
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:123
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:146
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:29
 #, kde-format
 msgid "Notes"
@@ -5194,32 +5253,53 @@ msgid "Restore Backup"
 msgstr "Restaurar copia de seguridad"
 
 #, kde-format
+msgctxt "@info %1 is a list of key IDs"
+msgid "To open this backup you need to import one of its private keys (%1)."
+msgstr ""
+"Para abrir esta copia necesitas importar una de sus claves privadas (%1)."
+
+#, kde-format
+msgctxt "@info %1 is a key ID"
+msgid "To open this backup you need to import its private key (%1)."
+msgstr "Para abrir esta copia necesitas importar su clave privada (%1)."
+
+#, kde-format
 msgctxt "@label suffix after a key name"
 msgid " (your key)"
 msgstr " (tu clave)"
 
 #, kde-format
-msgctxt "@title:group"
-msgid "Destination"
-msgstr "Destino"
+msgid ""
+"Save an encrypted copy of your vault. If you can, keep it on a USB drive or "
+"another computer."
+msgstr ""
+"Guarda una copia cifrada de tu bóveda. Si puedes, guárdala en un USB o en "
+"otro equipo."
 
 #, kde-format
-msgid "No destination"
-msgstr "Sin destino"
+msgctxt "@label what the backup keeps"
+msgid "Your whole vault"
+msgstr "Tu bóveda completa"
 
 #, kde-format
-msgid "Choose a folder outside this computer if you can"
-msgstr "Elige una carpeta fuera de este equipo si puedes"
+msgctxt "@info %1 is a file extension"
+msgid "%1 file"
+msgstr "archivo %1"
+
+#, kde-format
+msgid "Choose who can open the backup"
+msgstr "Elige quién puede abrir la copia"
+
+#, kde-format
+msgid "%1 key can open it"
+msgid_plural "%1 keys can open it"
+msgstr[0] "%1 clave puede abrirla"
+msgstr[1] "%1 claves pueden abrirla"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Choose…"
-msgstr "Elegir…"
-
-#, kde-format
-msgctxt "@title:group"
-msgid "Encrypt with"
-msgstr "Cifrar con"
+msgid "Done"
+msgstr "Listo"
 
 #, kde-format
 msgctxt "@info:progress"
@@ -5235,12 +5315,16 @@ msgstr ""
 "vuelve a intentarlo."
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Save Your Private Key Too"
+msgstr "Guardar también tu clave privada"
+
+#, kde-format
 msgid ""
-"The backup does not include your private keys. Keep them separately so you "
-"can restore it on another computer."
+"This backup does not include it; you will need it to restore on another "
+"computer."
 msgstr ""
-"La copia no incluye tus claves privadas. Guárdalas aparte para poder "
-"restaurarla en otro equipo."
+"Esta copia no la incluye; la necesitarás para restaurar en otro equipo."
 
 #, kde-format
 msgid ""
@@ -5251,17 +5335,22 @@ msgstr ""
 "necesitarás importarla o usar el equipo donde está."
 
 #, kde-format
-msgctxt "@action:button"
-msgid "Back Up Private Key…"
-msgstr "Respaldar clave privada…"
+msgid "Drop your backup here"
+msgstr "Suelta aquí tu copia de seguridad"
 
 #, kde-format
-msgid ""
-"Did you change computers? First import the private key that protects the "
-"backup; without it, the backup cannot be recovered."
-msgstr ""
-"¿Cambiaste de equipo? Importa primero la clave privada que protege la copia; "
-"sin ella no se puede recuperar."
+msgid "Supported files: .kpb, .gpg, .pgp"
+msgstr "Archivos admitidos: .kpb, .gpg, .pgp"
+
+#, kde-format
+msgctxt "@info backup status"
+msgid "Key found · ready to restore"
+msgstr "Clave detectada · lista para restaurar"
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Checking the backup…"
+msgstr "Comprobando la copia…"
 
 #, kde-format
 msgctxt "@action:button"
@@ -5269,12 +5358,14 @@ msgid "Import Private Key…"
 msgstr "Importar clave privada…"
 
 #, kde-format
-msgid "Drop a KryptoPass backup here"
-msgstr "Suelta aquí una copia de KryptoPass"
+msgid "This file is not a KryptoPass backup. Choose another one."
+msgstr "Este archivo no es una copia de seguridad de KryptoPass. Elige otro."
 
 #, kde-format
-msgid "Supported files: .kpb, .gpg, .pgp"
-msgstr "Archivos admitidos: .kpb, .gpg, .pgp"
+msgid ""
+"This file cannot be read. Check that it is still there and choose it again."
+msgstr ""
+"No se puede leer este archivo. Comprueba que siga ahí y vuelve a elegirlo."
 
 #, kde-format
 msgid "The backup is restored without overwriting the current vault."
@@ -5282,21 +5373,16 @@ msgstr "La copia se restaura sin sobrescribir la bóveda actual."
 
 #, kde-format
 msgid ""
-"A new vault will be created from this backup, and GnuPG will ask for your "
-"private key's passphrase."
+"A new vault will be created from this backup, and the system will ask for "
+"your passphrase to open it."
 msgstr ""
-"Se creará una bóveda nueva a partir de esta copia y GnuPG te pedirá la "
-"contraseña de tu clave privada."
-
-#, kde-format
-msgctxt "@title"
-msgid "Backup saved"
-msgstr "Copia guardada"
+"Se creará una bóveda nueva a partir de esta copia y el sistema te pedirá tu "
+"frase de contraseña para abrirla."
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Create Backup"
-msgstr "Crear copia"
+msgid "Save Backup…"
+msgstr "Guardar copia…"
 
 #, kde-format
 msgctxt "@action:button"
@@ -5463,8 +5549,8 @@ msgid ""
 "before pairing again."
 msgstr ""
 "«%1» dejará de conectarse y sincronizarse, pero conserva lo que ya recibió. "
-"Si está conectado ahora, olvidará también este equipo; si no, hazlo allí antes "
-"de volver a vincularlo."
+"Si está conectado ahora, olvidará también este equipo; si no, hazlo allí "
+"antes de volver a vincularlo."
 
 #, kde-format
 msgctxt "@option:check"
@@ -5719,11 +5805,6 @@ msgid "Now turn on sync on the phone, in Linked devices > this computer."
 msgstr ""
 "Ahora activa la sincronización en el teléfono, en Dispositivos vinculados > "
 "este equipo."
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Done"
-msgstr "Listo"
 
 #, kde-format
 msgid "another device"
@@ -6192,18 +6273,27 @@ msgid "Welcome to %1"
 msgstr "Te damos la bienvenida a %1"
 
 #, kde-format
-msgid "Passwords and notes encrypted with OpenPGP, only on your computer."
-msgstr "Contraseñas y notas cifradas con OpenPGP, solo en tu equipo."
+msgid ""
+"All your data safe, encrypted with OpenPGP and synced between your devices, "
+"with no accounts and no cloud."
+msgstr ""
+"Todos tus datos seguros, cifrados con OpenPGP y sincronizados entre tus "
+"dispositivos, sin cuentas ni nube."
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Create New Vault"
-msgstr "Crear nueva bóveda"
+msgid "Start from Scratch"
+msgstr "Empezar desde cero"
 
 #, kde-format
 msgctxt "@action:button"
-msgid "Restore Backup…"
-msgstr "Restaurar copia de seguridad…"
+msgid "I Already Have My Passwords…"
+msgstr "Ya tengo mis contraseñas…"
+
+#, kde-format
+msgctxt "@title"
+msgid "Protect your passwords"
+msgstr "Protege tus contraseñas"
 
 #, kde-format
 msgctxt "@title"
@@ -6219,6 +6309,12 @@ msgstr ""
 "privada y conoce su frase puede abrir la bóveda."
 
 #, kde-format
+msgid "Your %1 item will be encrypted with this key."
+msgid_plural "Your %1 items will be encrypted with this key."
+msgstr[0] "Tu %1 elemento se cifrará con esta clave."
+msgstr[1] "Tus %1 elementos se cifrarán con esta clave."
+
+#, kde-format
 msgctxt "@option:radio"
 msgid "Create a key for %1"
 msgstr "Crear una clave para %1"
@@ -6230,11 +6326,11 @@ msgstr "Recomendada"
 
 #, kde-format
 msgid ""
-"A key only for your passwords. When locking, %1 closes it completely without "
-"affecting anything else."
+"Only for your passwords. It locks and unlocks independently of the rest of "
+"your system."
 msgstr ""
-"Una clave solo para tus contraseñas. Al bloquear, %1 la cierra por completo "
-"sin afectar a nada más."
+"Exclusiva para tus contraseñas. Se bloquea y desbloquea de forma "
+"independiente del resto de tu sistema."
 
 #, kde-format
 msgctxt "@option:radio"
@@ -6242,9 +6338,8 @@ msgid "Use one of my keys"
 msgstr "Usar una de mis claves"
 
 #, kde-format
-msgctxt "@label:listbox"
-msgid "Existing key"
-msgstr "Clave existente"
+msgid "Use an OpenPGP key you already have, or import one."
+msgstr "Usa una clave OpenPGP que ya tengas o impórtala."
 
 #, kde-format
 msgctxt "@info:progress"
@@ -6271,6 +6366,11 @@ msgstr ""
 
 #, kde-format
 msgctxt "@title"
+msgid "Backup saved"
+msgstr "Copia guardada"
+
+#, kde-format
+msgctxt "@title"
 msgid "Save a backup of your key"
 msgstr "Guarda una copia de tu clave"
 
@@ -6286,13 +6386,75 @@ msgstr "Guardar copia de la clave…"
 
 #, kde-format
 msgctxt "@action:button"
+msgid "Later"
+msgstr "Más tarde"
+
+#, kde-format
+msgctxt "@action:button"
 msgid "Open Vault"
 msgstr "Abrir bóveda"
 
 #, kde-format
+msgctxt "@title"
+msgid "Where are your passwords?"
+msgstr "¿Dónde están tus contraseñas?"
+
+#, kde-format
+msgid "Choose how to bring your vault to this computer."
+msgstr "Elige cómo quieres traer tu bóveda a este equipo."
+
+#, kde-format
+msgctxt "@action:button where the passwords are"
+msgid "In KryptoPass on My Phone"
+msgstr "En KryptoPass, en mi teléfono"
+
+#, kde-format
+msgctxt "@action:button where the passwords are"
+msgid "In Another Password Manager"
+msgstr "En otro gestor de contraseñas"
+
+#, kde-format
+msgctxt "@action:button where the passwords are"
+msgid "In a Backup"
+msgstr "En una copia de seguridad"
+
+#, kde-format
+msgctxt "@title"
+msgid "Send your key from the phone"
+msgstr "Envía tu clave desde el teléfono"
+
+#, kde-format
+msgctxt "@title"
+msgid "Pair your phone"
+msgstr "Vincula tu teléfono"
+
+#, kde-format
+msgid "On %1, open your key in Keys and tap “Send to Desktop”."
+msgstr "En %1, abre tu clave en Claves y toca «Enviar a Desktop»."
+
+#, kde-format
+msgid "Connect it to sync your vault and authorize this computer."
+msgstr "Conéctalo para sincronizar tu bóveda y autorizar este equipo."
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Waiting for the key…"
+msgstr "Esperando la clave…"
+
+#, kde-format
 msgctxt "@action:button"
-msgid "Later"
-msgstr "Más tarde"
+msgid "Pair…"
+msgstr "Vincular…"
+
+#, kde-format
+msgctxt "@title"
+msgid "Which password manager do you use?"
+msgstr "¿Qué gestor de contraseñas usas?"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Import Later"
+msgstr "Importar después"
 
 #, kde-format
 msgctxt "@action:button"
@@ -6375,6 +6537,11 @@ msgid "Includes %1 in the trash · %2 skipped"
 msgstr "Incluye %1 en la papelera · %2 omitidos"
 
 #, kde-format
+msgctxt "@title:group"
+msgid "Encrypt with"
+msgstr "Cifrar con"
+
+#, kde-format
 msgid "To read the data you will need the private key of someone with access."
 msgstr ""
 "Para leer los datos necesitarás la clave privada de alguien con acceso."
@@ -6407,128 +6574,174 @@ msgctxt "@info:progress"
 msgid "Unlocking…"
 msgstr "Desbloqueando…"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:62
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:68
 #, kde-format
 msgctxt "@action:button"
 msgid "Unlock"
 msgstr "Desbloquear"
 
 #, kde-format
+msgctxt "@title"
+msgid "We found %1 item"
+msgid_plural "We found %1 items"
+msgstr[0] "Encontramos %1 elemento"
+msgstr[1] "Encontramos %1 elementos"
+
+#, kde-format
+msgctxt "@title %1 is a password manager"
+msgid "Bring your passwords from %1"
+msgstr "Trae tus contraseñas de %1"
+
+#, kde-format
+msgid "They will be added when your vault is ready."
+msgstr "Se añadirán cuando tu bóveda esté lista."
+
+#, kde-format
+msgctxt ""
+"%1 is a password manager, %2 a file format; a path through its menus follows"
+msgid "In %1, export in %2 format from:"
+msgstr "En %1, exporta en formato %2 desde:"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "See every step"
+msgstr "Ver todos los pasos"
+
+#, kde-format
+msgctxt "@info:progress"
+msgid "Reading the file…"
+msgstr "Leyendo el archivo…"
+
+#, kde-format
+msgid "Drop the exported file here"
+msgstr "Suelta aquí el archivo exportado"
+
+#, kde-format
 msgctxt "@info application description"
 msgid "Organize credentials and secure notes with OpenPGP encryption"
 msgstr "Organiza credenciales y notas seguras con cifrado OpenPGP"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:114
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
 msgctxt "@info"
 msgid "%1 wants to sign a commit in %2"
 msgstr "%1 quiere firmar un commit en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:116
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:124
 msgctxt "@info"
 msgid "%1 wants to sign a commit"
 msgstr "%1 quiere firmar un commit"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:117
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:125
 msgctxt "@info"
 msgid "%1 wants to sign a tag in %2"
 msgstr "%1 quiere firmar una etiqueta en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:118
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
 msgctxt "@info"
 msgid "%1 wants to sign a tag"
 msgstr "%1 quiere firmar una etiqueta"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:119
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:127
 msgctxt "@info"
 msgid "%1 wants to sign data in %2"
 msgstr "%1 quiere firmar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:120
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:128
 msgctxt "@info"
 msgid "%1 wants to sign data"
 msgstr "%1 quiere firmar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:121
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:129
 msgctxt "@info"
 msgid "%1 wants to decrypt data in %2"
 msgstr "%1 quiere descifrar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:122
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:130
 msgctxt "@info"
 msgid "%1 wants to decrypt data"
 msgstr "%1 quiere descifrar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:123
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:131
 msgctxt "@info"
 msgid "%1 wants to encrypt data in %2"
 msgstr "%1 quiere cifrar datos en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:124
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:132
 msgctxt "@info"
 msgid "%1 wants to encrypt data"
 msgstr "%1 quiere cifrar datos"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:126
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:134
 msgctxt "@info"
 msgid "%1 wants to export your private key"
 msgstr "%1 quiere exportar tu clave privada"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:129
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:137
 msgctxt "@info"
 msgid "%1 wants to delete your private key"
 msgstr "%1 quiere eliminar tu clave privada"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:132
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:140
 msgctxt "@info"
 msgid "%1 wants to change your key's passphrase"
 msgstr "%1 quiere cambiar la frase de contraseña de tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:134
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:142
+msgctxt "@info"
+msgid "%1 wants to create a key"
+msgstr "%1 quiere crear una clave"
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:144
+msgctxt "@info"
+msgid "%1 wants to add a subkey to your key"
+msgstr "%1 quiere añadir una subclave a tu clave"
+
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:146
 msgctxt "@info"
 msgid "%1 wants to push changes to %2"
 msgstr "%1 quiere subir cambios a %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:135
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:147
 msgctxt "@info"
 msgid "%1 wants to push changes over SSH"
 msgstr "%1 quiere subir cambios por SSH"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:136
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:148
 msgctxt "@info"
 msgid "%1 wants to download from %2"
 msgstr "%1 quiere descargar de %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:137
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:149
 msgctxt "@info"
 msgid "%1 wants to download over SSH"
 msgstr "%1 quiere descargar por SSH"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:139
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:151
 msgctxt "@info"
 msgid "%1 wants to authenticate over SSH to %2"
 msgstr "%1 quiere autenticarse por SSH en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:141
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:153
 msgctxt "@info"
 msgid "%1 wants to authenticate over SSH"
 msgstr "%1 quiere autenticarse por SSH"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:144
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:156
 msgctxt "@info"
 msgid "An application on %1 asks to use your key"
 msgstr "Una aplicación en %1 solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:147
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:159
 msgctxt "@info"
 msgid "A remote application asks to use your key"
 msgstr "Una aplicación remota solicita usar tu clave"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:149
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:161
 msgctxt "@info"
 msgid "%1 asks to use your key in %2"
 msgstr "%1 solicita usar tu clave en %2"
 
-#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:150
+#: ../kryptopass-core/crates/kp-approval/src/caller/mod.rs:162
 msgctxt "@info"
 msgid "%1 asks to use your key"
 msgstr "%1 solicita usar tu clave"
@@ -6537,84 +6750,84 @@ msgstr "%1 solicita usar tu clave"
 msgid "KryptoPass wants to unlock your vault"
 msgstr "KryptoPass quiere desbloquear tu bóveda"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:46
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:59
 msgid "Folders"
 msgstr "Carpetas"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:47
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:60
 msgid "Folder descriptions"
 msgstr "Descripciones de carpetas"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:48
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:61
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:49
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:62
 msgid "Trash"
 msgstr "Papelera"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:50
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:63
 msgid "Original dates"
 msgstr "Fechas originales"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:51
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:64
 msgid "Additional fields"
 msgstr "Campos adicionales"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:65
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:78
 msgid "Passkeys"
 msgstr "Claves de acceso"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:66
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:79
 msgid "Autofill rules"
 msgstr "Reglas de autocompletado"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:67
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:80
 msgid "Attachments"
 msgstr "Adjuntos"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:80
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:93
 msgid "Encrypted files"
 msgstr "Archivos cifrados"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:122
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:145
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:28
 msgid "Logins"
 msgstr "Inicios de sesión"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:124
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:147
 msgid "Alias"
 msgstr "Alias"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:125
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:148
 msgid "Cards"
 msgstr "Tarjetas"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:126
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:149
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:32
 msgid "Identities"
 msgstr "Identidades"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:127
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:150
 msgid "Custom items"
 msgstr "Elementos personalizados"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:128
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:151
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:34
 msgid "Wi-Fi networks"
 msgstr "Redes Wi-Fi"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:129
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:152
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:35
 msgid "SSH keys"
 msgstr "Claves SSH"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:130
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:153
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:36
 msgid "TOTP authenticators"
 msgstr "Autenticadores TOTP"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:131
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:154
 #: ../kryptopass-core/crates/kp-backend/src/import/presentation.rs:37
 msgid "Licenses"
 msgstr "Licencias"
@@ -6780,7 +6993,7 @@ msgstr "Esta identidad ya tiene 128 usos."
 msgid "The key's fingerprint is not valid."
 msgstr "La huella de la clave no es válida."
 
-#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:67
+#: ../kryptopass-core/crates/kp-backend/src/keyring/commands.rs:111
 msgid "Where each key is available could not be checked."
 msgstr "No se pudo comprobar dónde está disponible cada clave."
 
@@ -7131,8 +7344,8 @@ msgid "Public key ready to copy: %1."
 msgstr "Clave pública lista para copiar: %1."
 
 #: ../kryptopass-core/crates/kp-backend/src/keyring/operations.rs:74
-msgid "Private copy saved with 0600 permissions in %1.%2"
-msgstr "Copia privada guardada con permisos 0600 en %1.%2"
+msgid "Private key saved in %1. %2"
+msgstr "Clave privada guardada en %1. %2"
 
 #: ../kryptopass-core/crates/kp-backend/src/keyring/operations.rs:84
 msgid "Passphrase updated for %1."
@@ -7323,112 +7536,193 @@ msgctxt "@item item type"
 msgid "Custom Secret"
 msgstr "Secreto personalizado"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:16
+#: ../kryptopass-core/crates/kp-import/src/importers/proton/mod.rs:95
+msgid "Settings"
+msgstr "Ajustes"
+
+#: ../kryptopass-core/crates/kp-import/src/importers/proton/mod.rs:95
+msgid "Export"
+msgstr "Exportar"
+
+#: ../kryptopass-core/crates/kp-import/src/importers/proton/mod.rs:96
+msgid "PGP or ZIP"
+msgstr "PGP o ZIP"
+
+#: ../kryptopass-core/crates/kp-import/src/importers/proton/mod.rs:97
+msgid "The mobile app cannot export."
+msgstr "La app móvil no permite exportar."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:17
 msgctxt "@info"
 msgid "You can also answer on your phone."
 msgstr "También puedes responder en tu teléfono."
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:22
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:23
 msgctxt "@label:textbox"
 msgid "Passphrase:"
 msgstr "Frase de contraseña:"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:24
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:25
+msgctxt "@info"
+msgid "The passphrases do not match"
+msgstr "Las frases de contraseña no coinciden"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:27
+msgctxt "@label passphrase strength bar"
+msgid "Strength:"
+msgstr "Fortaleza:"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:28
+msgctxt "@info:tooltip"
+msgid "Grows with each different word you add."
+msgstr "Sube con cada palabra distinta que añades."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:30
 msgctxt "@action:button"
 msgid "OK"
 msgstr "Aceptar"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:26
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:32
 msgctxt "@label"
 msgid "Key ID"
 msgstr "ID de clave"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:27
+#: ../kryptopass-core/crates/kp-pinentry/src/dialog.rs:33
 msgctxt "@label"
 msgid "Primary key"
 msgstr "Clave primaria"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:28
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:15
+msgctxt "@info choosing a passphrase"
+msgid "Use 4 or 5 unrelated words that you can remember."
+msgstr "Usa 4 o 5 palabras sueltas que puedas recordar."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:19
+msgctxt "@info choosing a passphrase"
+msgid "Separate them with spaces or hyphens."
+msgstr "Sepáralas con espacios o guiones."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:25
+msgctxt "@info choosing a passphrase"
+msgid "Write it down on paper and keep it somewhere safe."
+msgstr "Anótala en papel y guárdala en un lugar seguro."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:29
+msgctxt "@info choosing a passphrase"
+msgid "If you forget it, nobody can recover it."
+msgstr "Si la olvidas, nadie podrá recuperarla."
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:46
+msgctxt "@info"
+msgid "Create the passphrase for your vault"
+msgstr "Crea la frase de contraseña de tu bóveda"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:50
+msgctxt "@info"
+msgid "Create the passphrase for your new key"
+msgstr "Crea la frase de contraseña de tu nueva clave"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:54
+msgctxt "@info"
+msgid "Choose the new passphrase for your key"
+msgstr "Elige la nueva frase de contraseña de tu clave"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/guidance.rs:70
+msgctxt "@info"
+msgid "Enter your passphrase to finish preparing the key"
+msgstr "Escribe tu frase de contraseña para terminar de preparar la clave"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:31
 msgctxt "@title:window"
 msgid "Unlock vault"
 msgstr "Desbloquear bóveda"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:30
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:33
 msgctxt "@title:window"
 msgid "Sign commit"
 msgstr "Firmar commit"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:31
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:34
 msgctxt "@title:window"
 msgid "Sign tag"
 msgstr "Firmar etiqueta"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:32
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:35
 msgctxt "@title:window"
 msgid "Sign data"
 msgstr "Firmar datos"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:33
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:36
 msgctxt "@title:window"
 msgid "Decrypt data"
 msgstr "Descifrar datos"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:34
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:37
 msgctxt "@title:window"
 msgid "Encrypt data"
 msgstr "Cifrar datos"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:35
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:38
 msgctxt "@title:window"
 msgid "Export private key"
 msgstr "Exportar clave privada"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:36
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:39
 msgctxt "@title:window"
 msgid "Delete private key"
 msgstr "Eliminar clave privada"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:37
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:40
 msgctxt "@title:window"
 msgid "Change passphrase"
 msgstr "Cambiar frase de contraseña"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:38
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:41
+msgctxt "@title:window"
+msgid "Create passphrase"
+msgstr "Crear frase de contraseña"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:42
+msgctxt "@title:window"
+msgid "Prepare key"
+msgstr "Preparar clave"
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:43
 msgctxt "@title:window"
 msgid "SSH authentication"
 msgstr "Autenticación SSH"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:39
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:44
 msgctxt "@title:window"
 msgid "Push changes"
 msgstr "Subir cambios"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:40
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:45
 msgctxt "@title:window"
 msgid "Download changes"
 msgstr "Descargar cambios"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:41
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:46
 msgctxt "@title:window"
 msgid "Remote request"
 msgstr "Petición remota"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:54
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:59
 msgctxt "@action:button"
 msgid "Sign"
 msgstr "Firmar"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:55
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:60
 msgctxt "@action:button"
 msgid "Decrypt"
 msgstr "Descifrar"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:57
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:62
 msgctxt "@action:button"
 msgid "Export"
 msgstr "Exportar"
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:60
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:65
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
@@ -7457,11 +7751,11 @@ msgstr "Indica la huella OpenPGP completa."
 msgid "The template contains an unknown placeholder."
 msgstr "La plantilla contiene un marcador desconocido."
 
-#: src/markdown.rs:79
+#: src/markdown.rs:93
 msgid "The text is over the 256 KiB limit."
 msgstr "El texto supera el máximo de 256 KiB."
 
-#: src/markdown.rs:237
+#: src/markdown.rs:251
 msgid "[Image omitted]"
 msgstr "[Imagen omitida]"
 
@@ -7497,19 +7791,19 @@ msgstr "Nunca"
 msgid "The login was not saved"
 msgstr "No se guardó el inicio de sesión"
 
-#: src/ui_adapters/backup_controller.rs:86
+#: src/ui_adapters/backup_controller.rs:101
 msgid "The backup destination is not a valid local path."
 msgstr "El destino de la copia no es una ruta local válida."
 
-#: src/ui_adapters/backup_controller.rs:93
+#: src/ui_adapters/backup_controller.rs:108
 msgid "Select at least one valid key to protect the backup."
 msgstr "Selecciona al menos una clave válida para proteger la copia."
 
-#: src/ui_adapters/backup_controller.rs:102
+#: src/ui_adapters/backup_controller.rs:117
 msgid "Encrypting and saving the backup…"
 msgstr "Cifrando y guardando la copia…"
 
-#: src/ui_adapters/backup_controller.rs:116
+#: src/ui_adapters/backup_controller.rs:132
 msgid ""
 "The backup could not be saved. Check that you can write to the chosen folder "
 "and that the selected keys are still available."
@@ -7517,7 +7811,7 @@ msgstr ""
 "No se pudo guardar la copia. Comprueba que puedes escribir en la carpeta "
 "elegida y que las claves seleccionadas siguen disponibles."
 
-#: src/ui_adapters/backup_controller.rs:129
+#: src/ui_adapters/backup_controller.rs:156
 msgid ""
 "The private folder could not be prepared for the restore. Check the "
 "permissions and available space in the KryptoPass data folder."
@@ -7525,19 +7819,19 @@ msgstr ""
 "No se pudo preparar la carpeta privada para restaurar. Comprueba los "
 "permisos y el espacio disponible en la carpeta de datos de KryptoPass."
 
-#: src/ui_adapters/backup_controller.rs:140
+#: src/ui_adapters/backup_controller.rs:167
 msgid "Select valid local files to restore."
 msgstr "Selecciona archivos locales válidos para restaurar."
 
-#: src/ui_adapters/backup_controller.rs:147
+#: src/ui_adapters/backup_controller.rs:174
 msgid "Decrypting and checking the backup…"
 msgstr "Descifrando y comprobando la copia…"
 
-#: src/ui_adapters/backup_controller.rs:211
+#: src/ui_adapters/backup_controller.rs:255
 msgid "File saved successfully."
 msgstr "Archivo guardado correctamente."
 
-#: src/ui_adapters/backup_controller.rs:213
+#: src/ui_adapters/backup_controller.rs:257
 msgid ""
 "The file was saved, but it could not be confirmed that all changes reached "
 "the disk. Keep the original backup."
@@ -7545,7 +7839,7 @@ msgstr ""
 "El archivo se guardó, pero no se pudo confirmar que todos los cambios "
 "llegaron al disco. Conserva la copia original."
 
-#: src/ui_adapters/backup_controller.rs:221
+#: src/ui_adapters/backup_controller.rs:265
 msgid ""
 "The backup could not be read. Select an accessible backup file; it may have "
 "been moved or exceed the allowed size."
@@ -7553,7 +7847,7 @@ msgstr ""
 "No se pudo leer la copia. Selecciona un archivo de copia accesible; el "
 "archivo puede haberse movido o superar el tamaño permitido."
 
-#: src/ui_adapters/backup_controller.rs:224
+#: src/ui_adapters/backup_controller.rs:268
 msgid ""
 "The new vault could not be created. Check the available space and try the "
 "restore again."
@@ -7561,18 +7855,18 @@ msgstr ""
 "No se pudo crear la bóveda nueva. Comprueba el espacio disponible y vuelve a "
 "intentar la restauración."
 
-#: src/ui_adapters/backup_controller.rs:227
+#: src/ui_adapters/backup_controller.rs:271
 msgid ""
 "The backup could not be decrypted. You need the private key of someone with "
-"access to it. Check that it is imported and try again; if GnuPG asks for a "
-"passphrase, enter it in its window. The file may also be damaged."
+"access to it. Check that it is imported and try again; enter your passphrase "
+"if you are asked for it. The file may also be damaged."
 msgstr ""
 "No se pudo descifrar la copia. Necesitas la clave privada de alguien con "
-"acceso a ella. Comprueba que esté importada y vuelve a intentar; si GnuPG "
-"pide una contraseña, introdúcela en su ventana. El archivo también podría "
-"estar dañado."
+"acceso a ella. Comprueba que esté importada y vuelve a intentarlo; si se te "
+"pide tu frase de contraseña, escríbela. El archivo también podría estar "
+"dañado."
 
-#: src/ui_adapters/backup_controller.rs:230
+#: src/ui_adapters/backup_controller.rs:274
 msgid ""
 "The decrypted file is not a compatible KryptoPass backup or is damaged. "
 "Select another backup or try a newer version of KryptoPass."
@@ -7581,7 +7875,7 @@ msgstr ""
 "dañado. Selecciona otra copia o prueba con una versión más reciente de "
 "KryptoPass."
 
-#: src/ui_adapters/backup_controller.rs:233
+#: src/ui_adapters/backup_controller.rs:277
 msgid ""
 "The restore could not be completed. Check the available space and the "
 "permissions of the KryptoPass data folder."
@@ -7771,8 +8065,8 @@ msgstr "%1 aparece más de una vez."
 msgid "Check %1."
 msgstr "Revisa %1."
 
-#: src/ui_adapters/keyring_controller.rs:140
-#: src/ui_adapters/keyring_controller.rs:268
+#: src/ui_adapters/keyring_controller.rs:151
+#: src/ui_adapters/keyring_controller.rs:279
 msgid ""
 "The organization of your identities could not be read. The file will not be "
 "overwritten."
@@ -7780,105 +8074,105 @@ msgstr ""
 "No se pudo leer la organización de tus identidades. No se sobrescribirá el "
 "archivo."
 
-#: src/ui_adapters/keyring_controller.rs:152
+#: src/ui_adapters/keyring_controller.rs:163
 msgid "GPG identities not loaded"
 msgstr "Identidades GPG no cargadas"
 
-#: src/ui_adapters/keyring_controller.rs:183
+#: src/ui_adapters/keyring_controller.rs:194
 msgid "The selected SSH public key could not be exported."
 msgstr "No se pudo exportar la clave pública SSH seleccionada."
 
-#: src/ui_adapters/keyring_controller.rs:205
+#: src/ui_adapters/keyring_controller.rs:216
 msgid "Enable online services and select a configured server."
 msgstr "Activa los servicios online y selecciona un servidor configurado."
 
-#: src/ui_adapters/keyring_controller.rs:283
+#: src/ui_adapters/keyring_controller.rs:294
 msgid "The online services settings could not be read."
 msgstr "No se pudo leer la configuración de servicios online."
 
-#: src/ui_adapters/keyring_controller.rs:291
+#: src/ui_adapters/keyring_controller.rs:302
 msgid "The settings could not be saved."
 msgstr "No se pudo guardar la configuración."
 
-#: src/ui_adapters/keyring_controller.rs:304
+#: src/ui_adapters/keyring_controller.rs:315
 msgid "The settings could not be read."
 msgstr "No se pudo leer la configuración."
 
-#: src/ui_adapters/keyring_controller.rs:306
+#: src/ui_adapters/keyring_controller.rs:317
 msgid "Online services are disabled."
 msgstr "Los servicios online están desactivados."
 
-#: src/ui_adapters/keyring_controller.rs:311
+#: src/ui_adapters/keyring_controller.rs:322
 msgid "Select an online service."
 msgstr "Selecciona un servicio online."
 
-#: src/ui_adapters/keyring_controller.rs:314
+#: src/ui_adapters/keyring_controller.rs:325
 msgid "The default KDE browser could not be opened."
 msgstr "No se pudo abrir el navegador predeterminado de KDE."
 
-#: src/ui_adapters/keyring_controller.rs:334
+#: src/ui_adapters/keyring_controller.rs:345
 msgid "Loading GPG keys…"
 msgstr "Cargando claves GPG…"
 
-#: src/ui_adapters/keyring_controller.rs:354
-#: src/ui_adapters/keyring_controller.rs:442
+#: src/ui_adapters/keyring_controller.rs:365
+#: src/ui_adapters/keyring_controller.rs:453
 msgid "The organization of your identities could not be saved."
 msgstr "No se pudo guardar la organización de tus identidades."
 
-#: src/ui_adapters/keyring_controller.rs:364
+#: src/ui_adapters/keyring_controller.rs:375
 msgid "%1 GPG key loaded"
 msgid_plural "%1 GPG keys loaded"
 msgstr[0] "%1 clave GPG cargada"
 msgstr[1] "%1 claves GPG cargadas"
 
-#: src/ui_adapters/keyring_controller.rs:377
+#: src/ui_adapters/keyring_controller.rs:388
 msgid "Error loading GPG keys"
 msgstr "Error al cargar claves GPG"
 
-#: src/ui_adapters/keyring_controller.rs:408
+#: src/ui_adapters/keyring_controller.rs:419
 msgid "Online lookups are disabled."
 msgstr "Las consultas online están desactivadas."
 
-#: src/ui_adapters/keyring_controller.rs:416
+#: src/ui_adapters/keyring_controller.rs:427
 msgid "Running OpenPGP operation…"
 msgstr "Ejecutando operación OpenPGP…"
 
-#: src/ui_adapters/keyring_controller.rs:463
+#: src/ui_adapters/keyring_controller.rs:474
 msgid "The operation completed, but the key list could not be updated: %1"
 msgstr ""
 "La operación se completó, pero no se pudo actualizar la lista de claves: %1"
 
-#: src/ui_adapters/keyring_controller.rs:474
+#: src/ui_adapters/keyring_controller.rs:485
 msgid "The file was exported, but the date could not be saved in KryptoPass."
 msgstr "El archivo se exportó, pero no se pudo guardar la fecha en KryptoPass."
 
-#: src/ui_adapters/keyring_controller.rs:486
+#: src/ui_adapters/keyring_controller.rs:497
 msgid "%1 Additionally, the key list could not be updated: %2"
 msgstr "%1 Además, no se pudo actualizar la lista de claves: %2"
 
-#: src/ui_adapters/keyring_controller.rs:537
+#: src/ui_adapters/keyring_controller.rs:565
 msgid "The OpenPGP operation request exceeds the allowed size."
 msgstr "La solicitud de operación OpenPGP supera el tamaño permitido."
 
-#: src/ui_adapters/keyring_controller.rs:541
+#: src/ui_adapters/keyring_controller.rs:569
 msgid "The OpenPGP operation request is not valid JSON."
 msgstr "La solicitud de operación OpenPGP no es JSON válido."
 
-#: src/ui_adapters/keyring_controller.rs:544
+#: src/ui_adapters/keyring_controller.rs:572
 msgid "The OpenPGP operation request does not have a valid format."
 msgstr "La solicitud de operación OpenPGP no tiene un formato válido."
 
-#: src/ui_adapters/keyring_controller.rs:555
-#: src/ui_adapters/keyring_controller.rs:558
-#: src/ui_adapters/keyring_controller.rs:577
+#: src/ui_adapters/keyring_controller.rs:583
+#: src/ui_adapters/keyring_controller.rs:586
+#: src/ui_adapters/keyring_controller.rs:605
 msgid "Select a valid local path for the operation."
 msgstr "Selecciona una ruta local válida para la operación."
 
-#: src/ui_adapters/keyring_controller.rs:571
+#: src/ui_adapters/keyring_controller.rs:599
 msgid "Select a local file; remote URLs are not accepted."
 msgstr "Selecciona un archivo local; no se aceptan URL remotas."
 
-#: src/ui_adapters/keyring_controller.rs:582
+#: src/ui_adapters/keyring_controller.rs:610
 msgid "The OpenPGP operation request could not be prepared."
 msgstr "No se pudo preparar la solicitud de operación OpenPGP."
 
@@ -7906,49 +8200,49 @@ msgstr "Validez plena según GnuPG"
 msgid "Ultimate validity according to GnuPG"
 msgstr "Validez absoluta según GnuPG"
 
-#: src/ui_adapters/keyring_projection.rs:141
+#: src/ui_adapters/keyring_projection.rs:142
 msgid "Encrypt"
 msgstr "Cifrar"
 
-#: src/ui_adapters/keyring_projection.rs:142
+#: src/ui_adapters/keyring_projection.rs:143
 msgid "Sign"
 msgstr "Firmar"
 
-#: src/ui_adapters/keyring_projection.rs:143
+#: src/ui_adapters/keyring_projection.rs:144
 msgid "Certify"
 msgstr "Certificar"
 
-#: src/ui_adapters/keyring_projection.rs:144
+#: src/ui_adapters/keyring_projection.rs:145
 msgid "Authenticate"
 msgstr "Autenticar"
 
-#: src/ui_adapters/keyring_projection.rs:166
+#: src/ui_adapters/keyring_projection.rs:167
 msgid "Revoked"
 msgstr "Revocada"
 
-#: src/ui_adapters/keyring_projection.rs:171
-#: src/ui_adapters/keyring_projection.rs:253
+#: src/ui_adapters/keyring_projection.rs:172
+#: src/ui_adapters/keyring_projection.rs:254
 msgid "Expired"
 msgstr "Caducada"
 
-#: src/ui_adapters/keyring_projection.rs:176
+#: src/ui_adapters/keyring_projection.rs:177
 msgid "Disabled"
 msgstr "Deshabilitada"
 
-#: src/ui_adapters/keyring_projection.rs:181
-#: src/ui_adapters/keyring_projection.rs:255
+#: src/ui_adapters/keyring_projection.rs:182
+#: src/ui_adapters/keyring_projection.rs:256
 msgid "Invalid"
 msgstr "Inválida"
 
-#: src/ui_adapters/keyring_projection.rs:186
+#: src/ui_adapters/keyring_projection.rs:187
 msgid "Valid"
 msgstr "Vigente"
 
-#: src/ui_adapters/keyring_projection.rs:251
+#: src/ui_adapters/keyring_projection.rs:252
 msgid "Revocation recorded"
 msgstr "Revocación registrada"
 
-#: src/ui_adapters/keyring_projection.rs:257
+#: src/ui_adapters/keyring_projection.rs:258
 msgid "Certification recorded"
 msgstr "Certificación registrada"
 
@@ -8033,7 +8327,8 @@ msgstr "Olvida también este equipo en el teléfono."
 
 #: src/ui_adapters/peers_controller/devices.rs:511
 msgid "Now forget this computer on the devices that were not connected."
-msgstr "Olvida también este equipo en los dispositivos que no estaban conectados."
+msgstr ""
+"Olvida también este equipo en los dispositivos que no estaban conectados."
 
 #: src/ui_adapters/peers_controller/devices.rs:527
 msgid "Could not finish unpairing."
@@ -9196,6 +9491,152 @@ msgstr ""
 "confirmación. Envíala otra vez para comprobarla."
 
 #, kde-format
+#~ msgctxt "@item:inlistbox"
+#~ msgid "No folder"
+#~ msgstr "Sin carpeta"
+
+#, kde-format
+#~ msgctxt "@title:window"
+#~ msgid "Back Up Private Key"
+#~ msgstr "Guardar copia de seguridad de la clave privada"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Save Private Backup"
+#~ msgstr "Guardar copia de seguridad"
+
+#, kde-format
+#~ msgid ""
+#~ "The file will contain private key material. It keeps GnuPG's current "
+#~ "protection; if the key has no passphrase, the backup will not be "
+#~ "protected by one either. Store it somewhere private."
+#~ msgstr ""
+#~ "El archivo contendrá material de clave privada. Conserva la protección "
+#~ "actual de GnuPG; si la clave no tiene frase de contraseña, la copia de "
+#~ "seguridad tampoco estará protegida por una. Guárdalo en un lugar privado."
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid ""
+#~ "I understand that the file contains private material and keeps the key's "
+#~ "current protection"
+#~ msgstr ""
+#~ "Entiendo que el archivo contiene material privado y conserva la "
+#~ "protección actual de la clave"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Export Private Key…"
+#~ msgstr "Exportar clave privada…"
+
+#, kde-format
+#~ msgctxt "@title:group"
+#~ msgid "Destination"
+#~ msgstr "Destino"
+
+#, kde-format
+#~ msgid "No destination"
+#~ msgstr "Sin destino"
+
+#, kde-format
+#~ msgid "Choose a folder outside this computer if you can"
+#~ msgstr "Elige una carpeta fuera de este equipo si puedes"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Choose…"
+#~ msgstr "Elegir…"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Back Up Private Key…"
+#~ msgstr "Guardar copia de seguridad de la clave privada…"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Create Backup"
+#~ msgstr "Crear copia"
+
+#, kde-format
+#~ msgctxt ""
+#~ "%1 is a password manager, %2 a path through its menus, %3 a file format"
+#~ msgid "In %1, open %2 and choose the %3 format."
+#~ msgstr "En %1, abre %2 y elige el formato %3."
+
+#~ msgid "Settings → Export"
+#~ msgstr "Ajustes → Exportar"
+
+#, kde-format
+#~ msgid "Export your items from %1 and save the file."
+#~ msgstr "Exporta tus elementos desde %1 y guarda el archivo."
+
+#~ msgid "In Proton Pass, open Settings → Export and save the file."
+#~ msgstr "En Proton Pass, abre Ajustes → Exportar y guarda el archivo."
+
+#, kde-format
+#~ msgid ""
+#~ "For now you can only import from %1. If you use another one, create your "
+#~ "vault and import later."
+#~ msgstr ""
+#~ "Por ahora solo se puede importar desde %1. Si usas otro, crea tu bóveda e "
+#~ "impórtalas más adelante."
+
+#, kde-format
+#~ msgid ""
+#~ "Did you change computers? First import the private key that protects the "
+#~ "backup; without it, the backup cannot be recovered."
+#~ msgstr ""
+#~ "¿Cambiaste de equipo? Importa primero la clave privada que protege la "
+#~ "copia; sin ella no se puede recuperar."
+
+#~ msgctxt "@info choosing a passphrase"
+#~ msgid "You will need it to open your passwords."
+#~ msgstr "La necesitarás para abrir tus contraseñas."
+
+#~ msgctxt "@info choosing a passphrase"
+#~ msgid "You will need it to use the key."
+#~ msgstr "La necesitarás para usar la clave."
+
+#, kde-format
+#~ msgid "Your vault opens with the key on your phone, so pair it first."
+#~ msgstr ""
+#~ "Tu bóveda se abre con la clave del teléfono, así que primero vincúlalo."
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Use a Backup from Another Computer…"
+#~ msgstr "Usar una copia de otro equipo…"
+
+#, kde-format
+#~ msgctxt "@title"
+#~ msgid "Which key will open your vault?"
+#~ msgstr "¿Qué clave abrirá tu bóveda?"
+
+#, kde-format
+#~ msgctxt "@action:button which key opens the vault"
+#~ msgid "One I Already Have"
+#~ msgstr "Una que ya tengo"
+
+#, kde-format
+#~ msgctxt "@title"
+#~ msgid "Choose your key"
+#~ msgstr "Elige tu clave"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Restore Backup…"
+#~ msgstr "Restaurar copia de seguridad…"
+
+#, kde-format
+#~ msgctxt "@action:button"
+#~ msgid "Create New Vault"
+#~ msgstr "Crear nueva bóveda"
+
+#, kde-format
+#~ msgid "Passwords and notes encrypted with OpenPGP, only on your computer."
+#~ msgstr "Contraseñas y notas cifradas con OpenPGP, solo en tu equipo."
+
+#, kde-format
 #~ msgid ""
 #~ "If it is off on the phone, turn it on in Linked devices > this computer."
 #~ msgstr ""
@@ -9876,10 +10317,6 @@ msgstr ""
 #~ msgstr "Desvincular"
 
 #, kde-format
-#~ msgid "This item type cannot be shown."
-#~ msgstr "No se puede mostrar este tipo de elemento."
-
-#, kde-format
 #~ msgid ""
 #~ "There are no previous versions yet. They are kept when you update this "
 #~ "login's data."
@@ -9913,11 +10350,6 @@ msgstr ""
 #~ msgctxt "@info:placeholder"
 #~ msgid "For example: Personal email"
 #~ msgstr "Por ejemplo: correo personal"
-
-#, kde-format
-#~ msgctxt "@label drop target"
-#~ msgid "Move to top level"
-#~ msgstr "Mover al nivel principal"
 
 #, kde-format
 #~ msgid ""
