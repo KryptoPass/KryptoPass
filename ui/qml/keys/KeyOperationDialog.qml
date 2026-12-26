@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtCore
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import QtQuick.Dialogs as Dialogs
@@ -22,7 +23,6 @@ Controls.Dialog {
     property bool privateMaterialAvailable: false
     property string filePath: ""
     property bool submitted: false
-    property bool privateBackupConfirmed: false
     property bool consequenceConfirmed: false
     property Item dialogParent: Controls.Overlay.overlay
     property string operationError: ""
@@ -93,9 +93,9 @@ Controls.Dialog {
     readonly property bool controllerBusy: keyStore.controller.busy || keyStore.controller.operationBusy
     readonly property bool destructive: action === "revokeKey" || action === "revokeIdentity" || action === "revokeSubkey" || action === "delete"
     readonly property bool needsFile: action === "import" || action === "exportPublic" || action === "backupPrivate" || action === "prepareRevocation"
-    readonly property bool privateBackupReady: action !== "backupPrivate" || privateBackupConfirmed
+    readonly property bool savesPrivateKey: action === "backupPrivate"
     readonly property bool consequenceReady: !destructive || consequenceConfirmed
-    readonly property bool canSubmit: !controllerBusy && !submitted && !completionMessage && fingerprintReady() && privateBackupReady && consequenceReady && operationInputsReady()
+    readonly property bool canSubmit: !controllerBusy && !submitted && !completionMessage && fingerprintReady() && (!savesPrivateKey || keyNotice.understood) && consequenceReady && operationInputsReady()
     property string completionMessage: ""
     property string completedFingerprint: ""
     /// Use preselected the next time "addSubkey" opens; consumed by `openFor`.
@@ -109,6 +109,8 @@ Controls.Dialog {
     height: Math.min(implicitHeight, parent ? parent.height - Kirigami.Units.gridUnit * 4 : 640)
     modal: true
     closePolicy: Controls.Popup.NoAutoClose
+    leftPadding: Kirigami.Units.largeSpacing
+    rightPadding: Kirigami.Units.largeSpacing
     title: titleForAction()
     Controls.Overlay.modal: Rectangle {
         color: "#80000000"
@@ -197,7 +199,7 @@ Controls.Dialog {
             import: KI18n.i18nc("@title:window", "Import OpenPGP Key"),
             exportPublic: KI18n.i18nc("@title:window", "Export Public Key"),
             copyPublic: KI18n.i18nc("@action", "Copy Public Key"),
-            backupPrivate: KI18n.i18nc("@title:window", "Back Up Private Key"),
+            backupPrivate: KI18n.i18nc("@title:window", "Save Private Key"),
             passphrase: KI18n.i18nc("@title:window", "Change Passphrase"),
             expiry: KI18n.i18nc("@title:window", "Change Expiry"),
             addIdentity: KI18n.i18nc("@action", "Add UID"),
@@ -221,7 +223,7 @@ Controls.Dialog {
             import: KI18n.i18nc("@action:button", "Import Key"),
             exportPublic: KI18n.i18nc("@action:button", "Export Public"),
             copyPublic: KI18n.i18nc("@action:button", "Copy Public"),
-            backupPrivate: KI18n.i18nc("@action:button", "Save Private Backup"),
+            backupPrivate: KI18n.i18nc("@action:button", "Save Key…"),
             passphrase: KI18n.i18nc("@action:button", "Open Secure Dialog"),
             expiry: KI18n.i18nc("@action:button", "Save Expiry"),
             addIdentity: KI18n.i18nc("@action", "Add UID"),
@@ -285,7 +287,8 @@ Controls.Dialog {
         privateMaterialAvailable = !!sourceKey?.hasSecret;
         filePath = "";
         submitted = false;
-        privateBackupConfirmed = false;
+        if (savesPrivateKey)
+            keyNotice.show(fingerprint);
         consequenceConfirmed = false;
         completionMessage = "";
         completedFingerprint = "";
@@ -441,7 +444,7 @@ Controls.Dialog {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                visible: !!(dialog.fingerprint || fingerprintField.text) && dialog.action !== "create" && dialog.action !== "import"
+                visible: !!(dialog.fingerprint || fingerprintField.text) && dialog.action !== "create" && dialog.action !== "import" && !dialog.savesPrivateKey
                 text: KI18n.i18n("Full fingerprint: %1", dialog.requestFingerprint())
                 textFormat: Text.PlainText
                 font: Kirigami.Theme.fixedWidthFont
@@ -508,19 +511,11 @@ Controls.Dialog {
                 text: KI18n.i18n("The full public key will be exported, including its identities and public subkeys.")
                 wrapMode: Text.Wrap
             }
-            Controls.Label {
+            PrivateKeyNotice {
+                id: keyNotice
                 Layout.fillWidth: true
-                visible: dialog.action === "backupPrivate"
-                text: KI18n.i18n("The file will contain private key material. It keeps GnuPG's current protection; if the key has no passphrase, the backup will not be protected by one either. Store it somewhere private.")
-                wrapMode: Text.Wrap
-            }
-            Controls.CheckBox {
-                id: privateBackupCheck
-                visible: dialog.action === "backupPrivate"
-                enabled: !dialog.controllerBusy
-                checked: dialog.privateBackupConfirmed
-                text: KI18n.i18nc("@option:check", "I understand that the file contains private material and keeps the key's current protection")
-                onToggled: dialog.privateBackupConfirmed = checked
+                visible: dialog.savesPrivateKey && !dialog.completionMessage
+                keyStore: dialog.keyStore
             }
             Controls.Label {
                 Layout.fillWidth: true
@@ -707,12 +702,9 @@ Controls.Dialog {
                     event.acceptProposedAction();
                     dialog.filePath = url;
                 }
-                Rectangle {
+                DropFrame {
                     anchors.fill: parent
-                    radius: Kirigami.Units.cornerRadius
-                    color: importFileDrop.containsDrag ? Qt.alpha(Kirigami.Theme.highlightColor, 0.1) : "transparent"
-                    border.width: 1
-                    border.color: importFileDrop.containsDrag ? Kirigami.Theme.highlightColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.25)
+                    active: importFileDrop.containsDrag
                 }
                 ColumnLayout {
                     anchors.centerIn: parent
@@ -785,7 +777,7 @@ Controls.Dialog {
             }
             Controls.Label {
                 Layout.fillWidth: true
-                visible: dialog.needsFile && dialog.action !== "import"
+                visible: dialog.needsFile && dialog.action !== "import" && !dialog.savesPrivateKey
                 text: dialog.filePath ? dialog.filePath : KI18n.i18n("No file chosen.")
                 textFormat: Text.PlainText
                 color: dialog.filePath ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
@@ -793,7 +785,7 @@ Controls.Dialog {
             }
             Controls.Button {
                 Layout.alignment: Qt.AlignLeft
-                visible: dialog.needsFile && dialog.action !== "import"
+                visible: dialog.needsFile && dialog.action !== "import" && !dialog.savesPrivateKey
                 enabled: !dialog.controllerBusy
                 text: KI18n.i18nc("@action:button", "Choose Destination…")
                 icon.name: "document-save-as"
@@ -830,21 +822,44 @@ Controls.Dialog {
         return KI18n.i18n("%1 of key %2 will be deleted from the local keyring.", material, fingerprint);
     }
 
-    footer: Controls.DialogButtonBox {
-        Controls.Button {
-            text: dialog.action === "import" && dialog.completionMessage ? KI18n.i18nc("@action:button", "Continue") : dialog.completionMessage ? KI18n.i18nc("@action:button", "Close") : KI18n.i18nc("@action:button", "Cancel")
-            highlighted: dialog.action === "import" && dialog.completionMessage
-            enabled: !dialog.controllerBusy
-            Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
-            onClicked: dialog.reject()
-        }
-        Controls.Button {
-            visible: !dialog.completionMessage
-            text: dialog.operationButtonText()
-            icon.name: dialog.destructive ? "dialog-warning" : "dialog-ok"
-            enabled: dialog.canSubmit
-            Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ActionRole
-            onClicked: dialog.submit()
+    footer: Controls.Pane {
+        padding: Kirigami.Units.largeSpacing
+        background: null
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.largeSpacing
+            Item {
+                Layout.fillWidth: true
+            }
+            Controls.Button {
+                id: closeButton
+                text: dialog.action === "import" && dialog.completionMessage ? KI18n.i18nc("@action:button", "Continue") : dialog.completionMessage ? KI18n.i18nc("@action:button", "Close") : KI18n.i18nc("@action:button", "Cancel")
+                highlighted: dialog.action === "import" && dialog.completionMessage
+                enabled: !dialog.controllerBusy
+                onClicked: dialog.reject()
+            }
+            Controls.Button {
+                visible: dialog.destructive && !dialog.completionMessage
+                text: dialog.operationButtonText()
+                icon.name: "dialog-warning"
+                enabled: dialog.canSubmit
+                onClicked: dialog.submit()
+            }
+            AccentButton {
+                Layout.preferredHeight: closeButton.implicitHeight
+                visible: !dialog.destructive && !dialog.completionMessage
+                text: dialog.operationButtonText()
+                icon.name: dialog.savesPrivateKey ? "document-save" : "dialog-ok"
+                // The private key asks where to save only at the end.
+                enabled: dialog.savesPrivateKey ? keyNotice.understood && !dialog.controllerBusy && !dialog.submitted : dialog.canSubmit
+                onClicked: {
+                    if (!dialog.savesPrivateKey) {
+                        dialog.submit();
+                        return;
+                    }
+                    fileDialog.selectedFile = StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/" + keyNotice.suggestedName();
+                    fileDialog.open();
+                }
+            }
         }
     }
 
@@ -855,7 +870,7 @@ Controls.Dialog {
 
     Dialogs.FileDialog {
         id: fileDialog
-        title: dialog.action === "import" ? KI18n.i18nc("@title:window", "Select OpenPGP Key to Import") : KI18n.i18nc("@title:window", "Choose OpenPGP File Destination")
+        title: dialog.action === "import" ? KI18n.i18nc("@title:window", "Select OpenPGP Key to Import") : dialog.savesPrivateKey ? KI18n.i18nc("@title:window", "Save Private Key") : KI18n.i18nc("@title:window", "Choose OpenPGP File Destination")
         fileMode: dialog.action === "import" ? Dialogs.FileDialog.OpenFile : Dialogs.FileDialog.SaveFile
         defaultSuffix: dialog.action === "backupPrivate" ? "gpg" : "asc"
         nameFilters: [KI18n.i18n("OpenPGP files (*.asc *.gpg *.pgp *.key)"), KI18n.i18n("All files (*)")]
@@ -864,6 +879,8 @@ Controls.Dialog {
             if (dialog.action === "import") {
                 dialog.submit();
                 dialog.open();
+            } else if (dialog.savesPrivateKey) {
+                dialog.submit();
             }
         }
         onRejected: {

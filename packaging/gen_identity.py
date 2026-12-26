@@ -35,4 +35,7 @@ write_if_changed("app_id", meta["app-id"])
 resources = ET.Element("RCC")
 group = ET.SubElement(resources, "qresource", prefix="/" + meta["app-id"].replace(".", "/"))
 ET.SubElement(group, "file", alias="icon.svg").text = str(ROOT / f"packaging/icons/{meta['app-id']}.svg")
+# Icons of our own, for what the theme lacks.
+for icon in sorted((ROOT / "ui/icons").glob("*.svg")):
+    ET.SubElement(group, "file", alias=f"icons/{icon.name}").text = str(icon)
 write_if_changed("app_resources.qrc", ET.tostring(resources, encoding="unicode"))

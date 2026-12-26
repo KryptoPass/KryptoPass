@@ -164,11 +164,11 @@
 <title>Crear una copia</title>
 <para><menuchoice><guimenu>Archivo</guimenu><guimenuitem>Crear copia de seguridad…</guimenuitem></menuchoice> guarda un archivo <filename>.kpb</filename> cifrado con toda la bóveda actual, incluidos nombres y carpetas.</para>
 <procedure>
-<step><para>Elige dónde guardar el archivo, preferiblemente fuera de este equipo.</para></step>
-<step><para>Comprueba en <guilabel>Cifrar con</guilabel> qué claves podrán abrir la copia.</para></step>
-<step><para>Pulsa <guibutton>Crear copia</guibutton>. Al terminar, <guibutton>Mostrar en la carpeta</guibutton> abre el gestor de archivos sobre la copia.</para></step>
+<step><para>Comprueba qué clave podrá abrir la copia. Con <guibutton>Cambiar…</guibutton> puedes elegir otra o varias.</para></step>
+<step><para>Pulsa <guibutton>Guardar copia…</guibutton> y elige dónde, preferiblemente en un USB o fuera de este equipo.</para></step>
+<step><para>Al terminar, <guibutton>Mostrar en la carpeta</guibutton> abre el gestor de archivos sobre la copia.</para></step>
 </procedure>
-<important><para>La copia no incluye tus claves privadas. Guárdalas aparte con <guibutton>Respaldar clave privada…</guibutton>; sin ellas no podrás restaurar la copia en otro equipo.</para></important>
+<important><para>La copia no incluye tus claves privadas. Guárdalas aparte con <guibutton>Guardar también tu clave privada</guibutton>; sin ellas no podrás restaurar la copia en otro equipo. El archivo conserva la frase de contraseña de la clave, si la tiene.</para></important>
 </sect1>
 <sect1 id="backup-restore">
 <title>Restaurar una copia</title>

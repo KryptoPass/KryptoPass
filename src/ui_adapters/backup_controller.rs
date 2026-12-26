@@ -6,10 +6,12 @@ use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QUrl};
 
 use crate::backup::{
-    BackupPublishOutcome, RestoreFailure, export_backup, parse_selected_recipients, restore_backup,
+    BackupPublishOutcome, RestoreFailure, export_backup, inspect_backup, parse_selected_recipients,
+    restore_backup,
 };
 use crate::infrastructure::GnuPgOpenPgp;
 use crate::storage::paths as app_paths;
+use kryptopass_openpgp::Recipients;
 
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -42,13 +44,26 @@ pub mod qobject {
         #[cxx_name = "restoreBackup"]
         fn restore_backup(self: Pin<&mut Self>, input: &QUrl, output: &QUrl);
 
+        /// Reads who can open a backup, without decrypting it. Answers with
+        /// `backupInspected` and the same `request`.
+        #[qinvokable]
+        #[cxx_name = "inspectBackup"]
+        fn inspect_backup(self: Pin<&mut Self>, input: &QUrl, request: i32);
+
+        /// `result` is JSON: `state` ("encrypted", "notEncrypted", "unknown" or
+        /// "unreadable"), `bytes`, `recipients` (key IDs) and `hidden`.
+        #[qsignal]
+        #[cxx_name = "backupInspected"]
+        fn backup_inspected(self: Pin<&mut Self>, request: i32, result: &QString);
+
         #[qinvokable]
         #[cxx_name = "restoreManagedBackup"]
         fn restore_managed_backup(self: Pin<&mut Self>, input: &QUrl);
 
+        /// Without `durable`, `status` says that the disk did not confirm the write.
         #[qsignal]
         #[cxx_name = "backupExported"]
-        fn backup_exported(self: Pin<&mut Self>, path: &QUrl);
+        fn backup_exported(self: Pin<&mut Self>, path: &QUrl, durable: bool);
 
         #[qsignal]
         #[cxx_name = "backupRestored"]
@@ -107,14 +122,26 @@ impl qobject::BackupController {
                 controller.as_mut().set_busy(false);
                 match result {
                     Ok((outcome, path)) => {
+                        let durable = matches!(outcome, BackupPublishOutcome::Durable);
                         controller.as_mut().set_status(publish_status(outcome));
                         let url = path_to_url(&path);
-                        controller.as_mut().backup_exported(&url);
+                        controller.as_mut().backup_exported(&url, durable);
                     }
                     Err(_) => controller
                         .as_mut()
                         .fail(i18n!("The backup could not be saved. Check that you can write to the chosen folder and that the selected keys are still available.")),
                 }
+            },
+        );
+    }
+
+    pub fn inspect_backup(self: Pin<&mut Self>, input: &QUrl, request: i32) {
+        let path = local_path(input);
+        crate::qt::jobs::run_blocking(
+            self.qt_thread(),
+            move || inspection(path.as_deref()),
+            move |controller, result| {
+                controller.backup_inspected(request, &QString::from(result.to_string()));
             },
         );
     }
@@ -194,6 +221,23 @@ impl qobject::BackupController {
     }
 }
 
+fn inspection(path: Option<&Path>) -> serde_json::Value {
+    let Some(Ok(found)) = path.map(inspect_backup) else {
+        return serde_json::json!({"state": "unreadable"});
+    };
+    let (state, ids, hidden) = match found.recipients {
+        Some(Recipients::Keys { ids, hidden }) => ("encrypted", ids, hidden),
+        Some(Recipients::None) => ("notEncrypted", Vec::new(), false),
+        None => ("unknown", Vec::new(), false),
+    };
+    serde_json::json!({
+        "state": state,
+        "bytes": found.bytes,
+        "recipients": ids,
+        "hidden": hidden,
+    })
+}
+
 fn local_path(url: &QUrl) -> Option<PathBuf> {
     if !url.is_valid() || !url.is_local_file() || url.has_query() || url.has_fragment() {
         return None;
@@ -224,7 +268,7 @@ fn restore_error_message(error: &anyhow::Error) -> String {
             "The new vault could not be created. Check the available space and try the restore again."
         ),
         Some(RestoreFailure::Decryption) => i18n!(
-            "The backup could not be decrypted. You need the private key of someone with access to it. Check that it is imported and try again; if GnuPG asks for a passphrase, enter it in its window. The file may also be damaged."
+            "The backup could not be decrypted. You need the private key of someone with access to it. Check that it is imported and try again; enter your passphrase if you are asked for it. The file may also be damaged."
         ),
         Some(RestoreFailure::InvalidBackup) => i18n!(
             "The decrypted file is not a compatible KryptoPass backup or is damaged. Select another backup or try a newer version of KryptoPass."

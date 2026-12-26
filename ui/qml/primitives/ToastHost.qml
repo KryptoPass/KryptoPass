@@ -11,6 +11,8 @@ Item {
     property string message: ""
     property string severity: "info"
     property int timeoutMs: 3500
+    /// Optional button of the message.
+    property var action: null
     property bool closing: false
     readonly property int enterDuration: Math.min(160, Kirigami.Units.shortDuration)
     readonly property int exitDuration: Math.min(120, Kirigami.Units.shortDuration)
@@ -19,13 +21,14 @@ Item {
     width: 0
     height: 0
 
-    function show(messageText, messageSeverity, durationMs) {
+    function show(messageText, messageSeverity, durationMs, messageAction) {
         const nextMessage = String(messageText || "");
         if (!nextMessage.trim()) {
             close();
             return;
         }
         message = nextMessage;
+        action = messageAction || null;
         severity = String(messageSeverity || "info").toLowerCase();
         const defaultDuration = severity === "success" ? 1800 : 3500;
         const duration = durationMs === undefined ? defaultDuration : Number(durationMs);
@@ -119,6 +122,7 @@ Item {
                 anchors.fill: parent
                 plainText: root.message
                 type: root.messageType
+                actions: root.action ? [root.action] : []
                 visible: true
                 showCloseButton: false
                 rightPadding: closeButton.implicitWidth + Kirigami.Units.smallSpacing

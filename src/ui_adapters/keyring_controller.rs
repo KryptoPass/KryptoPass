@@ -90,6 +90,17 @@ pub mod qobject {
         #[cxx_name = "clearOperationError"]
         fn clear_operation_error(self: Pin<&mut Self>);
 
+        /// Finds out whether the private part of a key has a passphrase. Answers
+        /// with `protectionChecked`.
+        #[qinvokable]
+        #[cxx_name = "checkProtection"]
+        fn check_protection(self: Pin<&mut Self>, fingerprint: &QString);
+
+        /// `protection` is "passphrase", "nothing" or "unknown".
+        #[qsignal]
+        #[cxx_name = "protectionChecked"]
+        fn protection_checked(self: Pin<&mut Self>, fingerprint: &QString, protection: &QString);
+
         #[qsignal]
         #[cxx_name = "operationFinished"]
         fn operation_finished(self: Pin<&mut Self>, fingerprint: &QString, message: &QString);
@@ -493,6 +504,23 @@ impl qobject::KeyringController {
                         controller.as_mut().fail_operation(message);
                     }
                 }
+            },
+        );
+    }
+
+    pub fn check_protection(self: Pin<&mut Self>, fingerprint: &QString) {
+        let fingerprint = fingerprint.to_string();
+        crate::qt::jobs::run_blocking(
+            self.qt_thread(),
+            move || {
+                let protection = crate::keyring::commands::private_key_protection(&fingerprint);
+                (fingerprint, protection)
+            },
+            move |controller, (fingerprint, protection)| {
+                controller.protection_checked(
+                    &QString::from(fingerprint),
+                    &QString::from(protection.as_str()),
+                );
             },
         );
     }

@@ -356,8 +356,8 @@ Controls.ApplicationWindow {
             closeMessageTimer.restart();
         }
     }
-    function notify(message, severity, timeoutMs) {
-        toastHost.show(message, severity, timeoutMs);
+    function notify(message, severity, timeoutMs, action) {
+        toastHost.show(message, severity, timeoutMs, action);
     }
     /// Whether the application may end now. If not, it asks about unsaved changes, which
     /// ends in `approveWindowClose`, or says what is in the way.
@@ -781,8 +781,9 @@ Controls.ApplicationWindow {
         id: showBackupInFolderAction
         controller: shell
         actionId: "showBackupInFolder"
-        enabled: backupWindow.opened && !backupWindow.busy && backupWindow.exportMode && !!backupWindow.completedExportPath.toString()
-        onTriggered: shell.showInFolder(backupWindow.completedExportPath)
+        property url path: ""
+        enabled: !root.viewsLocked && !!path.toString()
+        onTriggered: shell.showInFolder(path)
     }
     DesktopAction {
         id: copyFingerprint
@@ -1561,10 +1562,10 @@ Controls.ApplicationWindow {
         }
     }
     FirstRunScreen {
-        anchors.fill: parent
         id: firstRun
         devicesHost: devicesWindow
         importer: importController
+        anchors.fill: parent
         z: 11
         visible: store.controller.setupRequired
         keyStore: keys
@@ -1574,12 +1575,12 @@ Controls.ApplicationWindow {
         onSetupFinished: function (vaultKey) {
             root.applySection(false);
             store.controller.completeSetup(vaultKey);
-            if (!store.controller.setupRequired && store.controller.locked)
             if (store.controller.setupRequired)
                 return;
             setupImport.request = importRequest;
             root.syncDeviceWhenOpen = phoneId;
             root.continueSetup();
+            if (!store.controller.setupRequired && store.controller.locked)
                 root.requestLock();
         }
     }
@@ -1675,7 +1676,6 @@ Controls.ApplicationWindow {
     Backend.ImportController {
         id: importController
     }
-    ImportWindow {
     SetupImport {
         id: setupImport
         controller: importController
@@ -1687,6 +1687,7 @@ Controls.ApplicationWindow {
         }
         onFailed: request => importWindow.prepareWith(request.importerId, request.url)
     }
+    ImportWindow {
         id: importWindow
         transientParent: root
         controller: importController
@@ -1701,7 +1702,11 @@ Controls.ApplicationWindow {
         keyStore: keys
         primaryKey: store.controller.primaryKey
         hasVault: !store.controller.setupRequired
-        showInFolderAction: showBackupInFolderAction
+        itemCount: store.count("all")
+        onExported: function (path, warning) {
+            showBackupInFolderAction.path = path;
+            root.notify(warning || KI18n.i18n("Backup saved"), warning ? "warning" : "success", warning ? 0 : 8000, showBackupInFolderAction);
+        }
         onOpenVaultRequested: function (path) {
             Qt.callLater(function () {
                 root.requestActiveVault(path);

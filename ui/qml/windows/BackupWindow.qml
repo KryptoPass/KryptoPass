@@ -15,31 +15,54 @@ Controls.ApplicationWindow {
     /// Vault primary key, preselected when it can still encrypt.
     property string primaryKey: ""
     property bool hasVault: false
-    property var showInFolderAction: null
+    /// Items shown as what the backup keeps.
+    property int itemCount: 0
     readonly property bool opened: visible
     readonly property bool busy: backend.busy || keyStore.controller.operationBusy
     property bool exportMode: true
     property url inputPath: ""
-    property url outputPath: ""
-    property url completedExportPath: ""
-    property bool completed: false
     property bool keysExpanded: false
     property var selectedFingerprints: []
     readonly property var availableKeys: keyStore.entries.filter(key => key.statusCode === "valid" && key.canEncrypt)
-    readonly property bool hasPrivateKeys: keyStore.entries.some(key => key.hasSecret)
     readonly property var selectedKeys: availableKeys.filter(key => selectedFingerprints.includes(key.id))
     readonly property var selectedPrivateKeys: selectedKeys.filter(key => key.hasSecret)
     readonly property bool eligibleSelection: selectedFingerprints.length > 0 && selectedFingerprints.every(fingerprint => availableKeys.some(key => key.id === fingerprint))
-    readonly property bool ready: exportMode ? !!outputPath.toString() && eligibleSelection : !!inputPath.toString()
+    readonly property bool ready: exportMode ? eligibleSelection : restoreState === "ready"
+    /// What the header of the chosen backup says; null while it is being read.
+    property var inspection: null
+    property int inspectionRequest: 0
+    /// Key IDs of the encryption subkeys whose private part is on this computer.
+    readonly property var localKeyIds: keyStore.entries.filter(key => key.hasSecret).reduce((parts, key) => parts.concat(key.subkeys), []).filter(part => part.canEncrypt && part.location !== "public").map(part => keyIdOf(part.fingerprint))
+    readonly property string restoreState: {
+        if (!inputPath.toString())
+            return "empty";
+        if (!inspection)
+            return "checking";
+        if (inspection.state === "unreadable" || inspection.state === "notEncrypted")
+            return inspection.state;
+        // When the recipients are not known, only trying to open it can tell.
+        if (inspection.state === "unknown" || inspection.hidden || keyDetected)
+            return "ready";
+        return keyStore.controller.busy ? "checking" : "missingKey";
+    }
+    readonly property bool keyDetected: !!inspection && (inspection.recipients || []).some(id => localKeyIds.includes(id))
+    readonly property real exportMargin: Kirigami.Units.largeSpacing * 2
+    readonly property real cardPadding: Kirigami.Units.largeSpacing * 1.5
+    /// The page of the private key covers the export.
+    readonly property bool privateKeyShown: pages.currentItem === privateKeyPage
+    /// This window asked for the key operation in progress.
+    property bool savingKey: false
     signal openVaultRequested(url path)
+    /// `warning` is empty unless the disk did not confirm the write.
+    signal exported(url path, string warning)
 
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowCloseButtonHint
     modality: Qt.WindowModal
     width: Kirigami.Units.gridUnit * 30
     height: Kirigami.Units.gridUnit * 30
     minimumWidth: Kirigami.Units.gridUnit * 24
-    minimumHeight: Kirigami.Units.gridUnit * 18
-    title: exportMode ? KI18n.i18nc("@title:window", "Export Backup") : KI18n.i18nc("@title:window", "Restore Backup")
+    minimumHeight: Kirigami.Units.gridUnit * 12
+    title: privateKeyShown ? KI18n.i18nc("@title:window", "Save Private Key") : exportMode ? KI18n.i18nc("@title:window", "Export Backup") : KI18n.i18nc("@title:window", "Restore Backup")
 
     function prepare(exporting) {
         if (busy)
@@ -49,11 +72,11 @@ Controls.ApplicationWindow {
             requestActivate();
             return;
         }
+        pages.pop(null, Controls.StackView.Immediate);
+        toast.close();
         exportMode = exporting;
         inputPath = "";
-        outputPath = "";
-        completedExportPath = "";
-        completed = false;
+        inspection = null;
         keysExpanded = false;
         const primary = availableKeys.find(key => key.id.toUpperCase() === primaryKey.toUpperCase());
         const ownKeys = availableKeys.filter(key => key.hasSecret);
@@ -61,7 +84,8 @@ Controls.ApplicationWindow {
         if (exporting && selectedFingerprints.length === 0)
             keysExpanded = true;
         backend.clearError();
-        restoreKeyNotice.visible = !exporting;
+        width = Kirigami.Units.gridUnit * (exporting ? 33 : 30);
+        height = exporting ? exportHeight() : Kirigami.Units.gridUnit * 30;
         if (!visible) {
             x = screen.virtualX + Math.round((screen.width - width) / 2);
             y = screen.virtualY + Math.round((screen.height - height) / 2);
@@ -69,6 +93,34 @@ Controls.ApplicationWindow {
         show();
         raise();
         requestActivate();
+    }
+    /// The export has nothing to fill a tall window with, so the window fits it.
+    function exportHeight() {
+        const page = privateKeyShown ? privateKeyContent.implicitHeight : content.implicitHeight;
+        return Math.min(screen.height * 0.85, Math.ceil(page + footer.implicitHeight));
+    }
+    function suggestedName() {
+        return "KryptoPass_" + Qt.formatDate(new Date(), "yyyy-MM-dd") + ".kpb";
+    }
+    function toggleKey(id) {
+        selectedFingerprints = selectedFingerprints.includes(id) ? selectedFingerprints.filter(fingerprint => fingerprint !== id) : selectedFingerprints.concat(id);
+        backend.clearError();
+    }
+    function showPrivateKey() {
+        keyStore.controller.clearOperationError();
+        keyNotice.show(selectedPrivateKeys[0].id);
+        pages.push(privateKeyPage);
+        height = exportHeight();
+    }
+    function leavePrivateKey() {
+        if (busy)
+            return;
+        pages.pop();
+        height = exportHeight();
+    }
+    function choosePrivateKeyFile() {
+        privateKeyDialog.selectedFile = privateKeyDialog.currentFolder + "/" + keyNotice.suggestedName();
+        privateKeyDialog.open();
     }
     function openForExport() {
         prepare(true);
@@ -79,11 +131,24 @@ Controls.ApplicationWindow {
     function openForRestoreFile(path) {
         prepare(false);
         if (opened)
-            inputPath = path;
+            chooseRestoreFile(path);
     }
 
     function displayPath(path) {
         return decodeURIComponent(path.toString().replace(/^file:\/\//, ""));
+    }
+
+    /// The 16 digits OpenPGP messages name a key by: the last of a v4
+    /// fingerprint, the first of the longer ones.
+    function keyIdOf(fingerprint) {
+        const value = (fingerprint || "").toUpperCase();
+        return value.length > 40 ? value.slice(0, 16) : value.slice(-16);
+    }
+
+    function missingKeyText() {
+        const ids = inspection?.recipients || [];
+        const names = ids.slice(0, 3).map(id => keyStore.wording.shortId(id)).join(", ");
+        return ids.length > 1 ? KI18n.i18nc("@info %1 is a list of key IDs", "To open this backup you need to import one of its private keys (%1).", names) : KI18n.i18nc("@info %1 is a key ID", "To open this backup you need to import its private key (%1).", names);
     }
 
     function fileName(path) {
@@ -99,7 +164,9 @@ Controls.ApplicationWindow {
         if (busy)
             return;
         inputPath = url;
+        inspection = null;
         backend.clearError();
+        backend.inspectBackup(inputPath, ++inspectionRequest);
     }
 
     /// First local file of a drop. On Wayland, Qt can hand back the portal
@@ -126,10 +193,12 @@ Controls.ApplicationWindow {
     function submit() {
         if (!ready || busy)
             return;
-        if (exportMode)
-            backend.exportBackup(outputPath, JSON.stringify(selectedFingerprints));
-        else
+        if (exportMode) {
+            destinationDialog.selectedFile = destinationDialog.currentFolder + "/" + suggestedName();
+            destinationDialog.open();
+        } else {
             backend.restoreManagedBackup(inputPath);
+        }
     }
 
     onClosing: function (event) {
@@ -140,15 +209,20 @@ Controls.ApplicationWindow {
         if (!visible) {
             sourceDialog.close();
             destinationDialog.close();
-            completedExportPath = "";
+            privateKeyDialog.close();
         }
     }
 
     Backend.BackupController {
         id: backend
-        onBackupExported: function (path) {
-            dialog.completedExportPath = path;
-            dialog.completed = true;
+        onBackupExported: function (path, durable) {
+            dialog.close();
+            dialog.exported(path, durable ? "" : backend.status);
+        }
+        onBackupInspected: function (request, result) {
+            // A file chosen afterwards makes the older answer useless.
+            if (request === dialog.inspectionRequest)
+                dialog.inspection = JSON.parse(result);
         }
         onBackupRestored: function (path) {
             dialog.close();
@@ -161,19 +235,78 @@ Controls.ApplicationWindow {
         keyStore: dialog.keyStore
     }
 
+    // Follows what appears or goes away, such as the list of keys.
+    Connections {
+        target: dialog.privateKeyShown ? privateKeyContent : content
+        function onImplicitHeightChanged() {
+            if (dialog.visible && dialog.exportMode)
+                dialog.height = dialog.exportHeight();
+        }
+    }
+    Connections {
+        target: dialog.keyStore.controller
+        enabled: dialog.savingKey
+        function onOperationFinished(fingerprint, message) {
+            dialog.savingKey = false;
+            const warning = dialog.keyStore.controller.operationError;
+            dialog.leavePrivateKey();
+            toast.show(warning || message.trim(), warning ? "warning" : "success", 8000);
+        }
+        function onOperationFailed(message) {
+            dialog.savingKey = false;
+        }
+    }
+    ToastHost {
+        id: toast
+        overlayItem: dialog.Controls.Overlay.overlay
+    }
+
     Shortcut {
         sequences: [StandardKey.Cancel]
-        enabled: dialog.visible && !dialog.busy && !keyRecovery.opened && !sourceDialog.visible && !destinationDialog.visible
-        onActivated: dialog.close()
+        enabled: dialog.visible && !dialog.busy && !keyRecovery.opened && !sourceDialog.visible && !destinationDialog.visible && !privateKeyDialog.visible
+        onActivated: dialog.privateKeyShown ? dialog.leavePrivateKey() : dialog.close()
+    }
+
+    Controls.StackView {
+        id: pages
+        anchors.fill: parent
+        initialItem: scroll
     }
 
     Controls.ScrollView {
-        id: scroll
-        anchors.fill: parent
+        id: privateKeyPage
+        visible: false
         contentWidth: availableWidth
         clip: true
 
         ColumnLayout {
+            id: privateKeyContent
+            width: privateKeyPage.availableWidth
+            spacing: 0
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                Layout.margins: dialog.exportMargin
+                Layout.bottomMargin: 0
+                visible: !!text
+                type: Kirigami.MessageType.Error
+                text: dialog.privateKeyShown ? dialog.keyStore.controller.operationError : ""
+            }
+            PrivateKeyNotice {
+                id: keyNotice
+                Layout.fillWidth: true
+                Layout.margins: dialog.exportMargin
+                keyStore: dialog.keyStore
+            }
+        }
+    }
+
+    Controls.ScrollView {
+        id: scroll
+        contentWidth: availableWidth
+        clip: true
+
+        ColumnLayout {
+            id: content
             width: scroll.availableWidth
             height: Math.max(scroll.availableHeight, implicitHeight)
             spacing: Kirigami.Units.smallSpacing
@@ -186,164 +319,134 @@ Controls.ApplicationWindow {
                 text: backend.errorMessage
             }
 
-            // Export: where the file goes.
-            Kirigami.ListSectionHeader {
+            // Export: what is saved and who can open it.
+            Controls.Label {
                 Layout.fillWidth: true
-                visible: dialog.exportMode && !dialog.completed
-                text: KI18n.i18nc("@title:group", "Destination")
+                Layout.margins: dialog.exportMargin
+                visible: dialog.exportMode
+                text: KI18n.i18n("Save an encrypted copy of your vault. If you can, keep it on a USB drive or another computer.")
+                wrapMode: Text.Wrap
             }
-            RowLayout {
+            Rectangle {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
-                Layout.rightMargin: Kirigami.Units.smallSpacing
-                visible: dialog.exportMode && !dialog.completed
-                spacing: Kirigami.Units.largeSpacing
-                Kirigami.Icon {
-                    source: "document-save"
-                    implicitWidth: Kirigami.Units.iconSizes.medium
-                    implicitHeight: Kirigami.Units.iconSizes.medium
-                }
+                Layout.leftMargin: dialog.exportMargin
+                Layout.rightMargin: dialog.exportMargin
+                visible: dialog.exportMode
+                implicitHeight: card.implicitHeight
+                radius: Kirigami.Units.cornerRadius
+                color: "transparent"
+                border.width: 1
+                border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.25)
                 ColumnLayout {
-                    Layout.fillWidth: true
+                    id: card
+                    width: parent.width
                     spacing: 0
-                    Controls.Label {
-                        Layout.fillWidth: true
-                        text: dialog.outputPath.toString() ? dialog.fileName(dialog.outputPath) : KI18n.i18n("No destination")
-                        textFormat: Text.PlainText
-                        font.weight: Font.DemiBold
-                        elide: Text.ElideMiddle
+                    CardRow {
+                        iconName: "object-locked-symbolic"
+                        title: KI18n.i18nc("@label what the backup keeps", "Your whole vault")
+                        detail: KI18n.i18np("%1 item", "%1 items", dialog.itemCount) + " · " + KI18n.i18nc("@info %1 is a file extension", "%1 file", ".kpb")
                     }
-                    Controls.Label {
+                    Kirigami.Separator {
                         Layout.fillWidth: true
-                        text: dialog.outputPath.toString() ? dialog.displayPath(dialog.outputPath) : KI18n.i18n("Choose a folder outside this computer if you can")
-                        textFormat: Text.PlainText
-                        color: Kirigami.Theme.disabledTextColor
-                        elide: Text.ElideMiddle
                     }
-                }
-                Controls.Button {
-                    visible: !dialog.outputPath.toString()
-                    text: KI18n.i18nc("@action:button", "Choose…")
-                    icon.name: "document-save-as"
-                    enabled: !dialog.busy
-                    onClicked: destinationDialog.open()
-                }
-                Controls.ToolButton {
-                    visible: !!dialog.outputPath.toString()
-                    text: KI18n.i18nc("@action:button", "Change…")
-                    icon.name: "document-save-as"
-                    enabled: !dialog.busy
-                    onClicked: destinationDialog.open()
-                }
-            }
-
-            Kirigami.ListSectionHeader {
-                Layout.fillWidth: true
-                visible: dialog.exportMode && !dialog.completed
-                text: KI18n.i18nc("@title:group", "Encrypt with")
-            }
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
-                Layout.rightMargin: Kirigami.Units.smallSpacing
-                visible: dialog.exportMode && !dialog.completed && !dialog.keysExpanded
-                spacing: Kirigami.Units.largeSpacing
-                Kirigami.Icon {
-                    source: "view-certificate"
-                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                    implicitHeight: Kirigami.Units.iconSizes.smallMedium
-                }
-                Controls.Label {
-                    Layout.fillWidth: true
-                    text: dialog.selectedKeys.map(key => dialog.keyName(key)).join(", ")
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                }
-                Controls.ToolButton {
-                    text: KI18n.i18nc("@action:button", "Change…")
-                    icon.name: "document-edit"
-                    enabled: !dialog.busy
-                    onClicked: dialog.keysExpanded = true
-                }
-            }
-            Repeater {
-                model: dialog.exportMode && !dialog.completed && dialog.keysExpanded ? dialog.availableKeys : []
-                delegate: Controls.CheckDelegate {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    text: dialog.keyName(modelData)
-                    enabled: !dialog.busy
-                    checked: dialog.selectedFingerprints.includes(modelData.id)
-                    Accessible.description: modelData.id
-                    onToggled: {
-                        const selected = dialog.selectedFingerprints.filter(fingerprint => fingerprint !== modelData.id);
-                        if (checked)
-                            selected.push(modelData.id);
-                        dialog.selectedFingerprints = selected;
-                        backend.clearError();
+                    CardRow {
+                        id: keyRow
+                        iconName: "view-certificate"
+                        title: dialog.selectedKeys.map(key => dialog.keyName(key)).join(", ") || KI18n.i18n("Choose who can open the backup")
+                        detail: {
+                            const chosen = dialog.selectedKeys;
+                            if (chosen.length > 1)
+                                return KI18n.i18np("%1 key can open it", "%1 keys can open it", chosen.length);
+                            if (chosen.length === 0)
+                                return "";
+                            return [dialog.keyStore.wording.shortId(chosen[0].id), dialog.keyStore.wording.algorithm(chosen[0].subkeys?.[0]?.algorithm)].filter(part => !!part).join(" · ");
+                        }
+                        Controls.Button {
+                            visible: dialog.availableKeys.length > 0
+                            text: dialog.keysExpanded ? KI18n.i18nc("@action:button", "Done") : KI18n.i18nc("@action:button", "Change…")
+                            enabled: !dialog.busy && (!dialog.keysExpanded || dialog.eligibleSelection)
+                            onClicked: dialog.keysExpanded = !dialog.keysExpanded
+                        }
+                    }
+                    KeyChoiceList {
+                        Layout.fillWidth: true
+                        Layout.leftMargin: dialog.cardPadding
+                        Layout.rightMargin: dialog.cardPadding
+                        Layout.bottomMargin: dialog.cardPadding
+                        visible: dialog.keysExpanded && dialog.availableKeys.length > 0
+                        enabled: !dialog.busy
+                        multiple: true
+                        keys: dialog.availableKeys
+                        wording: dialog.keyStore.wording
+                        selectedIds: dialog.selectedFingerprints
+                        onPicked: id => dialog.toggleKey(id)
                     }
                 }
             }
             Controls.Label {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
-                Layout.rightMargin: Kirigami.Units.largeSpacing
-                visible: dialog.exportMode && !dialog.completed && dialog.availableKeys.length === 0
+                Layout.margins: dialog.exportMargin
+                visible: dialog.exportMode && dialog.availableKeys.length === 0
                 text: dialog.keyStore.controller.busy ? KI18n.i18nc("@info:progress", "Looking for your keys…") : KI18n.i18n("There are no valid keys to encrypt with. Create or import a key from Keys and try again.")
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor
             }
+            // Apart from the card above, which only lists what the backup keeps.
+            Controls.AbstractButton {
+                id: privateKeyRow
+                Layout.fillWidth: true
+                Layout.leftMargin: dialog.exportMargin
+                Layout.rightMargin: dialog.exportMargin
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                Layout.bottomMargin: dialog.exportMargin
+                visible: dialog.exportMode && dialog.eligibleSelection && dialog.selectedPrivateKeys.length > 0
+                enabled: !dialog.busy && !dialog.keyStore.controller.busy
+                hoverEnabled: true
+                padding: dialog.cardPadding
+                text: KI18n.i18nc("@action:button", "Save Your Private Key Too")
+                Accessible.name: text
+                Accessible.description: privateKeyInfo.detail
+                onClicked: dialog.showPrivateKey()
+                background: Rectangle {
+                    radius: Kirigami.Units.cornerRadius
+                    color: Qt.alpha(Kirigami.Theme.textColor, privateKeyRow.down ? 0.12 : privateKeyRow.hovered ? 0.06 : 0)
+                    border.width: 1
+                    border.color: privateKeyRow.visualFocus ? Kirigami.Theme.focusColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.25)
+                }
+                contentItem: CardRow {
+                    id: privateKeyInfo
+                    iconName: "qrc:/org/kryptopass/desktop/icons/key-symbolic.svg"
+                    title: privateKeyRow.text
+                    detail: KI18n.i18n("This backup does not include it; you will need it to restore on another computer.")
+                    Kirigami.Icon {
+                        source: "go-next-symbolic"
+                        isMask: true
+                        color: Kirigami.Theme.disabledTextColor
+                        implicitWidth: Kirigami.Units.iconSizes.small
+                        implicitHeight: Kirigami.Units.iconSizes.small
+                    }
+                }
+            }
+            // Nobody here could open it: this one stays loud.
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
-                Layout.rightMargin: Kirigami.Units.largeSpacing
-                Layout.topMargin: Kirigami.Units.largeSpacing
-                visible: dialog.exportMode && !dialog.completed && dialog.eligibleSelection
-                type: dialog.selectedPrivateKeys.length > 0 ? Kirigami.MessageType.Information : Kirigami.MessageType.Warning
-                text: dialog.selectedPrivateKeys.length > 0 ? KI18n.i18n("The backup does not include your private keys. Keep them separately so you can restore it on another computer.") : KI18n.i18n("You do not have the private key of the chosen keys here. To restore, you will need to import it or use the computer where it is.")
-                actions: [
-                    Kirigami.Action {
-                        visible: dialog.selectedPrivateKeys.length > 0
-                        text: KI18n.i18nc("@action:button", "Back Up Private Key…")
-                        icon.name: "document-save-as"
-                        enabled: !dialog.busy && !dialog.keyStore.controller.busy
-                        onTriggered: keyRecovery.openFor("backupPrivate", dialog.selectedPrivateKeys[0].id)
-                    }
-                ]
+                Layout.margins: dialog.exportMargin
+                visible: dialog.exportMode && dialog.eligibleSelection && dialog.selectedPrivateKeys.length === 0
+                type: Kirigami.MessageType.Warning
+                text: KI18n.i18n("You do not have the private key of the chosen keys here. To restore, you will need to import it or use the computer where it is.")
             }
 
             // Restore: which file.
-            Kirigami.InlineMessage {
-                id: restoreKeyNotice
-                Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
-                Layout.rightMargin: Kirigami.Units.largeSpacing
-                Layout.topMargin: Kirigami.Units.largeSpacing
-                Layout.bottomMargin: Kirigami.Units.smallSpacing
-                visible: !dialog.exportMode
-                type: dialog.hasPrivateKeys ? Kirigami.MessageType.Information : Kirigami.MessageType.Warning
-                icon.name: dialog.hasPrivateKeys ? "dialog-information" : "dialog-warning"
-                showCloseButton: dialog.hasPrivateKeys
-                text: KI18n.i18n("Did you change computers? First import the private key that protects the backup; without it, the backup cannot be recovered.")
-                actions: [
-                    Kirigami.Action {
-                        text: KI18n.i18nc("@action:button", "Import Private Key…")
-                        icon.name: "view-certificate-import"
-                        enabled: !dialog.busy && !dialog.keyStore.controller.busy
-                        onTriggered: keyRecovery.openFor("import")
-                    }
-                ]
-            }
-
             DropArea {
                 id: drop
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
-                Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.topMargin: Kirigami.Units.largeSpacing
                 Layout.bottomMargin: Kirigami.Units.smallSpacing
-                Layout.fillHeight: true
-                implicitHeight: emptyFile.implicitHeight + Kirigami.Units.gridUnit * 2
+                // A chosen file is a card; another one can still be dropped on it.
+                Layout.fillHeight: dialog.restoreState === "empty"
+                implicitHeight: dialog.restoreState === "empty" ? emptyFile.implicitHeight + Kirigami.Units.gridUnit * 2 : chosenFile.implicitHeight + Kirigami.Units.largeSpacing * 4
                 visible: !dialog.exportMode
                 enabled: !dialog.busy
                 onEntered: function (drag) {
@@ -361,8 +464,14 @@ Controls.ApplicationWindow {
                     event.acceptProposedAction();
                     dialog.chooseRestoreFile(url);
                 }
+                DropFrame {
+                    anchors.fill: parent
+                    visible: dialog.restoreState === "empty"
+                    active: drop.containsDrag
+                }
                 Rectangle {
                     anchors.fill: parent
+                    visible: dialog.restoreState !== "empty"
                     radius: Kirigami.Units.cornerRadius
                     color: drop.containsDrag ? Qt.alpha(Kirigami.Theme.highlightColor, 0.1) : "transparent"
                     border.width: 1
@@ -383,7 +492,7 @@ Controls.ApplicationWindow {
                     Controls.Label {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
-                        text: KI18n.i18n("Drop a KryptoPass backup here")
+                        text: KI18n.i18n("Drop your backup here")
                         wrapMode: Text.Wrap
                     }
                     Controls.Label {
@@ -403,8 +512,9 @@ Controls.ApplicationWindow {
                     }
                 }
                 RowLayout {
+                    id: chosenFile
                     anchors.centerIn: parent
-                    width: parent.width - Kirigami.Units.gridUnit * 2
+                    width: parent.width - Kirigami.Units.largeSpacing * 4
                     visible: !!dialog.inputPath.toString()
                     spacing: Kirigami.Units.largeSpacing
                     Kirigami.Icon {
@@ -425,10 +535,29 @@ Controls.ApplicationWindow {
                         }
                         Controls.Label {
                             Layout.fillWidth: true
-                            text: dialog.displayPath(dialog.inputPath)
+                            visible: text.length > 0
+                            text: dialog.inspection?.bytes !== undefined ? Qt.locale().formattedDataSize(dialog.inspection.bytes) : ""
                             textFormat: Text.PlainText
                             color: Kirigami.Theme.disabledTextColor
-                            elide: Text.ElideMiddle
+                        }
+                        RowLayout {
+                            Layout.topMargin: Kirigami.Units.smallSpacing
+                            visible: dialog.keyDetected || dialog.restoreState === "checking"
+                            spacing: Kirigami.Units.smallSpacing
+                            Kirigami.Icon {
+                                visible: dialog.keyDetected
+                                source: "checkmark"
+                                color: Kirigami.Theme.positiveTextColor
+                                isMask: true
+                                implicitWidth: Kirigami.Units.iconSizes.small
+                                implicitHeight: Kirigami.Units.iconSizes.small
+                            }
+                            Controls.Label {
+                                Layout.fillWidth: true
+                                text: dialog.keyDetected ? KI18n.i18nc("@info backup status", "Key found · ready to restore") : KI18n.i18nc("@info:progress", "Checking the backup…")
+                                color: dialog.keyDetected ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.disabledTextColor
+                                elide: Text.ElideRight
+                            }
                         }
                     }
                     Controls.Button {
@@ -440,28 +569,46 @@ Controls.ApplicationWindow {
                 }
             }
 
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing
+                Layout.rightMargin: Kirigami.Units.largeSpacing
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                visible: !dialog.exportMode && dialog.restoreState === "missingKey"
+                type: Kirigami.MessageType.Warning
+                text: dialog.missingKeyText()
+                actions: [
+                    Kirigami.Action {
+                        text: KI18n.i18nc("@action:button", "Import Private Key…")
+                        icon.name: "view-certificate-import"
+                        enabled: !dialog.busy && !dialog.keyStore.controller.busy
+                        onTriggered: keyRecovery.openFor("import")
+                    }
+                ]
+            }
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.largeSpacing
+                Layout.rightMargin: Kirigami.Units.largeSpacing
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                visible: !dialog.exportMode && (dialog.restoreState === "notEncrypted" || dialog.restoreState === "unreadable")
+                type: Kirigami.MessageType.Error
+                text: dialog.restoreState === "notEncrypted" ? KI18n.i18n("This file is not a KryptoPass backup. Choose another one.") : KI18n.i18n("This file cannot be read. Check that it is still there and choose it again.")
+            }
+
             Controls.Label {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.largeSpacing
                 Layout.rightMargin: Kirigami.Units.largeSpacing
                 Layout.topMargin: Kirigami.Units.smallSpacing
                 visible: !dialog.exportMode
-                text: dialog.hasVault ? KI18n.i18n("The backup is restored without overwriting the current vault.") : KI18n.i18n("A new vault will be created from this backup, and GnuPG will ask for your private key's passphrase.")
+                text: dialog.hasVault ? KI18n.i18n("The backup is restored without overwriting the current vault.") : KI18n.i18n("A new vault will be created from this backup, and the system will ask for your passphrase to open it.")
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.Wrap
             }
-            Kirigami.PlaceholderMessage {
-                Layout.fillWidth: true
-                Layout.topMargin: Kirigami.Units.gridUnit * 3
-                visible: dialog.exportMode && dialog.completed
-                icon.name: "dialog-ok-apply"
-                text: KI18n.i18nc("@title", "Backup saved")
-                explanation: dialog.displayPath(dialog.completedExportPath)
-                helpfulAction: dialog.showInFolderAction
-            }
-
             Item {
-                Layout.preferredHeight: Kirigami.Units.largeSpacing
+                Layout.preferredHeight: dialog.exportMode ? 0 : Kirigami.Units.largeSpacing
+                Layout.fillHeight: dialog.exportMode || dialog.restoreState !== "empty"
             }
         }
     }
@@ -471,6 +618,13 @@ Controls.ApplicationWindow {
         RowLayout {
             anchors.fill: parent
             spacing: Kirigami.Units.largeSpacing
+            Controls.Button {
+                visible: dialog.privateKeyShown
+                text: KI18n.i18nc("@action:button", "Back")
+                icon.name: "go-previous"
+                enabled: !dialog.busy
+                onClicked: dialog.leavePrivateKey()
+            }
             Controls.BusyIndicator {
                 running: backend.busy
                 visible: running
@@ -489,17 +643,28 @@ Controls.ApplicationWindow {
                 Layout.fillWidth: true
             }
             Controls.Button {
-                text: dialog.completed ? KI18n.i18nc("@action:button", "Close") : KI18n.i18nc("@action:button", "Cancel")
-                icon.name: dialog.completed ? "dialog-close" : "dialog-cancel"
+                id: closeButton
+                visible: !dialog.privateKeyShown
+                text: KI18n.i18nc("@action:button", "Cancel")
+                icon.name: "dialog-cancel"
                 enabled: !dialog.busy
                 onClicked: dialog.close()
             }
-            Controls.Button {
-                visible: !dialog.completed
-                text: dialog.exportMode ? KI18n.i18nc("@action:button", "Create Backup") : KI18n.i18nc("@action:button", "Restore and Open")
+            AccentButton {
+                Layout.preferredHeight: closeButton.implicitHeight
+                visible: !dialog.privateKeyShown
+                text: dialog.exportMode ? KI18n.i18nc("@action:button", "Save Backup…") : KI18n.i18nc("@action:button", "Restore and Open")
                 icon.name: dialog.exportMode ? "document-save" : "document-revert"
                 enabled: dialog.ready && !dialog.busy
                 onClicked: dialog.submit()
+            }
+            AccentButton {
+                Layout.preferredHeight: closeButton.implicitHeight
+                visible: dialog.privateKeyShown
+                text: KI18n.i18nc("@action:button", "Save Key…")
+                icon.name: "document-save"
+                enabled: keyNotice.understood && !dialog.busy && !dialog.keyStore.controller.busy
+                onClicked: dialog.choosePrivateKeyFile()
             }
         }
     }
@@ -520,8 +685,25 @@ Controls.ApplicationWindow {
         defaultSuffix: "kpb"
         nameFilters: [KI18n.i18n("Encrypted KryptoPass backup (*.kpb)")]
         onAccepted: {
-            dialog.outputPath = selectedFile;
             backend.clearError();
+            backend.exportBackup(selectedFile, JSON.stringify(dialog.selectedFingerprints));
+        }
+    }
+    Dialogs.FileDialog {
+        id: privateKeyDialog
+        title: KI18n.i18nc("@title:window", "Save Private Key")
+        fileMode: Dialogs.FileDialog.SaveFile
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
+        defaultSuffix: "gpg"
+        nameFilters: [KI18n.i18n("OpenPGP files (*.asc *.gpg *.pgp *.key)"), KI18n.i18n("All files (*)")]
+        onAccepted: {
+            dialog.keyStore.controller.clearOperationError();
+            dialog.savingKey = true;
+            dialog.keyStore.controller.runOperation(JSON.stringify({
+                action: "backupPrivate",
+                fingerprint: keyNotice.fingerprint,
+                path: selectedFile.toString()
+            }));
         }
     }
 }

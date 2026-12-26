@@ -10,6 +10,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed=packaging/gen_identity.py");
     println!("cargo:rerun-if-changed=packaging/metadata.py");
     println!("cargo:rerun-if-changed=packaging/icons");
+    println!("cargo:rerun-if-changed=ui/icons");
     println!("cargo:rerun-if-changed=po");
     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_SYSTEM_TRAY");
     let generated = PathBuf::from(env::var_os("OUT_DIR").ok_or("Cargo OUT_DIR is missing")?);
