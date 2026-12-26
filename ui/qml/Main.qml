@@ -115,7 +115,8 @@ Controls.ApplicationWindow {
         transientParent: root
         controller: deviceController
         keyStore: keys
-        vaultLocked: store.controller.locked
+        vaultLocked: root.viewsLocked
+        receivingKey: firstRun.receivingFromPhone
         Component.onCompleted: {
             if (shell.launchDevices)
                 open();
@@ -227,6 +228,24 @@ Controls.ApplicationWindow {
     function unlockVault() {
         // The selection opens once GnuPG confirms access (onLockedChanged).
         store.controller.unlockVault();
+    }
+    /// The phone the key came from in the first run: Sync starts with it once the new
+    /// vault is open. An import waits in `setupImport`.
+    property string syncDeviceWhenOpen: ""
+    function continueSetup() {
+        if (store.controller.locked)
+            return;
+        if (syncDeviceWhenOpen.length > 0) {
+            const deviceId = syncDeviceWhenOpen;
+            syncDeviceWhenOpen = "";
+            console.info("First run: turning Sync on with the phone the key came from");
+            deviceController.enableVaultSync(deviceId, store.controller.primaryKey);
+            // Its page says what is left to do on the phone.
+            devicesWindow.open();
+            devicesWindow.openDevice({
+                deviceId: deviceId
+            });
+        }
     }
     /// Shows the window, which may be in the tray, before asking or explaining something.
     function revealWindow() {
@@ -572,6 +591,7 @@ Controls.ApplicationWindow {
                 console.info("Key transfer cancel from vault locked");
                 deviceController.cancelSyntheticKeyTransfer();
             } else {
+                root.continueSetup();
                 if (!root.keysMode)
                     store.controller.selectEntry(store.selectedId);
                 if (root.afterUnlock !== Window.AutomaticVisibility)
@@ -625,6 +645,7 @@ Controls.ApplicationWindow {
             root.pendingOperationId = "";
             secureClipboard.clearOwned();
             importWindow.clearSensitiveState();
+            setupImport.interrupt();
             editor.closeAndClear();
             if (folderEditor.opened)
                 folderEditor.clearAndClose();
@@ -1541,6 +1562,9 @@ Controls.ApplicationWindow {
     }
     FirstRunScreen {
         anchors.fill: parent
+        id: firstRun
+        devicesHost: devicesWindow
+        importer: importController
         z: 11
         visible: store.controller.setupRequired
         keyStore: keys
@@ -1551,6 +1575,11 @@ Controls.ApplicationWindow {
             root.applySection(false);
             store.controller.completeSetup(vaultKey);
             if (!store.controller.setupRequired && store.controller.locked)
+            if (store.controller.setupRequired)
+                return;
+            setupImport.request = importRequest;
+            root.syncDeviceWhenOpen = phoneId;
+            root.continueSetup();
                 root.requestLock();
         }
     }
@@ -1647,6 +1676,17 @@ Controls.ApplicationWindow {
         id: importController
     }
     ImportWindow {
+    SetupImport {
+        id: setupImport
+        controller: importController
+        vaultReady: !store.controller.setupRequired && !store.controller.locked && !store.controller.busy
+        vaultKey: store.controller.primaryKey
+        onFinished: function (request) {
+            const added = KI18n.i18np("%1 item imported.", "%1 items imported.", request.items);
+            root.notify(added + " " + KI18n.i18n("Delete the exported file: it has all your passwords."), "success", 15000);
+        }
+        onFailed: request => importWindow.prepareWith(request.importerId, request.url)
+    }
         id: importWindow
         transientParent: root
         controller: importController

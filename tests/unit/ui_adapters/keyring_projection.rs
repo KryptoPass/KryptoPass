@@ -51,6 +51,7 @@ fn subkey(fingerprint: &str) -> SubkeyInfo {
     SubkeyInfo {
         fingerprint: Some(self::fingerprint(fingerprint)),
         algorithm: "rsa".into(),
+        created_at: None,
         expires_at: None,
         can_encrypt: false,
         can_sign: false,

@@ -264,16 +264,23 @@ i18n-check:
 i18n-new-language language:
     python3 tools/i18n.py new-language {{ language }}
 
-# Valida el manual DocBook con el DTD de KDocTools (paquete kdoctools).
+# Valida el manual DocBook (paquete kdoctools) y que cada importador tenga su tutorial.
 [group('Textos y documentación')]
 handbook:
     checkXML6 doc/index.docbook
+    python3 tools/check_importers.py
+
+# Dibuja las ilustraciones del manual con el Chromium indicado (requiere Pillow).
+[group('Textos y documentación')]
+handbook-illustrations browser:
+    python3 doc/illustrations/render.py {{ quote(browser) }}
 
 # Enlaza el manual en el perfil del usuario para que F1 lo abra con `just run`.
 [group('Textos y documentación')]
 install-dev-handbook:
     mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/doc/HTML/es/{{ app_id }}"
     ln -sfn {{ quote(justfile_directory() / "doc/index.docbook") }} "${XDG_DATA_HOME:-$HOME/.local/share}/doc/HTML/es/{{ app_id }}/index.docbook"
+    ln -sfn {{ quote(justfile_directory() / "doc") }}/*.png "${XDG_DATA_HOME:-$HOME/.local/share}/doc/HTML/es/{{ app_id }}/"
 
 # Captura con bóveda y configuración temporales, sin datos del usuario.
 [group('Textos y documentación')]
@@ -313,13 +320,6 @@ install prefix=(home_directory() / ".local"):
     cmake --build {{ quote(target_dir / "cmake") }}
     cmake --install {{ quote(target_dir / "cmake") }}
 
-# Quita exactamente lo que instaló el último `just install`.
-[group('Empaquetado y distribución')]
-uninstall:
-    cmake --build {{ quote(target_dir / "cmake") }} --target uninstall
-
-#
-# Integraciones
 # Instala en ~/.local lo mismo que `just install`, pero con el build de desarrollo, que tarda mucho menos.
 [group('Empaquetado y distribución')]
 install-dev:
@@ -341,6 +341,13 @@ install-dev:
         echo "El widget cambió: systemctl --user restart plasma-plasmashell"
     fi
 
+# Quita exactamente lo que instaló el último `just install`.
+[group('Empaquetado y distribución')]
+uninstall:
+    cmake --build {{ quote(target_dir / "cmake") }} --target uninstall
+
+#
+# Integraciones
 #
 
 # Construye el pinentry de aprobaciones (docs/sin-revisar/aprobacion-desde-telefono.md).

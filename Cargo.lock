@@ -2229,6 +2229,7 @@ dependencies = [
 name = "kp-import"
 version = "0.1.0"
 dependencies = [
+ "kp-i18n",
  "kp-memsec",
  "serde",
  "serde_json",

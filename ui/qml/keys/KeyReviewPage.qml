@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kryptopass.desktop
 
 ColumnLayout {
     id: root
@@ -53,6 +54,7 @@ ColumnLayout {
         Layout.topMargin: Kirigami.Units.largeSpacing
 
         Controls.Button {
+            id: backButton
             text: KI18n.i18nc("@action:button", "Back")
             icon.name: "go-previous"
             enabled: !root.busy
@@ -61,11 +63,10 @@ ColumnLayout {
         Item {
             Layout.fillWidth: true
         }
-        Controls.Button {
+        ContinueButton {
             id: continueButton
+            Layout.preferredHeight: backButton.implicitHeight
             text: KI18n.i18nc("@action:button", "Continue")
-            icon.name: "go-next"
-            highlighted: true
             enabled: root.ready && !root.busy
             onClicked: root.accepted()
         }

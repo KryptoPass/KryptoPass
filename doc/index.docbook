@@ -181,13 +181,53 @@
 <chapter id="import">
 <title>Importar desde otro gestor</title>
 <para><menuchoice><guimenu>Archivo</guimenu><guimenuitem>Importar desde otro gestor…</guimenuitem></menuchoice> añade a la bóveda actual los datos exportados por otro gestor de contraseñas.</para>
+
+<!-- The first section of a chapter shares its page; the ones after it get their own,
+     which is what the links of the application open. Keep the managers after it. -->
+<sect1 id="import-steps">
+<title>Traer el archivo a &kryptopass;</title>
 <procedure>
 <step><para>Elige el gestor de origen.</para></step>
 <step><para>Suelta el archivo exportado en la ventana o búscalo con <guibutton>Examinar…</guibutton>.</para></step>
 <step><para>Revisa lo que se importará y las posibles coincidencias entre accesos. Los avisos naranjas indican datos que no llegarán a la bóveda; <guilabel>Detalles de la conversión</guilabel> explica cómo se adaptan los demás.</para></step>
 <step><para>Comprueba <guilabel>Cifrar con</guilabel> y pulsa <guibutton>Importar</guibutton>.</para></step>
 </procedure>
-<para>Gestores admitidos actualmente: Proton Pass (exportaciones <filename>.json</filename>, <filename>.zip</filename> y <filename>.pgp</filename>).</para>
+<para>Cómo conseguir el archivo, según tu gestor:</para>
+<itemizedlist>
+<listitem><para><link linkend="import-proton">Proton Pass</link></para></listitem>
+</itemizedlist>
+</sect1>
+
+<sect1 id="import-proton">
+<title>Exportar desde Proton Pass</title>
+<para>Usa la extensión del navegador, la aplicación web o la de escritorio. La aplicación móvil no permite exportar.</para>
+<procedure>
+<step><para>En el navegador, pulsa el icono de Proton Pass, junto a la barra de direcciones. Si usas la aplicación web o la de escritorio, ábrela.</para></step>
+<step><para>Abre el menú, el botón de las tres rayas de arriba a la izquierda.</para></step>
+<step><para>Elige <guimenuitem>Ajustes</guimenuitem>. En la aplicación web, los ajustes están en el engranaje de abajo a la izquierda.</para>
+<mediaobject>
+<imageobject><imagedata fileref="import-proton-menu.png" format="PNG" width="700"/></imageobject>
+<textobject><phrase>Navegador con Proton Pass abierto: 1, el icono de la extensión; 2, el botón del menú; 3, Ajustes</phrase></textobject>
+</mediaobject>
+</step>
+<step><para>Se abre la página de ajustes. Entra en la pestaña <guilabel>Exportar</guilabel>.</para>
+<mediaobject>
+<imageobject><imagedata fileref="import-proton-export.png" format="PNG" width="700"/></imageobject>
+<textobject><phrase>Ajustes de Proton Pass: 4, la pestaña Exportar; 5, el formato; 6, los archivos adjuntos; 7, el botón Exportar</phrase></textobject>
+</mediaobject>
+</step>
+<step><para>Elige el formato:</para>
+<itemizedlist>
+<listitem><para><guilabel>Cifrado con PGP (recomendado)</guilabel>: protege el archivo con la frase de contraseña que escribas. Recuérdala: &kryptopass; te la pedirá al importar.</para></listitem>
+<listitem><para><guilabel>Archivo ZIP</guilabel>: no pide frase, pero cualquiera que abra el archivo puede ver tus contraseñas.</para></listitem>
+</itemizedlist></step>
+<step><para>Deja desactivado <guilabel>Incluir archivos adjuntos</guilabel>: &kryptopass; no los importa.</para></step>
+<step><para>Pulsa <guibutton>Exportar</guibutton>. Si Proton lo pide, confirma con la contraseña de tu cuenta.</para></step>
+<step><para>Vuelve a &kryptopass; y suelta ahí el archivo, sin descomprimirlo. Lo encontrarás en tu carpeta de descargas.</para></step>
+</procedure>
+<important><para>Cuando termines de importar, borra el archivo exportado: contiene todas tus contraseñas.</para></important>
+<para>Instrucciones oficiales: <ulink url="https://proton.me/support/pass-export">How to export from Proton Pass</ulink>.</para>
+</sect1>
 </chapter>
 
 <chapter id="security">

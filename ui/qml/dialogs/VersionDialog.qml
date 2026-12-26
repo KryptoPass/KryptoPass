@@ -190,9 +190,8 @@ Controls.Dialog {
                     text: KI18n.i18n("Version %1 of %2", root.versionPosition + 1, root.versionCount)
                     color: Kirigami.Theme.disabledTextColor
                 }
-                Controls.Button {
+                ForwardButton {
                     text: KI18n.i18nc("@action:button", "Next")
-                    icon.name: "go-next"
                     flat: true
                     enabled: !!root.newerVersion
                     onClicked: root.openVersionRequested(root.newerVersion.index)

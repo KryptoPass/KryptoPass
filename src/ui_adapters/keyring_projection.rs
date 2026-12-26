@@ -124,6 +124,7 @@ fn subkey_record(subkey: &SubkeyInfo, is_primary: bool) -> Value {
         "canAuthenticate": subkey.can_authenticate,
         "canCertify": subkey.can_certify,
         "algorithm": subkey.algorithm,
+        "createdAt": subkey.created_at.and_then(|time| time.duration_since(UNIX_EPOCH).ok()).map(|age| age.as_secs()),
         "expiresAt": subkey.expires_at.and_then(|time| time.duration_since(UNIX_EPOCH).ok()).map(|age| age.as_secs()),
         "capabilities": capabilities(
             subkey.can_encrypt,

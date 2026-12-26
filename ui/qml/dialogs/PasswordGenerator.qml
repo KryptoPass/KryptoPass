@@ -118,7 +118,6 @@ Controls.Dialog {
             Accessible.name: KI18n.i18n("Excluded characters")
             placeholderText: KI18n.i18nc("@info:placeholder", "0O1l")
         }
-
     }
 
     footer: RowLayout {

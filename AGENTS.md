@@ -19,6 +19,9 @@ registra ahí antes de implementarlo en un lado. Lo pendiente está en
 anterior sin revisar, en `docs/sin-revisar/pendientes.md`. El historial de
 peticiones, en `docs/sin-revisar/historial-peticiones.md`.
 
+Antes de añadir o cambiar un importador, lee `docs/guia-importadores.md`: cada
+uno se entrega con su frase y su tutorial ilustrado.
+
 `experiments/` guarda prototipos. Ningún código de la app depende de ellos;
 algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
 `experiments/README.md`.

@@ -67,6 +67,7 @@ Rectangle {
             id: unlockButton
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: Kirigami.Units.largeSpacing
+            Layout.minimumWidth: Kirigami.Units.gridUnit * 14
             text: root.unlocking ? KI18n.i18nc("@info:progress", "Unlocking…") : KI18n.i18nc("@action:button", "Unlock")
             icon.name: "object-unlocked"
             highlighted: true

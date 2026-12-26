@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="proton.css"><script src="callout.js" defer></script>
+<style>
+.body{margin:0 28px;background:#28283a;padding:20px 24px 28px}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:24px;line-height:1.25}.av{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#7b73ff}.who small{font-size:12px}
+.tabs{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 10px;border-bottom:1px solid #46455c;color:#c2bfe0;font-weight:600;font-size:13.500px;margin-bottom:26px;white-space:nowrap}
+.tabs .on{position:relative;color:#fff;padding:5px 9px;display:flex;gap:8px;align-items:center}
+.card{border:1px solid #46455c;border-radius:10px;padding:18px 22px 24px;display:grid;gap:18px}h3{font-size:14px}.t{border-bottom:1px solid #46455c;padding-bottom:14px}
+.o{display:flex;align-items:center;gap:12px;height:32px}.rd{width:20px;height:20px;border:1.5px solid #8a87c9;border-radius:50%;display:grid;place-items:center;flex:none}
+.rd.on::after{content:"";width:10px;height:10px;border-radius:50%;background:#b8b3ff}
+.pick{padding:2px 12px;margin:10px -6px 0;position:relative;width:290px}
+.no{padding:0 12px;margin:9px -6px 0}
+.sw{width:42px;height:24px;border-radius:20px;border:1.5px solid #77759a;padding:2px;flex:none}.sw::after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:#85839c}
+.f{height:40px;border:1px solid #6b698a;border-radius:9px;background:#1d1c2b;display:flex;align-items:center;padding:0 14px;letter-spacing:4px;margin-top:8px}
+.b{height:42px;border-radius:9px;background:#b8b3ff;color:#1b1932;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px}
+</style>
+<div class="win"><div class="chrome"><div class="strip"><span class="tab"><svg class="logo" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb88f"/><stop offset=".45" stop-color="#7a4dff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient></defs><rect x="4" y="4" width="16" height="16" rx="4" transform="rotate(45 12 12)"/></svg> Proton Pass – Ajustes</span></div>
+<div class="addr"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="opacity:.45"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2m0-5v5h-5"/></svg><span class="url">Proton Pass: Free Password Manager</span><span class="ext"><svg class="logo" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb88f"/><stop offset=".45" stop-color="#7a4dff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient></defs><rect x="4" y="4" width="16" height="16" rx="4" transform="rotate(45 12 12)"/></svg></span><svg viewBox="0 0 24 24"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="3"/></svg></div></div>
+<div class="body"><div class="who"><span class="av">A</span><div><b>Ana Pérez</b><br><small>ana@example.org</small><br><small class="dim"><i>Mail Plus</i></small></div><div style="margin-left:auto;text-align:right">Mail Plus<br><u style="color:#b8b3ff">Actualizar</u></div></div>
+<div class="tabs"><span>General</span><span>Alias</span><span>Seguridad</span><span>Tokens de acceso</span><span>Importar</span><span class="on hit">Exportar<call-out n="4" to="down" style="position:absolute;left:50%;margin-left:-15px;bottom:36px"></call-out></span><span>Cuenta</span><span>Soporte</span></div>
+<div class="card"><h3 class="t">Exportar</h3>
+<div><h3>Formato de archivo</h3><div class="pick hit"><div class="o"><span class="rd on"></span>Cifrado con PGP (recomendado)</div><div class="o"><span class="rd"></span>Archivo ZIP</div><call-out n="5" to="left" style="position:absolute;left:298px;top:50%;margin-top:-15px"></call-out></div>
+<div class="no"><div class="o"><span class="rd"></span>CSV<span class="tag">KryptoPass no lo lee</span></div></div></div>
+<div class="o t" style="height:auto"><span class="sw"></span><div style="flex:none">Incluir archivos adjuntos<br><small class="dim">Si se activa, todos sus archivos se van a descargar al exportar.</small></div><call-out n="6" to="left"></call-out></div>
+<div><h3>Frase de contraseña</h3><small class="dim"><i>El archivo de exportación está cifrado con PGP y requiere una frase de contraseña segura.</i></small><div class="f">••••••••••••</div></div>
+<div class="b hit">Exportar</div><div style="text-align:center;margin:-10px 0 -14px"><call-out n="7" to="up"></call-out></div></div></div></div>

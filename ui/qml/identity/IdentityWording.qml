@@ -16,6 +16,18 @@ QtObject {
     function shortId(value) {
         return groupedFingerprint((value || "").slice(-8));
     }
+    /// "ed25519" or "rsa2048", as GnuPG names them, in the form the passphrase dialog uses.
+    function algorithm(name) {
+        const rsa = /^rsa(\d+)$/i.exec(name || "");
+        if (rsa)
+            return KI18n.i18nc("@info key type and size", "RSA · %1 bits", rsa[1]);
+        return (name || "").replace(/^(ed|cv)(?=\d)/, prefix => prefix === "ed" ? "Ed" : "Cv");
+    }
+    /// Type and creation date of a key component.
+    function keyFacts(component) {
+        const created = component?.createdAt ? new Date(component.createdAt * 1000).toLocaleDateString(Qt.locale(), "d MMM yyyy") : "";
+        return [algorithm(component?.algorithm), created].filter(part => !!part).join(" · ");
+    }
     function expiry(seconds) {
         return seconds ? KI18n.i18n("Expires on %1", dateText(seconds)) : KI18n.i18nc("@item:inlistbox key expiry", "Never expires");
     }

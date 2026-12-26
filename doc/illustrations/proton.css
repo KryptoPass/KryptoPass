@@ -1,0 +1,3 @@
+/* Proton Pass: its colors only. The rest is in shared.css. */
+.logo{fill:url(#g);stroke:none;width:20px;height:20px}
+.up{background:#b8b3ff;color:#1b1932;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:10px}

@@ -1,0 +1,24 @@
+/* Shared by every illustration of the handbook: whole windows with an invented account. */
+/* Breeze blue. The number is dark: white on it is hard to read. */
+:root{--mark:#3daee9}
+*{box-sizing:border-box;margin:0}
+body{width:860px;padding:14px;background:transparent;font:14px/1.35 "Noto Sans",sans-serif;color:#f1f0f7}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hit{outline:3px solid var(--mark);outline-offset:3px;border-radius:9px}
+.dim{color:#a5a3bb}
+/* Callouts: drawn by callout.js. */
+call-out{display:inline-flex;align-items:center;gap:1px;flex:none;z-index:5}
+call-out[to=down]{flex-direction:column}call-out[to=up]{flex-direction:column-reverse}call-out[to=left]{flex-direction:row-reverse}
+call-out b{display:grid;place-items:center;width:30px;height:30px;border:2px solid #fff;border-radius:50%;background:var(--mark);color:#0b1c27;font-size:14px;letter-spacing:0;box-shadow:0 1px 5px #0008}
+call-out svg{width:46px;height:20px}call-out[to=up] svg,call-out[to=down] svg{width:20px;height:34px}
+call-out .edge{stroke:#fff;stroke-width:6;fill:#fff}call-out .line{stroke:var(--mark);stroke-width:3.5}call-out .head{fill:var(--mark);stroke:none}
+/* What KryptoPass cannot read. */
+.tag{font-size:12px;color:#ffb4a8;border:1px solid #8a4a45;border-radius:20px;padding:1px 10px}
+/* Browser around it */
+.win{background:#201f30;border:1px solid #5a5a5f;border-radius:12px;overflow:hidden;position:relative}
+.chrome{background:#3b3b3e;color:#e6e6e8}
+.strip{display:flex;align-items:end;height:40px;padding:0 12px;background:#2a2a2d}
+.tab{background:#3b3b3e;border-radius:9px 9px 0 0;height:32px;display:flex;align-items:center;gap:9px;padding:0 16px;font-size:13px}
+.addr{display:flex;align-items:center;gap:14px;height:46px;padding:0 14px}
+.url{flex:1;height:32px;border-radius:16px;background:#242427;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;color:#c9c9ce;white-space:nowrap}
+.ext{display:grid;place-items:center;width:32px;height:32px;border-radius:8px}

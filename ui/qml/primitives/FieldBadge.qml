@@ -7,11 +7,13 @@ Rectangle {
     id: root
 
     property string text: ""
+    property color ink: Kirigami.Theme.neutralTextColor
+    property real fillOpacity: 0.15
 
     visible: text.length > 0
     implicitWidth: badgeLabel.implicitWidth + Kirigami.Units.smallSpacing * 2
     implicitHeight: badgeLabel.implicitHeight + 2
-    color: Qt.rgba(Kirigami.Theme.neutralTextColor.r, Kirigami.Theme.neutralTextColor.g, Kirigami.Theme.neutralTextColor.b, 0.15)
+    color: Qt.alpha(ink, fillOpacity)
     radius: height / 2
     Accessible.role: Accessible.StaticText
     Accessible.name: text
@@ -20,7 +22,7 @@ Rectangle {
         id: badgeLabel
         anchors.centerIn: parent
         text: root.text
-        color: Kirigami.Theme.neutralTextColor
+        color: root.ink
         font: Kirigami.Theme.smallFont
         Accessible.ignored: true
     }

@@ -64,6 +64,13 @@ Controls.ApplicationWindow {
         requestActivate();
     }
 
+    /// Opens on a file already chosen elsewhere, to review it here.
+    function prepareWith(importerId, url) {
+        prepare();
+        selectImporter(importerId);
+        chooseFile(url);
+    }
+
     function clearReview() {
         dialog.controller.reset();
         inputPath = "";

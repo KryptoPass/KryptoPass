@@ -13,6 +13,8 @@ Controls.ApplicationWindow {
     required property var keyStore
     // Desktop only exchanges changes with phones while its vault is unlocked.
     property bool vaultLocked: false
+    /// The first run waits for a phone's key, so a new pairing sends it none.
+    property bool receivingKey: false
     readonly property bool opened: visible
 
     signal copyRequested(string code)
@@ -485,7 +487,9 @@ Controls.ApplicationWindow {
             if (!dialog.pairingNew || deviceId.length === 0)
                 return;
             dialog.pairingNew = false;
-            if (dialog.visible && dialog.controller.vaultSyncPeers.indexOf(deviceId) < 0)
+            if (dialog.receivingKey)
+                dialog.close();
+            else if (dialog.visible && dialog.controller.vaultSyncPeers.indexOf(deviceId) < 0)
                 dialog.openSetup(deviceId);
         }
         function onAwaitingChanged() {

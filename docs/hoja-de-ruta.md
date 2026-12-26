@@ -61,6 +61,10 @@ Dispositivos:
    olvide allí. Falta avisarle cuando vuelva a conectarse.
 2. **Ficha del dispositivo** en el saludo de sesión, solo para mostrar: tipo,
    sistema, versión, huella corta, último contacto y última vía.
+3. **Vincular dos PC**: hoy Desktop solo muestra el QR y quien lo escanea es el
+   teléfono. Falta que un PC pueda unirse con el código de otro, enviarle la
+   clave y activar Sync, también desde la bienvenida («En KryptoPass, en otro
+   dispositivo»). Mientras tanto, allí se ofrece restaurar una copia.
 
 Lista de elementos:
 1. **Subtítulo con usuario o correo**, para distinguir elementos del mismo
@@ -102,7 +106,7 @@ Por decidir: texto junto a la nube de Sync («Sincronizado · 1 dispositivo»).
 ## P2. Salud de la bóveda y migración
 
 1. **Importadores**: Bitwarden, KeePass y el CSV de Chrome y Firefox (hoy solo
-   Proton). En Proton, convertir las notas «Auto-saved» en etiquetas.
+   Proton). Cada uno según [`guia-importadores.md`](guia-importadores.md). En Proton, convertir las notas «Auto-saved» en etiquetas.
 2. **Panel de salud local**: contraseñas débiles, repetidas y caducadas, sin
    red; consulta de filtraciones solo como opción. Lo útil de los experimentos
    pasa a Core con un plan aprobado.

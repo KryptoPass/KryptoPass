@@ -248,7 +248,7 @@ QtObject {
     // Clearing the search returns to the sidebar scope, so the next search starts
     // vault-wide again rather than silently stuck in the last folder.
     onQueryChanged: if (!query.trim())
-        searchScope = "all";
+        searchScope = "all"
     /// A locked vault lists nothing: the scope and selection wait for the unlock.
     function keepSelectionVisible() {
         if (navigatingToEntry || controller.locked)
