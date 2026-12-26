@@ -1,4 +1,4 @@
-use super::{Document, MAX_SOURCE_BYTES, RenderedDocument};
+use super::{Document, MAX_SOURCE_BYTES, RenderedDocument, TASK_DONE, TASK_PENDING};
 use std::error::Error;
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -102,7 +102,7 @@ fn assert_allowed_html(rendered: &RenderedDocument) -> TestResult {
                 .ok_or("HTML attribute without double quotes")?;
             let (value, rest) = rest.split_once('"').ok_or("Unterminated HTML attribute")?;
             let allowed: &[&str] = match name {
-                "a" => &["href", "style"],
+                "a" => &["href", "name", "style"],
                 "span" | "pre" => &["style"],
                 "table" => &["border", "cellspacing", "cellpadding", "style"],
                 "th" | "td" => &["align"],
@@ -114,6 +114,10 @@ fn assert_allowed_html(rendered: &RenderedDocument) -> TestResult {
                 "Forbidden attribute {attribute:?} on <{name}>"
             );
             match attribute {
+                "name" => assert!(
+                    ["kryptopass-task:done", "kryptopass-task:pending"].contains(&value),
+                    "Forbidden anchor name: {value:?}"
+                ),
                 "href" => {
                     let url = value.to_ascii_lowercase();
                     assert!(
@@ -765,8 +769,16 @@ fn gfm_tasks_tables_highlight_and_strikethrough_use_allowed_html() -> TestResult
         "~~REMOVED~~ ==MARKED **MARKED_STRONG**=="
     ))?;
     let rendered = document.render()?;
-    assert!(rendered.html.contains("<li>☐ PENDING_TASK</li>"));
-    assert!(rendered.html.contains("<li>☑ DONE_TASK</li>"));
+    assert!(
+        rendered
+            .html
+            .contains(&format!("<li>{TASK_PENDING}PENDING_TASK</li>"))
+    );
+    assert!(
+        rendered
+            .html
+            .contains(&format!("<li>{TASK_DONE}DONE_TASK</li>"))
+    );
     assert!(rendered.html.contains("<table "));
     assert!(rendered.html.contains("<thead>"));
     assert!(rendered.html.contains("<tbody>"));

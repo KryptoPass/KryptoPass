@@ -167,8 +167,11 @@ Controls.ScrollView {
     }
 
     component Chip: Rectangle {
+        id: chip
         required property string text
         required property string role
+        /// A dot in the color of the role, for a state.
+        property bool dot: false
         readonly property color tone: ({
                 certify: Kirigami.Theme.neutralTextColor,
                 sign: Kirigami.Theme.positiveTextColor,
@@ -177,16 +180,26 @@ Controls.ScrollView {
                 primary: Kirigami.Theme.highlightColor,
                 muted: Kirigami.Theme.disabledTextColor
             })[role] || Kirigami.Theme.textColor
-        implicitWidth: chipLabel.implicitWidth + Kirigami.Units.smallSpacing * 2
-        implicitHeight: chipLabel.implicitHeight + 4
+        implicitWidth: chipRow.implicitWidth + Kirigami.Units.smallSpacing * 2
+        implicitHeight: chipRow.implicitHeight + 4
         radius: Kirigami.Units.cornerRadius
         color: Qt.rgba(tone.r, tone.g, tone.b, 0.15)
         border.color: Qt.rgba(tone.r, tone.g, tone.b, 0.5)
-        Controls.Label {
-            id: chipLabel
+        RowLayout {
+            id: chipRow
             anchors.centerIn: parent
-            text: parent.text
-            font: Kirigami.Theme.smallFont
+            spacing: Kirigami.Units.smallSpacing
+            Rectangle {
+                visible: chip.dot
+                implicitWidth: Kirigami.Units.smallSpacing * 2
+                implicitHeight: implicitWidth
+                radius: width / 2
+                color: chip.tone
+            }
+            Controls.Label {
+                text: chip.text
+                font: Kirigami.Theme.smallFont
+            }
         }
     }
 
@@ -507,7 +520,8 @@ Controls.ScrollView {
                         Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing
                         Chip {
-                            text: "● " + (uidRow.modelData.validityCode === "ultimate" && root.selectedKey?.ownerTrust === "ultimate" ? KI18n.i18n("Validity and trust: Ultimate (own key)") : KI18n.i18n("GnuPG validity: %1", root.wording.validity(uidRow.modelData.validityCode)))
+                            dot: true
+                            text: uidRow.modelData.validityCode === "ultimate" && root.selectedKey?.ownerTrust === "ultimate" ? KI18n.i18n("Validity and trust: Ultimate (own key)") : KI18n.i18n("GnuPG validity: %1", root.wording.validity(uidRow.modelData.validityCode))
                             role: uidRow.trusted ? "sign" : uidRow.modelData.validityCode === "marginal" ? "certify" : "muted"
                         }
                         HelpButton {

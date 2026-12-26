@@ -18,6 +18,8 @@ Controls.Control {
     readonly property string selectedText: textView.selectedText
     readonly property real contentHeight: body.implicitHeight
     property var _spoilerPositions: ({})
+    /// Where each task's checkbox goes: `{position, done}`.
+    property var _tasks: []
     property int _layoutRevision: 0
     signal linkRequested(string link)
 
@@ -27,6 +29,23 @@ Controls.Control {
 
     function clearSelection() {
         textView.deselect();
+    }
+
+    function updateTasks() {
+        const tasks = [];
+        const plainText = textView.getText(0, textView.length);
+        const spaces = /\u2003\u2002/g;
+        let space;
+        while ((space = spaces.exec(plainText)) !== null) {
+            // The same spaces in the note's own text have no anchor.
+            const match = textView.getFormattedText(space.index, space.index + 2).match(/name="kryptopass-task:(done|pending)"/);
+            if (match)
+                tasks.push({
+                    position: space.index,
+                    done: match[1] === "done"
+                });
+        }
+        root._tasks = tasks;
     }
 
     function updateSpoilerPositions() {
@@ -122,12 +141,48 @@ Controls.Control {
             font: root.font
             Accessible.name: root.accessibleLabel
             onLinkActivated: link => root.document.activateLink(link)
-            onTextChanged: Qt.callLater(root.updateSpoilerPositions)
+            onTextChanged: {
+                Qt.callLater(root.updateSpoilerPositions);
+                Qt.callLater(root.updateTasks);
+            }
             onWidthChanged: ++root._layoutRevision
             onContentHeightChanged: ++root._layoutRevision
             onFontChanged: ++root._layoutRevision
             HoverHandler {
                 cursorShape: textView.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor
+            }
+            Repeater {
+                model: root._tasks
+                delegate: Rectangle {
+                    id: checkbox
+                    required property var modelData
+                    readonly property rect start: root.markerRectangle({
+                        position: modelData.position,
+                        length: 2
+                    }, root._layoutRevision)
+                    x: start.x
+                    y: start.y + Math.round((start.height - height) / 2)
+                    width: Math.round(start.height * 0.7)
+                    height: width
+                    radius: Math.round(width / 5)
+                    color: modelData.done ? Kirigami.Theme.highlightColor : "transparent"
+                    border.width: modelData.done ? 0 : 1
+                    border.color: Kirigami.Theme.disabledTextColor
+                    Accessible.role: Accessible.CheckBox
+                    Accessible.checked: modelData.done
+                    Accessible.name: modelData.done ? KI18n.i18nc("@info task in a note", "Done") : KI18n.i18nc("@info task in a note", "Pending")
+                    Kirigami.Icon {
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        visible: checkbox.modelData.done
+                        source: "checkmark-symbolic"
+                        fallback: "checkmark"
+                        isMask: true
+                        color: Kirigami.Theme.highlightedTextColor
+                        roundToIconSize: false
+                        Accessible.ignored: true
+                    }
+                }
             }
             Repeater {
                 model: root.spoilerActions

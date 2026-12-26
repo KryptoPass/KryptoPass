@@ -12,8 +12,22 @@ use std::{
     sync::atomic::{AtomicU64, Ordering},
 };
 
+macro_rules! task_space {
+    ($state:literal) => {
+        concat!(
+            "<a name=\"kryptopass-task:",
+            $state,
+            "\"><span style=\"white-space:pre\">&#x2003;&#x2002;</span></a>"
+        )
+    };
+}
+
 pub const MAX_SOURCE_BYTES: usize = 256 * 1024;
 const ACTION_SCHEME: &str = "kryptopass-spoiler:";
+/// Room for the checkbox that `MarkdownView` draws over a task. The anchor's name
+/// says which one; source HTML is never rendered, so a note cannot forge it.
+const TASK_DONE: &str = task_space!("done");
+const TASK_PENDING: &str = task_space!("pending");
 static NEXT_REVISION: AtomicU64 = AtomicU64::new(1);
 
 #[derive(Clone)]
@@ -252,7 +266,10 @@ create_formatter!(QtFormatter<RenderState>, {
         }
     },
     NodeValue::TaskItem(checked) => |context, entering| {
-        context.write_str(if entering { if checked.is_some() { "<li>☑ " } else { "<li>☐ " } } else { "</li>\n" })?;
+        if entering {
+            context.write_str("<li>")?;
+            context.write_str(if checked.is_some() { TASK_DONE } else { TASK_PENDING })?;
+        } else { context.write_str("</li>\n")?; }
     },
     NodeValue::CodeBlock(ref code) => |context, entering| {
         if entering {
