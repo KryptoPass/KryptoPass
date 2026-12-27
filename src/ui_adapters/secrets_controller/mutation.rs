@@ -128,17 +128,15 @@ fn has_identifier(meta: &ItemMeta) -> bool {
 /// with keys gpg-agent has open. Returns the list again if that found any.
 pub(super) fn complete_summaries() -> Result<Option<StoreSnapshot>> {
     let vault = crate::vault_access::open_background()?;
-    let mut found = false;
-    for meta in vault.list_items()? {
-        if !crate::search::is_unlocked() {
-            return Ok(None);
-        }
-        if has_identifier(&meta) && vault.summary(meta.head).is_none() {
-            found |= kryptopass_app::summary_of(&vault, &meta).is_ok();
-        }
-    }
+    let items = vault.list_items()?;
+    let found = kryptopass_backend::summaries::complete(
+        &vault,
+        items.iter().filter(|meta| has_identifier(meta)),
+    );
     drop(vault);
-    found.then(read_store_snapshot).transpose()
+    (found && crate::search::is_unlocked())
+        .then(read_store_snapshot)
+        .transpose()
 }
 
 pub(super) fn read_store_snapshot() -> Result<StoreSnapshot> {
