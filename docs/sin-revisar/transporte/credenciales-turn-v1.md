@@ -1,5 +1,12 @@
 # TURN credentials v1 — contrato común
 
+> **Versión 2 (2026-12-27).** Las apps ya no envían la petición de abajo, sino
+> `{"v":2,"key":"<hex64>","timestamp":…,"nonce":"<hex64>","signature":"<hex128>"}`:
+> la clave pública de firma en lugar del device ID, y el dominio de firma
+> `KryptoPass TURN credentials v2` más NUL. Lo demás no cambia. Requiere el relay
+> 0.2.0; el 0.1.0 la rechaza con 403. Contrato completo en
+> `kryptopass-relay/turn-credentials-v1.md`.
+
 2026-10-19. TURN es respaldo ICE; no autentica peers ni amplía trust P2P.
 El emisor de credenciales está separado del relay de señalización y escucha en
 loopback detrás de Cloudflare Tunnel. Su lista de acceso concede uso de TURN,
