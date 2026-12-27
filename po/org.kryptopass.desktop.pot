@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-27 08:48-0400\n"
+"POT-Creation-Date: 2026-12-27 09:32-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -772,89 +772,6 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Save Settings"
-msgstr ""
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Generate Password"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Profile"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Words"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Length"
-msgstr ""
-
-#, kde-format
-msgctxt "@info entropy of the password"
-msgid "%1 bit"
-msgid_plural "%1 bits"
-msgstr[0] ""
-msgstr[1] ""
-
-#, kde-format
-msgid "Number of words"
-msgstr ""
-
-#, kde-format
-msgid "Password length"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Lowercase"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Uppercase"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Digits"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Symbols"
-msgstr ""
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Excluded characters"
-msgstr ""
-
-#, kde-format
-msgid "Excluded characters"
-msgstr ""
-
-#, kde-format
-msgctxt "@option:check %1 is a website"
-msgid "Follow the password rules of %1"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button generate a weaker password"
-msgid "Generate Anyway"
-msgstr ""
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Generate"
-msgstr ""
-
-#, kde-format
-msgid "The password could not be generated."
 msgstr ""
 
 #, kde-format
@@ -4064,6 +3981,16 @@ msgid "Show Password"
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Generate"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Generate Password"
+msgstr ""
+
+#, kde-format
 msgctxt "@title:group"
 msgid "Two-step verification"
 msgstr ""
@@ -6276,6 +6203,106 @@ msgid "Need help?"
 msgstr ""
 
 #, kde-format
+msgctxt "@option:radio"
+msgid "Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:radio a password made of words"
+msgid "Passphrase"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:radio"
+msgid "PIN"
+msgstr ""
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Weak"
+msgstr ""
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Fair"
+msgstr ""
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Strong"
+msgstr ""
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Very strong"
+msgstr ""
+
+#, kde-format
+msgctxt "@info:tooltip strength of a password"
+msgid "%1 bit"
+msgid_plural "%1 bits"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Generate Another"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:slider"
+msgid "Words"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:slider"
+msgid "Length"
+msgstr ""
+
+#, kde-format
+msgid "Number of words"
+msgstr ""
+
+#, kde-format
+msgid "Password length"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Uppercase"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Digits"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Symbols"
+msgstr ""
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Language"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check %1 is a website"
+msgid "Follow the rules of %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button use a weaker password"
+msgid "Use Anyway"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button use the password on screen"
+msgid "Use"
+msgstr ""
+
+#, kde-format
 msgid "Choose a manager to continue"
 msgstr ""
 
@@ -7663,55 +7690,54 @@ msgid ""
 "Refresh KDE Contacts. No contacts are linked to the valid keys available."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:277
-msgctxt "@item:inlistbox password accepted by any website"
+#: src/ui_adapters/generator_controller.rs:250
+msgid "The password could not be generated."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:384
+msgctxt "@item:inlistbox letters any website accepts"
 msgid "Universal"
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:282
-msgctxt "@item:inlistbox %1 is the name of a language"
-msgid "Passphrase (%1)"
-msgstr ""
-
-#: src/ui_adapters/generator_controller.rs:296
+#: src/ui_adapters/generator_controller.rs:396
 msgid "Choose a shorter length."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:299
+#: src/ui_adapters/generator_controller.rs:399
 msgid "These options cannot be combined. Choose a shorter length."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:308
-msgid "Choose more character types or exclude fewer."
+#: src/ui_adapters/generator_controller.rs:408
+msgid "Choose more character types."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:310
-msgid "%1 does not accept some of these characters."
+#: src/ui_adapters/generator_controller.rs:410
+msgid "%1 asks for other characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:318
+#: src/ui_adapters/generator_controller.rs:418
 msgid "The known rules of %1 contradict each other."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:326
+#: src/ui_adapters/generator_controller.rs:426
 msgid "%1 asks for at least %2 characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:329
+#: src/ui_adapters/generator_controller.rs:429
 msgid "%1 accepts at most %2 characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:332
+#: src/ui_adapters/generator_controller.rs:432
 msgid "At least one character is needed."
 msgid_plural "At least %1 characters are needed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui_adapters/generator_controller.rs:338
+#: src/ui_adapters/generator_controller.rs:438
 msgid "%1 does not accept this passphrase."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:339
+#: src/ui_adapters/generator_controller.rs:439
 msgid "%1 does not accept a PIN."
 msgstr ""
 

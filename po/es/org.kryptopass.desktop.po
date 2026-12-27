@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-27 08:48-0400\n"
+"POT-Creation-Date: 2026-12-27 09:32-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -796,89 +796,6 @@ msgstr ""
 msgctxt "@action:button"
 msgid "Save Settings"
 msgstr "Guardar configuración"
-
-#, kde-format
-msgctxt "@title:window"
-msgid "Generate Password"
-msgstr "Generar contraseña"
-
-#, kde-format
-msgctxt "@label:listbox"
-msgid "Profile"
-msgstr "Perfil"
-
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Words"
-msgstr "Palabras"
-
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Length"
-msgstr "Longitud"
-
-#, kde-format
-msgctxt "@info entropy of the password"
-msgid "%1 bit"
-msgid_plural "%1 bits"
-msgstr[0] "%1 bit"
-msgstr[1] "%1 bits"
-
-#, kde-format
-msgid "Number of words"
-msgstr "Número de palabras"
-
-#, kde-format
-msgid "Password length"
-msgstr "Longitud de la contraseña"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Lowercase"
-msgstr "Minúsculas"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Uppercase"
-msgstr "Mayúsculas"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Digits"
-msgstr "Números"
-
-#, kde-format
-msgctxt "@option:check"
-msgid "Symbols"
-msgstr "Símbolos"
-
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Excluded characters"
-msgstr "Caracteres excluidos"
-
-#, kde-format
-msgid "Excluded characters"
-msgstr "Caracteres excluidos"
-
-#, kde-format
-msgctxt "@option:check %1 is a website"
-msgid "Follow the password rules of %1"
-msgstr "Seguir las reglas de contraseña de %1"
-
-#, kde-format
-msgctxt "@action:button generate a weaker password"
-msgid "Generate Anyway"
-msgstr "Generar de todos modos"
-
-#, kde-format
-msgctxt "@action:button"
-msgid "Generate"
-msgstr "Generar"
-
-#, kde-format
-msgid "The password could not be generated."
-msgstr "No se pudo generar la contraseña."
 
 #, kde-format
 msgctxt "@title"
@@ -4191,6 +4108,16 @@ msgid "Show Password"
 msgstr "Mostrar contraseña"
 
 #, kde-format
+msgctxt "@action:button"
+msgid "Generate"
+msgstr "Generar"
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Generate Password"
+msgstr "Generar contraseña"
+
+#, kde-format
 msgctxt "@title:group"
 msgid "Two-step verification"
 msgstr "Verificación en dos pasos"
@@ -6473,6 +6400,106 @@ msgid "Need help?"
 msgstr "¿Necesitas ayuda?"
 
 #, kde-format
+msgctxt "@option:radio"
+msgid "Password"
+msgstr "Contraseña"
+
+#, kde-format
+msgctxt "@option:radio a password made of words"
+msgid "Passphrase"
+msgstr "Frase"
+
+#, kde-format
+msgctxt "@option:radio"
+msgid "PIN"
+msgstr "PIN"
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Weak"
+msgstr "Débil"
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Fair"
+msgstr "Aceptable"
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Strong"
+msgstr "Fuerte"
+
+#, kde-format
+msgctxt "@info strength of a password"
+msgid "Very strong"
+msgstr "Muy fuerte"
+
+#, kde-format
+msgctxt "@info:tooltip strength of a password"
+msgid "%1 bit"
+msgid_plural "%1 bits"
+msgstr[0] "%1 bit"
+msgstr[1] "%1 bits"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Generate Another"
+msgstr "Generar otra"
+
+#, kde-format
+msgctxt "@label:slider"
+msgid "Words"
+msgstr "Palabras"
+
+#, kde-format
+msgctxt "@label:slider"
+msgid "Length"
+msgstr "Longitud"
+
+#, kde-format
+msgid "Number of words"
+msgstr "Número de palabras"
+
+#, kde-format
+msgid "Password length"
+msgstr "Longitud de la contraseña"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Uppercase"
+msgstr "Mayúsculas"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Digits"
+msgstr "Números"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Symbols"
+msgstr "Símbolos"
+
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Language"
+msgstr "Idioma"
+
+#, kde-format
+msgctxt "@option:check %1 is a website"
+msgid "Follow the rules of %1"
+msgstr "Seguir las reglas de %1"
+
+#, kde-format
+msgctxt "@action:button use a weaker password"
+msgid "Use Anyway"
+msgstr "Usar de todos modos"
+
+#, kde-format
+msgctxt "@action:button use the password on screen"
+msgid "Use"
+msgstr "Usar"
+
+#, kde-format
 msgid "Choose a manager to continue"
 msgstr "Elige un gestor para continuar"
 
@@ -7922,55 +7949,54 @@ msgstr ""
 "Actualiza KDE Contacts. No hay contactos vinculados a las claves válidas "
 "disponibles."
 
-#: src/ui_adapters/generator_controller.rs:277
-msgctxt "@item:inlistbox password accepted by any website"
+#: src/ui_adapters/generator_controller.rs:250
+msgid "The password could not be generated."
+msgstr "No se pudo generar la contraseña."
+
+#: src/ui_adapters/generator_controller.rs:384
+msgctxt "@item:inlistbox letters any website accepts"
 msgid "Universal"
 msgstr "Universal"
 
-#: src/ui_adapters/generator_controller.rs:282
-msgctxt "@item:inlistbox %1 is the name of a language"
-msgid "Passphrase (%1)"
-msgstr "Frase de contraseña (%1)"
-
-#: src/ui_adapters/generator_controller.rs:296
+#: src/ui_adapters/generator_controller.rs:396
 msgid "Choose a shorter length."
 msgstr "Elige una longitud menor."
 
-#: src/ui_adapters/generator_controller.rs:299
+#: src/ui_adapters/generator_controller.rs:399
 msgid "These options cannot be combined. Choose a shorter length."
 msgstr "Estas opciones no se pueden combinar. Elige una longitud menor."
 
-#: src/ui_adapters/generator_controller.rs:308
-msgid "Choose more character types or exclude fewer."
-msgstr "Elige más tipos de caracteres o excluye menos."
+#: src/ui_adapters/generator_controller.rs:408
+msgid "Choose more character types."
+msgstr "Elige más tipos de caracteres."
 
-#: src/ui_adapters/generator_controller.rs:310
-msgid "%1 does not accept some of these characters."
-msgstr "%1 no admite algunos de estos caracteres."
+#: src/ui_adapters/generator_controller.rs:410
+msgid "%1 asks for other characters."
+msgstr "%1 pide otros caracteres."
 
-#: src/ui_adapters/generator_controller.rs:318
+#: src/ui_adapters/generator_controller.rs:418
 msgid "The known rules of %1 contradict each other."
 msgstr "Las reglas conocidas de %1 se contradicen."
 
-#: src/ui_adapters/generator_controller.rs:326
+#: src/ui_adapters/generator_controller.rs:426
 msgid "%1 asks for at least %2 characters."
 msgstr "%1 pide al menos %2 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:329
+#: src/ui_adapters/generator_controller.rs:429
 msgid "%1 accepts at most %2 characters."
 msgstr "%1 admite como máximo %2 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:332
+#: src/ui_adapters/generator_controller.rs:432
 msgid "At least one character is needed."
 msgid_plural "At least %1 characters are needed."
 msgstr[0] "Hace falta al menos un carácter."
 msgstr[1] "Hacen falta al menos %1 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:338
+#: src/ui_adapters/generator_controller.rs:438
 msgid "%1 does not accept this passphrase."
 msgstr "%1 no admite esta frase de contraseña."
 
-#: src/ui_adapters/generator_controller.rs:339
+#: src/ui_adapters/generator_controller.rs:439
 msgid "%1 does not accept a PIN."
 msgstr "%1 no admite un PIN."
 
@@ -9548,6 +9574,32 @@ msgid ""
 msgstr ""
 "La clave quedó en GnuPG sin comprobar y el teléfono no recibirá "
 "confirmación. Envíala otra vez para comprobarla."
+
+#, kde-format
+#~ msgctxt "@label:listbox"
+#~ msgid "Profile"
+#~ msgstr "Perfil"
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Lowercase"
+#~ msgstr "Minúsculas"
+
+#, kde-format
+#~ msgctxt "@label:textbox"
+#~ msgid "Excluded characters"
+#~ msgstr "Caracteres excluidos"
+
+#, kde-format
+#~ msgid "Excluded characters"
+#~ msgstr "Caracteres excluidos"
+
+#~ msgctxt "@item:inlistbox %1 is the name of a language"
+#~ msgid "Passphrase (%1)"
+#~ msgstr "Frase de contraseña (%1)"
+
+#~ msgid "%1 does not accept some of these characters."
+#~ msgstr "%1 no admite algunos de estos caracteres."
 
 #, kde-format
 #~ msgid "The password will have at least one character of each chosen type."
