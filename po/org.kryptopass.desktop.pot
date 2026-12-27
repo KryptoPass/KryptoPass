@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-25 21:57-0400\n"
+"POT-Creation-Date: 2026-12-27 08:48-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -779,21 +779,30 @@ msgctxt "@title:window"
 msgid "Generate Password"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/generator.rs:23
-#: src/ui_adapters/secrets_controller/generator.rs:40
 #, kde-format
-msgid ""
-"The password could not be generated. Choose more character types or exclude "
-"fewer."
+msgctxt "@label:listbox"
+msgid "Profile"
 msgstr ""
 
 #, kde-format
-msgid "The password will have at least one character of each chosen type."
+msgctxt "@label:spinbox"
+msgid "Words"
 msgstr ""
 
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Length"
+msgstr ""
+
+#, kde-format
+msgctxt "@info entropy of the password"
+msgid "%1 bit"
+msgid_plural "%1 bits"
+msgstr[0] ""
+msgstr[1] ""
+
+#, kde-format
+msgid "Number of words"
 msgstr ""
 
 #, kde-format
@@ -830,18 +839,22 @@ msgid "Excluded characters"
 msgstr ""
 
 #, kde-format
-msgctxt "@info:placeholder"
-msgid "0O1l"
+msgctxt "@option:check %1 is a website"
+msgid "Follow the password rules of %1"
 msgstr ""
 
 #, kde-format
-msgctxt "@info:progress"
-msgid "Generating…"
+msgctxt "@action:button generate a weaker password"
+msgid "Generate Anyway"
 msgstr ""
 
 #, kde-format
 msgctxt "@action:button"
 msgid "Generate"
+msgstr ""
+
+#, kde-format
+msgid "The password could not be generated."
 msgstr ""
 
 #, kde-format
@@ -7650,6 +7663,58 @@ msgid ""
 "Refresh KDE Contacts. No contacts are linked to the valid keys available."
 msgstr ""
 
+#: src/ui_adapters/generator_controller.rs:277
+msgctxt "@item:inlistbox password accepted by any website"
+msgid "Universal"
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:282
+msgctxt "@item:inlistbox %1 is the name of a language"
+msgid "Passphrase (%1)"
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:296
+msgid "Choose a shorter length."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:299
+msgid "These options cannot be combined. Choose a shorter length."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:308
+msgid "Choose more character types or exclude fewer."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:310
+msgid "%1 does not accept some of these characters."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:318
+msgid "The known rules of %1 contradict each other."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:326
+msgid "%1 asks for at least %2 characters."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:329
+msgid "%1 accepts at most %2 characters."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:332
+msgid "At least one character is needed."
+msgid_plural "At least %1 characters are needed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui_adapters/generator_controller.rs:338
+msgid "%1 does not accept this passphrase."
+msgstr ""
+
+#: src/ui_adapters/generator_controller.rs:339
+msgid "%1 does not accept a PIN."
+msgstr ""
+
 #: src/ui_adapters/import_controller.rs:107
 msgid "Select a local file from the chosen manager."
 msgstr ""
@@ -8826,7 +8891,7 @@ msgstr ""
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:165
 #: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:473
+#: src/ui_adapters/secrets_controller.rs:458
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -8955,10 +9020,6 @@ msgid ""
 "a single code."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/generator.rs:18
-msgid "Unlock the vault to generate a password."
-msgstr ""
-
 #: src/ui_adapters/secrets_controller/history.rs:42
 msgid "That version could not be opened. Try again."
 msgstr ""
@@ -9039,15 +9100,15 @@ msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:479
+#: src/ui_adapters/secrets_controller.rs:464
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:512
+#: src/ui_adapters/secrets_controller.rs:497
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:543
+#: src/ui_adapters/secrets_controller.rs:528
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
