@@ -19,6 +19,8 @@ static SERVICE: OnceLock<Mutex<Option<Service>>> = OnceLock::new();
 /// Copy of the clipboard setting for the bus thread: KConfig objects belong to
 /// the thread that opened them.
 static CLIPBOARD_SECONDS: AtomicU32 = AtomicU32::new(0);
+/// The same for the profile of the generator.
+static PASSWORD_PROFILE: Mutex<String> = Mutex::new(String::new());
 
 struct UiHost;
 
@@ -33,6 +35,13 @@ impl Host for UiHost {
 
     fn clipboard_seconds(&self) -> u32 {
         CLIPBOARD_SECONDS.load(Ordering::Relaxed)
+    }
+
+    fn password_profile(&self) -> String {
+        PASSWORD_PROFILE
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
     }
 
     fn choose_account(&self, question: &FillQuestion) -> Option<FillChoice> {
@@ -125,6 +134,13 @@ pub fn set_clipboard_seconds(seconds: i32) {
     CLIPBOARD_SECONDS.store(u32::try_from(seconds).unwrap_or(0), Ordering::Relaxed);
 }
 
+/// The profile the generator uses for a program that does not choose one.
+pub fn set_password_profile(id: String) {
+    *PASSWORD_PROFILE
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner) = id;
+}
+
 /// `automatic`, `session` or anything else for each entry, the strictest.
 fn copy_confirmation(value: &str) -> CopyConfirmation {
     match value {
@@ -172,6 +188,7 @@ pub fn start() {
     use crate::ui_adapters::native_ffi::ffi;
     // SAFETY: called on the UI thread, which owns the application settings.
     set_clipboard_seconds(unsafe { ffi::auto_clear_seconds() });
+    set_password_profile(ffi::generator_profile(&"password".into()).into());
     let vault = Arc::new(kryptopass_backend::bus_vault::BusVault);
     match Service::start(Arc::new(UiHost), vault, config(), true) {
         Ok(started) => {

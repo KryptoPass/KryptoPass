@@ -134,9 +134,11 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         fn set_krunner_copy_confirmation(value: &QString);
         #[namespace = "kryptopass::desktop::native"]
-        fn generator_profile() -> QString;
+        fn generator_kind() -> QString;
         #[namespace = "kryptopass::desktop::native"]
-        fn set_generator_profile(id: &QString);
+        fn generator_profile(kind: &QString) -> QString;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_generator_profile(kind: &QString, id: &QString);
 
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn copy_sensitive(text: &QString, auto_clear_seconds: i32) -> bool;

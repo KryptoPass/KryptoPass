@@ -4,15 +4,21 @@
 
 namespace kryptopass::desktop::native
 {
-QString generator_profile()
+QString generator_kind()
 {
-    return settings::group(settings::kGeneralGroup).readEntry(settings::kGeneratorProfile, QString());
+    return settings::group(settings::kGeneratorGroup).readEntry(settings::kGeneratorKind, QString());
 }
 
-void set_generator_profile(const QString &id)
+QString generator_profile(const QString &kind)
 {
-    auto group = settings::group(settings::kGeneralGroup);
-    group.writeEntry(settings::kGeneratorProfile, id);
+    return settings::group(settings::kGeneratorGroup).readEntry(kind, QString());
+}
+
+void set_generator_profile(const QString &kind, const QString &id)
+{
+    auto group = settings::group(settings::kGeneratorGroup);
+    group.writeEntry(settings::kGeneratorKind, kind);
+    group.writeEntry(kind, id);
     settings::save(group);
 }
 }

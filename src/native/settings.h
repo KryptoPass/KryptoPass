@@ -11,12 +11,15 @@ inline constexpr auto kGeneralGroup = "General";
 // System tray: show the StatusNotifierItem and keep running when the window closes.
 inline constexpr auto kShowTrayIcon = "ShowTrayIcon";
 inline constexpr auto kCloseToTray = "CloseToTray";
-inline constexpr auto kGeneratorProfile = "GeneratorProfile";
 
 inline constexpr auto kSecurityGroup = "Security";
 inline constexpr auto kIdleLockSeconds = "IdleLockSeconds";
 inline constexpr auto kClipboardAutoClearSeconds = "ClipboardAutoClearSeconds";
 inline constexpr auto kKRunnerCopyConfirmation = "KRunnerCopyConfirmation";
+
+// The kind generated last, and the profile used last for each kind, by its name.
+inline constexpr auto kGeneratorGroup = "Generator";
+inline constexpr auto kGeneratorKind = "Kind";
 
 inline constexpr auto kOpenPgpGroup = "OpenPGP";
 // JSON owned by the Rust online-services model.

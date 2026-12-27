@@ -137,7 +137,7 @@ Controls.ApplicationWindow {
     // setup counts as locked too, but it must still be able to restore a backup.
     readonly property bool viewsLocked: store.controller.locked && !store.controller.setupRequired
     Repeater {
-        model: [devicesWindow, backupWindow, importWindow, syncPopover, moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, addIdentity, mainKeyOperationDialog, keyErrorDialog]
+        model: [devicesWindow, backupWindow, importWindow, syncPopover, moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, addIdentity, mainKeyOperationDialog, keyErrorDialog, passwordGenerator]
         LockGuard {
             required property var modelData
             target: modelData
@@ -161,7 +161,7 @@ Controls.ApplicationWindow {
     readonly property bool storeOperationBusy: store.controller.busy || store.controller.editorBusy || store.controller.saving
     readonly property bool mutationsBlocked: storeOperationBusy || backupWindow.busy || importWindow.busy || editor.savePending || folderEditor.pending
     readonly property bool sensitiveTransitionBlocked: store.controller.busy || store.controller.saving || backupWindow.busy || importWindow.busy || editor.savePending || folderEditor.pending || keys.controller.operationBusy
-    readonly property bool localStoreErrorVisible: (editor.opened && !!editor.saveError) || (folderEditor.opened && !!folderEditor.saveError) || (moveDialog.opened && !!moveDialog.operationError) || (folderMoveDialog.opened && !!folderMoveDialog.operationError) || (deleteEntryDialog.opened && !!deleteEntryDialog.operationError) || (deleteFolderDialog.opened && !!deleteFolderDialog.operationError) || (passwordGenerator.opened && !!passwordGenerator.operationError)
+    readonly property bool localStoreErrorVisible: (editor.opened && !!editor.saveError) || (folderEditor.opened && !!folderEditor.saveError) || (moveDialog.opened && !!moveDialog.operationError) || (folderMoveDialog.opened && !!folderMoveDialog.operationError) || (deleteEntryDialog.opened && !!deleteEntryDialog.operationError) || (deleteFolderDialog.opened && !!deleteFolderDialog.operationError)
     readonly property var activeStore: keysMode ? keys : store
     function selectSection(showKeys) {
         if (keysMode === showKeys) {
@@ -261,9 +261,7 @@ Controls.ApplicationWindow {
         showCloseMessage(editor.modalOpen && !sensitiveTransitionBlocked ? KI18n.i18n("Close the open dialog to continue.") : KI18n.i18n("Wait for the current operation to finish."));
     }
     function closeSideWindows() {
-        if (passwordGenerator.opened)
-            passwordGenerator.close();
-        for (const side of [moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, keyErrorDialog, importWindow, backupWindow, mainKeyOperationDialog, devicesWindow]) {
+        for (const side of [passwordGenerator, moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, keyErrorDialog, importWindow, backupWindow, mainKeyOperationDialog, devicesWindow]) {
             if (side.opened)
                 side.close();
         }
@@ -337,9 +335,7 @@ Controls.ApplicationWindow {
     }
     function showCloseMessage(message) {
         closeMessage = "";
-        if (passwordGenerator.opened)
-            passwordGenerator.operationError = message;
-        else if (folderEditor.opened)
+        if (folderEditor.opened)
             folderEditor.saveError = message;
         else if (moveDialog.opened)
             moveDialog.operationError = message;
@@ -1648,9 +1644,9 @@ Controls.ApplicationWindow {
         storeAdapter: store
         deviceNameFor: deviceId => devicesWindow.deviceNameById(deviceId)
     }
-    PasswordGenerator {
+    GeneratorWindow {
         id: passwordGenerator
-        windowWidth: root.width
+        transientParent: root
         onGenerated: value => editor.applyGeneratedPassword(value)
     }
     SettingsDialog {
