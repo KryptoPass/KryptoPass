@@ -111,7 +111,8 @@ Por decidir: texto junto a la nube de Sync («Sincronizado · 1 dispositivo»).
    red; consulta de filtraciones solo como opción. Lo útil de los experimentos
    pasa a Core con un plan aprobado.
 3. **Búsqueda difusa** en la crate de búsqueda.
-4. Generador: comprobar si ya cubre frases Diceware y entropía.
+4. **Generador en Android**: sus pantallas siguen con dos generadores propios en
+   Kotlin; cambiarlas a `analyze_generator` (`kp-ffi`) y borrar los dos.
 
 ## P3. Deuda y arquitectura
 
@@ -156,7 +157,7 @@ Plan de OpenPGP y núcleo compartido con Android en
    de cuentas y la extensión funcionan con una bóveda real en Brave. Falta:
    revisión de seguridad antes de publicar, Firefox, empaquetar el host, ofrecer
    guardar al cambiar la contraseña, y generar la contraseña
-   en los registros.
+   en los registros con `Generator` (ya está en D-Bus).
 4. **kryptopass.org**: instalación, arquitectura y modelo de amenazas.
 5. **Más idiomas** en Desktop.
 

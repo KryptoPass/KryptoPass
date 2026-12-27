@@ -5,7 +5,7 @@ Aprobada el 2026-12-13.
 - Nombre en el bus: `org.kryptopass.Vault`
 - Objeto: `/org/kryptopass/Vault`
 - Interfaces: `org.kryptopass.Vault.Session`, `.Window`, `.Items`, `.Fill`,
-  `.Devices` y `.Approvals`
+  `.Save`, `.Devices`, `.Approvals` y `.Generator`
 - Quien tenga ese nombre es el único dueño de la bóveda: hoy la app de
   escritorio, mañana `kryptopassd`. Si nadie lo tiene, D-Bus arranca la app
   oculta y bloqueada.
@@ -162,6 +162,40 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 - «Nunca» guarda el origen en `bus-grants-v1.json`, sin cifrar: hay que poder leerlo
   con la bóveda bloqueada. Se quita en Seguridad.
 
+### `Generator`: contraseñas, frases y PIN
+
+| Método | Parámetros | Devuelve | Nivel |
+|---|---|---|---|
+| `Profiles()` | — | lista de perfiles: `id`, `name`, `language`, `kind` | 0 |
+| `Analyze(profile, options)` | texto, diccionario | `outcome`, `size`, `entropy`, `site`, `reasons` | 0 |
+| `Generate(profile, options)` | texto, diccionario | descriptor de archivo | 0 · el valor llega por una tubería, nunca dentro del mensaje |
+
+- No usa la bóveda: funciona también bloqueada y no pregunta nada.
+- `kind` es `password`, `passphrase` o `pin`. `language` va vacío si el perfil
+  sirve para cualquier idioma.
+- `outcome`:
+  - `ready`: cumple lo que pide el perfil.
+  - `reduced`: el sitio no admite lo que pide el perfil, pero sí algo parecido,
+    casi siempre más débil. `Generate` lo rechaza salvo con `accept_reduced`,
+    que es la aceptación de la persona.
+  - `impossible`: nada cumple todas las reglas.
+  - `too-complex`: no se llegó a calcular.
+- `reasons` son los códigos de `ConflictKind::code` (`kp-generator`), como
+  `length-range`; el texto lo pone cada cliente.
+- Errores: `NotFound` si no existe el perfil; `InvalidArgument` con el nombre de la
+  opción mala, o con el `outcome` cuando no hay nada que generar.
+
+Opciones (`a{sv}`). Una clave que falta no cambia nada y una desconocida se
+ignora:
+
+| Clave | Tipo | Efecto |
+|---|---|---|
+| `size` | `u` | caracteres, o palabras en una frase; 0, lo que diga el perfil |
+| `without` | `as` | clases que se quitan: `lowercase`, `uppercase`, `digits`, `symbols` |
+| `excluded` | `s` | otros caracteres que se quitan, hasta 256 |
+| `address` | `s` | dirección o host del sitio, para cumplir sus reglas si se conocen |
+| `accept_reduced` | `b` | solo `Generate`: acepta un resultado `reduced` |
+
 ### `Devices`: dispositivos y sincronización
 
 | Método o señal | Parámetros | Devuelve | Nivel |
@@ -220,7 +254,7 @@ La ventana y KRunner buscan siempre por carpeta y tipo.
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
 | KRunner | `Items.Search`, `Items.Icon`, `Copy`, `ClipboardSeconds`, `Session.RequestUnlock` y `Window.SetActivationToken` |
-| Extensión del navegador | `Fill`, a través de su host |
+| Extensión del navegador | `Fill` y `Save`, a través de su host; `Generator`, pendiente |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
