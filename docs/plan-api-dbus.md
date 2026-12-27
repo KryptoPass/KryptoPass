@@ -5,7 +5,7 @@ Aprobada el 2026-12-13.
 - Nombre en el bus: `org.kryptopass.Vault`
 - Objeto: `/org/kryptopass/Vault`
 - Interfaces: `org.kryptopass.Vault.Session`, `.Window`, `.Items`, `.Fill`,
-  `.Save`, `.Devices`, `.Approvals` y `.Generator`
+  `.Save`, `.NewPassword`, `.Devices`, `.Approvals` y `.Generator`
 - Quien tenga ese nombre es el único dueño de la bóveda: hoy la app de
   escritorio, mañana `kryptopassd`. Si nadie lo tiene, D-Bus arranca la app
   oculta y bloqueada.
@@ -162,6 +162,24 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 - «Nunca» guarda el origen en `bus-grants-v1.json`, sin cifrar: hay que poder leerlo
   con la bóveda bloqueada. Se quita en Seguridad.
 
+### `NewPassword`: contraseñas nuevas en el navegador
+
+| Método | Nivel | Qué hace |
+|---|---|---|
+| `Propose(s origin, s operation, a{sv} page, a{sv} hints) → (s, h)` | 3 | Enseña el panel y, al aceptar, da un vale y los valores por una tubería |
+| `Adjust(s ticket, s origin, s reason, a{sv} page, a{sv} hints) → h` | 3 | Otra para lo que la página pide ahora; `{}` si la que hay ya cumple |
+
+- Solo para el host del navegador, como `Fill`. `Fill.Cancel` retira la pregunta.
+- `operation`: `create`, `change` (da también la actual) o `reset`.
+- `page`: `rules`, en el formato `passwordrules`, y `excluded`, los caracteres que no quiere.
+- `hints`: los de `Fill.Start`, más `wanted` (`email` o `name`) si el usuario está
+  vacío. Entonces vuelve también `username`.
+- `reason`: `rules`, `refused`, `emptied` o `gesture`. Solo la primera corrección va sin
+  preguntar, y si el resultado es fuerte.
+- El vale dura 10 minutos y va ligado al navegador y la página. Bloquear lo termina.
+- `Save.Offer` con la contraseña de un vale vivo la guarda sin preguntar.
+- El diseño está en `plan-contrasenas-nuevas.md`.
+
 ### `Generator`: contraseñas, frases y PIN
 
 | Método | Parámetros | Devuelve | Nivel |
@@ -271,7 +289,7 @@ La ventana y KRunner buscan siempre por carpeta y tipo.
 |---|---|
 | Widget de Plasma | `Session`, `Window`, `Items.Search` y `Copy`, `Devices`, `Approvals` |
 | KRunner | `Items.Search`, `Items.Icon`, `Copy`, `ClipboardSeconds`, `Session.RequestUnlock` y `Window.SetActivationToken` |
-| Extensión del navegador | `Fill` y `Save`, a través de su host; `Generator`, pendiente |
+| Extensión del navegador | `Fill`, `Save` y `NewPassword`, a través de su host |
 | CLI `kp` | `kp search`, `kp copy`, `kp get` (`Read`), `kp lock`, `kp devices` |
 | App de escritorio | todo, cuando exista `kryptopassd` |
 
