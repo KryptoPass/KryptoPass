@@ -167,12 +167,16 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
 | Método | Parámetros | Devuelve | Nivel |
 |---|---|---|---|
 | `Profiles()` | — | lista de perfiles: `id`, `name`, `language`, `kind` | 0 |
-| `Analyze(profile, options)` | texto, diccionario | `outcome`, `size`, `entropy`, `site`, `reasons` | 0 |
+| `Analyze(profile, options)` | texto, diccionario | `profile`, `outcome`, `size`, `entropy`, `strength`, `site`, `reasons` | 0 |
 | `Generate(profile, options)` | texto, diccionario | descriptor de archivo | 0 · el valor llega por una tubería, nunca dentro del mensaje |
 
 - No usa la bóveda: funciona también bloqueada y no pregunta nada.
 - `kind` es `password`, `passphrase` o `pin`. `language` va vacío si el perfil
   sirve para cualquier idioma.
+- Con `profile` vacío se usa el perfil de contraseña que la persona usó por
+  última vez en la app, nunca una frase ni un PIN. Si aún no hay ninguno,
+  `password`, cuyas letras acepta cualquier sitio. `Analyze` devuelve el id
+  usado, para pasárselo a `Generate`.
 - `outcome`:
   - `ready`: cumple lo que pide el perfil.
   - `reduced`: el sitio no admite lo que pide el perfil, pero sí algo parecido,
@@ -182,6 +186,10 @@ a la app) y solo si lo arrancó un navegador admitido; ambos se comprueban en
   - `too-complex`: no se llegó a calcular.
 - `reasons` son los códigos de `ConflictKind::code` (`kp-generator`), como
   `length-range`; el texto lo pone cada cliente.
+- `strength` es la misma escala que enseña la app: `weak`, `fair`, `strong` o
+  `very-strong`. Va vacía en un PIN, que se usa donde se cuentan los intentos, y
+  cuando no hay nada que generar. Una longitud corta elegida por la persona da
+  `ready` y `weak`; si la impone la página, da `reduced`.
 - Errores: `NotFound` si no existe el perfil; `InvalidArgument` con el nombre de la
   opción mala, o con el `outcome` cuando no hay nada que generar.
 
@@ -194,7 +202,16 @@ ignora:
 | `without` | `as` | clases que se quitan: `lowercase`, `uppercase`, `digits`, `symbols` |
 | `excluded` | `s` | otros caracteres que se quitan, hasta 256 |
 | `address` | `s` | dirección o host del sitio, para cumplir sus reglas si se conocen |
+| `rules` | `s` | lo que declara la página, con el formato de `passwordrules`, hasta 1024 bytes |
 | `accept_reduced` | `b` | solo `Generate`: acepta un resultado `reduced` |
+
+Las `rules` vienen de la página y no son de fiar: si no se entienden,
+`InvalidArgument` con `rules`, y se repite la llamada sin ellas. Si el catálogo
+conoce `address`, manda el catálogo, que existe para corregir a los sitios que
+las declaran mal; `site` dice cuál se siguió, y va vacío si fueron las de la
+página. Cuando solo se sabe la longitud (`minlength` y `maxlength` del campo) se
+añade `allowed: unicode`; sin ello, el formato limita los caracteres a ASCII y
+la ñ se pierde: `minlength: 8; maxlength: 16; allowed: unicode;`.
 
 ### `Devices`: dispositivos y sincronización
 
