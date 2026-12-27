@@ -262,7 +262,7 @@ Controls.ApplicationWindow {
     }
     function closeSideWindows() {
         if (passwordGenerator.opened)
-            passwordGenerator.clearSensitiveState();
+            passwordGenerator.close();
         for (const side of [moveDialog, folderMoveDialog, deleteEntryDialog, deleteFolderDialog, deletedElsewhereDialog, keyErrorDialog, importWindow, backupWindow, mainKeyOperationDialog, devicesWindow]) {
             if (side.opened)
                 side.close();
@@ -273,7 +273,7 @@ Controls.ApplicationWindow {
             unlockVault();
             return;
         }
-        if (sensitiveTransitionBlocked || passwordGenerator.generating) {
+        if (sensitiveTransitionBlocked) {
             refuseTransition();
             return;
         }
@@ -282,7 +282,7 @@ Controls.ApplicationWindow {
         continueSensitiveTransition();
     }
     function requestActiveVault(path) {
-        if (sensitiveTransitionBlocked || passwordGenerator.generating) {
+        if (sensitiveTransitionBlocked) {
             refuseTransition();
             return;
         }
@@ -311,7 +311,7 @@ Controls.ApplicationWindow {
             refuseTransition();
     }
     function completeSensitiveTransition() {
-        if (sensitiveTransitionBlocked || passwordGenerator.generating) {
+        if (sensitiveTransitionBlocked) {
             refuseTransition();
             return;
         }
@@ -324,7 +324,7 @@ Controls.ApplicationWindow {
             if (folderEditor.opened)
                 folderEditor.clearAndClose();
             if (passwordGenerator.opened)
-                passwordGenerator.clearSensitiveState();
+                passwordGenerator.close();
             secureClipboard.clearOwned();
             store.controller.lockVault();
         } else if (action === "switch") {
@@ -332,8 +332,6 @@ Controls.ApplicationWindow {
         }
     }
     function failPendingOperation() {
-        if (pendingOperation === "generate")
-            passwordGenerator.rejectGeneration(store.controller.errorMessage);
         pendingOperation = "";
         pendingOperationId = "";
     }
@@ -362,7 +360,7 @@ Controls.ApplicationWindow {
     /// Whether the application may end now. If not, it asks about unsaved changes, which
     /// ends in `approveWindowClose`, or says what is in the way.
     function readyToQuit(): bool {
-        if (sensitiveTransitionBlocked || passwordGenerator.generating) {
+        if (sensitiveTransitionBlocked) {
             refuseTransition();
             return false;
         }
@@ -610,14 +608,6 @@ Controls.ApplicationWindow {
             if (copied)
                 root.notify(KI18n.i18n("Copied to clipboard"), "success");
         }
-        function onPasswordGenerated(value) {
-            if (root.pendingOperation !== "generate")
-                return;
-            root.pendingOperation = "";
-            root.pendingOperationId = "";
-            editor.applyGeneratedPassword(value);
-            passwordGenerator.acceptGenerated();
-        }
         function onOperationSucceeded() {
             const operation = root.pendingOperation;
             const operationId = root.pendingOperationId;
@@ -650,7 +640,7 @@ Controls.ApplicationWindow {
             if (folderEditor.opened)
                 folderEditor.clearAndClose();
             if (passwordGenerator.opened)
-                passwordGenerator.clearSensitiveState();
+                passwordGenerator.close();
         }
         function onVaultActivated() {
             root.keysMode = false;
@@ -869,7 +859,7 @@ Controls.ApplicationWindow {
         actionId: "lockVault"
         text: store.controller.locked ? KI18n.i18nc("@action", "Unlock Vault") : KI18n.i18nc("@action", "Lock Vault")
         icon.name: store.controller.locked ? "object-unlocked" : "object-locked"
-        enabled: !root.sensitiveTransitionBlocked && !passwordGenerator.generating
+        enabled: !root.sensitiveTransitionBlocked
         onTriggered: root.requestLock()
     }
     DesktopAction {
@@ -1609,7 +1599,7 @@ Controls.ApplicationWindow {
         onSaveRequested: function (draftJson) {
             store.controller.saveEntry(draftJson);
         }
-        onGeneratePasswordRequested: passwordGenerator.openGenerator()
+        onGeneratePasswordRequested: addresses => passwordGenerator.openGenerator(addresses)
         onWindowCloseApproved: {
             root.approveWindowClose();
         }
@@ -1661,10 +1651,7 @@ Controls.ApplicationWindow {
     PasswordGenerator {
         id: passwordGenerator
         windowWidth: root.width
-        onGenerateRequested: function (length, lowercase, uppercase, digits, symbols, excluded) {
-            root.beginOperation("generate", "");
-            store.controller.generatePassword(length, lowercase, uppercase, digits, symbols, excluded);
-        }
+        onGenerated: value => editor.applyGeneratedPassword(value)
     }
     SettingsDialog {
         id: settingsDialog

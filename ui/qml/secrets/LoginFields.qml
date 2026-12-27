@@ -173,7 +173,7 @@ SecretFields {
                     text: KI18n.i18nc("@action:button", "Generate")
                     icon.name: "tools-wizard"
                     Accessible.name: KI18n.i18nc("@title:window", "Generate Password")
-                    onClicked: root.generatePasswordRequested()
+                    onClicked: root.generatePasswordRequested(root.normalizedUrls)
                 }
             }
         }

@@ -8,7 +8,7 @@ ColumnLayout {
     property var missingRequiredFields: []
 
     signal edited
-    signal generatePasswordRequested
+    signal generatePasswordRequested(var addresses)
     signal prepareSshKeyRequested(url fileUrl, string passphrase)
     signal prepareTotpQrRequested(url fileUrl)
     signal externalModalRequested(bool opened)

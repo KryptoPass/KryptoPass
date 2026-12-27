@@ -11,6 +11,7 @@ inline constexpr auto kGeneralGroup = "General";
 // System tray: show the StatusNotifierItem and keep running when the window closes.
 inline constexpr auto kShowTrayIcon = "ShowTrayIcon";
 inline constexpr auto kCloseToTray = "CloseToTray";
+inline constexpr auto kGeneratorProfile = "GeneratorProfile";
 
 inline constexpr auto kSecurityGroup = "Security";
 inline constexpr auto kIdleLockSeconds = "IdleLockSeconds";

@@ -1995,7 +1995,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "kp-core",
- "kp-generator",
  "kp-identity",
  "kp-import",
  "kp-keystate",
@@ -2077,6 +2076,8 @@ dependencies = [
  "blocking",
  "event-listener",
  "futures-lite",
+ "kp-generator",
+ "kp-generator-catalog",
  "kp-process",
  "kp-sites",
  "serde",
@@ -2133,6 +2134,7 @@ dependencies = [
  "kp-core",
  "kp-devices",
  "kp-generator",
+ "kp-generator-catalog",
  "kp-i18n",
  "kp-icon-cache",
  "kp-identity",
@@ -2183,9 +2185,25 @@ dependencies = [
 name = "kp-generator"
 version = "0.1.0"
 dependencies = [
- "getrandom 0.4.3",
  "kp-memsec",
- "kp-template",
+ "kp-unicode",
+ "libm",
+ "num-bigint",
+ "rand_core 0.6.4",
+ "thiserror 2.0.21",
+ "toml 1.2.3+spec-1.1.0",
+ "unicode-normalization",
+ "zeroize",
+]
+
+[[package]]
+name = "kp-generator-catalog"
+version = "0.1.0"
+dependencies = [
+ "kp-generator",
+ "kp-sites",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -2318,7 +2336,7 @@ dependencies = [
  "serde_json",
  "strsim",
  "thiserror 2.0.21",
- "toml",
+ "toml 0.8.23",
  "url",
  "zeroize",
 ]
@@ -2500,6 +2518,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "kp-unicode"
+version = "0.1.0"
+dependencies = [
+ "kp-unicode-data",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "kp-unicode-data"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "kp-url-sanitizer"
 version = "0.1.0"
 dependencies = [
@@ -2507,7 +2540,7 @@ dependencies = [
  "regex",
  "serde",
  "thiserror 2.0.21",
- "toml",
+ "toml 0.8.23",
  "url",
 ]
 
@@ -4168,6 +4201,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_spanned"
+version = "1.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
 name = "serde_urlencoded"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4474,7 +4516,7 @@ dependencies = [
  "cfg-expr",
  "heck",
  "pkg-config",
- "toml",
+ "toml 0.8.23",
  "version-compare",
 ]
 
@@ -4673,9 +4715,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
 dependencies = [
  "serde",
- "serde_spanned",
+ "serde_spanned 0.6.9",
  "toml_datetime 0.6.11",
  "toml_edit 0.22.27",
+]
+
+[[package]]
+name = "toml"
+version = "1.2.3+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+dependencies = [
+ "indexmap",
+ "serde_core",
+ "serde_spanned 1.1.3",
+ "toml_datetime 1.1.3+spec-1.1.0",
+ "toml_parser",
+ "toml_writer",
+ "winnow 1.0.4",
 ]
 
 [[package]]
@@ -4689,9 +4746,9 @@ dependencies = [
 
 [[package]]
 name = "toml_datetime"
-version = "1.1.2+spec-1.1.0"
+version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b86d767906c6c42421dcba507eb9d203e779497710a47782a224bb871653053"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
 dependencies = [
  "serde_core",
 ]
@@ -4704,7 +4761,7 @@ checksum = "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
 dependencies = [
  "indexmap",
  "serde",
- "serde_spanned",
+ "serde_spanned 0.6.9",
  "toml_datetime 0.6.11",
  "toml_write",
  "winnow 0.7.15",
@@ -4717,16 +4774,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3641d5bbb5349a79e1020a242d251efbc546ad8048d133958323ce9c40a9c9c"
 dependencies = [
  "indexmap",
- "toml_datetime 1.1.2+spec-1.1.0",
+ "toml_datetime 1.1.3+spec-1.1.0",
  "toml_parser",
  "winnow 1.0.4",
 ]
 
 [[package]]
 name = "toml_parser"
-version = "1.1.5+spec-1.1.0"
+version = "1.1.7+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow 1.0.4",
 ]
@@ -4736,6 +4793,12 @@ name = "toml_write"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
+
+[[package]]
+name = "toml_writer"
+version = "1.2.0+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "totp-rs"

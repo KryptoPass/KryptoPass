@@ -245,7 +245,7 @@ TestCase {
     function test_password_generation_request_is_forwarded() {
         const host = createHost();
         const generated = spyFor(host, "generatePasswordRequested");
-        host.form.generatePasswordRequested();
+        host.form.generatePasswordRequested([]);
         compare(generated.count, 1);
     }
 

@@ -30,7 +30,6 @@ mod conflicts;
 mod deleted;
 mod detail;
 mod editor;
-mod generator;
 mod history;
 mod lifecycle;
 mod mutation;
@@ -243,17 +242,6 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "resolveConflict"]
         fn resolve_conflict(self: Pin<&mut Self>, choices_json: &QString);
-        #[qinvokable]
-        #[cxx_name = "generatePassword"]
-        fn generate_password(
-            self: Pin<&mut Self>,
-            length: i32,
-            lowercase: bool,
-            uppercase: bool,
-            digits: bool,
-            symbols: bool,
-            excluded: &QString,
-        );
 
         #[qsignal]
         #[cxx_name = "iconPrepared"]
@@ -276,9 +264,6 @@ pub mod qobject {
         #[qsignal]
         #[cxx_name = "clipboardRequested"]
         fn clipboard_requested(self: Pin<&mut Self>, value: &QString);
-        #[qsignal]
-        #[cxx_name = "passwordGenerated"]
-        fn password_generated(self: Pin<&mut Self>, value: &QString);
         #[qsignal]
         #[cxx_name = "operationFailed"]
         fn operation_failed(self: Pin<&mut Self>);

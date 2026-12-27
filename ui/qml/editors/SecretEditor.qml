@@ -66,7 +66,7 @@ Controls.Pane {
     }
 
     signal saveRequested(string draftJson)
-    signal generatePasswordRequested
+    signal generatePasswordRequested(var addresses)
     signal windowCloseApproved
     signal navigationCancelled
 
@@ -622,7 +622,7 @@ Controls.Pane {
                         invalidField: editor.invalidField
                         enabled: !editor.saving && !editor.savePending && !editor.preparingSecretMaterial
                         onEdited: editor.updateDirty()
-                        onGeneratePasswordRequested: editor.generatePasswordRequested()
+                        onGeneratePasswordRequested: addresses => editor.generatePasswordRequested(addresses)
                         onExternalModalRequested: function (opened) {
                             editor.ownModalOpen = opened;
                         }

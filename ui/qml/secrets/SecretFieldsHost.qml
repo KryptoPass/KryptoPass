@@ -15,7 +15,7 @@ Item {
     property bool updating: false
 
     signal edited
-    signal generatePasswordRequested
+    signal generatePasswordRequested(var addresses)
     signal prepareSshKeyRequested(url fileUrl, string passphrase)
     signal prepareTotpQrRequested(url fileUrl)
     signal externalModalRequested(bool opened)
@@ -108,8 +108,8 @@ Item {
             if (!root.updating)
                 root.edited();
         }
-        function onGeneratePasswordRequested() {
-            root.generatePasswordRequested();
+        function onGeneratePasswordRequested(addresses) {
+            root.generatePasswordRequested(addresses);
         }
         function onPrepareSshKeyRequested(fileUrl, passphrase) {
             root.prepareSshKeyRequested(fileUrl, passphrase);
