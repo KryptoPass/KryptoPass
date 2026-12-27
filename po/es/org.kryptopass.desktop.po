@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-27 09:32-0400\n"
+"POT-Creation-Date: 2026-12-27 16:37-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3304,9 +3304,9 @@ msgstr "El teléfono no tiene ninguna de tus claves. Envíale una primero."
 
 #, kde-format
 msgctxt "@info"
-msgid "Choosing an account needs KDE's layer-shell-qt and libplasma packages."
+msgid "Filling web pages needs KDE's layer-shell-qt and libplasma packages."
 msgstr ""
-"Elegir una cuenta necesita los paquetes layer-shell-qt y libplasma de KDE."
+"Rellenar páginas web necesita los paquetes layer-shell-qt y libplasma de KDE."
 
 #, kde-format
 msgid "Close the open dialog to continue."
@@ -5141,6 +5141,11 @@ msgid "Search the whole vault"
 msgstr "Buscar en toda la bóveda"
 
 #, kde-format
+msgctxt "@info:placeholder"
+msgid "Search account"
+msgstr "Buscar cuenta"
+
+#, kde-format
 msgctxt "@label:textbox %1 is a web site"
 msgid "Filter the accounts for %1"
 msgstr "Filtrar las cuentas de %1"
@@ -6465,6 +6470,11 @@ msgid "Password length"
 msgstr "Longitud de la contraseña"
 
 #, kde-format
+msgctxt "@info"
+msgid "Some websites ignore the end of a password this long."
+msgstr "Algunos sitios web ignoran el final de una contraseña tan larga."
+
+#, kde-format
 msgctxt "@option:check"
 msgid "Uppercase"
 msgstr "Mayúsculas"
@@ -6480,14 +6490,24 @@ msgid "Symbols"
 msgstr "Símbolos"
 
 #, kde-format
-msgctxt "@label:listbox"
+msgctxt "@label:listbox of the words of a passphrase"
 msgid "Language"
 msgstr "Idioma"
+
+#, kde-format
+msgctxt "@label:listbox which alphabet a password uses"
+msgid "Letters"
+msgstr "Letras"
 
 #, kde-format
 msgctxt "@option:check %1 is a website"
 msgid "Follow the rules of %1"
 msgstr "Seguir las reglas de %1"
+
+#, kde-format
+msgctxt "@info"
+msgid "The website may not accept these letters."
+msgstr "Puede que el sitio web no admita estas letras."
 
 #, kde-format
 msgctxt "@action:button use a weaker password"
@@ -6617,6 +6637,115 @@ msgstr "Desbloqueando…"
 msgctxt "@action:button"
 msgid "Unlock"
 msgstr "Desbloquear"
+
+#, kde-format
+msgctxt "@item:inlistbox the account is not in the vault"
+msgid "Another account"
+msgstr "Otra cuenta"
+
+#, kde-format
+msgctxt "@info a user that no account has yet"
+msgid "New"
+msgstr "Nuevo"
+
+#, kde-format
+msgctxt "@title:window"
+msgid "New Password"
+msgstr "Contraseña nueva"
+
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Set by the detected rules"
+msgstr "Lo fijan las reglas detectadas"
+
+#, kde-format
+msgctxt "@info what the password is for"
+msgid "New account"
+msgstr "Cuenta nueva"
+
+#, kde-format
+msgctxt "@info what the password is for"
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+#, kde-format
+msgctxt "@label whose password changes"
+msgid "Account"
+msgstr "Cuenta"
+
+#, kde-format
+msgctxt "@info"
+msgid "The website did not accept the password. Check what it asks for."
+msgstr "El sitio web no aceptó la contraseña. Revisa lo que pide."
+
+#, kde-format
+msgctxt "@action:button another password"
+msgid "Another"
+msgstr "Otra"
+
+#, kde-format
+msgctxt "@info:tooltip F5 is a key"
+msgid "Another password (F5)"
+msgstr "Otra contraseña (F5)"
+
+#, kde-format
+msgctxt "@info length of a passphrase"
+msgid "%1 word"
+msgid_plural "%1 words"
+msgstr[0] "%1 palabra"
+msgstr[1] "%1 palabras"
+
+#, kde-format
+msgctxt "@info length of a password"
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] "%1 carácter"
+msgstr[1] "%1 caracteres"
+
+#, kde-format
+msgctxt "@info"
+msgid "This password is easier to guess than usual."
+msgstr "Esta contraseña es más fácil de adivinar de lo normal."
+
+#, kde-format
+msgctxt "@info %1 is a list such as: 8 to 16 characters, digits"
+msgid "Detected rules: %1"
+msgstr "Reglas detectadas: %1"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Follow the detected rules"
+msgstr "Seguir las reglas detectadas"
+
+#, kde-format
+msgctxt "@label:textbox characters the password must not have"
+msgid "Do not use"
+msgstr "No usar"
+
+#, kde-format
+msgctxt "@info:placeholder characters that are easy to confuse"
+msgid "e.g. O0l1"
+msgstr "p. ej., O0l1"
+
+#, kde-format
+msgctxt "@action:button choose length and characters"
+msgid "Adjust"
+msgstr "Ajustar"
+
+#, kde-format
+msgctxt "@action:button a weaker password"
+msgid "Fill Anyway"
+msgstr "Rellenar de todos modos"
+
+#, kde-format
+msgctxt "@action:button the user and the password"
+msgid "Fill Account"
+msgstr "Rellenar cuenta"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Fill Password"
+msgstr "Rellenar contraseña"
 
 #, kde-format
 msgctxt "@title"
@@ -7765,15 +7894,29 @@ msgctxt "@action:button"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/fill_prompt.rs:279
+#: src/fill_prompt.rs:225
+msgid "Generated password"
+msgstr "Contraseña generada"
+
+#: src/fill_prompt.rs:231
+msgid "Unconfirmed, from today"
+msgstr "Sin confirmar, de hoy"
+
+#: src/fill_prompt.rs:234
+msgid "Unconfirmed, from yesterday"
+msgid_plural "Unconfirmed, from %1 days ago"
+msgstr[0] "Sin confirmar, de ayer"
+msgstr[1] "Sin confirmar, de hace %1 días"
+
+#: src/fill_prompt.rs:289
 msgid "No sign-in fields on this page"
 msgstr "No hay campos de acceso en esta página"
 
-#: src/fill_prompt.rs:280
+#: src/fill_prompt.rs:290
 msgid "The sign-in fields are not empty"
 msgstr "Los campos de acceso ya tienen contenido"
 
-#: src/fill_prompt.rs:281
+#: src/fill_prompt.rs:291
 msgid "The browser does not allow filling this page"
 msgstr "El navegador no permite rellenar esta página"
 
@@ -7796,6 +7939,117 @@ msgstr "El texto supera el máximo de 256 KiB."
 #: src/markdown.rs:251
 msgid "[Image omitted]"
 msgstr "[Imagen omitida]"
+
+#: src/page_limits.rs:84
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] "%1 carácter"
+msgstr[1] "%1 caracteres"
+
+#: src/page_limits.rs:86
+msgid "%1 to %2 characters"
+msgstr "de %1 a %2 caracteres"
+
+#: src/page_limits.rs:88
+msgid "at least %1 character"
+msgid_plural "at least %1 characters"
+msgstr[0] "al menos %1 carácter"
+msgstr[1] "al menos %1 caracteres"
+
+#: src/page_limits.rs:93
+msgid "at most %1 character"
+msgid_plural "at most %1 characters"
+msgstr[0] "como máximo %1 carácter"
+msgstr[1] "como máximo %1 caracteres"
+
+#: src/page_limits.rs:103
+msgctxt "@info the website asks for; %1 are characters"
+msgid "only the symbols %1"
+msgstr "solo los símbolos %1"
+
+#: src/page_limits.rs:109
+msgctxt "@info the website asks for"
+msgid "uppercase"
+msgstr "mayúsculas"
+
+#: src/page_limits.rs:110
+msgctxt "@info the website asks for"
+msgid "digits"
+msgstr "números"
+
+#: src/page_limits.rs:114
+msgctxt "@info the website asks for; %1 are characters"
+msgid "symbols %1"
+msgstr "símbolos %1"
+
+#: src/page_limits.rs:117
+msgctxt "@info the website asks for"
+msgid "symbols"
+msgstr "símbolos"
+
+#: src/page_limits.rs:119
+msgctxt "@info the website asks for"
+msgid "no uppercase"
+msgstr "sin mayúsculas"
+
+#: src/page_limits.rs:120
+msgctxt "@info the website asks for"
+msgid "no digits"
+msgstr "sin números"
+
+#: src/page_limits.rs:121
+msgctxt "@info the website asks for"
+msgid "no symbols"
+msgstr "sin símbolos"
+
+#: src/page_limits.rs:134
+msgctxt "@info the website asks for; %1 are characters"
+msgid "without %1"
+msgstr "sin %1"
+
+#: src/password_prompt.rs:165
+msgid "Password changed: at most %1 character"
+msgid_plural "Password changed: at most %1 characters"
+msgstr[0] "Contraseña cambiada: como máximo %1 carácter"
+msgstr[1] "Contraseña cambiada: como máximo %1 caracteres"
+
+#: src/password_prompt.rs:170
+msgid "Password changed: at least %1 character"
+msgid_plural "Password changed: at least %1 characters"
+msgstr[0] "Contraseña cambiada: al menos %1 carácter"
+msgstr[1] "Contraseña cambiada: al menos %1 caracteres"
+
+#: src/password_prompt.rs:174
+msgid "Password changed to what %1 asks for"
+msgstr "Contraseña cambiada por lo que pide %1"
+
+#: src/password_prompt.rs:186
+msgid "Password saved for %1"
+msgstr "Contraseña guardada para %1"
+
+#: src/password_prompt.rs:193
+msgid "The password for %1 is not in the vault yet"
+msgstr "La contraseña de %1 aún no está en la bóveda"
+
+#: src/password_prompt.rs:195
+msgid "KryptoPass keeps it and will offer it the next time you sign in there."
+msgstr ""
+"KryptoPass la conserva y te la ofrecerá la próxima vez que inicies sesión "
+"allí."
+
+#: src/password_prompt.rs:211
+msgid "Did %1 accept the new password?"
+msgstr "¿%1 aceptó la contraseña nueva?"
+
+#: src/password_prompt.rs:218
+msgctxt "@action:button the website accepted the password"
+msgid "Yes, Save It"
+msgstr "Sí, guardarla"
+
+#: src/password_prompt.rs:225
+msgctxt "@action:button the website did not accept it"
+msgid "No, Discard It"
+msgstr "No, descartarla"
 
 #: src/save_prompt.rs:38
 msgid "Update the password for %1?"
@@ -7949,54 +8203,54 @@ msgstr ""
 "Actualiza KDE Contacts. No hay contactos vinculados a las claves válidas "
 "disponibles."
 
-#: src/ui_adapters/generator_controller.rs:250
+#: src/ui_adapters/generator_controller.rs:310
 msgid "The password could not be generated."
 msgstr "No se pudo generar la contraseña."
 
-#: src/ui_adapters/generator_controller.rs:384
+#: src/ui_adapters/generator_controller.rs:449
 msgctxt "@item:inlistbox letters any website accepts"
 msgid "Universal"
 msgstr "Universal"
 
-#: src/ui_adapters/generator_controller.rs:396
+#: src/ui_adapters/generator_controller.rs:461
 msgid "Choose a shorter length."
 msgstr "Elige una longitud menor."
 
-#: src/ui_adapters/generator_controller.rs:399
+#: src/ui_adapters/generator_controller.rs:464
 msgid "These options cannot be combined. Choose a shorter length."
 msgstr "Estas opciones no se pueden combinar. Elige una longitud menor."
 
-#: src/ui_adapters/generator_controller.rs:408
+#: src/ui_adapters/generator_controller.rs:476
 msgid "Choose more character types."
 msgstr "Elige más tipos de caracteres."
 
-#: src/ui_adapters/generator_controller.rs:410
+#: src/ui_adapters/generator_controller.rs:478
 msgid "%1 asks for other characters."
 msgstr "%1 pide otros caracteres."
 
-#: src/ui_adapters/generator_controller.rs:418
+#: src/ui_adapters/generator_controller.rs:486
 msgid "The known rules of %1 contradict each other."
 msgstr "Las reglas conocidas de %1 se contradicen."
 
-#: src/ui_adapters/generator_controller.rs:426
+#: src/ui_adapters/generator_controller.rs:494
 msgid "%1 asks for at least %2 characters."
 msgstr "%1 pide al menos %2 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:429
+#: src/ui_adapters/generator_controller.rs:497
 msgid "%1 accepts at most %2 characters."
 msgstr "%1 admite como máximo %2 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:432
+#: src/ui_adapters/generator_controller.rs:500
 msgid "At least one character is needed."
 msgid_plural "At least %1 characters are needed."
 msgstr[0] "Hace falta al menos un carácter."
 msgstr[1] "Hacen falta al menos %1 caracteres."
 
-#: src/ui_adapters/generator_controller.rs:438
+#: src/ui_adapters/generator_controller.rs:506
 msgid "%1 does not accept this passphrase."
 msgstr "%1 no admite esta frase de contraseña."
 
-#: src/ui_adapters/generator_controller.rs:439
+#: src/ui_adapters/generator_controller.rs:507
 msgid "%1 does not accept a PIN."
 msgstr "%1 no admite un PIN."
 
@@ -9576,6 +9830,21 @@ msgstr ""
 "confirmación. Envíala otra vez para comprobarla."
 
 #, kde-format
+#~ msgctxt "@info:tooltip"
+#~ msgid "The website asks for it"
+#~ msgstr "Lo pide el sitio web"
+
+#, kde-format
+#~ msgctxt "@info %1 is a list such as: 8 to 16 characters, digits"
+#~ msgid "The website asks for: %1"
+#~ msgstr "El sitio web pide: %1"
+
+#, kde-format
+#~ msgctxt "@option:check"
+#~ msgid "Follow what the website asks for"
+#~ msgstr "Seguir lo que pide el sitio web"
+
+#, kde-format
 #~ msgctxt "@label:listbox"
 #~ msgid "Profile"
 #~ msgstr "Perfil"
@@ -9587,10 +9856,6 @@ msgstr ""
 
 #, kde-format
 #~ msgctxt "@label:textbox"
-#~ msgid "Excluded characters"
-#~ msgstr "Caracteres excluidos"
-
-#, kde-format
 #~ msgid "Excluded characters"
 #~ msgstr "Caracteres excluidos"
 
@@ -9826,10 +10091,6 @@ msgstr ""
 #, kde-format
 #~ msgid "The browser is requesting a username and password for:"
 #~ msgstr "El navegador solicita usuario y contraseña para:"
-
-#, kde-format
-#~ msgid "Requested site: %1"
-#~ msgstr "Sitio solicitado: %1"
 
 #, kde-format
 #~ msgid ""
