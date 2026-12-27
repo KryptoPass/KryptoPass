@@ -96,6 +96,18 @@ Controls.ApplicationWindow {
     Loader {
         id: accountPicker
         Component.onCompleted: setSource("windows/AccountPicker.qml", {
+            shellController: shell,
+            store: store
+        })
+    }
+    Loader {
+        Component.onCompleted: setSource("windows/NewPasswordPanel.qml", {
+            shellController: shell,
+            store: store
+        })
+    }
+    Loader {
+        Component.onCompleted: setSource("windows/AdjustedPasswordNotice.qml", {
             shellController: shell
         })
     }
@@ -104,10 +116,14 @@ Controls.ApplicationWindow {
         enabled: accountPicker.status === Loader.Error
         function onBusActionRequested(action) {
             const choice = action === "fillChoiceChanged" ? JSON.parse(shell.fillChoice()) : null;
-            if (!choice)
+            const password = action === "newPasswordChanged" ? JSON.parse(shell.newPassword()) : null;
+            if (choice)
+                shell.answerFillChoice(choice.id, -1);
+            else if (password)
+                shell.answerNewPassword(password.id, "", -1, "{}");
+            else
                 return;
-            shell.answerFillChoice(choice.id, -1);
-            root.notify(KI18n.i18nc("@info", "Choosing an account needs KDE's layer-shell-qt and libplasma packages."), "error");
+            root.notify(KI18n.i18nc("@info", "Filling web pages needs KDE's layer-shell-qt and libplasma packages."), "error");
         }
     }
     DevicesWindow {

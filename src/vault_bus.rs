@@ -11,7 +11,8 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use kryptopass_bus::{
     Action, Answer, Config, CopyConfirmation, Device, FillChoice, FillNotice, FillQuestion, Host,
-    OwnProgram, SaveAnswer, SaveQuestion, Service,
+    OwnProgram, PasswordAnswer, PasswordNotice, PasswordQuestion, SaveAnswer, SaveQuestion,
+    Service,
 };
 use zeroize::Zeroizing;
 
@@ -58,6 +59,7 @@ impl Host for UiHost {
 
     fn close_questions(&self) {
         crate::fill_prompt::close();
+        crate::password_prompt::close();
     }
 
     fn offer_save(&self, question: &SaveQuestion) -> Option<SaveAnswer> {
@@ -70,6 +72,18 @@ impl Host for UiHost {
 
     fn save_failed(&self) {
         crate::save_prompt::tell_failed();
+    }
+
+    fn choose_password(&self, question: &PasswordQuestion) -> Option<PasswordAnswer> {
+        crate::password_prompt::ask(question)
+    }
+
+    fn password_notice(&self, notice: &PasswordNotice) {
+        crate::password_prompt::tell(notice);
+    }
+
+    fn confirm_password(&self, site: &str, user: &str) -> Option<bool> {
+        crate::password_prompt::confirm(site, user)
     }
 }
 

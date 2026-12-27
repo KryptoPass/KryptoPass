@@ -1,6 +1,7 @@
 use cxx_qt::{CxxQtType, casting::Upcast};
 use cxx_qt_lib::{QObjectMutPtr, QString, QStringList, QUrl};
 use std::pin::Pin;
+use zeroize::Zeroizing;
 
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -160,6 +161,34 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "answerFillOther"]
         fn answer_fill_other(self: &Self, id: &QString, item: &QString);
+
+        /// Chooses a generated password that was never confirmed.
+        #[qinvokable]
+        #[cxx_name = "answerFillKept"]
+        fn answer_fill_kept(self: &Self, id: &QString, kept: &QString);
+
+        /// The new password the browser waits for, as JSON; `null` if none.
+        #[qinvokable]
+        #[cxx_name = "newPassword"]
+        fn new_password(self: &Self) -> QString;
+
+        /// An empty `value` dismisses it. `account` is a position, negative for
+        /// a new one, whose `user` may be empty; `choices`, those of the generator as JSON.
+        #[qinvokable]
+        #[cxx_name = "answerNewPassword"]
+        fn answer_new_password(
+            self: &Self,
+            id: &QString,
+            value: &QString,
+            user: &QString,
+            account: i32,
+            choices: &QString,
+        );
+
+        /// What to say after another password was written, as JSON.
+        #[qinvokable]
+        #[cxx_name = "adjustedPassword"]
+        fn adjusted_password(self: &Self) -> QString;
 
         /// `deny`, `reader`, `item` or `program`.
         #[qinvokable]
@@ -382,6 +411,36 @@ impl qobject::ShellController {
 
     pub fn answer_fill_other(&self, id: &QString, item: &QString) {
         crate::fill_prompt::answer_other(&id.to_string(), &item.to_string());
+    }
+
+    pub fn answer_fill_kept(&self, id: &QString, kept: &QString) {
+        crate::fill_prompt::answer_kept(&id.to_string(), &kept.to_string());
+    }
+
+    pub fn new_password(&self) -> QString {
+        QString::from(crate::password_prompt::question_json().as_str())
+    }
+
+    pub fn answer_new_password(
+        &self,
+        id: &QString,
+        value: &QString,
+        user: &QString,
+        account: i32,
+        choices: &QString,
+    ) {
+        let value = Zeroizing::new(value.to_string());
+        crate::password_prompt::answer(
+            &id.to_string(),
+            &value,
+            &user.to_string(),
+            account,
+            &choices.to_string(),
+        );
+    }
+
+    pub fn adjusted_password(&self) -> QString {
+        QString::from(crate::password_prompt::said_json().as_str())
     }
 
     pub fn answer_fill_choice(&self, id: &QString, position: i32) {

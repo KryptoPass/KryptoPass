@@ -6,14 +6,15 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::SyncSender;
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use kryptopass_bus::{
-    Closeness, FieldPlace, FillAccount, FillChoice, FillNotice, FillQuestion, SearchOptions, Vault,
+    Closeness, FillAccount, FillChoice, FillNotice, FillQuestion, KeptAccount, SearchOptions, Vault,
 };
-use kryptopass_i18n::i18n;
-use kryptopass_kwin::{Rect, WindowPlace, window_of};
+use kryptopass_i18n::{i18n, i18np};
 use kryptopass_notify::{Notice, Notifier};
+
+use crate::page_place::{Fields, fields_of};
 
 const APP_ID: &str = "org.kryptopass.desktop";
 /// How long the accounts stay on screen without an answer.
@@ -37,6 +38,7 @@ struct Choice {
     id: u64,
     site: String,
     accounts: Vec<Row>,
+    kept: Vec<KeptRow>,
     /// It only asks to confirm its account, which is of another site.
     confirm: bool,
     /// The first account starts selected.
@@ -45,31 +47,27 @@ struct Choice {
     reply: SyncSender<Option<FillChoice>>,
 }
 
-/// The page's fields on the desktop, and the screen they are on.
-#[derive(serde::Serialize)]
-struct Fields {
-    x: f64,
-    y: f64,
-    width: f64,
-    height: f64,
-    screen: Screen,
-}
-
-#[derive(serde::Serialize)]
-struct Screen {
-    x: f64,
-    y: f64,
-    width: f64,
-    height: f64,
-}
-
 #[derive(serde::Serialize)]
 struct Row {
     position: usize,
+    /// The item, for its icon.
+    entry: String,
     name: String,
     /// Empty if it is the page's.
     address: String,
     /// The folder, and the title if two would still read the same.
+    detail: String,
+    title: String,
+    exact: bool,
+}
+
+/// A generated password without an account yet.
+#[derive(serde::Serialize)]
+struct KeptRow {
+    kept: String,
+    icon: &'static str,
+    name: String,
+    address: String,
     detail: String,
     title: String,
     exact: bool,
@@ -99,9 +97,7 @@ pub fn confirm_other(question: &FillQuestion) -> bool {
 }
 
 fn put(question: &FillQuestion, confirm: bool) -> Option<FillChoice> {
-    let fields = question
-        .place
-        .and_then(|place| on_screen(place, window_of(question.browser_pid)?));
+    let fields = fields_of(question.place, question.browser_pid);
     tracing::info!(
         phase = "fill",
         placed = fields.is_some(),
@@ -114,6 +110,11 @@ fn put(question: &FillQuestion, confirm: bool) -> Option<FillChoice> {
         id,
         site: question.site.clone(),
         accounts: rows(&question.accounts),
+        kept: if confirm {
+            Vec::new()
+        } else {
+            question.kept.iter().map(kept_row).collect()
+        },
         confirm,
         first_is_likely: question.first_is_likely,
         fields,
@@ -134,35 +135,6 @@ fn put(question: &FillQuestion, confirm: bool) -> Option<FillChoice> {
     chosen
 }
 
-/// Adds where the fields are inside the browser's view to where its window is.
-/// The view ends at the bottom right of the window: the toolbar is above it
-/// and vertical tabs, if any, on its left.
-fn on_screen(place: FieldPlace, window: WindowPlace) -> Option<Fields> {
-    let Rect {
-        x,
-        y,
-        width,
-        height,
-    } = window.content;
-    let (left, top) = (width - place.view_width, height - place.view_height);
-    // Another window, or one drawn at another scale.
-    if left < -2.0 || top < -2.0 {
-        return None;
-    }
-    Some(Fields {
-        x: x + left + place.x,
-        y: y + top + place.y,
-        width: place.width,
-        height: place.height,
-        screen: Screen {
-            x: window.screen.x,
-            y: window.screen.y,
-            width: window.screen.width,
-            height: window.screen.height,
-        },
-    })
-}
-
 /// The question on screen as JSON for QML, `null` if there is none.
 pub fn choice_json() -> String {
     match choice().as_ref() {
@@ -170,6 +142,7 @@ pub fn choice_json() -> String {
             "id": choice.id.to_string(),
             "site": choice.site,
             "accounts": choice.accounts,
+            "kept": choice.kept,
             "confirm": choice.confirm,
             "firstIsLikely": choice.first_is_likely,
             "fields": choice.fields,
@@ -187,6 +160,11 @@ pub fn answer_choice(id: &str, position: i32) {
 /// An item found with [`search`].
 pub fn answer_other(id: &str, item: &str) {
     answer(id, Some(FillChoice::Other(item.to_owned())));
+}
+
+/// A password that was never confirmed.
+pub fn answer_kept(id: &str, kept: &str) {
+    answer(id, Some(FillChoice::Kept(kept.to_owned())));
 }
 
 fn answer(id: &str, chosen: Option<FillChoice>) {
@@ -221,6 +199,7 @@ pub fn search(text: &str) -> String {
         .map(|item| {
             serde_json::json!({
                 "id": item.id,
+                "entry": item.id,
                 "name": if item.user.is_empty() { &item.title } else { &item.user },
                 "address": if item.domain.is_empty() { &item.title } else { &item.domain },
                 "detail": item.folder,
@@ -230,6 +209,36 @@ pub fn search(text: &str) -> String {
         })
         .collect();
     serde_json::Value::Array(rows).to_string()
+}
+
+fn kept_row(kept: &KeptAccount) -> KeptRow {
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .ok()
+        .and_then(|time| i64::try_from(time.as_secs()).ok())
+        .unwrap_or_default();
+    let days = u32::try_from((now - kept.created) / (24 * 60 * 60)).unwrap_or_default();
+    KeptRow {
+        kept: kept.id.clone(),
+        icon: "password-generate",
+        name: if kept.user.is_empty() {
+            i18n!("Generated password")
+        } else {
+            kept.user.clone()
+        },
+        address: String::new(),
+        detail: if days == 0 {
+            i18n!("Unconfirmed, from today")
+        } else {
+            i18np!(
+                "Unconfirmed, from yesterday",
+                "Unconfirmed, from %1 days ago",
+                days
+            )
+        },
+        title: String::new(),
+        exact: false,
+    }
 }
 
 /// Each account's user, and below it what tells it apart: the address if it is
@@ -243,6 +252,7 @@ fn rows(accounts: &[FillAccount]) -> Vec<Row> {
             let named = !account.user.is_empty();
             Row {
                 position,
+                entry: account.id.clone(),
                 name: if named { &account.user } else { &account.title }.clone(),
                 address: if exact {
                     String::new()

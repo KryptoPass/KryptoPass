@@ -25,7 +25,12 @@ Controls.Label {
             "<": "&lt;",
             ">": "&gt;"
         };
-        return Array.from(text).map(character => `<font color="${colorOf(character)}">${entities[character] || character}</font>`).join("");
+        // The words of a passphrase begin with a capital: a line may only end before one.
+        const breaks = wrapMode === Text.Wrap;
+        return Array.from(text).map((character, index) => {
+            const starts = breaks && index > 0 && character !== character.toLowerCase();
+            return `${starts ? "\u200b" : ""}<font color="${colorOf(character)}">${entities[character] || character}</font>`;
+        }).join("");
     }
 
     text: painted(secret)

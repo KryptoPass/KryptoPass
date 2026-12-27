@@ -22,6 +22,8 @@ Controls.ApplicationWindow {
     property var chosen: ({})
     /// Characters or words; 0 until the user chooses.
     property int size: 0
+    /// The language was chosen for this website, whatever its rules say.
+    property bool ownLetters: false
     readonly property var profiles: JSON.parse(backend.profilesJson || "[]")
     /// The profiles of this kind: they only differ in the language.
     readonly property var languages: profiles.filter(profile => profile.kind === kind)
@@ -43,6 +45,7 @@ Controls.ApplicationWindow {
     function openGenerator(itemAddresses) {
         addresses = Array.from(itemAddresses || []);
         size = 0;
+        ownLetters = false;
         for (const chip of [uppercaseChip, digitsChip, symbolsChip])
             chip.checked = true;
         followSiteSwitch.checked = true;
@@ -71,7 +74,8 @@ Controls.ApplicationWindow {
             size: size,
             without: kind === "password" ? Object.keys(classes).filter(name => !classes[name].checked) : [],
             addresses: addresses,
-            followSite: followSiteSwitch.checked
+            followSite: followSiteSwitch.checked,
+            ownLetters: ownLetters
         }));
     }
     function another() {
@@ -91,9 +95,17 @@ Controls.ApplicationWindow {
         if (analysis.size && !sizeSlider.pressed)
             sizeSlider.value = analysis.size;
     }
+    /// The language in use, which the website may set too.
+    function showLanguage() {
+        const used = analysis.profile || chosen[kind];
+        languageField.currentIndex = Math.max(0, languages.findIndex(profile => profile.id === used));
+    }
 
     // Later, when the slider already has the range for it.
-    onAnalysisChanged: Qt.callLater(showSize)
+    onAnalysisChanged: {
+        Qt.callLater(showSize);
+        showLanguage();
+    }
     onKindChanged: {
         size = 0;
         if (visible)
@@ -329,6 +341,16 @@ Controls.ApplicationWindow {
                         }
                     }
                 }
+                Controls.Label {
+                    Layout.fillWidth: true
+                    Layout.margins: generator.cardPadding
+                    Layout.topMargin: 0
+                    visible: backend.overlong
+                    wrapMode: Text.Wrap
+                    font: Kirigami.Theme.smallFont
+                    color: Kirigami.Theme.neutralTextColor
+                    text: KI18n.i18nc("@info", "Some websites ignore the end of a password this long.")
+                }
                 Kirigami.Separator {
                     Layout.fillWidth: true
                     visible: characterRow.visible
@@ -377,7 +399,7 @@ Controls.ApplicationWindow {
                     spacing: Kirigami.Units.largeSpacing
                     Controls.Label {
                         Layout.fillWidth: true
-                        text: KI18n.i18nc("@label:listbox", "Language")
+                        text: languageField.Accessible.name
                     }
                     Controls.ComboBox {
                         id: languageField
@@ -385,12 +407,13 @@ Controls.ApplicationWindow {
                         model: generator.languages
                         textRole: "label"
                         valueRole: "id"
-                        Accessible.name: KI18n.i18nc("@label:listbox", "Language")
-                        onModelChanged: currentIndex = Math.max(0, generator.languages.findIndex(profile => profile.id === generator.chosen[generator.kind]))
+                        Accessible.name: generator.kind === "passphrase" ? KI18n.i18nc("@label:listbox of the words of a passphrase", "Language") : KI18n.i18nc("@label:listbox which alphabet a password uses", "Letters")
+                        onModelChanged: generator.showLanguage()
                         onActivated: index => {
                             const changed = Object.assign({}, generator.chosen);
                             changed[generator.kind] = generator.languages[index].id;
                             generator.chosen = changed;
+                            generator.ownLetters = true;
                             generator.request();
                         }
                     }
@@ -415,11 +438,11 @@ Controls.ApplicationWindow {
                         }
                         Controls.Label {
                             Layout.fillWidth: true
-                            visible: !!generator.analysis.reduced
+                            visible: text.length > 0
                             wrapMode: Text.Wrap
                             font: Kirigami.Theme.smallFont
                             color: Kirigami.Theme.neutralTextColor
-                            text: generator.analysis.message || ""
+                            text: generator.analysis.reduced ? generator.analysis.message : generator.analysis.lettersInDoubt ? KI18n.i18nc("@info", "The website may not accept these letters.") : ""
                         }
                     }
                     Controls.Switch {
