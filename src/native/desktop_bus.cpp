@@ -100,7 +100,6 @@ void install_vault_bus_actions(QObject *receiver)
     vaultActionReceiver = receiver;
 }
 
-
 void dispatch_bus_action(rust::Str action, rust::Str argument) noexcept
 {
     auto *app = QCoreApplication::instance();

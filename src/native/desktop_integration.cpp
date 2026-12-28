@@ -20,7 +20,6 @@
 #include <QJsonObject>
 #include <QLibraryInfo>
 #include <QLocale>
-#include <QLocale>
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QTimer>
