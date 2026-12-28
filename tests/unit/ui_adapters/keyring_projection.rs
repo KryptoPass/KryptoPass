@@ -158,6 +158,7 @@ fn records_keep_identity_validity_and_certification_contract() -> Result<(), ser
 
     let mut subkey = subkey("5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B");
     subkey.algorithm = "ed25519".into();
+    subkey.created_at = at(1_600_000_000);
     subkey.expires_at = at(1_700_000_000);
     subkey.can_encrypt = true;
     subkey.can_sign = true;
@@ -192,6 +193,7 @@ fn records_keep_identity_validity_and_certification_contract() -> Result<(), ser
                 "fingerprint": "5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B",
                 "isPrimary": true,
                 "algorithm": "ed25519",
+                "createdAt": 1_600_000_000_u64,
                 "expiresAt": 1_700_000_000_u64,
                 "canEncrypt": true,
                 "canSign": true,
@@ -310,11 +312,11 @@ fn records_keep_status_precedence_capability_order_and_optional_fields()
                 "validity": "Not verified", "validityCode": "unknown", "status": "Valid", "statusCode": "valid",
                 "identities": [],
                 "subkeys": [
-                    {"fingerprint": "B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1", "isPrimary": true, "algorithm": "rsa", "expiresAt": 1_700_000_000_u64, "canEncrypt": true, "canSign": true, "canCertify": true, "canAuthenticate": true, "capabilities": ["Encrypt", "Sign", "Certify", "Authenticate"], "status": "Revoked", "statusCode": "revoked"},
-                    {"fingerprint": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "canEncrypt": true, "canSign": true, "canCertify": false, "canAuthenticate": false, "capabilities": ["Encrypt", "Sign"], "status": "Expired", "statusCode": "expired"},
-                    {"fingerprint": "B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3", "isPrimary": false, "algorithm": "rsa", "expiresAt": 0, "canEncrypt": false, "canSign": true, "canCertify": false, "canAuthenticate": true, "capabilities": ["Sign", "Authenticate"], "status": "Disabled", "statusCode": "disabled"},
-                    {"fingerprint": "B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4", "isPrimary": false, "algorithm": "rsa", "expiresAt": 1, "canEncrypt": false, "canSign": false, "canCertify": true, "canAuthenticate": false, "capabilities": ["Certify"], "status": "Invalid", "statusCode": "invalid"},
-                    {"fingerprint": "B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5", "isPrimary": false, "algorithm": "rsa", "expiresAt": null, "canEncrypt": false, "canSign": false, "canCertify": false, "canAuthenticate": false, "capabilities": [], "status": "Valid", "statusCode": "valid"},
+                    {"fingerprint": "B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1", "isPrimary": true, "algorithm": "rsa", "createdAt": null, "expiresAt": 1_700_000_000_u64, "canEncrypt": true, "canSign": true, "canCertify": true, "canAuthenticate": true, "capabilities": ["Encrypt", "Sign", "Certify", "Authenticate"], "status": "Revoked", "statusCode": "revoked"},
+                    {"fingerprint": "B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2B2", "isPrimary": false, "algorithm": "rsa", "createdAt": null, "expiresAt": null, "canEncrypt": true, "canSign": true, "canCertify": false, "canAuthenticate": false, "capabilities": ["Encrypt", "Sign"], "status": "Expired", "statusCode": "expired"},
+                    {"fingerprint": "B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3B3", "isPrimary": false, "algorithm": "rsa", "createdAt": null, "expiresAt": 0, "canEncrypt": false, "canSign": true, "canCertify": false, "canAuthenticate": true, "capabilities": ["Sign", "Authenticate"], "status": "Disabled", "statusCode": "disabled"},
+                    {"fingerprint": "B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4B4", "isPrimary": false, "algorithm": "rsa", "createdAt": null, "expiresAt": 1, "canEncrypt": false, "canSign": false, "canCertify": true, "canAuthenticate": false, "capabilities": ["Certify"], "status": "Invalid", "statusCode": "invalid"},
+                    {"fingerprint": "B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5", "isPrimary": false, "algorithm": "rsa", "createdAt": null, "expiresAt": null, "canEncrypt": false, "canSign": false, "canCertify": false, "canAuthenticate": false, "capabilities": [], "status": "Valid", "statusCode": "valid"},
                 ],
                 "signatures": [],
             },
