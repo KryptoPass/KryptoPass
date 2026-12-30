@@ -88,9 +88,9 @@ pub(super) fn source_of(icon: Option<&EntryIcon>) -> String {
         .unwrap_or_default()
 }
 
-/// The address of the icon of a site to show it large.
+/// The address of the icon of a site that no item uses.
 pub(super) fn source_of_site(host: &str) -> String {
     Host::parse(host)
-        .map(|host| kp_icons::address(&IconRef::Site(host), Kind::Touch))
+        .map(|host| kp_icons::address(&IconRef::Site(host), Kind::Normal))
         .unwrap_or_default()
 }
