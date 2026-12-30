@@ -1,7 +1,9 @@
 mod app_info;
 mod autostart;
+mod error;
 mod fill_prompt;
 mod i18n;
+mod interface;
 mod keyring;
 mod launch;
 mod login_editor;
@@ -20,29 +22,37 @@ use kryptopass_backend::{
     storage, transport_diagnostics, vault_access,
 };
 
-use app_info::APP;
+use anyhow::anyhow;
 use cxx_qt::casting::Upcast;
-use cxx_qt_lib::{QQmlApplicationEngine, QQmlEngine, QQuickStyle, QString, QUrl};
+use cxx_qt_lib::{QQmlApplicationEngine, QQmlEngine, QString};
+use error::AppError;
+use interface::InterfaceConfig;
 use std::pin::Pin;
+use std::process::ExitCode;
 use tracing_subscriber::EnvFilter;
 use tracing_subscriber::prelude::*;
 
-const DEFAULT_STYLE: &str = "org.kde.desktop";
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            tracing::error!(code = error.code(), "Fatal: {error:#}");
+            ExitCode::from(error.code())
+        }
+    }
+}
 
-fn main() {
+fn run() -> Result<(), AppError> {
     init_tracing();
     process_security::prepare();
 
     let mut application = ui_adapters::application::new();
-    let Some(app) = application.as_mut() else {
-        tracing::error!("Failed to initialize QApplication");
-        return;
-    };
+    let app = application.as_mut().ok_or(AppError::Qt)?;
 
     i18n::set_up_catalogs();
     // Registers KAboutData, which sets the application identity in one place.
     ui_adapters::native_ffi::ffi::initialize_desktop();
-    let options = launch::process();
+    let options = launch::process()?;
     let separate_instance = options.separate_instance();
     if !separate_instance && !ui_adapters::native_ffi::ffi::register_unique_application() {
         tracing::warn!("Could not register the single-instance D-Bus service");
@@ -57,13 +67,11 @@ fn main() {
         infrastructure::approvals::start()
     };
 
-    configure_quick_style();
+    let interface = InterfaceConfig::default();
+    interface::set_style(&interface);
 
     let mut qml_engine = QQmlApplicationEngine::new();
-    let Some(mut engine) = qml_engine.as_mut() else {
-        tracing::error!("Failed to initialize QQmlApplicationEngine");
-        return;
-    };
+    let mut engine = qml_engine.as_mut().ok_or(AppError::InterfaceEngine)?;
 
     ui_adapters::native_ffi::ffi::block_qml_network(engine.as_mut().upcast_pin());
     kp_icons::install(engine.as_mut().upcast_pin(), icons::handle);
@@ -76,11 +84,7 @@ fn main() {
         .on_quit(|_| tracing::info!("QML requested application shutdown"))
         .release();
 
-    let main_qml = format!(
-        "qrc:/qt/qml/{}/ui/qml/Main.qml",
-        APP.desktop_file_id.replace('.', "/")
-    );
-    engine.as_mut().load(&QUrl::from(main_qml.as_str()));
+    interface::load_main_window(engine.as_mut(), &interface)?;
     match &options.screenshot {
         Some(path) => {
             ui_adapters::native_ffi::ffi::capture_screenshot(&QString::from(path), options.devices)
@@ -89,11 +93,13 @@ fn main() {
             ui_adapters::application::install_main_window_state_saver(engine.as_ref().get_ref())
         }
     }
-    let exit_code = app.exec();
+    let status = app.exec();
     icons::close();
     key_times::finish();
-    if exit_code != 0 {
-        std::process::exit(exit_code);
+    match status {
+        0 => Ok(()),
+        _ if options.screenshot.is_some() => Err(AppError::Screenshot),
+        _ => Err(anyhow!("Qt ended with {status}").into()),
     }
 }
 
@@ -113,11 +119,4 @@ fn init_tracing() {
                 .with_filter(transport_diagnostics::PacketWarningFilter::new()),
         )
         .init();
-}
-
-fn configure_quick_style() {
-    // Explicit user preferences take precedence over the KDE default.
-    if std::env::var("QT_QUICK_CONTROLS_STYLE").is_err() {
-        QQuickStyle::set_style(&QString::from(DEFAULT_STYLE));
-    }
 }

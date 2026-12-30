@@ -9,6 +9,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <stdexcept>
 
 namespace
 {
@@ -63,6 +64,9 @@ QString process_command_line()
     QCommandLineParser parser;
     const Options options;
     setup(parser, options);
+    // `process` would end the program by itself, with a code of its own.
+    if (!parser.parse(QCoreApplication::arguments()))
+        throw std::invalid_argument(parser.errorText().toStdString());
     parser.process(*QCoreApplication::instance());
     auto about = KAboutData::applicationData();
     about.processCommandLine(&parser);

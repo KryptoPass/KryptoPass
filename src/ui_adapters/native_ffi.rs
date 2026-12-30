@@ -62,7 +62,7 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn install_session_lock_monitor(receiver: QObjectMutPtr);
         #[namespace = "kryptopass::desktop::native"]
-        fn process_command_line() -> QString;
+        fn process_command_line() -> Result<QString>;
         #[namespace = "kryptopass::desktop::native"]
         fn parse_forwarded_command_line(
             arguments: &QStringList,
