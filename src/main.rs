@@ -19,8 +19,8 @@ mod vault_bus;
 
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{
-    backup, icons, import, infrastructure, key_times, password_history, process_security, search,
-    storage, vault_access,
+    Exit, backup, icons, import, infrastructure, key_times, password_history, process_security,
+    search, storage, vault_access,
 };
 
 use anyhow::anyhow;
@@ -35,12 +35,14 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
-        // The only panic of the program. The log may be what failed, so it is not used.
-        Err(error) if error.is_critical() => panic!("{error}"),
-        Err(error) => {
-            tracing::error!(code = error.code(), "Fatal: {error:#}");
-            ExitCode::from(error.code())
-        }
+        Err(error) => match error.exit() {
+            Exit::Code(code) => {
+                tracing::error!(code, "Fatal: {error:#}");
+                ExitCode::from(code)
+            }
+            // The only panic of the program. The log may be what failed, so it is not used.
+            Exit::Critical => panic!("{error}"),
+        },
     }
 }
 

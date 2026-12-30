@@ -1,6 +1,6 @@
 //! Why the program ended, and the code it leaves to whoever started it.
 
-use kryptopass_backend::CoreError;
+use kryptopass_backend::{CoreError, Exit};
 use thiserror::Error;
 
 use crate::interface::InterfaceError;
@@ -34,34 +34,22 @@ pub enum AppError {
 }
 
 impl AppError {
-    /// Whether the program cannot be trusted after this, so it has to stop.
-    pub fn is_critical(&self) -> bool {
-        match self {
-            Self::Core(error) => error.is_critical(),
-            // It would leave no trace of what it does.
-            Self::Logger(_) => true,
-            Self::Launch(_) | Self::Qt | Self::Interface(_) | Self::Screenshot | Self::Other(_) => {
-                false
-            }
-        }
-    }
-
     /// Each layer has its ten: 10 the system, 20 the interface, 30 the files. The
     /// core gives its own, from 40.
     ///
     /// Scripts read them: one that is in use never changes, and the table of the
     /// manual (`exit-codes` in `doc/index.docbook`) says the same.
-    pub fn code(&self) -> u8 {
+    pub fn exit(&self) -> Exit {
         match self {
-            Self::Other(_) => 1,
-            Self::Launch(LaunchError::Arguments(_)) => 2,
-            Self::Qt => 10,
-            Self::Interface(InterfaceError::Engine) => 20,
-            Self::Interface(InterfaceError::MainWindow) => 21,
-            Self::Screenshot => 30,
-            Self::Core(error) => error.code(),
-            // `main` panics with it, and this is how Rust ends then.
-            Self::Logger(_) => 101,
+            Self::Core(error) => error.exit(),
+            // Without the log, it would leave no trace of what it does.
+            Self::Logger(_) => Exit::Critical,
+            Self::Other(_) => Exit::Code(1),
+            Self::Launch(LaunchError::Arguments(_)) => Exit::Code(2),
+            Self::Qt => Exit::Code(10),
+            Self::Interface(InterfaceError::Engine) => Exit::Code(20),
+            Self::Interface(InterfaceError::MainWindow) => Exit::Code(21),
+            Self::Screenshot => Exit::Code(30),
         }
     }
 }
