@@ -22,20 +22,17 @@ QtObject {
     property int departedIndex: -1
     property int selectedIndex: -1
     property string listedPlace: ""
-    /// `added` (newest first), `title` or `titleDescending`.
-    property string sortOrder: ["title", "titleDescending"].includes(controller.listOrder()) ? controller.listOrder() : "added"
-    /// The list says on which day each item was added. Not in the trash, where a day would
-    /// read as the day it was deleted.
-    readonly property bool groupedByDay: sortOrder === "added" && listScope !== "trash"
-    /// Today as `addedDay` writes it, kept current while the app stays open past midnight.
+    /// `title`, `modified` or `added`.
+    property string sortOrder: ["title", "modified"].includes(controller.listOrder()) ? controller.listOrder() : "added"
+    /// Z to A, or the newest first.
+    property bool sortDescending: controller.listDescending()
+    property bool favoritesFirst: controller.listFavoritesFirst()
+    /// Today as `dayOf` writes it, kept current while the app stays open past midnight.
     property string today: dayOf(Date.now())
     readonly property string errorMessage: controller.errorMessage
     readonly property bool busy: controller.busy || controller.detailBusy || controller.editorBusy || controller.saving
     readonly property var kindOptions: EntryTypes.options
-    readonly property var entries: parseRecords(controller.entryRecords).map(entry => {
-        entry.addedDay = entry.addedAt ? dayOf(entry.addedAt) : "";
-        return entry;
-    })
+    readonly property var entries: parseRecords(controller.entryRecords)
     readonly property var folders: parseRecords(controller.folderRecords)
     readonly property var selected: visibleEntries.find(entry => entry.id === selectedId) || null
     readonly property var detail: parseRecord(controller.detailJson)
@@ -57,6 +54,7 @@ QtObject {
     readonly property string listScope: searchMatches && scope !== "trash" ? searchScope : scope
     /// Matches of the current search across every item outside the trash.
     readonly property int matchesEverywhere: searchMatches ? entries.filter(entry => !entry.trashed && !!searchMatches.ids[entry.id]).length : 0
+    /// Each entry carries in `section` the group it is listed under, see `sectionTitle`.
     readonly property var visibleEntries: {
         const place = listScope;
         const filtered = entries.filter(entry => {
@@ -68,14 +66,28 @@ QtObject {
                 return false;
             return !searchMatches || !!searchMatches.ids[entry.id];
         });
+        const pinned = favoritesFirst && !["favorites", "trash"].includes(place) && filtered.some(entry => entry.favorite);
+        const time = sortOrder === "title" ? "" : sortOrder === "modified" ? "modifiedAt" : "addedAt";
+        const direction = sortDescending ? -1 : 1;
+        for (const entry of filtered) {
+            if (pinned && entry.favorite)
+                entry.section = "favorites";
+            else if (!time || place === "trash")
+                // In the trash a day would read as the day the item was deleted.
+                entry.section = pinned ? "others" : "";
+            else
+                entry.section = entry[time] ? dayOf(entry[time]) : "undated";
+        }
         return filtered.sort((left, right) => {
-            const result = left.title.localeCompare(right.title, undefined, {
+            if (pinned && left.favorite !== right.favorite)
+                return left.favorite ? -1 : 1;
+            const byTitle = left.title.localeCompare(right.title, undefined, {
                 sensitivity: "base",
                 numeric: true
             }) || left.id.localeCompare(right.id);
-            if (sortOrder === "added")
-                return ((right.addedAt || 0) - (left.addedAt || 0)) || result;
-            return sortOrder === "titleDescending" ? -result : result;
+            if (!time)
+                return direction * byTitle;
+            return direction * ((left[time] || 0) - (right[time] || 0)) || byTitle;
         });
     }
 
@@ -123,13 +135,40 @@ QtObject {
         return rows;
     }
 
+    /// Names start from A and dates from the newest.
     function setSortOrder(order: string) {
+        if (order === sortOrder)
+            return;
         sortOrder = order;
-        controller.setListOrder(order);
+        sortDescending = order !== "title";
+        controller.setListOrder(sortOrder, sortDescending);
+    }
+
+    function setSortDescending(descending: bool) {
+        if (descending === sortDescending)
+            return;
+        sortDescending = descending;
+        controller.setListOrder(sortOrder, sortDescending);
+    }
+
+    function setFavoritesFirst(first: bool) {
+        if (first === favoritesFirst)
+            return;
+        favoritesFirst = first;
+        controller.setListFavoritesFirst(first);
     }
 
     function dayOf(milliseconds: real): string {
         return Qt.formatDate(new Date(milliseconds), "yyyy-MM-dd");
+    }
+
+    /// The heading of a `section`: the favorites, the other items or a day.
+    function sectionTitle(section: string): string {
+        if (section === "favorites")
+            return KI18n.i18nc("@title:group items", "Favorites");
+        if (section === "others")
+            return KI18n.i18nc("@title:group items that are not favorites", "Other Items");
+        return dayTitle(section);
     }
 
     /// A day from `dayOf` as a heading: Today, Yesterday or the date.

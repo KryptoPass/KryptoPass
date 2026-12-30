@@ -109,7 +109,13 @@ pub(crate) mod ffi {
         #[namespace = "kryptopass::desktop::native"]
         fn item_list_order() -> QString;
         #[namespace = "kryptopass::desktop::native"]
-        fn set_item_list_order(order: &QString);
+        fn item_list_descending() -> bool;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_item_list_order(order: &QString, descending: bool);
+        #[namespace = "kryptopass::desktop::native"]
+        fn item_list_favorites_first() -> bool;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_item_list_favorites_first(first: bool);
 
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn copy_sensitive(text: &QString, auto_clear_seconds: i32) -> bool;

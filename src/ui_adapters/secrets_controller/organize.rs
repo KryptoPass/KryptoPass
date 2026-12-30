@@ -8,8 +8,20 @@ impl qobject::SecretsController {
         crate::ui_adapters::native_ffi::ffi::item_list_order()
     }
 
-    pub fn set_list_order(&self, order: &QString) {
-        crate::ui_adapters::native_ffi::ffi::set_item_list_order(order);
+    pub fn set_list_order(&self, order: &QString, descending: bool) {
+        crate::ui_adapters::native_ffi::ffi::set_item_list_order(order, descending);
+    }
+
+    pub fn list_descending(&self) -> bool {
+        crate::ui_adapters::native_ffi::ffi::item_list_descending()
+    }
+
+    pub fn list_favorites_first(&self) -> bool {
+        crate::ui_adapters::native_ffi::ffi::item_list_favorites_first()
+    }
+
+    pub fn set_list_favorites_first(&self, first: bool) {
+        crate::ui_adapters::native_ffi::ffi::set_item_list_favorites_first(first);
     }
 
     pub fn save_folder(

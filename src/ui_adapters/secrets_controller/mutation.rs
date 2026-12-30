@@ -10,7 +10,7 @@ use uuid::Uuid;
 
 use super::super::item_issues;
 use super::super::secrets_projection::{
-    RowDetails, StoreSnapshot, snapshot_revision, store_snapshot,
+    ItemTimes, RowDetails, StoreSnapshot, snapshot_revision, store_snapshot,
 };
 use crate::vault_access::open_session;
 
@@ -114,7 +114,10 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
         vault.opaque_items()?,
         secret_keys.as_ref(),
         &details,
-        &vault.items_added()?,
+        &ItemTimes {
+            added: vault.items_added()?,
+            modified: vault.items_modified()?,
+        },
     );
     snapshot.incomplete = incomplete;
     Ok(snapshot)

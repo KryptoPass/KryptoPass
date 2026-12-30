@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-30 03:12-0400\n"
+"POT-Creation-Date: 2026-12-30 09:38-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -428,7 +428,7 @@ msgid "Delete Item Permanently?"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/deleted.rs:69
-#: src/ui_adapters/secrets_controller/organize.rs:233
+#: src/ui_adapters/secrets_controller/organize.rs:245
 #, kde-format
 msgid "The item could not be deleted. Try again."
 msgstr ""
@@ -449,7 +449,7 @@ msgctxt "@title:window"
 msgid "Delete Folder?"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:265
+#: src/ui_adapters/secrets_controller/organize.rs:277
 #, kde-format
 msgid "The folder could not be deleted. Try again."
 msgstr ""
@@ -693,7 +693,7 @@ msgctxt "@title:window"
 msgid "Move Item"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:193
+#: src/ui_adapters/secrets_controller/organize.rs:205
 #, kde-format
 msgid "The item could not be moved. Try again."
 msgstr ""
@@ -979,7 +979,7 @@ msgctxt "@title"
 msgid "New Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:66
+#: src/ui_adapters/secrets_controller/organize.rs:78
 #, kde-format
 msgid "The folder could not be saved. Try again."
 msgstr ""
@@ -3520,18 +3520,43 @@ msgid "Sort Items"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inmenu sort order"
-msgid "Last Added"
+msgctxt "@item:inmenu sort by"
+msgid "Name"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inmenu sort order"
-msgid "A to Z"
+msgctxt "@item:inmenu sort by"
+msgid "Date Modified"
 msgstr ""
 
 #, kde-format
-msgctxt "@item:inmenu sort order"
-msgid "Z to A"
+msgctxt "@item:inmenu sort by"
+msgid "Date Created"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inmenu sort direction"
+msgid "A → Z"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inmenu sort direction"
+msgid "Newest First"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inmenu sort direction"
+msgid "Z → A"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inmenu sort direction"
+msgid "Oldest First"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Favorites First"
 msgstr ""
 
 #, kde-format
@@ -4113,6 +4138,16 @@ msgstr ""
 
 #, kde-format
 msgid "View the version from %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group items"
+msgid "Favorites"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group items that are not favorites"
+msgid "Other Items"
 msgstr ""
 
 #, kde-format
@@ -9392,9 +9427,9 @@ msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:14
 #: src/ui_adapters/secrets_controller/deleted.rs:85
-#: src/ui_adapters/secrets_controller/organize.rs:173
-#: src/ui_adapters/secrets_controller/organize.rs:224
-#: src/ui_adapters/secrets_controller.rs:462
+#: src/ui_adapters/secrets_controller/organize.rs:185
+#: src/ui_adapters/secrets_controller/organize.rs:236
+#: src/ui_adapters/secrets_controller.rs:471
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -9581,41 +9616,41 @@ msgid ""
 "link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:34
+#: src/ui_adapters/secrets_controller/organize.rs:46
 msgid "Choose another icon or color."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:45
-#: src/ui_adapters/secrets_controller/organize.rs:104
-#: src/ui_adapters/secrets_controller/organize.rs:132
-#: src/ui_adapters/secrets_controller/organize.rs:254
+#: src/ui_adapters/secrets_controller/organize.rs:57
+#: src/ui_adapters/secrets_controller/organize.rs:116
+#: src/ui_adapters/secrets_controller/organize.rs:144
+#: src/ui_adapters/secrets_controller/organize.rs:266
 msgid "The folder was not found. Reload the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:57
-#: src/ui_adapters/secrets_controller/organize.rs:147
-#: src/ui_adapters/secrets_controller/organize.rs:184
+#: src/ui_adapters/secrets_controller/organize.rs:69
+#: src/ui_adapters/secrets_controller/organize.rs:159
+#: src/ui_adapters/secrets_controller/organize.rs:196
 msgid "The destination folder was not found. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:109
+#: src/ui_adapters/secrets_controller/organize.rs:121
 msgid "The folder could not be reordered. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:153
+#: src/ui_adapters/secrets_controller/organize.rs:165
 msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:468
+#: src/ui_adapters/secrets_controller.rs:477
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:501
+#: src/ui_adapters/secrets_controller.rs:510
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:532
+#: src/ui_adapters/secrets_controller.rs:541
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
@@ -9640,11 +9675,11 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:299
+#: src/ui_adapters/secrets_projection.rs:306
 msgid "Not opened yet"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:301
+#: src/ui_adapters/secrets_projection.rs:308
 msgid "Key missing"
 msgstr ""
 

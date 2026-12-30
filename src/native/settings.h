@@ -12,9 +12,11 @@ inline constexpr auto kGeneralGroup = "General";
 inline constexpr auto kShowTrayIcon = "ShowTrayIcon";
 inline constexpr auto kCloseToTray = "CloseToTray";
 
-// Order of the item list: `added`, `title` or `titleDescending`.
+// Order of the item list: `title`, `modified` or `added`.
 inline constexpr auto kItemListGroup = "ItemList";
 inline constexpr auto kItemListOrder = "Order";
+inline constexpr auto kItemListDescending = "Descending";
+inline constexpr auto kItemListFavoritesFirst = "FavoritesFirst";
 
 inline constexpr auto kSecurityGroup = "Security";
 inline constexpr auto kIdleLockSeconds = "IdleLockSeconds";

@@ -226,6 +226,12 @@ fn default_icon(template: &str, summary: &Summary) -> Option<&'static str> {
         .then_some("network-server")
 }
 
+/// When each item was added and last edited, in Unix milliseconds.
+pub(super) struct ItemTimes {
+    pub(super) added: std::collections::HashMap<SecretId, u64>,
+    pub(super) modified: std::collections::HashMap<SecretId, u64>,
+}
+
 /// Projects list data without copying encrypted payload bytes into QML.
 pub(super) fn store_snapshot(
     folders: Vec<Folder>,
@@ -234,7 +240,7 @@ pub(super) fn store_snapshot(
     opaque: Vec<OpaqueItem>,
     secret_keys: Option<&std::collections::HashSet<KeyFingerprint>>,
     details: &std::collections::HashMap<SecretId, RowDetails>,
-    added: &std::collections::HashMap<SecretId, u64>,
+    times: &ItemTimes,
 ) -> StoreSnapshot {
     let mut companions = std::collections::HashMap::new();
     for link in links {
@@ -267,7 +273,8 @@ pub(super) fn store_snapshot(
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
                 "identifier": details.get(&item.id).and_then(|row| row.identifier.as_deref()),
-                "addedAt": added.get(&item.id),
+                "addedAt": times.added.get(&item.id),
+                "modifiedAt": times.modified.get(&item.id),
                 "iconSource": entry_icons::source_of(state.icon.as_ref()),
                 "defaultIcon": details.get(&item.id).and_then(|row| row.default_icon),
                 "revision": item.revision,
@@ -303,7 +310,8 @@ pub(super) fn store_snapshot(
             // "foreign": no recipient key is here. "pending": one is, but it is not open yet.
             "unreadableReason": if ours { "pending" } else { "foreign" },
             "relatedEntryId": "",
-            "addedAt": added.get(&item.id),
+            "addedAt": times.added.get(&item.id),
+            "modifiedAt": times.modified.get(&item.id),
             "kind": "custom",
             "iconSource": "",
             "revision": 0,

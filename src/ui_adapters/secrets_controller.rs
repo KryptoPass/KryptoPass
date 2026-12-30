@@ -99,7 +99,16 @@ pub mod qobject {
         fn list_order(&self) -> QString;
         #[qinvokable]
         #[cxx_name = "setListOrder"]
-        fn set_list_order(&self, order: &QString);
+        fn set_list_order(&self, order: &QString, descending: bool);
+        #[qinvokable]
+        #[cxx_name = "listDescending"]
+        fn list_descending(&self) -> bool;
+        #[qinvokable]
+        #[cxx_name = "listFavoritesFirst"]
+        fn list_favorites_first(&self) -> bool;
+        #[qinvokable]
+        #[cxx_name = "setListFavoritesFirst"]
+        fn set_list_favorites_first(&self, first: bool);
         #[qinvokable]
         #[cxx_name = "setActiveVault"]
         fn set_active_vault(self: Pin<&mut Self>, path: &QUrl);

@@ -8,6 +8,9 @@ import org.kde.kirigami as Kirigami
 Controls.MenuItem {
     id: root
 
+    // The style only leaves room for the mark in checkable items.
+    checkable: true
+
     indicator: Item {
         x: root.mirrored ? root.width - width - root.rightPadding : root.leftPadding
         y: root.topPadding + (root.availableHeight - height) / 2
