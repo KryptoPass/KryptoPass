@@ -211,6 +211,11 @@ QtObject {
         return option ? option.icon : "dialog-warning";
     }
 
+    /// The theme icon of an item without an image.
+    function defaultIcon(entry) {
+        return entry?.defaultIcon || kindIcon(entry?.kind);
+    }
+
     function relatedEntryFor(entry) {
         if (!entry)
             return null;

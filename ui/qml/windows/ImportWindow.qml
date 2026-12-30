@@ -176,13 +176,11 @@ Controls.ApplicationWindow {
         RowLayout {
             anchors.fill: parent
             spacing: Kirigami.Units.largeSpacing
-            Kirigami.Icon {
+            EntryIcon {
                 visible: !!dialog.selectedImporter
-                source: dialog.selectedImporter?.iconSource || "document-import"
-                fallback: "document-import"
-                placeholder: "document-import"
-                implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                implicitHeight: Kirigami.Units.iconSizes.smallMedium
+                imageSource: dialog.selectedImporter?.iconSource || ""
+                fallbackIcon: "document-import"
+                iconSize: Kirigami.Units.iconSizes.smallMedium
             }
             Kirigami.Heading {
                 Layout.fillWidth: true
@@ -248,13 +246,11 @@ Controls.ApplicationWindow {
                             Item {
                                 Layout.fillHeight: true
                             }
-                            Kirigami.Icon {
+                            EntryIcon {
                                 Layout.alignment: Qt.AlignHCenter
-                                source: tile.modelData.iconSource || "document-import"
-                                fallback: "document-import"
-                                placeholder: "document-import"
-                                implicitWidth: Kirigami.Units.iconSizes.large
-                                implicitHeight: Kirigami.Units.iconSizes.large
+                                imageSource: tile.modelData.iconSource || ""
+                                fallbackIcon: "document-import"
+                                iconSize: Kirigami.Units.iconSizes.large
                             }
                             Controls.Label {
                                 Layout.fillWidth: true
@@ -319,13 +315,11 @@ Controls.ApplicationWindow {
                     width: parent.width - Kirigami.Units.gridUnit * 2
                     spacing: Kirigami.Units.smallSpacing
                     opacity: drop.enabled ? 1 : 0.6
-                    Kirigami.Icon {
+                    EntryIcon {
                         Layout.alignment: Qt.AlignHCenter
-                        source: dialog.selectedImporter?.iconSource || "document-import"
-                        fallback: "document-import"
-                        placeholder: "document-import"
-                        implicitWidth: Kirigami.Units.iconSizes.large
-                        implicitHeight: Kirigami.Units.iconSizes.large
+                        imageSource: dialog.selectedImporter?.iconSource || ""
+                        fallbackIcon: "document-import"
+                        iconSize: Kirigami.Units.iconSizes.large
                     }
                     Controls.Label {
                         Layout.fillWidth: true

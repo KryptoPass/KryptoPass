@@ -129,7 +129,8 @@ Plan de OpenPGP y núcleo compartido con Android en
 4. **Plantillas compartidas con Android** sin control de divergencia: como
    mínimo, la misma comprobación que el protocolo; ideal, una sola fuente.
 5. **Crate de sistema de archivos** común.
-6. **Crate de iconos de entradas.**
+6. **Crate de iconos de entradas** — hecha: `kp-icons`, la misma en Desktop y Android. Los iconos
+   de carpeta siguen siendo nombres del tema.
 7. Duplicados pequeños entre Desktop y Android.
 8. Código muerto en Android y la referencia Qt vieja.
 9. Separar en la documentación lo vigente de lo archivado.
@@ -152,8 +153,7 @@ Plan de OpenPGP y núcleo compartido con Android en
       cargar.
     - `native-deps/` es un solo `CMakeLists.txt` que busca las bibliotecas de KDE.
     - Las pruebas están repartidas en `tests/`, `native-tests/` y `ui/tests/`.
-      `native-tests/` prueba iconos web, bloqueo de sesión y ejecuta las de QML; su proyecto de
-      CMake aún se llama `kryptopass_icon_tests`.
+      `native-tests/` prueba el bloqueo de sesión y ejecuta las de QML.
     - `plasmoids/` es interfaz y está fuera de `ui/`.
     - `doc/` (manual de KDE) y `docs/` conviven con nombres casi iguales.
     - `justfile` (361 líneas) y `bacon.toml` (139) crecieron sin orden.
@@ -278,7 +278,7 @@ Plasma; Auto-Type en Wayland, porque el portal pide permiso en cada sesión.
 - «Desvincular todos» funciona con un perfil en uso; antes fallaba siempre que
   existiera un archivo que no conocía. Conserva los ajustes de red y permisos.
 - Los iconos de sitios se guardan cifrados (`kp-icon-cache`) con una clave que
-  vive en el índice de la bóveda. La caché legible anterior se borra al abrir.
+  vive en el índice de la bóveda. Lo reemplazó `kp-icons` el 2026-12-30.
 - Lista: Suprimir dos veces ya no manda otro elemento a la papelera; el título
   y el selector dicen dónde se busca; flechas y botones de búsqueda funcionan
   con teclado. Un conflicto que no se guarda conserva lo elegido.

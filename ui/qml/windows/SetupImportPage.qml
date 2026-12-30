@@ -108,15 +108,20 @@ ColumnLayout {
 
     Kirigami.Icon {
         Layout.alignment: Qt.AlignHCenter
-        // The logo comes from the manager's site, so it is only asked for when shown.
-        readonly property string logo: root.visible ? root.importer?.iconSource || "" : ""
-        source: root.summary ? "checkmark" : logo || "document-import"
-        fallback: "document-import"
-        placeholder: "document-import"
-        color: root.summary ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.textColor
-        isMask: !!root.summary || !logo
+        visible: !!root.summary
+        source: "checkmark"
+        color: Kirigami.Theme.positiveTextColor
+        isMask: true
         implicitWidth: Kirigami.Units.iconSizes.huge
         implicitHeight: Kirigami.Units.iconSizes.huge
+    }
+    EntryIcon {
+        Layout.alignment: Qt.AlignHCenter
+        visible: !root.summary
+        // The logo comes from the manager's site, so it is only asked for when shown.
+        imageSource: root.visible ? root.importer?.iconSource || "" : ""
+        fallbackIcon: "document-import"
+        iconSize: Kirigami.Units.iconSizes.huge
     }
     Kirigami.Heading {
         Layout.fillWidth: true

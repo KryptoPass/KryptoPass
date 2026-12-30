@@ -1,6 +1,8 @@
 //! Opening an item for editing and saving it, with its icon, SSH key and TOTP.
 
+use super::super::entry_icons;
 use super::*;
+use kp_icons::AddError;
 use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
@@ -167,7 +169,6 @@ impl qobject::SecretsController {
             }
         };
         let operation = self.as_ref().rust().editor_operation;
-        let staged_icon = self.as_ref().rust().staged_icon.clone();
         // A refusal for the item's fields is explained with this template's labels.
         let template = prepared.content.template().as_str().to_owned();
         self.as_mut().start_mutation(
@@ -177,12 +178,9 @@ impl qobject::SecretsController {
                 let mut session = open_session()?;
                 let vault = session.vault_mut();
                 let content = prepared.content.clone();
-                let icon = prepared.icon_update.and_then(|icon| match icon {
-                    Some(EntryIcon::Theme { name }) => Some(IconChoice::Theme(name)),
-                    Some(EntryIcon::Image { asset_id }) => staged_icon
-                        .filter(|asset| asset.id == asset_id)
-                        .map(IconChoice::Image),
-                    Some(EntryIcon::Favicon { .. }) | None => Some(IconChoice::Automatic),
+                let icon = prepared.icon_update.map(|icon| match icon {
+                    Some(EntryIcon::Custom { image }) => IconChoice::Custom(image),
+                    Some(EntryIcon::Site { .. }) | None => IconChoice::Automatic,
                 });
                 let id = match (prepared.id, prepared.expected_revision) {
                     (Some(id), Some(revision)) => {
@@ -228,7 +226,8 @@ impl qobject::SecretsController {
         );
     }
 
-    pub fn prepare_entry_icon(mut self: Pin<&mut Self>, path: &QUrl) {
+    /// Takes in an image file. `recipients` are the keys the item has now.
+    pub fn prepare_entry_icon(mut self: Pin<&mut Self>, path: &QUrl, recipients: &QStringList) {
         if *self.locked()
             || *self.busy()
             || *self.editor_busy()
@@ -241,28 +240,47 @@ impl qobject::SecretsController {
             self.as_mut().fail(i18n!("Choose a file on this computer."));
             return;
         };
+        let path = std::path::PathBuf::from(path.to_string());
+        let recipients: Vec<KeyFingerprint> = recipients
+            .iter()
+            .filter_map(|key| KeyFingerprint::parse(&key.to_string()).ok())
+            .collect();
         let operation = self.as_ref().rust().editor_operation;
         self.as_mut().set_icon_busy(true);
-        let qt_thread = self.qt_thread();
-        std::thread::spawn(move || {
-            let result = crate::infrastructure::entry_icons::prepare_image(std::path::Path::new(
-                &path.to_string(),
-            ));
-            let _ = qt_thread.queue(move |mut controller| {
-                if controller.as_ref().rust().editor_operation != operation { return; }
+        crate::qt::jobs::run_blocking(
+            self.qt_thread(),
+            move || crate::icons::add_file(&path, &recipients),
+            move |mut controller, result| {
+                if controller.as_ref().rust().editor_operation != operation {
+                    return;
+                }
                 controller.as_mut().set_icon_busy(false);
                 match result {
-                    Ok(asset) => {
-                        crate::infrastructure::entry_icons::stage(&asset);
-                        let icon = EntryIcon::Image { asset_id: asset.id };
-                        let json = serde_json::json!({ "icon": icon, "iconSource": crate::infrastructure::entry_icons::source_for(Some(&icon)) }).to_string();
-                        controller.as_mut().rust_mut().staged_icon = Some(asset);
-                        controller.as_mut().icon_prepared(&QString::from(json));
+                    Ok(icon) => {
+                        let source = entry_icons::source_of(Some(&icon));
+                        let json = serde_json::json!({ "icon": icon, "iconSource": source });
+                        controller
+                            .as_mut()
+                            .icon_prepared(&QString::from(json.to_string()));
                     }
-                    Err(_) => controller.as_mut().fail(i18n!("That image cannot be used. Choose a PNG, JPEG or WebP without animation, up to 4 MB and 2000 × 2000 pixels.")),
+                    Err(error) => {
+                        tracing::warn!(error = %format!("{error:#}"), "the icon was not added");
+                        // Nothing is wrong with the image then.
+                        let not_kept = matches!(
+                            error.downcast_ref(),
+                            Some(AddError::Locked | AddError::Seal(_) | AddError::Storage(_))
+                        );
+                        controller.as_mut().fail(if not_kept {
+                            i18n!("The image could not be saved. Try again.")
+                        } else {
+                            i18n!(
+                                "That image cannot be used. Choose an SVG, PNG, JPEG, WebP or ICO without animation, up to 10 MB."
+                            )
+                        });
+                    }
                 }
-            });
-        });
+            },
+        );
     }
 
     pub fn prepare_ssh_key(mut self: Pin<&mut Self>, path: &QUrl, passphrase: &QString) {

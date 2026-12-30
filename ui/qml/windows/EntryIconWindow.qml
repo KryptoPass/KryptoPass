@@ -13,18 +13,20 @@ Controls.ApplicationWindow {
     property string entryTitle: ""
     property string kindName: ""
     property string fallbackIcon: "document-encrypted"
-    property string initialIcon: ""
     property string selectedIcon: ""
     readonly property bool opened: visible
-    readonly property bool canAccept: selectedIcon.length > 0 && selectedIcon !== initialIcon
+    readonly property bool canAccept: selectedIcon.length > 0
     // Breeze symbolic glyphs, so every option shares one monochrome style.
-    readonly property var iconNames: ["insert-link", "globe", "mail-message", "applications-internet", "applications-office", "user-identity", "network-server", "drive-harddisk", "computer-laptop", "smartphone", "phone", "network-wireless", "printer", "wallet-open", "view-financial-account-credit-card", "shopping-cart", "view-calendar", "bookmarks", "favorite", "starred", "tag", "flag", "emblem-important", "lock", "security-high", "cloudstatus", "camera-photo", "video-television", "music-note-16th", "headphones", "applications-games", "applications-education", "applications-science", "applications-graphics", "applications-development", "utilities-terminal", "format-text-code", "view-pim-contacts", "document-new", "folder", "go-home", "help-about", "preferences-system"]
+    readonly property var iconNames: ["insert-link", "globe", "mail-message", "applications-internet", "applications-office", "user-identity", "network-server", "drive-harddisk", "computer-laptop", "smartphone", "phone", "network-wireless", "printer", "wallet-open", "view-financial-account-credit-card", "view-calendar", "bookmarks", "favorite", "starred", "tag", "flag", "emblem-important", "lock", "security-high", "cloudstatus", "camera-photo", "video-television", "music-note-16th", "headphones", "applications-games", "applications-education", "applications-science", "applications-graphics", "applications-development", "utilities-terminal", "format-text-code", "view-pim-contacts", "document-new", "folder", "go-home", "help-about", "preferences-system"]
+    // Only those of the theme in use.
     readonly property var iconOptions: iconNames.map(name => ({
                 value: name + "-symbolic",
-                name: name.replace(/-/g, " ")
-            }))
+                name: name.replace(/-/g, " "),
+                file: EntryIcons.themeFile(name + "-symbolic")
+            })).filter(option => option.file.toString().length > 0)
 
-    signal iconChosen(string iconName)
+    /// The file of the icon, to be taken in like any other image.
+    signal iconChosen(url file)
 
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowCloseButtonHint
     modality: Qt.WindowModal
@@ -34,9 +36,8 @@ Controls.ApplicationWindow {
     minimumHeight: Kirigami.Units.gridUnit * 16
     title: KI18n.i18nc("@title:window", "Choose Icon")
 
-    function openWith(iconName: string, titleText: string, kindText: string, kindIcon: string) {
-        initialIcon = iconName;
-        selectedIcon = iconName;
+    function openWith(titleText: string, kindText: string, kindIcon: string) {
+        selectedIcon = "";
         entryTitle = titleText;
         kindName = kindText;
         fallbackIcon = kindIcon;
@@ -52,7 +53,7 @@ Controls.ApplicationWindow {
     function accept() {
         if (!canAccept)
             return;
-        iconChosen(selectedIcon);
+        iconChosen(iconOptions.find(option => option.value === selectedIcon).file);
         close();
     }
 
@@ -72,11 +73,7 @@ Controls.ApplicationWindow {
                 Layout.preferredWidth: Kirigami.Units.iconSizes.medium
                 Layout.preferredHeight: Kirigami.Units.iconSizes.medium
                 iconSize: Kirigami.Units.iconSizes.medium
-                entryIcon: iconWindow.selectedIcon ? ({
-                        kind: "theme",
-                        name: iconWindow.selectedIcon
-                    }) : null
-                fallbackIcon: iconWindow.fallbackIcon
+                fallbackIcon: iconWindow.selectedIcon || iconWindow.fallbackIcon
             }
             ColumnLayout {
                 Layout.fillWidth: true

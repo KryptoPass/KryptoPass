@@ -15,6 +15,7 @@ use serde_json::json;
 use uuid::Uuid;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
+use super::entry_icons;
 use content::{DetailContent, DraftContent, EditorContent};
 pub(super) use content::{field_text, kind_of, template_of, totp_uri};
 
@@ -24,7 +25,6 @@ pub(super) use content::{field_text, kind_of, template_of, totp_uri};
 pub(super) struct StoreSnapshot {
     pub(super) entries: Vec<String>,
     pub(super) folders: Vec<String>,
-    pub(super) favicon_hosts: Vec<String>,
     /// Some rows miss the text under the title: their item was never opened.
     pub(super) incomplete: bool,
 }
@@ -177,12 +177,27 @@ fn history_projection(versions: &[EarlierVersion]) -> HistoryProjection {
     }
 }
 
+/// What a row of the list takes from the index.
+pub(super) struct RowDetails {
+    identifier: Option<String>,
+    default_icon: Option<&'static str>,
+}
+
+impl RowDetails {
+    pub(super) fn new(template: &str, summary: &Summary) -> Self {
+        Self {
+            identifier: list_identifier(template, summary),
+            default_icon: default_icon(template, summary),
+        }
+    }
+}
+
 /// The value shown under an item's title in the list: what tells apart items
 /// that share a title, such as the username of a login or the host of a server.
 /// Drawn from the index summary, so no payload is opened to build the list; the
 /// scope is deliberately `login` and `server` for now, and every other type
 /// falls back to its type name in QML.
-pub(super) fn list_identifier(template: &str, summary: &Summary) -> Option<String> {
+fn list_identifier(template: &str, summary: &Summary) -> Option<String> {
     let value = match template {
         "login" => summary
             .user
@@ -200,6 +215,17 @@ pub(super) fn list_identifier(template: &str, summary: &Summary) -> Option<Strin
     value.filter(|text| !text.is_empty())
 }
 
+/// The theme icon of an item without one of its own, when that of its type says
+/// less: a login at an IP address is some machine of the network.
+fn default_icon(template: &str, summary: &Summary) -> Option<&'static str> {
+    let host = summary.domains.first().filter(|_| template == "login")?;
+    let address = host.trim_start_matches('[').trim_end_matches(']');
+    address
+        .parse::<std::net::IpAddr>()
+        .is_ok()
+        .then_some("network-server")
+}
+
 /// Projects list data without copying encrypted payload bytes into QML.
 pub(super) fn store_snapshot(
     folders: Vec<Folder>,
@@ -207,7 +233,7 @@ pub(super) fn store_snapshot(
     links: Vec<SecretLink>,
     opaque: Vec<OpaqueItem>,
     secret_keys: Option<&std::collections::HashSet<KeyFingerprint>>,
-    identifiers: &std::collections::HashMap<SecretId, String>,
+    details: &std::collections::HashMap<SecretId, RowDetails>,
     added: &std::collections::HashMap<SecretId, u64>,
 ) -> StoreSnapshot {
     let mut companions = std::collections::HashMap::new();
@@ -215,15 +241,6 @@ pub(super) fn store_snapshot(
         companions.insert(link.first, link.second);
         companions.insert(link.second, link.first);
     }
-    let favicon_hosts = items
-        .iter()
-        .filter_map(|item| match item.state.icon.as_ref() {
-            Some(EntryIcon::Favicon { host }) => Some(host.clone()),
-            _ => None,
-        })
-        .collect::<std::collections::BTreeSet<_>>()
-        .into_iter()
-        .collect();
     let folders = folders
         .into_iter()
         .map(|folder| {
@@ -243,17 +260,16 @@ pub(super) fn store_snapshot(
         .into_iter()
         .map(|item| {
             let state = &item.state;
-            let display_icon = state.icon.as_ref();
             json!({
                 "id": item.id.0.to_string(),
                 "folder": state.folder.map_or_else(String::new, |id| id.0.to_string()),
                 "title": state.title,
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
-                "identifier": identifiers.get(&item.id),
+                "identifier": details.get(&item.id).and_then(|row| row.identifier.as_deref()),
                 "addedAt": added.get(&item.id),
-                "iconSource": crate::infrastructure::entry_icons::source_for(display_icon),
-                "icon": state.icon,
+                "iconSource": entry_icons::source_of(state.icon.as_ref()),
+                "defaultIcon": details.get(&item.id).and_then(|row| row.default_icon),
                 "revision": item.revision,
                 "recipients": state.recipients.as_slice().iter().map(|key| key.as_str()).collect::<Vec<_>>(),
                 "favorite": state.favorite,
@@ -290,7 +306,6 @@ pub(super) fn store_snapshot(
             "addedAt": added.get(&item.id),
             "kind": "custom",
             "iconSource": "",
-            "icon": null,
             "revision": 0,
             "recipients": item.recipients.as_slice().iter().map(|key| key.as_str()).collect::<Vec<_>>(),
             "favorite": false,
@@ -304,7 +319,6 @@ pub(super) fn store_snapshot(
     StoreSnapshot {
         entries,
         folders,
-        favicon_hosts,
         incomplete: false,
     }
 }
@@ -457,7 +471,7 @@ pub(super) fn editor_projection(entry: &OpenedEntry) -> anyhow::Result<Sensitive
         folder: entry.folder.map_or_else(String::new, |id| id.0.to_string()),
         title: &entry.title,
         icon: &entry.icon,
-        icon_source: crate::infrastructure::entry_icons::source_for(entry.icon.as_ref()),
+        icon_source: entry_icons::source_of(entry.icon.as_ref()),
         content: EditorContent::new(&entry.content)?,
         recipients: &entry.recipients,
         related_entry_id: entry

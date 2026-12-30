@@ -208,11 +208,11 @@ Controls.Pane {
                         Layout.margins: Kirigami.Units.largeSpacing
                         spacing: Kirigami.Units.largeSpacing
                         EntryIcon {
-                            entryIcon: root.selected?.icon || null
                             imageSource: root.selected?.iconSource || ""
-                            fallbackIcon: root.storeAdapter.kindIcon(root.selected?.kind || "note")
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.large
-                            Layout.preferredHeight: width
+                            fallbackIcon: root.selected ? root.storeAdapter.defaultIcon(root.selected) : root.storeAdapter.kindIcon("note")
+                            iconSize: Kirigami.Units.iconSizes.large
+                            Layout.preferredWidth: iconSize
+                            Layout.preferredHeight: iconSize
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -338,12 +338,12 @@ Controls.Pane {
                                 contentItem: RowLayout {
                                     spacing: Kirigami.Units.largeSpacing
                                     EntryIcon {
-                                        entryIcon: root.relatedEntry?.icon || null
                                         imageSource: root.relatedEntry?.iconSource || ""
-                                        fallbackIcon: root.storeAdapter.kindIcon(root.relatedEntry?.kind || "custom")
+                                        fallbackIcon: root.relatedEntry ? root.storeAdapter.defaultIcon(root.relatedEntry) : root.storeAdapter.kindIcon("custom")
                                         selected: relatedEntryCard.highlighted || relatedEntryCard.down
-                                        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                                        Layout.preferredHeight: width
+                                        iconSize: Kirigami.Units.iconSizes.medium
+                                        Layout.preferredWidth: iconSize
+                                        Layout.preferredHeight: iconSize
                                     }
                                     Kirigami.TitleSubtitle {
                                         Layout.fillWidth: true

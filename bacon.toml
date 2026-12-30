@@ -36,12 +36,6 @@ need_stdout = true
 default_watch = false
 watch = ["src/native", "build.rs", ".clang-tidy", "tools/cxx_tidy.py"]
 
-[jobs.test-icons]
-command = ["just", "test-icons"]
-need_stdout = true
-default_watch = false
-watch = ["src/native", "native-tests"]
-
 [jobs.test-session-lock]
 command = ["just", "test-session-lock"]
 need_stdout = true

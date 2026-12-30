@@ -232,9 +232,8 @@ Controls.Dialog {
                         spacing: Kirigami.Units.smallSpacing
                         EntryIcon {
                             objectName: root.candidateIconObjectName
-                            entryIcon: candidateDelegate.modelData.icon || null
                             imageSource: candidateDelegate.modelData.iconSource || ""
-                            fallbackIcon: root.kindIcon(candidateDelegate.modelData.kind || "")
+                            fallbackIcon: candidateDelegate.modelData.defaultIcon || root.kindIcon(candidateDelegate.modelData.kind || "")
                             selected: candidateDelegate.highlighted || candidateDelegate.down
                             Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
                             Layout.preferredHeight: width

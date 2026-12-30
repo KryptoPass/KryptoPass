@@ -10,7 +10,7 @@ use uuid::Uuid;
 
 use super::super::item_issues;
 use super::super::secrets_projection::{
-    StoreSnapshot, list_identifier, snapshot_revision, store_snapshot,
+    RowDetails, StoreSnapshot, snapshot_revision, store_snapshot,
 };
 use crate::vault_access::open_session;
 
@@ -97,16 +97,15 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
     let items = vault.list_items()?;
     // The text under each title comes from the index. Nothing is opened here:
     // it could ask for a passphrase; `complete_summaries` does it apart.
-    let mut identifiers = std::collections::HashMap::new();
+    let mut details = std::collections::HashMap::new();
     let mut incomplete = false;
     for meta in items.iter().filter(|meta| has_identifier(meta)) {
         let Some(summary) = vault.summary(meta.head) else {
             incomplete = true;
             continue;
         };
-        if let Some(identifier) = list_identifier(meta.state.template.as_str(), &summary) {
-            identifiers.insert(meta.id, identifier);
-        }
+        let template = meta.state.template.as_str();
+        details.insert(meta.id, RowDetails::new(template, &summary));
     }
     let mut snapshot = store_snapshot(
         vault.list_folders()?,
@@ -114,7 +113,7 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
         vault.list_links()?,
         vault.opaque_items()?,
         secret_keys.as_ref(),
-        &identifiers,
+        &details,
         &vault.items_added()?,
     );
     snapshot.incomplete = incomplete;

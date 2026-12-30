@@ -714,14 +714,12 @@ Rectangle {
                                 Item {
                                     Layout.fillHeight: true
                                 }
-                                Kirigami.Icon {
+                                EntryIcon {
                                     Layout.alignment: Qt.AlignHCenter
                                     // Asks the manager's site for its logo, so only once this page is open.
-                                    source: managerPage.visible && managerCell.modelData.iconSource || "document-import"
-                                    fallback: "document-import"
-                                    placeholder: "document-import"
-                                    implicitWidth: Kirigami.Units.iconSizes.large
-                                    implicitHeight: Kirigami.Units.iconSizes.large
+                                    imageSource: managerPage.visible && managerCell.modelData.iconSource || ""
+                                    fallbackIcon: "document-import"
+                                    iconSize: Kirigami.Units.iconSizes.large
                                 }
                                 Controls.Label {
                                     Layout.fillWidth: true

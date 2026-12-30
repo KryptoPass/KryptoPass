@@ -81,7 +81,8 @@ pub(super) fn sync_binding(
             Box::new(crate::vault_access::key_trust()),
             keys,
         )
-        .with_automatic_rounds())
+        .with_automatic_rounds()
+        .with_icons(kryptopass_backend::icons::exchange()))
     })();
     match binding {
         Ok(binding) => Some(binding),

@@ -112,13 +112,6 @@ _qml-test-runner:
     cmake -S native-tests -B {{ quote(target_dir / "qml-test-runner") }}
     cmake --build {{ quote(target_dir / "qml-test-runner") }} --target qml_test_runner --parallel 2
 
-# Ciclo de favicons con transporte simulado, sin acceso a internet.
-[group('Pruebas')]
-test-icons:
-    cmake -S native-tests -B {{ quote(target_dir / "native-tests") }}
-    cmake --build {{ quote(target_dir / "native-tests") }} --parallel 2
-    ctest --test-dir {{ quote(target_dir / "native-tests") }} --output-on-failure -R '^favicon_service_tests$'
-
 # Bloqueo de sesión, suspensión e inactividad con eventos simulados.
 [group('Pruebas')]
 test-session-lock:
@@ -167,7 +160,7 @@ _gate-rust: clippy
 [parallel]
 _gate-rust-tail: _lint-qml _test-items test
 
-_gate-native: test-icons test-session-lock
+_gate-native: test-session-lock
 
 _gate-meta: test-packaging metadata distro-check i18n-check licenses handbook
 

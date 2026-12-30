@@ -39,7 +39,7 @@ ColumnLayout {
                 title: candidate.title,
                 kind: candidate.kind,
                 folder: candidate.folder || "",
-                icon: candidate.icon || null,
+                defaultIcon: candidate.defaultIcon || "",
                 iconSource: candidate.iconSource || "",
                 subtitle: KI18n.i18nc("@label two parts of a subtitle", "%1 · %2", kindName(candidate.kind), folderPath(candidate.folder)),
                 label: KI18n.i18nc("@label two parts of a subtitle", "%1 · %2", candidate.title, kindName(candidate.kind)),
@@ -130,9 +130,8 @@ ColumnLayout {
         spacing: Kirigami.Units.smallSpacing
         EntryIcon {
             visible: !root.selectedOption.unavailable
-            entryIcon: root.selectedOption.icon || null
             imageSource: root.selectedOption.iconSource || ""
-            fallbackIcon: root.kindIcon(root.selectedOption.kind || "")
+            fallbackIcon: root.selectedOption.defaultIcon || root.kindIcon(root.selectedOption.kind || "")
             Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
             Layout.preferredHeight: width
         }

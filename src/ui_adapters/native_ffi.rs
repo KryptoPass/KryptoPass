@@ -1,33 +1,7 @@
-use crate::icon_cache::{read_site_icon, store_site_icon};
-use crate::infrastructure::entry_icons::{IconRaster, entry_icon_bytes};
-
 // Shared native C++ functions used by the small Qt adapters.
-
-/// Canonical vault PNG to the bounded RGBA pixels sent over the vault bus.
-pub(crate) fn rasterize_icon_for_bus(png: &[u8]) -> Option<IconRaster> {
-    let bytes = ffi::rasterize_entry_icon(png);
-    if bytes.len() < 8 {
-        return None;
-    }
-    let width = u32::from_le_bytes(bytes[0..4].try_into().ok()?);
-    let height = u32::from_le_bytes(bytes[4..8].try_into().ok()?);
-    Some(IconRaster {
-        width,
-        height,
-        rgba: bytes[8..].to_vec(),
-    })
-}
 
 #[cxx::bridge]
 pub(crate) mod ffi {
-    extern "Rust" {
-        #[namespace = "kryptopass::desktop::native"]
-        fn entry_icon_bytes(source: &str) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn read_site_icon(host: &str) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn store_site_icon(host: &str, png: &[u8]);
-    }
     unsafe extern "C++" {
         include!("cxx-qt-lib/qstring.h");
         include!("cxx-qt-lib/qstringlist.h");
@@ -39,7 +13,7 @@ pub(crate) mod ffi {
         include!("native/item_list_settings.h");
         include!("native/krunner_settings.h");
         include!("native/online_services.h");
-        include!("native/entry_icons.h");
+        include!("native/theme_icons.h");
         include!("native/desktop_integration.h");
         include!("native/session_lock.h");
         include!("native/desktop_bus.h");
@@ -51,17 +25,9 @@ pub(crate) mod ffi {
         type QQmlEngine = cxx_qt_lib::QQmlEngine;
 
         #[namespace = "kryptopass::desktop::native"]
-        fn normalize_entry_icon(bytes: &[u8]) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn install_entry_icon_provider(engine: Pin<&mut QQmlEngine>);
-        #[namespace = "kryptopass::desktop::native"]
         fn block_qml_network(engine: Pin<&mut QQmlEngine>);
         #[namespace = "kryptopass::desktop::native"]
-        fn prefetch_favicons(hosts: &QStringList);
-        #[namespace = "kryptopass::desktop::native"]
-        fn rasterize_entry_icon(bytes: &[u8]) -> Vec<u8>;
-        #[namespace = "kryptopass::desktop::native"]
-        fn cache_directory() -> QString;
+        fn theme_icon_file(name: &QString) -> QString;
 
         type QString = cxx_qt_lib::QString;
         #[namespace = "kryptopass::desktop::native"]

@@ -2,7 +2,6 @@ mod app_info;
 mod autostart;
 mod fill_prompt;
 mod i18n;
-mod icon_cache;
 mod keyring;
 mod launch;
 mod login_editor;
@@ -17,8 +16,8 @@ mod vault_bus;
 
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{
-    backup, import, infrastructure, key_times, password_history, process_security, search, storage,
-    transport_diagnostics, vault_access,
+    backup, icons, import, infrastructure, key_times, password_history, process_security, search,
+    storage, transport_diagnostics, vault_access,
 };
 
 use app_info::APP;
@@ -41,17 +40,8 @@ fn main() {
     };
 
     i18n::set_up_catalogs();
-    infrastructure::entry_icons::set_icon_normalizer(
-        ui_adapters::native_ffi::ffi::normalize_entry_icon,
-    );
-    infrastructure::entry_icons::set_icon_rasterizer(
-        ui_adapters::native_ffi::rasterize_icon_for_bus,
-    );
-    infrastructure::entry_icons::set_favicon_cache_reader(icon_cache::read_site_icon);
-    infrastructure::entry_icons::set_favicon_cache_stamp(icon_cache::site_icon_stamp);
     // Registers KAboutData, which sets the application identity in one place.
     ui_adapters::native_ffi::ffi::initialize_desktop();
-    icon_cache::install(&ui_adapters::native_ffi::ffi::cache_directory().to_string());
     let options = launch::process();
     let separate_instance = options.separate_instance();
     if !separate_instance && !ui_adapters::native_ffi::ffi::register_unique_application() {
@@ -76,7 +66,7 @@ fn main() {
     };
 
     ui_adapters::native_ffi::ffi::block_qml_network(engine.as_mut().upcast_pin());
-    ui_adapters::native_ffi::ffi::install_entry_icon_provider(engine.as_mut().upcast_pin());
+    kp_icons::install(engine.as_mut().upcast_pin(), icons::handle);
 
     // Gives QML i18n() and i18nc(); `import org.kde.ki18n` adds the KI18n singleton.
     cxx_kde_frameworks::ki18n::setup_localized_context(engine.as_mut().upcast_pin());
@@ -100,6 +90,7 @@ fn main() {
         }
     }
     let exit_code = app.exec();
+    icons::close();
     key_times::finish();
     if exit_code != 0 {
         std::process::exit(exit_code);
@@ -107,7 +98,13 @@ fn main() {
 }
 
 fn init_tracing() {
-    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
+    let mut filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
+    // Below this they write the sites of the vault, whatever `RUST_LOG` says.
+    for library in ["reqwest", "hyper", "hyper_util", "h2", "rustls"] {
+        if let Ok(quiet) = format!("{library}=warn").parse() {
+            filter = filter.add_directive(quiet);
+        }
+    }
 
     tracing_subscriber::registry()
         .with(filter)

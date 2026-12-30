@@ -143,10 +143,7 @@ TestCase {
                 title: "Work credential",
                 kind: "login",
                 folder: "work",
-                icon: {
-                    kind: "theme",
-                    name: "network-server"
-                },
+                defaultIcon: "network-server",
                 trashed: false,
                 relatedEntryId: ""
             },
@@ -155,10 +152,7 @@ TestCase {
                 title: "Personal credential",
                 kind: "login",
                 folder: "personal",
-                icon: {
-                    kind: "theme",
-                    name: "user-home"
-                },
+                defaultIcon: "user-home",
                 trashed: false,
                 relatedEntryId: ""
             }
@@ -216,8 +210,7 @@ TestCase {
         waitForRendering(list);
         const candidateIcon = findChild(list.itemAtIndex(0), "relatedEntryCandidateIcon");
         verify(candidateIcon !== null, "Filtered row should have its EntryIcon delegate");
-        compare(candidateIcon.entryIcon.kind, "theme");
-        compare(candidateIcon.entryIcon.name, "network-server");
+        compare(candidateIcon.fallbackIcon, "network-server");
         verify(candidateIcon.children.some(child => child.source === "network-server" && child.visible));
         picker.closePicker();
         tryCompare(dialog, "visible", false);

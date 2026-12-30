@@ -20,7 +20,7 @@ Controls.Pane {
     property string relatedEntryId: ""
     property string draftFolderId: ""
     property var draftIcon: null
-    property url draftIconSource: ""
+    property string draftIconSource: ""
     property var revision: null
     property bool loaded: false
     property bool waitingForEditor: false
@@ -49,7 +49,12 @@ Controls.Pane {
 
     readonly property bool saving: storeAdapter.controller.saving
     readonly property bool canSave: loaded && fieldsHost.ready && !saving && !savePending && !preparingSecretMaterial && !storeAdapter.controller.busy && !storeAdapter.controller.editorBusy && !storeAdapter.controller.iconBusy && titleField.text.trim().length > 0 && recipientChooser.eligibleSelection && (!entryId || dirty)
-    readonly property string iconStateText: storeAdapter.controller.iconBusy ? KI18n.i18nc("@info:progress", "Preparing image…") : draftIcon?.kind === "image" ? KI18n.i18nc("@label item icon", "Custom image") : draftIcon?.kind === "theme" ? draftIcon.name : KI18n.i18nc("@label item icon", "Automatic")
+    readonly property string iconStateText: storeAdapter.controller.iconBusy ? KI18n.i18nc("@info:progress", "Preparing image…") : draftIcon?.kind === "custom" ? KI18n.i18nc("@label item icon", "Custom image") : KI18n.i18nc("@label item icon", "Automatic")
+    readonly property string fallbackIcon: {
+        const kind = kindField.currentValue || "login";
+        const saved = storeAdapter.entries.find(entry => entry.id === entryId);
+        return saved?.kind === kind ? storeAdapter.defaultIcon(saved) : storeAdapter.kindIcon(kind);
+    }
     readonly property string saveBlockReason: {
         if (!loaded)
             return "";
@@ -106,6 +111,11 @@ Controls.Pane {
             relatedEntryId: relatedEntryId,
             revision: entryId ? revision : null
         };
+    }
+
+    /// `iconPrepared` follows.
+    function takeInIcon(file: url) {
+        storeAdapter.controller.prepareEntryIcon(file, recipientChooser.selectedFingerprints);
     }
 
     function updateDirty() {
@@ -203,7 +213,7 @@ Controls.Pane {
         relatedEntryId = draft.relatedEntryId || "";
         revision = draft.revision === undefined ? null : draft.revision;
         titleField.text = draft.title || "";
-        draftIcon = draft.icon?.kind === "favicon" ? null : draft.icon || null;
+        draftIcon = draft.icon?.kind === "custom" ? draft.icon : null;
         draftIconSource = draft.iconSource || "";
         kindField.currentIndex = kindIndex;
         fieldsHost.loadContent(draft.content);
@@ -375,24 +385,17 @@ Controls.Pane {
     Dialogs.FileDialog {
         id: iconFileDialog
         title: KI18n.i18nc("@title:window", "Choose Item Image")
-        nameFilters: [KI18n.i18n("Images (*.png *.jpg *.jpeg *.webp)")]
+        nameFilters: [KI18n.i18n("Images (*.svg *.png *.jpg *.jpeg *.webp *.ico)")]
         onAccepted: {
             editor.ownModalOpen = false;
-            editor.storeAdapter.controller.prepareEntryIcon(selectedFile);
+            editor.takeInIcon(selectedFile);
         }
         onRejected: editor.ownModalOpen = false
     }
 
     EntryIconWindow {
         id: iconWindow
-        onIconChosen: iconName => {
-            editor.draftIcon = {
-                kind: "theme",
-                name: iconName
-            };
-            editor.draftIconSource = "";
-            editor.updateDirty();
-        }
+        onIconChosen: file => editor.takeInIcon(file)
         onOpenedChanged: editor.ownModalOpen = opened
     }
 
@@ -583,9 +586,8 @@ Controls.Pane {
                                 Controls.ToolTip.text: KI18n.i18nc("@label two parts of a subtitle", "%1 · %2", text, editor.iconStateText)
                                 onClicked: iconMenu.open()
                                 contentItem: EntryIcon {
-                                    entryIcon: editor.draftIcon
                                     imageSource: editor.draftIconSource
-                                    fallbackIcon: editor.storeAdapter.kindIcon(kindField.currentValue || "login")
+                                    fallbackIcon: editor.fallbackIcon
                                     iconSize: Kirigami.Units.iconSizes.medium
                                 }
                                 Controls.Menu {
@@ -608,7 +610,7 @@ Controls.Pane {
                                     }
                                     Controls.MenuItem {
                                         text: KI18n.i18nc("@action:inmenu", "Choose Icon…")
-                                        onTriggered: iconWindow.openWith(editor.draftIcon?.kind === "theme" ? editor.draftIcon.name : "", titleField.text.trim(), kindField.currentText, editor.storeAdapter.kindIcon(kindField.currentValue || "login"))
+                                        onTriggered: iconWindow.openWith(titleField.text.trim(), kindField.currentText, editor.fallbackIcon)
                                     }
                                 }
                             }

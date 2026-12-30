@@ -14,9 +14,8 @@ use kryptopass_core::vault::{
     Recipients, VaultError,
 };
 use kryptopass_core::{
-    DiffKind, DiffTarget, EntryIcon, EntryIconAsset, FieldValue, FolderAppearance, FolderId,
-    ItemContent, KeyFingerprint, RecipientSet, SecretId, Side, generate_totp, inspect_ssh_key,
-    parse_totp_input,
+    DiffKind, DiffTarget, EntryIcon, FieldValue, FolderAppearance, FolderId, ItemContent,
+    KeyFingerprint, RecipientSet, SecretId, Side, generate_totp, inspect_ssh_key, parse_totp_input,
 };
 use kryptopass_secure_memory::{SensitiveBytes, SensitiveText};
 use uuid::Uuid;
@@ -136,7 +135,7 @@ pub mod qobject {
         fn save_entry(self: Pin<&mut Self>, draft_json: &QString);
         #[qinvokable]
         #[cxx_name = "prepareEntryIcon"]
-        fn prepare_entry_icon(self: Pin<&mut Self>, path: &QUrl);
+        fn prepare_entry_icon(self: Pin<&mut Self>, path: &QUrl, recipients: &QStringList);
         #[qinvokable]
         #[cxx_name = "prepareSshKey"]
         fn prepare_ssh_key(self: Pin<&mut Self>, path: &QUrl, passphrase: &QString);
@@ -313,7 +312,6 @@ pub struct SecretsControllerRust {
     detail_busy: bool,
     editor_busy: bool,
     icon_busy: bool,
-    staged_icon: Option<EntryIconAsset>,
     saving: bool,
     locked: bool,
     unlocking: bool,
@@ -380,7 +378,6 @@ impl Default for SecretsControllerRust {
             detail_busy: false,
             editor_busy: false,
             icon_busy: false,
-            staged_icon: None,
             saving: false,
             locked: true,
             unlocking: false,
@@ -622,12 +619,6 @@ impl qobject::SecretsController {
             let mut state = self.as_mut().rust_mut();
             state.list_operation = state.list_operation.wrapping_add(1);
         }
-        let hosts = snapshot
-            .favicon_hosts
-            .into_iter()
-            .map(QString::from)
-            .collect();
-        crate::ui_adapters::native_ffi::ffi::prefetch_favicons(&hosts);
         let entries = snapshot
             .entries
             .into_iter()
@@ -786,12 +777,10 @@ impl qobject::SecretsController {
         self.as_mut().rust_mut().editor_session = None;
         {
             let mut state = self.as_mut().rust_mut();
-            state.staged_icon = None;
             state.editor_content = None;
             state.staged_ssh = None;
             state.prepare_operation = state.prepare_operation.wrapping_add(1);
         }
-        crate::infrastructure::entry_icons::clear_stage();
         self.as_mut().set_icon_busy(false);
         self.as_mut().set_editor_json(QString::default());
         self.as_mut().set_editor_error_field(QString::default());
@@ -877,7 +866,6 @@ fn activate_store_snapshot(
     let primary = read_primary_key(&session)?;
     drop(session);
     let durable = app_paths::set_active_vault_path(crate::app_info::APP.desktop_file_id, &path)?;
-    crate::infrastructure::entry_icons::bind_store(&path);
     Ok((snapshot, durable, primary))
 }
 

@@ -132,9 +132,8 @@ ListView {
                 Layout.preferredHeight: row.pictureSize
                 visible: row.pictured
                 iconSize: Kirigami.Units.iconSizes.smallMedium
-                entryIcon: row.entry?.icon ?? null
                 imageSource: row.entry?.iconSource ?? ""
-                fallbackIcon: row.modelData.icon ?? root.store.kindIcon(row.entry?.kind ?? "login")
+                fallbackIcon: row.modelData.icon ?? (row.entry ? root.store.defaultIcon(row.entry) : root.store.kindIcon("login"))
             }
             // Somebody without an entry yet.
             Components.Avatar {

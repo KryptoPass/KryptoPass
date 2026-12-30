@@ -56,7 +56,7 @@ Un objeto firmado por el dispositivo que la escribió:
 | `recipients` | 1..32 × (20 o 32 B) | huellas primarias OpenPGP, únicas y ordenadas |
 | `state` | bytes | estado cifrado (§2.1) |
 | `content_hash` | 32 B o vacío | SHA-256 del contenido cifrado (§2.2); solo en ítems |
-| `attachments` | 0..16 × 32 B | SHA-256 de otros blobs que usa el estado, como la imagen de icono; únicos y ordenados |
+| `attachments` | 0..16 × 32 B | SHA-256 de otros blobs que usa el estado; únicos y ordenados. Hoy ninguno: los iconos van aparte (§6.1) |
 | `signature` | 64 B | Ed25519 estricta sobre los bytes canónicos |
 
 Ningún id es todo ceros y `state` nunca está vacío.
@@ -80,9 +80,10 @@ Un mensaje OpenPGP cifrado exactamente para `recipients`, sin `encrypt-to`
 implícitos. Su texto es JSON, como máximo 64 KiB:
 
 - **Ítem:** `{"schemaVersion":1, "title", "folder": uuid|null, "favorite",
-  "trashed", "template", "icon": null | {"theme": nombre} | {"favicon": host} |
-  {"image": sha256}}`. El favicon viaja solo como host: cada lado descarga o
-  deriva la imagen.
+  "trashed", "template", "icon": null | {"site": host} | {"custom": sha256}}`.
+  Es solo una referencia: la imagen viaja aparte (§6.1). `site` es un host público
+  en minúsculas; `custom`, el SHA-256 de una imagen en 64 dígitos hexadecimales en
+  minúsculas. Con `null`, la interfaz pone el del tipo de ítem.
   La plantilla va aquí para listar el ítem sin descifrar su contenido.
 - **Carpeta:** `{"schemaVersion":1, "name", "parent": uuid|null, "icon",
   "color", "defaultRecipients": [huellas]}`.
@@ -96,12 +97,9 @@ mover o marcar favorito no pide contraseña.
 El contenido del ítem (sobre del códec de plantillas, `schemaVersion` 1) se cifra
 para los mismos `recipients` y se guarda **por su SHA-256**. Una versión que solo
 cambia el estado reutiliza el `content_hash` de su padre: el contenido no se
-vuelve a cifrar ni a enviar. Las imágenes de icono son blobs del mismo tipo,
-cifradas para los destinatarios del ítem y referenciadas por hash desde el estado.
-Los favicons no viajan: cada lado los deriva de la URL.
+vuelve a cifrar ni a enviar.
 
-Límites: contenido ≤ `MAX_CIPHERTEXT_BYTES` (2 MiB + 256 KiB), imagen de icono
-≤ 512 KiB.
+Límite: contenido ≤ `MAX_CIPHERTEXT_BYTES` (2 MiB + 256 KiB).
 
 ### 2.3 Reloj
 
@@ -253,7 +251,8 @@ claro solo en el almacén local, para la lista. Nunca viajan en claro.
   reversible. Es el único paso desde el que la interfaz ofrece borrar
   definitivamente.
 - **Borrar definitivamente:** borra todas las versiones del registro, sus blobs
-  (estado, contenido e imágenes de icono que nadie más use) y su índice local.
+  (estado y contenido) y su índice local. Su icono propio, si nadie más lo usa,
+  se borra a los 30 días.
   Del registro solo queda una **marca de borrado**, que no es una versión y no
   tiene título, contenido ni historia:
 
@@ -330,6 +329,24 @@ fragmentos, tiempos y fallo cerrado que la sesión de rondas existente.
   `SyncVersion`, `SyncDeletion` y `SyncBatch` (con `repeated bytes blobs`), y el `vault_id`
   desaparece de todos los mensajes, sin campos reservados para lo anterior.
 
+### 6.1 Iconos
+
+Solo si los dos lados anuncian `icons_version` 1 en `SessionHello`, y solo para
+las claves que sincronizan entre sí. No cambian ninguna versión ni entran en el
+manifiesto.
+
+- **Mensaje:** `IconsPart` (tipo 37, canal de datos). Lleva a trozos un mensaje
+  OpenPGP para la clave `key`; el contenido lo escribe y lo lee `kp-icons`, la
+  misma en los dos lados. Los trozos de un mensaje van seguidos y en orden, de
+  1 B a 48 KiB y hasta 2.048. Uno fuera de sitio cierra la sesión.
+- **Pedido** (`kind` 1): los iconos que le faltan a quien lo envía, o que le
+  caducaron. Sale al conectar y cada vez que cambian los iconos en uso.
+- **Respuesta** (`kind` 2): los que tiene el otro lado, o más nuevos. Quien no
+  tiene ninguno no responde.
+- Pedir y responder necesitan la bóveda abierta. Una respuesta que llega con la
+  bóveda bloqueada se guarda sin abrir y se junta al desbloquear.
+- Lo de una clave que la sesión no sincroniza se lee hasta el final y se descarta.
+
 ## 7. Dónde vive cada cosa
 
 Los crates de dominio definen puertos (traits) y no dependen de SQLite. Solo
@@ -365,7 +382,9 @@ crate `kp-vault`.
   ciclo, la carpeta se muestra en la raíz. Un ítem cuya carpeta todavía no ha
   llegado se muestra en la raíz y pasa a ella cuando llega. Al borrar una
   carpeta, sus subcarpetas pasan a su padre y sus ítems a la raíz.
-- **Imágenes de icono:** son blobs cifrados con los destinatarios del ítem.
+- **Iconos:** el estado solo los nombra. Las imágenes van juntas en un mensaje
+  OpenPGP por clave, fuera del grafo de versiones, y se piden cuando faltan (§6.1).
+  Diseño: `kryptopass-core/crates/kp-icons/README.md`.
 - **Vínculos entre ítems:** de momento solo locales. Más adelante, en el estado.
 - **Autoría:** cada versión la firma el dispositivo, y la clave OpenPGP certifica
   el dispositivo. Así se sabe qué persona escribió sin pedir su contraseña en

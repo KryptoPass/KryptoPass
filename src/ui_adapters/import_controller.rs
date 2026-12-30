@@ -57,10 +57,11 @@ pub struct ImportControllerRust {
 
 impl Default for ImportControllerRust {
     fn default() -> Self {
-        let importers_json = catalog::json().unwrap_or_else(|_| {
-            tracing::error!("Could not initialize importer catalog");
-            "[]".into()
-        });
+        let importers_json =
+            catalog::json(super::entry_icons::source_of_site).unwrap_or_else(|_| {
+                tracing::error!("Could not initialize importer catalog");
+                "[]".into()
+            });
         Self {
             busy: false,
             reviewed: false,

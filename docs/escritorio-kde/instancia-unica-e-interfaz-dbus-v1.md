@@ -48,7 +48,7 @@ junto a su binario, y sin él no aparece su página de ajustes. El runner `org.k
 `kryptopass-krunner`, en `/runner`) implementa `org.kde.krunner1`, se activa
 con el prefijo `kp` y usa `org.kryptopass.Vault.Items`: `Search` para los
 resultados, `Icon` para el icono de cada entrada y `Copy` para copiar. Los
-iconos de tema viajan como nombre de icono y las imágenes o favicons como
+iconos de tema viajan como nombre de icono y las imágenes como
 RGBA normalizado de 64×64 en la propiedad `icon-data` de KRunner. Es un
 programa de confianza (nivel 2 sin preguntar), pero copiar pasa por la
 aprobación de nivel 3 en la app, según «Preguntar antes de copiar»: una vez por

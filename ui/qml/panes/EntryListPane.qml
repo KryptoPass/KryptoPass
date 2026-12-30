@@ -356,7 +356,7 @@ Controls.Pane {
                             text: modelData.title
                             Accessible.name: modelData.title
                             Accessible.description: subtitleText
-                            icon.name: root.storeAdapter.kindIcon(modelData.kind)
+                            icon.name: root.storeAdapter.defaultIcon(modelData)
                             icon.width: Kirigami.Units.iconSizes.smallMedium
                             icon.height: Kirigami.Units.iconSizes.smallMedium
                             highlighted: root.activeStore.selectedId === modelData.id
@@ -435,7 +435,6 @@ Controls.Pane {
                                     id: dragRow
                                     anchors.centerIn: parent
                                     EntryIcon {
-                                        entryIcon: entryDelegate.modelData.icon || null
                                         imageSource: entryDelegate.modelData.iconSource || ""
                                         fallbackIcon: entryDelegate.icon.name
                                     }
@@ -452,7 +451,6 @@ Controls.Pane {
                             Keys.onEnterPressed: clicked()
                             contentItem: RowLayout {
                                 EntryIcon {
-                                    entryIcon: root.keysMode ? null : entryDelegate.modelData.icon || null
                                     imageSource: root.keysMode ? "" : entryDelegate.modelData.iconSource || ""
                                     fallbackIcon: entryDelegate.icon.name
                                     selected: entryDelegate.highlighted || entryDelegate.down

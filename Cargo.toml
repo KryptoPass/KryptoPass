@@ -72,6 +72,7 @@ kryptopass-openpgp = { package = "kp-openpgp", path = "../kryptopass-core/crates
 kryptopass-app = { package = "kp-app", path = "../kryptopass-core/crates/kp-app" }
 kryptopass-backend = { package = "kp-backend", path = "../kryptopass-core/crates/kp-backend" }
 kryptopass-i18n = { package = "kp-i18n", path = "../kryptopass-core/crates/kp-i18n" }
+kp-icons = { path = "../kryptopass-core/crates/kp-icons", features = ["qt"] }
 kp-template = { path = "../kryptopass-core/crates/kp-template" }
 kryptopass-generator = { package = "kp-generator", path = "../kryptopass-core/crates/kp-generator" }
 kryptopass-generator-catalog = { package = "kp-generator-catalog", path = "../kryptopass-core/crates/kp-generator-catalog" }
@@ -91,7 +92,6 @@ kryptopass-bus = { package = "kp-bus", path = "../kryptopass-core/crates/kp-bus"
 kryptopass-notify = { package = "kp-notify", path = "../kryptopass-core/crates/kp-notify" }
 kryptopass-kwin = { package = "kp-kwin", path = "../kryptopass-core/crates/kp-kwin" }
 kryptopass-browsers = { package = "kp-browsers", path = "../kryptopass-core/crates/kp-browsers" }
-kryptopass-icon-cache = { package = "kp-icon-cache", path = "../kryptopass-core/crates/kp-icon-cache" }
 kryptopass-krunner-settings = { package = "kp-krunner-settings", path = "../kryptopass-core/crates/kp-krunner-settings" }
 tokio = { version = "1", features = ["rt", "sync", "time", "macros", "net"] }
 rqrr = "0.11"

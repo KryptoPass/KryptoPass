@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-30 00:18-0400\n"
+"POT-Creation-Date: 2026-12-30 03:12-0400\n"
 "PO-Revision-Date: 2026-11-17 15:19-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1256,12 +1256,12 @@ msgid "Choose Item Image"
 msgstr "Elegir imagen del elemento"
 
 #, kde-format
-msgid "Images (*.png *.jpg *.jpeg *.webp)"
-msgstr "Imágenes (*.png *.jpg *.jpeg *.webp)"
+msgid "Images (*.svg *.png *.jpg *.jpeg *.webp *.ico)"
+msgstr "Imágenes (*.svg *.png *.jpg *.jpeg *.webp *.ico)"
 
-#: src/ui_adapters/secrets_controller/editor.rs:105
-#: src/ui_adapters/secrets_controller/editor.rs:122
-#: src/ui_adapters/secrets_controller/editor.rs:175
+#: src/ui_adapters/secrets_controller/editor.rs:107
+#: src/ui_adapters/secrets_controller/editor.rs:124
+#: src/ui_adapters/secrets_controller/editor.rs:176
 #, kde-format
 msgid "The item could not be saved. Try again."
 msgstr "No se pudo guardar el elemento. Inténtalo de nuevo."
@@ -7076,43 +7076,43 @@ msgstr "%1 solicita usar tu clave"
 msgid "KryptoPass wants to unlock your vault"
 msgstr "KryptoPass quiere desbloquear tu bóveda"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:59
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:63
 msgid "Folders"
 msgstr "Carpetas"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:60
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:64
 msgid "Folder descriptions"
 msgstr "Descripciones de carpetas"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:61
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:65
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:62
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:66
 msgid "Trash"
 msgstr "Papelera"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:63
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:67
 msgid "Original dates"
 msgstr "Fechas originales"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:64
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:68
 msgid "Additional fields"
 msgstr "Campos adicionales"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:78
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:82
 msgid "Passkeys"
 msgstr "Claves de acceso"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:79
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:83
 msgid "Autofill rules"
 msgstr "Reglas de autocompletado"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:80
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:84
 msgid "Attachments"
 msgstr "Adjuntos"
 
-#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:93
+#: ../kryptopass-core/crates/kp-backend/src/import/catalog.rs:97
 msgid "Encrypted files"
 msgstr "Archivos cifrados"
 
@@ -8438,51 +8438,51 @@ msgstr "%1 no admite esta frase de contraseña."
 msgid "%1 does not accept a PIN."
 msgstr "%1 no admite un PIN."
 
-#: src/ui_adapters/import_controller.rs:107
+#: src/ui_adapters/import_controller.rs:108
 msgid "Select a local file from the chosen manager."
 msgstr "Selecciona un archivo local del gestor elegido."
 
-#: src/ui_adapters/import_controller.rs:112
+#: src/ui_adapters/import_controller.rs:113
 msgid "Select an import integration."
 msgstr "Selecciona una integración de importación."
 
-#: src/ui_adapters/import_controller.rs:118
+#: src/ui_adapters/import_controller.rs:119
 msgid "The current vault could not be accessed."
 msgstr "No se pudo acceder a la bóveda actual."
 
-#: src/ui_adapters/import_controller.rs:126
+#: src/ui_adapters/import_controller.rs:127
 msgid "Reading and reviewing the export…"
 msgstr "Leyendo y revisando la exportación…"
 
-#: src/ui_adapters/import_controller.rs:147
+#: src/ui_adapters/import_controller.rs:148
 msgid "Review the result and choose the keys for the items that will be added."
 msgstr ""
 "Revisa el resultado y elige las claves para los elementos que se añadirán."
 
-#: src/ui_adapters/import_controller.rs:149
+#: src/ui_adapters/import_controller.rs:150
 msgid "There are no compatible items to import."
 msgstr "No hay elementos compatibles para importar."
 
-#: src/ui_adapters/import_controller.rs:165
+#: src/ui_adapters/import_controller.rs:166
 msgid "Select at least one valid key to protect your data."
 msgstr "Selecciona al menos una clave válida para proteger tus datos."
 
-#: src/ui_adapters/import_controller.rs:179
+#: src/ui_adapters/import_controller.rs:180
 msgid "The active vault changed. Check the file again before importing."
 msgstr ""
 "La bóveda activa cambió. Vuelve a revisar el archivo antes de importar."
 
-#: src/ui_adapters/import_controller.rs:190
+#: src/ui_adapters/import_controller.rs:191
 msgid "Encrypting and adding the items to the current vault…"
 msgstr "Cifrando y añadiendo los elementos a la bóveda actual…"
 
-#: src/ui_adapters/import_controller.rs:199
+#: src/ui_adapters/import_controller.rs:200
 msgid "Import complete: %1 item added to the current vault."
 msgid_plural "Import complete: %1 items added to the current vault."
 msgstr[0] "Importación completada: %1 elemento añadido a la bóveda actual."
 msgstr[1] "Importación completada: %1 elementos añadidos a la bóveda actual."
 
-#: src/ui_adapters/import_controller.rs:202
+#: src/ui_adapters/import_controller.rs:203
 msgid ""
 "The batch could not be added. The previous data was kept. Check the keys, "
 "permissions and available space; review the file again to retry."
@@ -9676,20 +9676,20 @@ msgstr ""
 "No se pudieron mostrar los cambios recibidos. KryptoPass lo volverá a "
 "intentar."
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:193
+#: src/ui_adapters/peers_controller/vault_sync.rs:194
 msgid "Turn it on on the phone too, in Linked devices > this computer."
 msgstr ""
 "Actívala también en el teléfono, en Dispositivos vinculados > este equipo."
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:195
+#: src/ui_adapters/peers_controller/vault_sync.rs:196
 msgid "The phone keeps what it already received."
 msgstr "El teléfono conserva lo que ya recibió."
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:340
+#: src/ui_adapters/peers_controller/vault_sync.rs:341
 msgid "The key was sent, but sync was not turned on. %1"
 msgstr "La clave se envió, pero no se activó la sincronización. %1"
 
-#: src/ui_adapters/peers_controller/vault_sync.rs:397
+#: src/ui_adapters/peers_controller/vault_sync.rs:398
 msgid "The key was not unlocked. Try again."
 msgstr "No se desbloqueó la clave. Inténtalo de nuevo."
 
@@ -9697,7 +9697,7 @@ msgstr "No se desbloqueó la clave. Inténtalo de nuevo."
 #: src/ui_adapters/secrets_controller/deleted.rs:85
 #: src/ui_adapters/secrets_controller/organize.rs:173
 #: src/ui_adapters/secrets_controller/organize.rs:224
-#: src/ui_adapters/secrets_controller.rs:465
+#: src/ui_adapters/secrets_controller.rs:462
 msgid "The item was not found. Reload the vault."
 msgstr "No se encontró el elemento. Recarga la bóveda."
 
@@ -9767,10 +9767,10 @@ msgstr "No se pudo restaurar el elemento. Inténtalo de nuevo."
 #: src/ui_adapters/secrets_controller/detail.rs:36
 #: src/ui_adapters/secrets_controller/detail.rs:116
 #: src/ui_adapters/secrets_controller/detail.rs:128
-#: src/ui_adapters/secrets_controller/editor.rs:22
-#: src/ui_adapters/secrets_controller/editor.rs:38
-#: src/ui_adapters/secrets_controller/editor.rs:80
-#: src/ui_adapters/secrets_controller/editor.rs:86
+#: src/ui_adapters/secrets_controller/editor.rs:24
+#: src/ui_adapters/secrets_controller/editor.rs:40
+#: src/ui_adapters/secrets_controller/editor.rs:82
+#: src/ui_adapters/secrets_controller/editor.rs:88
 msgid "The item could not be opened. Try again."
 msgstr "No se pudo abrir el elemento. Inténtalo de nuevo."
 
@@ -9779,15 +9779,15 @@ msgid "Could not create the QR code. The content may be too long."
 msgstr ""
 "No se pudo crear el código QR. Puede que el contenido sea demasiado largo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:95
+#: src/ui_adapters/secrets_controller/editor.rs:97
 msgid "Unlock the vault to save the item."
 msgstr "Desbloquea la bóveda para guardar el elemento."
 
-#: src/ui_adapters/secrets_controller/editor.rs:115
+#: src/ui_adapters/secrets_controller/editor.rs:117
 msgid "The item is too large. Shorten the notes or fields."
 msgstr "El elemento es demasiado grande. Acorta las notas o los campos."
 
-#: src/ui_adapters/secrets_controller/editor.rs:129
+#: src/ui_adapters/secrets_controller/editor.rs:131
 #: src/ui_adapters/secrets_controller/mutation.rs:60
 msgid ""
 "This item changed while you were editing it. Copy your changes and open it "
@@ -9796,39 +9796,43 @@ msgstr ""
 "Este elemento cambió mientras lo editabas. Copia tus cambios y ábrelo de "
 "nuevo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:145
-#: src/ui_adapters/secrets_controller/editor.rs:153
+#: src/ui_adapters/secrets_controller/editor.rs:147
+#: src/ui_adapters/secrets_controller/editor.rs:155
 msgid "Choose the SSH key file before saving."
 msgstr "Elige el archivo de la clave SSH antes de guardar."
 
-#: src/ui_adapters/secrets_controller/editor.rs:164
+#: src/ui_adapters/secrets_controller/editor.rs:166
 msgid "Could not save. Check the fields and who has access."
 msgstr "No se pudo guardar. Revisa los campos y quién tiene acceso."
 
-#: src/ui_adapters/secrets_controller/editor.rs:241
-#: src/ui_adapters/secrets_controller/editor.rs:278
-#: src/ui_adapters/secrets_controller/editor.rs:352
+#: src/ui_adapters/secrets_controller/editor.rs:240
+#: src/ui_adapters/secrets_controller/editor.rs:296
+#: src/ui_adapters/secrets_controller/editor.rs:370
 msgid "Choose a file on this computer."
 msgstr "Elige un archivo de este equipo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:262
-msgid ""
-"That image cannot be used. Choose a PNG, JPEG or WebP without animation, up "
-"to 4 MB and 2000 × 2000 pixels."
-msgstr ""
-"No se pudo usar esa imagen. Elige un PNG, JPEG o WebP sin animación, de "
-"hasta 4 MB y 2000 × 2000 píxeles."
+#: src/ui_adapters/secrets_controller/editor.rs:274
+msgid "The image could not be saved. Try again."
+msgstr "No se pudo guardar la imagen. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:335
+#: src/ui_adapters/secrets_controller/editor.rs:277
+msgid ""
+"That image cannot be used. Choose an SVG, PNG, JPEG, WebP or ICO without "
+"animation, up to 10 MB."
+msgstr ""
+"No se pudo usar esa imagen. Elige un SVG, PNG, JPEG, WebP o ICO sin "
+"animación, de hasta 10 MB."
+
+#: src/ui_adapters/secrets_controller/editor.rs:353
 msgid "The SSH key could not be imported. Choose an OpenSSH private key file."
 msgstr ""
 "No se pudo importar la clave SSH. Elige un archivo de clave privada OpenSSH."
 
-#: src/ui_adapters/secrets_controller/editor.rs:386
+#: src/ui_adapters/secrets_controller/editor.rs:404
 msgid "The QR code could not be read. Try again."
 msgstr "No se pudo leer el código QR. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller/editor.rs:392
+#: src/ui_adapters/secrets_controller/editor.rs:410
 msgid ""
 "The QR code could not be read. Choose a PNG or JPEG image, up to 8 MB, with "
 "a single code."
@@ -9921,15 +9925,15 @@ msgstr ""
 "No se pudo mover la carpeta. No puede ir dentro de sí misma ni de sus "
 "subcarpetas."
 
-#: src/ui_adapters/secrets_controller.rs:471
+#: src/ui_adapters/secrets_controller.rs:468
 msgid "The item could not be changed. Try again."
 msgstr "No se pudo cambiar el elemento. Inténtalo de nuevo."
 
-#: src/ui_adapters/secrets_controller.rs:504
+#: src/ui_adapters/secrets_controller.rs:501
 msgid "Unlock the vault to make changes."
 msgstr "Desbloquea la bóveda para hacer cambios."
 
-#: src/ui_adapters/secrets_controller.rs:535
+#: src/ui_adapters/secrets_controller.rs:532
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr "Cambio guardado, pero la lista no se actualizó. Recarga la bóveda."
 
@@ -9954,11 +9958,11 @@ msgstr "Caducidad"
 msgid "Algorithm"
 msgstr "Algoritmo"
 
-#: src/ui_adapters/secrets_projection.rs:283
+#: src/ui_adapters/secrets_projection.rs:299
 msgid "Not opened yet"
 msgstr "Aún sin abrir"
 
-#: src/ui_adapters/secrets_projection.rs:285
+#: src/ui_adapters/secrets_projection.rs:301
 msgid "Key missing"
 msgstr "Falta la clave"
 
