@@ -164,6 +164,7 @@ mandates every listed type.
 | ci | Change continuous integration configuration or automation. |
 | chore | Perform maintenance that does not fit a more informative permitted type. |
 | revert | Revert an earlier change, following the repository's established format. |
+| human-revision | Correct what a person found while reading the code. Replaces every other type; see below. |
 
 Choose the type for the commit's main purpose.
 
@@ -175,6 +176,23 @@ Do not use chore as a generic label for changes you have not understood.
 
 Dependency updates may be build(deps), chore(deps), or fix when they
 demonstrably correct a bug. Follow actual intent and repository taxonomy.
+
+### Human revision
+
+    human-revision(<component>): <description>
+
+Use it when the user is reading the code and corrects its lines or its
+architecture. It marks what a person reviewed, so it replaces feat, fix,
+refactor, or docs. The body says which of them it was, if that matters.
+
+Use it only if the user said that they are reviewing the code. These keep
+their normal type:
+
+- A change the user asks for without reading the code.
+- A fault the user saw while using the application.
+- Work you add on your own to a correction. Commit it separately.
+
+If it is not clear, ask before committing. Never infer it from the topic.
 
 ### Rust and QML distinctions
 

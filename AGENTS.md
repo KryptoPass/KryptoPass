@@ -19,6 +19,9 @@ registra ahí antes de implementarlo en un lado. Lo pendiente está en
 anterior sin revisar, en `docs/sin-revisar/pendientes.md`. El historial de
 peticiones, en `docs/sin-revisar/historial-peticiones.md`.
 
+Antes de escribir Rust, lee `../rust-coding-style/README.md` y sus reglas: errores,
+configuración y las que se vayan sumando.
+
 Antes de añadir o cambiar un importador, lee `docs/guia-importadores.md`: cada
 uno se entrega con su frase y su tutorial ilustrado.
 
@@ -42,6 +45,10 @@ algo se pasa a la app solo con un plan aprobado. Lo aprendido, en
   en `bacon.toml`, no un comando suelto en un doc.
 - Commits: un cambio coherente por commit, Conventional Commits, mensaje en
   imperativo que describa el resultado. Skill `commit-quality`.
+- Revisión humana: cuando la persona está leyendo el código y corrige lo que ve, el
+  tipo es `human-revision(componente): descripción`, en lugar de `feat`, `fix`,
+  `refactor` o `docs`. Solo si ha dicho que está revisando el código. Lo que pide sin
+  más, o un fallo que vio usando la app, lleva su tipo normal. Ante la duda, pregunta.
 - Revisores (`rust-comment-quality`, `qml-comment-quality`) solo leen y
   reportan. Otras skills locales en `.agents/skills/`: `qt-ui-design`,
   `ux-writing-content-design`.
