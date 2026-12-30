@@ -10,8 +10,12 @@
 #include <QEventLoop>
 #include <QPointer>
 #include <QQmlApplicationEngine>
+#include <QQmlError>
 #include <QTimer>
+#include <QUrl>
 #include <QWindow>
+
+#include <stdexcept>
 
 namespace kryptopass
 {
@@ -54,6 +58,24 @@ void finishDesktopRegistration()
         loop.exec(QEventLoop::ExcludeUserInputEvents);
     }
 #endif
+}
+
+void loadMainWindow(QQmlApplicationEngine &engine, const QUrl &url)
+{
+    bool failed = false;
+    QStringList reasons;
+    // Its connections end with this function.
+    QObject listener;
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &listener, [&failed] {
+        failed = true;
+    });
+    QObject::connect(&engine, &QQmlEngine::warnings, &listener, [&reasons](const QList<QQmlError> &warnings) {
+        for (const auto &warning : warnings)
+            reasons.append(warning.toString());
+    });
+    engine.load(url);
+    if (failed)
+        throw std::runtime_error(reasons.join(QLatin1Char('\n')).toStdString());
 }
 
 void installMainWindowStateSaver(const QQmlApplicationEngine &engine)

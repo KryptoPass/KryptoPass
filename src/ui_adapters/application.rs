@@ -1,4 +1,6 @@
-use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QVector};
+use std::pin::Pin;
+
+use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QUrl, QVector};
 
 #[cxx::bridge(namespace = "kryptopass")]
 mod ffi {
@@ -17,9 +19,22 @@ mod ffi {
         include!("cxx-qt-lib/qqmlapplicationengine.h");
         #[namespace = ""]
         type QQmlApplicationEngine = cxx_qt_lib::QQmlApplicationEngine;
+        include!("cxx-qt-lib/qurl.h");
+        #[namespace = ""]
+        type QUrl = cxx_qt_lib::QUrl;
+        #[rust_name = "load_main_window"]
+        fn loadMainWindow(engine: Pin<&mut QQmlApplicationEngine>, url: &QUrl) -> Result<()>;
         #[rust_name = "install_main_window_state_saver"]
         fn installMainWindowStateSaver(engine: &QQmlApplicationEngine);
     }
+}
+
+/// The error is what QML says when the window does not load.
+pub fn load_main_window(
+    engine: Pin<&mut QQmlApplicationEngine>,
+    url: &QUrl,
+) -> Result<(), cxx::Exception> {
+    ffi::load_main_window(engine, url)
 }
 
 pub fn install_main_window_state_saver(engine: &QQmlApplicationEngine) {

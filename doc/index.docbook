@@ -268,7 +268,7 @@
 
 <chapter id="exit-codes">
 <title>Códigos de salida</title>
-<para>Al cerrarse, &kryptopass; devuelve un número que dice cómo terminó. Un script lo lee en <varname>$?</varname>.</para>
+<para>Al cerrarse, &kryptopass; devuelve un número que dice cómo terminó. Un script lo lee en <varname>$?</varname>. Si falla la interfaz, una ventana explica el motivo, menos con <option>--new-instance</option> y <option>--screenshot</option>.</para>
 <informaltable>
 <tgroup cols="2">
 <thead><row><entry>Código</entry><entry>Qué pasó</entry></row></thead>

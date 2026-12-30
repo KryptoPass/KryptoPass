@@ -6,6 +6,7 @@ option(KRYPTOPASS_SYSTEM_TRAY "Build the KDE StatusNotifierItem integration" ON)
 find_package(KF6Contacts CONFIG REQUIRED)
 find_package(KF6CoreAddons CONFIG REQUIRED)
 find_package(KF6DBusAddons CONFIG REQUIRED)
+find_package(KF6WidgetsAddons CONFIG REQUIRED)
 find_package(KF6WindowSystem CONFIG REQUIRED)
 find_package(KF6ConfigWidgets CONFIG REQUIRED)
 find_package(KF6XmlGui CONFIG REQUIRED)
@@ -26,6 +27,7 @@ target_link_libraries(kryptopass_kde INTERFACE
     KF6::CoreAddons
     KF6::DBusAddons
     KF6::I18n
+    KF6::WidgetsAddons
     KF6::WindowSystem
     KF6::IconThemes
     KF6::IdleTime
@@ -46,4 +48,4 @@ endif()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/includes.txt"
     CONTENT "$<JOIN:$<TARGET_PROPERTY:kryptopass_kde,INTERFACE_INCLUDE_DIRECTORIES>,\n>\n")
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/libraries.txt" CONTENT
-    "$<TARGET_LINKER_FILE:KF6::Contacts>\n$<TARGET_LINKER_FILE:KF6::XmlGui>\n$<TARGET_LINKER_FILE:KF6::ConfigCore>\n$<TARGET_LINKER_FILE:KF6::ConfigGui>\n$<TARGET_LINKER_FILE:KF6::ConfigWidgets>\n$<TARGET_LINKER_FILE:KF6::CoreAddons>\n$<TARGET_LINKER_FILE:KF6::DBusAddons>\n$<TARGET_LINKER_FILE:KF6::I18n>\n$<TARGET_LINKER_FILE:KF6::WindowSystem>\n$<TARGET_LINKER_FILE:KF6::IconThemes>\n$<TARGET_LINKER_FILE:KF6::IdleTime>\n$<TARGET_LINKER_FILE:KF6::KIOGui>\n$<TARGET_LINKER_FILE:KPim6::AkonadiCore>\n$<TARGET_LINKER_FILE:KPim6::AkonadiContactCore>\n$<TARGET_LINKER_FILE:KPim6::AkonadiContactWidgets>\n${KRYPTOPASS_SYSTEM_TRAY_LIBRARY}\n")
+    "$<TARGET_LINKER_FILE:KF6::Contacts>\n$<TARGET_LINKER_FILE:KF6::XmlGui>\n$<TARGET_LINKER_FILE:KF6::ConfigCore>\n$<TARGET_LINKER_FILE:KF6::ConfigGui>\n$<TARGET_LINKER_FILE:KF6::ConfigWidgets>\n$<TARGET_LINKER_FILE:KF6::CoreAddons>\n$<TARGET_LINKER_FILE:KF6::DBusAddons>\n$<TARGET_LINKER_FILE:KF6::I18n>\n$<TARGET_LINKER_FILE:KF6::WidgetsAddons>\n$<TARGET_LINKER_FILE:KF6::WindowSystem>\n$<TARGET_LINKER_FILE:KF6::IconThemes>\n$<TARGET_LINKER_FILE:KF6::IdleTime>\n$<TARGET_LINKER_FILE:KF6::KIOGui>\n$<TARGET_LINKER_FILE:KPim6::AkonadiCore>\n$<TARGET_LINKER_FILE:KPim6::AkonadiContactCore>\n$<TARGET_LINKER_FILE:KPim6::AkonadiContactWidgets>\n${KRYPTOPASS_SYSTEM_TRAY_LIBRARY}\n")

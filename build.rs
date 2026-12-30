@@ -75,6 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "src/ui_adapters/peers_controller.rs",
             "src/ui_adapters/native_ffi.rs",
             "src/ui_adapters/application.rs",
+            "src/ui_adapters/error_window.rs",
         ])
         .qrc(generated.join("app_resources.qrc"))
         .cpp_files(native_cpp_files()?);

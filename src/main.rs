@@ -25,12 +25,13 @@ use kryptopass_backend::{
 
 use anyhow::anyhow;
 use cxx_qt::casting::Upcast;
-use cxx_qt_lib::{QQmlApplicationEngine, QQmlEngine, QString};
+use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QQmlEngine, QString};
 use error::AppError;
 use interface::{InterfaceConfig, InterfaceError};
 use logger::LoggerConfig;
 use std::pin::Pin;
 use std::process::ExitCode;
+use ui_adapters::error_window;
 
 fn main() -> ExitCode {
     match run() {
@@ -52,7 +53,12 @@ fn run() -> Result<(), AppError> {
 
     let mut application = ui_adapters::application::new();
     let app = application.as_mut().ok_or(AppError::Qt)?;
+    // Here and not in `main`: when this function ends, so does Qt, and there are no windows.
+    open(app).inspect_err(error_window::show)
+}
 
+/// From Qt running until the person quits.
+fn open(app: Pin<&mut QGuiApplication>) -> Result<(), AppError> {
     i18n::set_up_catalogs();
     // Registers KAboutData, which sets the application identity in one place.
     ui_adapters::native_ffi::ffi::initialize_desktop();

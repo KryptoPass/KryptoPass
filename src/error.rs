@@ -48,7 +48,7 @@ impl AppError {
             Self::Launch(LaunchError::Arguments(_)) => Exit::Code(2),
             Self::Qt => Exit::Code(10),
             Self::Interface(InterfaceError::Engine) => Exit::Code(20),
-            Self::Interface(InterfaceError::MainWindow) => Exit::Code(21),
+            Self::Interface(InterfaceError::MainWindow(_)) => Exit::Code(21),
             Self::Screenshot => Exit::Code(30),
         }
     }

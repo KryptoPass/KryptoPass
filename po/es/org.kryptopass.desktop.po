@@ -8387,6 +8387,38 @@ msgstr ""
 "Actualiza KDE Contacts. No hay contactos vinculados a las claves válidas "
 "disponibles."
 
+#: src/ui_adapters/error_window.rs:43
+msgctxt "@info"
+msgid "Exit code: %1"
+msgstr "Código de salida: %1"
+
+#: src/ui_adapters/error_window.rs:55
+msgctxt "@title:window"
+msgid "Could not open"
+msgstr "No se pudo abrir"
+
+#: src/ui_adapters/error_window.rs:58
+msgctxt "@info"
+msgid ""
+"The window of KryptoPass did not load.\n"
+"\n"
+"Install it again. If it keeps happening, report it with the details."
+msgstr ""
+"La ventana de KryptoPass no cargó.\n"
+"\n"
+"Instálalo de nuevo. Si sigue pasando, avísanos con los detalles."
+
+#: src/ui_adapters/error_window.rs:62
+msgctxt "@title:window"
+msgid "Closed because of an error"
+msgstr "Se cerró por un error"
+
+#: src/ui_adapters/error_window.rs:65
+msgctxt "@info"
+msgid ""
+"Open KryptoPass again. If it keeps happening, report it with the details."
+msgstr "Abre KryptoPass de nuevo. Si sigue pasando, avísanos con los detalles."
+
 #: src/ui_adapters/generator_controller.rs:333
 msgid "The password could not be generated."
 msgstr "No se pudo generar la contraseña."

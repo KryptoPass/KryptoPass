@@ -85,7 +85,7 @@ usan el mismo manifiesto. La fecha de lanzamiento es explícita, por lo que
 regenerar los archivos no cambia su contenido cada día.
 
 Se necesitan también los headers de KDE Contacts, Akonadi Contact Widgets,
-KCoreAddons, KXmlGui, KConfig, KIconThemes, KIdleTime y KIO (KIOGui), además del módulo Qt DBus.
+KCoreAddons, KXmlGui, KWidgetsAddons, KConfig, KIconThemes, KIdleTime y KIO (KIOGui), además del módulo Qt DBus.
 Las comprobaciones de distribución usan
 Python 3.11+, `reuse`, `appstreamcli` y `desktop-file-validate`; las ejecuta
 `just verify`. El workflow de release solo instala las dependencias necesarias
