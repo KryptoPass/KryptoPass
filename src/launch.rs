@@ -1,6 +1,9 @@
 //! What a launch asked for, as `QCommandLineParser` read it in `native/command_line.cpp`.
 
-use crate::error::AppError;
+mod error;
+
+pub use error::LaunchError;
+
 use crate::ui_adapters::native_ffi::ffi;
 use cxx_qt_lib::{QString, QStringList};
 use serde::Deserialize;
@@ -50,9 +53,9 @@ static STARTUP: OnceLock<LaunchOptions> = OnceLock::new();
 
 /// Parses this process's arguments once. `--help` and `--version` exit inside; call it
 /// after `initialize_desktop` and before registering the single instance.
-pub fn process() -> Result<&'static LaunchOptions, AppError> {
+pub fn process() -> Result<&'static LaunchOptions, LaunchError> {
     let options = ffi::process_command_line()
-        .map_err(|error| AppError::CommandLine(error.what().to_owned()))?;
+        .map_err(|error| LaunchError::Arguments(error.what().to_owned()))?;
     Ok(STARTUP.get_or_init(|| LaunchOptions::from_json(&options)))
 }
 

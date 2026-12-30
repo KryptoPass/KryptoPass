@@ -6,6 +6,7 @@ mod i18n;
 mod interface;
 mod keyring;
 mod launch;
+mod logger;
 mod login_editor;
 mod markdown;
 mod page_limits;
@@ -19,22 +20,23 @@ mod vault_bus;
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{
     backup, icons, import, infrastructure, key_times, password_history, process_security, search,
-    storage, transport_diagnostics, vault_access,
+    storage, vault_access,
 };
 
 use anyhow::anyhow;
 use cxx_qt::casting::Upcast;
 use cxx_qt_lib::{QQmlApplicationEngine, QQmlEngine, QString};
 use error::AppError;
-use interface::InterfaceConfig;
+use interface::{InterfaceConfig, InterfaceError};
+use logger::LoggerConfig;
 use std::pin::Pin;
 use std::process::ExitCode;
-use tracing_subscriber::EnvFilter;
-use tracing_subscriber::prelude::*;
 
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
+        // The only panic of the program. The log may be what failed, so it is not used.
+        Err(error) if error.is_critical() => panic!("{error}"),
         Err(error) => {
             tracing::error!(code = error.code(), "Fatal: {error:#}");
             ExitCode::from(error.code())
@@ -43,8 +45,8 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), AppError> {
-    init_tracing();
-    process_security::prepare();
+    logger::start(&LoggerConfig::default())?;
+    process_security::prepare()?;
 
     let mut application = ui_adapters::application::new();
     let app = application.as_mut().ok_or(AppError::Qt)?;
@@ -58,7 +60,7 @@ fn run() -> Result<(), AppError> {
         tracing::warn!("Could not register the single-instance D-Bus service");
     }
     ui_adapters::application::finish_desktop_registration();
-    process_security::initialize();
+    process_security::initialize()?;
 
     // Only the user's own instance answers the pinentry; helper instances never do.
     let _approval_server = if separate_instance {
@@ -71,7 +73,7 @@ fn run() -> Result<(), AppError> {
     interface::set_style(&interface);
 
     let mut qml_engine = QQmlApplicationEngine::new();
-    let mut engine = qml_engine.as_mut().ok_or(AppError::InterfaceEngine)?;
+    let mut engine = qml_engine.as_mut().ok_or(InterfaceError::Engine)?;
 
     ui_adapters::native_ffi::ffi::block_qml_network(engine.as_mut().upcast_pin());
     kp_icons::install(engine.as_mut().upcast_pin(), icons::handle);
@@ -101,22 +103,4 @@ fn run() -> Result<(), AppError> {
         _ if options.screenshot.is_some() => Err(AppError::Screenshot),
         _ => Err(anyhow!("Qt ended with {status}").into()),
     }
-}
-
-fn init_tracing() {
-    let mut filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
-    // Below this they write the sites of the vault, whatever `RUST_LOG` says.
-    for library in ["reqwest", "hyper", "hyper_util", "h2", "rustls"] {
-        if let Ok(quiet) = format!("{library}=warn").parse() {
-            filter = filter.add_directive(quiet);
-        }
-    }
-
-    tracing_subscriber::registry()
-        .with(filter)
-        .with(
-            tracing_subscriber::fmt::layer()
-                .with_filter(transport_diagnostics::PacketWarningFilter::new()),
-        )
-        .init();
 }
