@@ -5,6 +5,7 @@ mod i18n;
 mod icon_cache;
 mod keyring;
 mod launch;
+mod login_editor;
 mod markdown;
 mod page_limits;
 mod page_place;
@@ -16,7 +17,7 @@ mod vault_bus;
 
 // The backend without UI, under the paths the adapters already use.
 use kryptopass_backend::{
-    backup, import, infrastructure, key_times, process_security, search, storage,
+    backup, import, infrastructure, key_times, password_history, process_security, search, storage,
     transport_diagnostics, vault_access,
 };
 

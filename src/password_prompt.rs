@@ -181,13 +181,6 @@ pub fn tell(notice: &PasswordNotice) {
             *SAID.lock().unwrap_or_else(PoisonError::into_inner) = said.to_string();
             dispatch("passwordAdjusted");
         }
-        PasswordNotice::Saved { site, user } => {
-            notify(&Notice {
-                title: i18n!("Password saved for %1", site),
-                body: user.clone(),
-                ..Notice::default()
-            });
-        }
         PasswordNotice::NotSaved { site } => {
             notify(&Notice {
                 title: i18n!("The password for %1 is not in the vault yet", site),
@@ -198,6 +191,30 @@ pub fn tell(notice: &PasswordNotice) {
             });
         }
     }
+}
+
+/// Says that it is in the vault. Blocks; whether the user wants to correct it.
+pub fn saved(site: &str, user: &str) -> bool {
+    let unnamed = user.is_empty();
+    let answer = notify(&Notice {
+        title: i18n!("Password saved for %1", site),
+        body: if unnamed {
+            i18n!("Without a username or email.")
+        } else {
+            user.to_owned()
+        },
+        buttons: vec![(
+            "edit".into(),
+            if unnamed {
+                i18nc!("@action:button to a login just saved", "Add Username…")
+            } else {
+                i18nc!("@action:button a login just saved", "Edit…")
+            },
+        )],
+        // Something is missing: time to notice it.
+        shown: unnamed.then_some(SHOWN),
+    });
+    answer.as_deref() == Some("edit")
 }
 
 /// What was said last, `{id, text, fields}`.
@@ -233,4 +250,46 @@ pub fn confirm(site: &str, user: &str) -> Option<bool> {
         "forget" => Some(false),
         _ => None,
     }
+}
+
+/// Says once, now that the vault is open, which passwords did not reach it:
+/// their question went away with the lock or with the application.
+pub fn remind() {
+    let started = std::thread::Builder::new()
+        .name("unsaved-passwords".into())
+        .spawn(|| match crate::password_history::untold() {
+            Ok(addresses) if !addresses.is_empty() => {
+                if tell_unsaved(addresses) {
+                    dispatch("showUnsavedPasswords");
+                }
+            }
+            Ok(_) => {}
+            Err(error) => {
+                tracing::warn!(phase = "password", error = %format!("{error:#}"), "history not read");
+            }
+        });
+    if let Err(error) = started {
+        tracing::warn!(phase = "password", %error, "unsaved passwords not checked");
+    }
+}
+
+/// Whether the user wants to see them. Blocks.
+fn tell_unsaved(mut addresses: Vec<String>) -> bool {
+    let count = u32::try_from(addresses.len()).unwrap_or(u32::MAX);
+    let mut seen = std::collections::HashSet::new();
+    addresses.retain(|address| !address.is_empty() && seen.insert(address.clone()));
+    let answer = notify(&Notice {
+        title: i18np!(
+            "You have %1 unsaved password",
+            "You have %1 unsaved passwords",
+            count
+        ),
+        body: addresses.join(", "),
+        buttons: vec![(
+            "show".into(),
+            i18nc!("@action:button the passwords that are not saved", "Show"),
+        )],
+        shown: Some(SHOWN),
+    });
+    answer.as_deref() == Some("show")
 }

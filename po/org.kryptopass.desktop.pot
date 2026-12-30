@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org.kryptopass.desktop 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/KryptoPass/KryptoPass/issues\n"
-"POT-Creation-Date: 2026-12-27 16:37-0400\n"
+"POT-Creation-Date: 2026-12-30 00:18-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -147,6 +147,10 @@ msgstr ""
 
 msgctxt "@action"
 msgid "Move to Another Folder…"
+msgstr ""
+
+msgctxt "@action"
+msgid "Generated Passwords"
 msgstr ""
 
 msgctxt "@action"
@@ -424,7 +428,7 @@ msgid "Delete Item Permanently?"
 msgstr ""
 
 #: src/ui_adapters/secrets_controller/deleted.rs:69
-#: src/ui_adapters/secrets_controller/organize.rs:225
+#: src/ui_adapters/secrets_controller/organize.rs:233
 #, kde-format
 msgid "The item could not be deleted. Try again."
 msgstr ""
@@ -445,7 +449,7 @@ msgctxt "@title:window"
 msgid "Delete Folder?"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:257
+#: src/ui_adapters/secrets_controller/organize.rs:265
 #, kde-format
 msgid "The folder could not be deleted. Try again."
 msgstr ""
@@ -689,7 +693,7 @@ msgctxt "@title:window"
 msgid "Move Item"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:185
+#: src/ui_adapters/secrets_controller/organize.rs:193
 #, kde-format
 msgid "The item could not be moved. Try again."
 msgstr ""
@@ -975,7 +979,7 @@ msgctxt "@title"
 msgid "New Folder"
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:58
+#: src/ui_adapters/secrets_controller/organize.rs:66
 #, kde-format
 msgid "The folder could not be saved. Try again."
 msgstr ""
@@ -3511,26 +3515,23 @@ msgid "Deleted on Other Devices…"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button sort order"
-msgid "Z to A"
+msgctxt "@action:button"
+msgid "Sort Items"
 msgstr ""
 
 #, kde-format
-msgctxt "@action:button sort order"
+msgctxt "@item:inmenu sort order"
+msgid "Last Added"
+msgstr ""
+
+#, kde-format
+msgctxt "@item:inmenu sort order"
 msgid "A to Z"
 msgstr ""
 
 #, kde-format
-msgid "Descending order"
-msgstr ""
-
-#, kde-format
-msgid "Ascending order"
-msgstr ""
-
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Change sort order"
+msgctxt "@item:inmenu sort order"
+msgid "Z to A"
 msgstr ""
 
 #, kde-format
@@ -4112,6 +4113,31 @@ msgstr ""
 
 #, kde-format
 msgid "View the version from %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group items"
+msgid "No date"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group items added today"
+msgid "Today"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:group items added yesterday"
+msgid "Yesterday"
+msgstr ""
+
+#, kde-format
+msgctxt "Qt date format of a day of this year, see QLocale::toString"
+msgid "dddd, MMMM d"
+msgstr ""
+
+#, kde-format
+msgctxt "Qt date format of a day of another year, see QLocale::toString"
+msgid "MMMM d, yyyy"
 msgstr ""
 
 #, kde-format
@@ -6313,6 +6339,11 @@ msgid "The website may not accept these letters."
 msgstr ""
 
 #, kde-format
+msgctxt "@action:button the passwords generated before"
+msgid "History"
+msgstr ""
+
+#, kde-format
 msgctxt "@action:button use a weaker password"
 msgid "Use Anyway"
 msgstr ""
@@ -6547,6 +6578,134 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Fill Password"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Generated Passwords"
+msgstr ""
+
+#, kde-format
+msgctxt "@label a password that is not for a website"
+msgid "From the generator"
+msgstr ""
+
+#, kde-format
+msgid "Password saved in the vault."
+msgstr ""
+
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search by website or user"
+msgstr ""
+
+#, kde-format
+msgctxt "@option:check passwords that are not in the vault, %1 is how many"
+msgid "Unsaved: %1"
+msgstr ""
+
+#, kde-format
+msgctxt "@info the user of a password and the time when it was generated"
+msgid "%1 · %2"
+msgstr ""
+
+#, kde-format
+msgctxt "@info a generated password that is in the vault"
+msgid "Saved"
+msgstr ""
+
+#, kde-format
+msgctxt "@info the item of a generated password is not in the vault now"
+msgid "Item deleted"
+msgstr ""
+
+#, kde-format
+msgctxt "@info a generated password that is not in the vault"
+msgid "Unsaved"
+msgstr ""
+
+#, kde-format
+msgctxt "@info a generated password that was refused or changed for another"
+msgid "Not used"
+msgstr ""
+
+#, kde-format
+msgctxt "@info"
+msgid "Hidden password"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Item"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Save in Vault"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button for a generated password"
+msgid "Create Item…"
+msgstr ""
+
+#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:65
+#, kde-format
+msgctxt "@action:button"
+msgid "Delete"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "The history could not be opened"
+msgstr ""
+
+#, kde-format
+msgctxt "@title placeholder"
+msgid "No generated passwords"
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Try Again"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete Password?"
+msgstr ""
+
+#, kde-format
+msgid "It is not in the vault. You will not be able to recover it."
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Replace Password?"
+msgstr ""
+
+#, kde-format
+msgid "“%1” has another password. It will stay in the item's history."
+msgstr ""
+
+#, kde-format
+msgctxt "@action:button"
+msgid "Replace"
+msgstr ""
+
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Login"
+msgstr ""
+
+#, kde-format
+msgctxt "@info the login is in the vault"
+msgid "Saved"
+msgstr ""
+
+#, kde-format
+msgctxt "@info the login is not in the vault"
+msgid "Not saved yet"
 msgstr ""
 
 #, kde-format
@@ -7652,11 +7811,6 @@ msgctxt "@action:button"
 msgid "Export"
 msgstr ""
 
-#: ../kryptopass-core/crates/kp-pinentry/src/purpose.rs:65
-msgctxt "@action:button"
-msgid "Delete"
-msgstr ""
-
 #: src/fill_prompt.rs:225
 msgid "Generated password"
 msgstr ""
@@ -7787,29 +7941,54 @@ msgid "Password changed to what %1 asks for"
 msgstr ""
 
 #: src/password_prompt.rs:186
-msgid "Password saved for %1"
-msgstr ""
-
-#: src/password_prompt.rs:193
 msgid "The password for %1 is not in the vault yet"
 msgstr ""
 
-#: src/password_prompt.rs:195
+#: src/password_prompt.rs:188
 msgid "KryptoPass keeps it and will offer it the next time you sign in there."
 msgstr ""
 
+#: src/password_prompt.rs:200
+msgid "Password saved for %1"
+msgstr ""
+
+#: src/password_prompt.rs:202
+msgid "Without a username or email."
+msgstr ""
+
+#: src/password_prompt.rs:209
+msgctxt "@action:button to a login just saved"
+msgid "Add Username…"
+msgstr ""
+
 #: src/password_prompt.rs:211
+msgctxt "@action:button a login just saved"
+msgid "Edit…"
+msgstr ""
+
+#: src/password_prompt.rs:228
 msgid "Did %1 accept the new password?"
 msgstr ""
 
-#: src/password_prompt.rs:218
+#: src/password_prompt.rs:235
 msgctxt "@action:button the website accepted the password"
 msgid "Yes, Save It"
 msgstr ""
 
-#: src/password_prompt.rs:225
+#: src/password_prompt.rs:242
 msgctxt "@action:button the website did not accept it"
 msgid "No, Discard It"
+msgstr ""
+
+#: src/password_prompt.rs:283
+msgid "You have %1 unsaved password"
+msgid_plural "You have %1 unsaved passwords"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/password_prompt.rs:290
+msgctxt "@action:button the passwords that are not saved"
+msgid "Show"
 msgstr ""
 
 #: src/save_prompt.rs:38
@@ -7831,16 +8010,21 @@ msgid "Save"
 msgstr ""
 
 #: src/save_prompt.rs:53
-msgctxt "@action:button save a login"
-msgid "Later"
+msgctxt "@action:button a login before saving it"
+msgid "Edit…"
 msgstr ""
 
 #: src/save_prompt.rs:57
 msgctxt "@action:button save a login"
+msgid "Later"
+msgstr ""
+
+#: src/save_prompt.rs:61
+msgctxt "@action:button save a login"
 msgid "Never"
 msgstr ""
 
-#: src/save_prompt.rs:99
+#: src/save_prompt.rs:104
 msgid "The login was not saved"
 msgstr ""
 
@@ -7942,54 +8126,54 @@ msgid ""
 "Refresh KDE Contacts. No contacts are linked to the valid keys available."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:310
+#: src/ui_adapters/generator_controller.rs:333
 msgid "The password could not be generated."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:449
+#: src/ui_adapters/generator_controller.rs:472
 msgctxt "@item:inlistbox letters any website accepts"
 msgid "Universal"
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:461
+#: src/ui_adapters/generator_controller.rs:484
 msgid "Choose a shorter length."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:464
+#: src/ui_adapters/generator_controller.rs:487
 msgid "These options cannot be combined. Choose a shorter length."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:476
+#: src/ui_adapters/generator_controller.rs:499
 msgid "Choose more character types."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:478
+#: src/ui_adapters/generator_controller.rs:501
 msgid "%1 asks for other characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:486
+#: src/ui_adapters/generator_controller.rs:509
 msgid "The known rules of %1 contradict each other."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:494
+#: src/ui_adapters/generator_controller.rs:517
 msgid "%1 asks for at least %2 characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:497
+#: src/ui_adapters/generator_controller.rs:520
 msgid "%1 accepts at most %2 characters."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:500
+#: src/ui_adapters/generator_controller.rs:523
 msgid "At least one character is needed."
 msgid_plural "At least %1 characters are needed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui_adapters/generator_controller.rs:506
+#: src/ui_adapters/generator_controller.rs:529
 msgid "%1 does not accept this passphrase."
 msgstr ""
 
-#: src/ui_adapters/generator_controller.rs:507
+#: src/ui_adapters/generator_controller.rs:530
 msgid "%1 does not accept a PIN."
 msgstr ""
 
@@ -8074,71 +8258,71 @@ msgstr ""
 msgid "the item"
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:110
+#: src/ui_adapters/item_issues.rs:106
 msgid "%1 is missing."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:111
+#: src/ui_adapters/item_issues.rs:107
 msgid "%1 is over the maximum length."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:114
+#: src/ui_adapters/item_issues.rs:113
 msgid "%1 accepts at most %2 values."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:117
+#: src/ui_adapters/item_issues.rs:115
 msgid "Check %1: the web address is not valid."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:120
+#: src/ui_adapters/item_issues.rs:116
 msgid "%1 needs an email address, such as name@example.com."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:123
+#: src/ui_adapters/item_issues.rs:117
 msgid "%1 needs a phone number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:126
+#: src/ui_adapters/item_issues.rs:118
 msgid "%1 needs a number."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:127
+#: src/ui_adapters/item_issues.rs:119
 msgid "%1 needs a date, such as 2027-03-31."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:130
+#: src/ui_adapters/item_issues.rs:120
 msgid "%1 needs the setup key or an otpauth:// link."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:133
+#: src/ui_adapters/item_issues.rs:121
 msgid "%1 is not a valid card number. Check the digits."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:136
+#: src/ui_adapters/item_issues.rs:122
 msgid "%1 does not have the right number of digits."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:139
+#: src/ui_adapters/item_issues.rs:123
 msgid "%1 has an option that does not exist. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:142
+#: src/ui_adapters/item_issues.rs:124
 msgid "%1 has characters that cannot be used."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:145
+#: src/ui_adapters/item_issues.rs:125
 msgid "%1 does not contain a valid SSH key."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:148
+#: src/ui_adapters/item_issues.rs:126
 msgid "%1 does not contain a valid Wi-Fi password."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:151
+#: src/ui_adapters/item_issues.rs:127
 msgid "%1 appears more than once."
 msgstr ""
 
-#: src/ui_adapters/item_issues.rs:154
+#: src/ui_adapters/item_issues.rs:128
 msgid "Check %1."
 msgstr ""
 
@@ -8330,6 +8514,18 @@ msgstr ""
 
 #: src/ui_adapters/markdown_document.rs:185
 msgid "The formatted text could not be shown."
+msgstr ""
+
+#: src/ui_adapters/password_history_controller.rs:106
+msgid "Unlock the vault to save the password."
+msgstr ""
+
+#: src/ui_adapters/password_history_controller.rs:107
+msgid "The password could not be saved. It is still here."
+msgstr ""
+
+#: src/ui_adapters/password_history_controller.rs:119
+msgid "The password could not be deleted. Try again."
 msgstr ""
 
 #: src/ui_adapters/peers_controller/devices.rs:48
@@ -9167,9 +9363,9 @@ msgstr ""
 
 #: src/ui_adapters/secrets_controller/conflicts.rs:14
 #: src/ui_adapters/secrets_controller/deleted.rs:85
-#: src/ui_adapters/secrets_controller/organize.rs:165
-#: src/ui_adapters/secrets_controller/organize.rs:216
-#: src/ui_adapters/secrets_controller.rs:458
+#: src/ui_adapters/secrets_controller/organize.rs:173
+#: src/ui_adapters/secrets_controller/organize.rs:224
+#: src/ui_adapters/secrets_controller.rs:465
 msgid "The item was not found. Reload the vault."
 msgstr ""
 
@@ -9272,27 +9468,27 @@ msgstr ""
 msgid "Could not save. Check the fields and who has access."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:239
-#: src/ui_adapters/secrets_controller/editor.rs:276
-#: src/ui_adapters/secrets_controller/editor.rs:350
+#: src/ui_adapters/secrets_controller/editor.rs:241
+#: src/ui_adapters/secrets_controller/editor.rs:278
+#: src/ui_adapters/secrets_controller/editor.rs:352
 msgid "Choose a file on this computer."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:260
+#: src/ui_adapters/secrets_controller/editor.rs:262
 msgid ""
 "That image cannot be used. Choose a PNG, JPEG or WebP without animation, up "
 "to 4 MB and 2000 × 2000 pixels."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:333
+#: src/ui_adapters/secrets_controller/editor.rs:335
 msgid "The SSH key could not be imported. Choose an OpenSSH private key file."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:384
+#: src/ui_adapters/secrets_controller/editor.rs:386
 msgid "The QR code could not be read. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/editor.rs:390
+#: src/ui_adapters/secrets_controller/editor.rs:392
 msgid ""
 "The QR code could not be read. Choose a PNG or JPEG image, up to 8 MB, with "
 "a single code."
@@ -9352,41 +9548,41 @@ msgid ""
 "link."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:26
+#: src/ui_adapters/secrets_controller/organize.rs:34
 msgid "Choose another icon or color."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:37
-#: src/ui_adapters/secrets_controller/organize.rs:96
-#: src/ui_adapters/secrets_controller/organize.rs:124
-#: src/ui_adapters/secrets_controller/organize.rs:246
+#: src/ui_adapters/secrets_controller/organize.rs:45
+#: src/ui_adapters/secrets_controller/organize.rs:104
+#: src/ui_adapters/secrets_controller/organize.rs:132
+#: src/ui_adapters/secrets_controller/organize.rs:254
 msgid "The folder was not found. Reload the vault."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:49
-#: src/ui_adapters/secrets_controller/organize.rs:139
-#: src/ui_adapters/secrets_controller/organize.rs:176
+#: src/ui_adapters/secrets_controller/organize.rs:57
+#: src/ui_adapters/secrets_controller/organize.rs:147
+#: src/ui_adapters/secrets_controller/organize.rs:184
 msgid "The destination folder was not found. Choose another one."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:101
+#: src/ui_adapters/secrets_controller/organize.rs:109
 msgid "The folder could not be reordered. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller/organize.rs:145
+#: src/ui_adapters/secrets_controller/organize.rs:153
 msgid ""
 "The folder could not be moved. It cannot go inside itself or its subfolders."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:464
+#: src/ui_adapters/secrets_controller.rs:471
 msgid "The item could not be changed. Try again."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:497
+#: src/ui_adapters/secrets_controller.rs:504
 msgid "Unlock the vault to make changes."
 msgstr ""
 
-#: src/ui_adapters/secrets_controller.rs:528
+#: src/ui_adapters/secrets_controller.rs:535
 msgid "Change saved, but the list was not updated. Reload the vault."
 msgstr ""
 
@@ -9411,11 +9607,11 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:281
+#: src/ui_adapters/secrets_projection.rs:283
 msgid "Not opened yet"
 msgstr ""
 
-#: src/ui_adapters/secrets_projection.rs:283
+#: src/ui_adapters/secrets_projection.rs:285
 msgid "Key missing"
 msgstr ""
 

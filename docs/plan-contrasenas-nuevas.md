@@ -103,12 +103,26 @@ reconocidos. La extensión no elige ni guarda contraseñas: pasa lo que pide la 
 
 ## Para no perder ninguna
 
-**Se guarda antes de escribirla en la página.** Va a un archivo local, cifrado con la clave
-de la persona, que no se sincroniza ni cambia el formato de la bóveda. Al aceptar la
-página pasa a la bóveda y se borra de ahí.
+**Se guarda antes de escribirla en la página**, en un historial local cifrado con la clave de
+la persona. No se sincroniza ni cambia el formato de la bóveda. Cuando la página la acepta se
+copia a la bóveda y en el historial queda como «Guardada».
 
-Si no se supo cómo acabó, sigue ahí: al volver al sitio sale en el panel como
-«Sin confirmar, de hoy». Si el vale caduca sin saberse, KryptoPass pregunta. Caduca a los 30 días.
+| Estado | Cuándo | Se borra |
+| --- | --- | --- |
+| Sin guardar | No se sabe cómo acabó | Solo la persona |
+| Guardada | Está en un elemento | A los 90 días o si hay más de 128 |
+| Sin usar | La página la rechazó, se cambió por otra o se descartó | Igual |
+
+- Una sin guardar sale en el panel al volver al sitio («Sin confirmar, de hoy»).
+- A los 10 minutos sin saber cómo acabó, KryptoPass pregunta. Si la bóveda se bloqueó o la app
+  se cerró antes, al desbloquear avisa una sola vez: «Tienes 1 contraseña sin guardar».
+- Las que se usan desde la ventana del generador también entran. Al guardar un elemento con una
+  de ellas pasa a «Guardada».
+- Se ve en Ver → Contraseñas generadas y con «Historial» en la ventana del generador.
+
+En disco: `vault.new-passwords/`. Añadir una solo escribe un archivo suelto; al leer, los sueltos
+se juntan en `history.pgp`. Un archivo suelto se borra cuando el historial que lo contiene ya está
+en disco, y uno que no se puede abrir se queda donde está.
 
 ## Seguridad
 
@@ -128,6 +142,6 @@ Si no se supo cómo acabó, sigue ahí: al volver al sitio sale en el panel como
 
 ## Queda
 
-- Ver en la app las que no se confirmaron. Hoy solo salen al volver al sitio.
+- El historial es de este equipo: no llega a los demás dispositivos.
 
 Fuera de esto: correo y datos personales, y rellenar dentro de marcos.

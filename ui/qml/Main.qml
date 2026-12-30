@@ -107,6 +107,11 @@ Controls.ApplicationWindow {
         })
     }
     Loader {
+        Component.onCompleted: setSource("windows/SavedLoginPanel.qml", {
+            shellController: shell
+        })
+    }
+    Loader {
         Component.onCompleted: setSource("windows/AdjustedPasswordNotice.qml", {
             shellController: shell
         })
@@ -117,7 +122,10 @@ Controls.ApplicationWindow {
         function onBusActionRequested(action) {
             const choice = action === "fillChoiceChanged" ? JSON.parse(shell.fillChoice()) : null;
             const password = action === "newPasswordChanged" ? JSON.parse(shell.newPassword()) : null;
-            if (choice)
+            const login = action === "loginEditChanged" ? JSON.parse(shell.loginEdit()) : null;
+            if (login)
+                shell.answerLoginEdit(login.id, "", "");
+            else if (choice)
                 shell.answerFillChoice(choice.id, -1);
             else if (password)
                 shell.answerNewPassword(password.id, "", -1, "{}");
@@ -233,6 +241,19 @@ Controls.ApplicationWindow {
             return;
         store.navigateToEntry(target);
     }
+    function openItem(id: string) {
+        const entry = store.entries.find(candidate => candidate.id === id);
+        if (!entry)
+            return;
+        passwordHistory.close();
+        passwordGenerator.close();
+        revealWindow();
+        editor.guardNavigation(function () {
+            root.applySection(false);
+            store.navigateToEntry(entry);
+            panes.showPane(2);
+        });
+    }
     function beginOperation(name, id) {
         pendingOperation = name;
         pendingOperationId = id || "";
@@ -337,6 +358,7 @@ Controls.ApplicationWindow {
         if (action === "lock") {
             if (folderEditor.opened)
                 folderEditor.clearAndClose();
+            passwordHistory.close();
             if (passwordGenerator.opened)
                 passwordGenerator.close();
             secureClipboard.clearOwned();
@@ -400,6 +422,7 @@ Controls.ApplicationWindow {
         editor.closeAndClear();
         if (folderEditor.opened)
             folderEditor.clearAndClose();
+        passwordHistory.close();
         if (passwordGenerator.opened)
             passwordGenerator.close();
         store.controller.clearSensitiveState();
@@ -481,6 +504,12 @@ Controls.ApplicationWindow {
             deviceController.retryVaultSync(argument);
         else if (action === "vaultChanged")
             root.reloadVault();
+        else if (action === "showUnsavedPasswords") {
+            if (!store.controller.locked) {
+                revealWindow();
+                passwordHistory.openHistory(true);
+            }
+        }
         else if (action === "approvalsChanged" || action === "showApproval") {
             busApprovalWindow.refresh();
             if (action === "showApproval" && busApprovalWindow.visible) {
@@ -651,6 +680,7 @@ Controls.ApplicationWindow {
             editor.closeAndClear();
             if (folderEditor.opened)
                 folderEditor.clearAndClose();
+            passwordHistory.close();
             if (passwordGenerator.opened)
                 passwordGenerator.close();
         }
@@ -951,6 +981,13 @@ Controls.ApplicationWindow {
         enabled: !store.controller.locked
         onTriggered: devicesWindow.open()
     }
+    DesktopAction {
+        id: showGeneratedPasswordsAction
+        controller: shell
+        actionId: "showGeneratedPasswords"
+        enabled: !store.controller.setupRequired && !store.controller.locked
+        onTriggered: passwordHistory.openHistory(false)
+    }
     function folderEditable(folderId) {
         return !root.keysMode && !root.mutationsBlocked && !store.controller.locked && !editor.opened && !folderEditor.opened && store.folders.some(folder => folder.id === folderId);
     }
@@ -1130,6 +1167,10 @@ Controls.ApplicationWindow {
             }
             RadioMenuItem {
                 action: showTrashAction
+            }
+            Controls.MenuSeparator {}
+            Controls.MenuItem {
+                action: showGeneratedPasswordsAction
             }
         }
         Controls.Menu {
@@ -1607,11 +1648,11 @@ Controls.ApplicationWindow {
         keyStore: keys
         headerHeight: root.panelHeaderHeight
         focusedItem: root.activeFocusItem
-        externalModalOpen: devicesWindow.opened || passwordGenerator.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deletedElsewhereDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
+        externalModalOpen: devicesWindow.opened || passwordGenerator.opened || passwordHistory.opened || folderEditor.opened || moveDialog.opened || folderMoveDialog.opened || deleteEntryDialog.opened || deletedElsewhereDialog.opened || deleteFolderDialog.opened || mainKeyOperationDialog.opened || keyErrorDialog.opened || backupWindow.opened || importWindow.opened
         onSaveRequested: function (draftJson) {
             store.controller.saveEntry(draftJson);
         }
-        onGeneratePasswordRequested: addresses => passwordGenerator.openGenerator(addresses)
+        onGeneratePasswordRequested: addresses => passwordGenerator.openGenerator(addresses, editor.entryId)
         onWindowCloseApproved: {
             root.approveWindowClose();
         }
@@ -1664,6 +1705,20 @@ Controls.ApplicationWindow {
         id: passwordGenerator
         transientParent: root
         onGenerated: value => editor.applyGeneratedPassword(value)
+        onHistoryRequested: passwordHistory.openHistory(false)
+    }
+    PasswordHistoryWindow {
+        id: passwordHistory
+        transientParent: passwordGenerator.opened ? passwordGenerator : root
+        storeAdapter: store
+        clipboard: secureClipboard
+        onSavedTo: root.reloadVault()
+        onOpenRequested: item => root.openItem(item)
+        onCreateRequested: password => {
+            passwordGenerator.close();
+            root.applySection(false);
+            editor.openWithPassword(password);
+        }
     }
     SettingsDialog {
         id: settingsDialog

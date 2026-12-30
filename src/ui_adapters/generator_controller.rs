@@ -6,7 +6,7 @@ use std::num::NonZeroU32;
 use std::pin::Pin;
 
 use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::QString;
+use cxx_qt_lib::{QString, QStringList};
 use kryptopass_bus::PageRules;
 use kryptopass_generator::rand_core::OsRng;
 use kryptopass_generator::{
@@ -16,6 +16,7 @@ use kryptopass_generator::{
 use kryptopass_generator_catalog::{Analysis, ProfileEntry, Profiles, Request, Sites};
 use kryptopass_i18n::{i18n, i18nc, i18np};
 use serde::Deserialize;
+use zeroize::Zeroizing;
 
 use super::native_ffi::ffi as native_ffi;
 
@@ -29,6 +30,8 @@ pub mod qobject {
     unsafe extern "C++" {
         include!("cxx-qt-lib/qstring.h");
         type QString = cxx_qt_lib::QString;
+        include!("cxx-qt-lib/qstringlist.h");
+        type QStringList = cxx_qt_lib::QStringList;
     }
 
     #[auto_cxx_name]
@@ -69,6 +72,11 @@ pub mod qobject {
         /// time.
         #[qinvokable]
         fn accept(self: Pin<&mut Self>);
+
+        /// Puts the last value in the history, for the item being edited; `item`
+        /// is empty if it is new. A web page's goes there by another way.
+        #[qinvokable]
+        fn remember(self: &Self, addresses: &QStringList, item: &QString);
 
         /// Forgets the value.
         #[qinvokable]
@@ -215,6 +223,21 @@ impl qobject::GeneratorController {
                 crate::vault_bus::set_password_profile(profile.clone());
             }
         }
+    }
+
+    pub fn remember(&self, addresses: &QStringList, item: &QString) {
+        let password = Zeroizing::new(String::from(&self.secret));
+        if password.is_empty() {
+            return;
+        }
+        let addresses: Vec<String> = addresses.iter().map(String::from).collect();
+        let item = Some(String::from(item)).filter(|item| !item.is_empty());
+        std::thread::spawn(move || {
+            if let Err(error) = crate::password_history::add_from_window(password, &addresses, item)
+            {
+                tracing::warn!(phase = "generator", error = %format!("{error:#}"), "password not in the history");
+            }
+        });
     }
 
     pub fn clear(mut self: Pin<&mut Self>) {

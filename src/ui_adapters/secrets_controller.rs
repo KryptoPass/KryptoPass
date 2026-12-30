@@ -94,6 +94,13 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "loadStore"]
         fn load_store(self: Pin<&mut Self>);
+        /// The order chosen for the list, empty if none was chosen yet.
+        #[qinvokable]
+        #[cxx_name = "listOrder"]
+        fn list_order(&self) -> QString;
+        #[qinvokable]
+        #[cxx_name = "setListOrder"]
+        fn set_list_order(&self, order: &QString);
         #[qinvokable]
         #[cxx_name = "setActiveVault"]
         fn set_active_vault(self: Pin<&mut Self>, path: &QUrl);

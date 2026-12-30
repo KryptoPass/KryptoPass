@@ -16,6 +16,7 @@ Controls.ApplicationWindow {
     readonly property bool opened: visible
     /// Of the item the password is for.
     property var addresses: []
+    property string itemId: ""
     readonly property var kinds: ["password", "passphrase", "pin"]
     readonly property string kind: kinds[kindSelector.selectedIndex] || "password"
     /// Id of the profile chosen for each kind.
@@ -33,6 +34,7 @@ Controls.ApplicationWindow {
     readonly property color cardBorder: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.25)
 
     signal generated(string value)
+    signal historyRequested
 
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowCloseButtonHint
     modality: Qt.WindowModal
@@ -42,8 +44,9 @@ Controls.ApplicationWindow {
     minimumHeight: Kirigami.Units.gridUnit * 24
     title: KI18n.i18nc("@title:window", "Generate Password")
 
-    function openGenerator(itemAddresses) {
+    function openGenerator(itemAddresses, item: string) {
         addresses = Array.from(itemAddresses || []);
+        itemId = item;
         size = 0;
         ownLetters = false;
         for (const chip of [uppercaseChip, digitsChip, symbolsChip])
@@ -86,6 +89,7 @@ Controls.ApplicationWindow {
         if (!analysis.usable)
             return;
         backend.accept();
+        backend.remember(addresses, itemId);
         generated(backend.secret);
         close();
     }
@@ -128,7 +132,7 @@ Controls.ApplicationWindow {
     }
     Shortcut {
         sequences: ["Return", "Enter"]
-        enabled: !languageField.popup.visible && !cancelButton.activeFocus && !anotherButton.activeFocus
+        enabled: !languageField.popup.visible && !cancelButton.activeFocus && !historyButton.activeFocus && !anotherButton.activeFocus
         onActivated: generator.use()
     }
     Shortcut {
@@ -461,6 +465,12 @@ Controls.ApplicationWindow {
         RowLayout {
             anchors.fill: parent
             spacing: Kirigami.Units.largeSpacing
+            Controls.Button {
+                id: historyButton
+                text: KI18n.i18nc("@action:button the passwords generated before", "History")
+                icon.name: "view-history"
+                onClicked: generator.historyRequested()
+            }
             Item {
                 Layout.fillWidth: true
             }

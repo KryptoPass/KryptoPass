@@ -22,11 +22,20 @@ QtObject {
     property int departedIndex: -1
     property int selectedIndex: -1
     property string listedPlace: ""
-    property bool sortDescending: false
+    /// `added` (newest first), `title` or `titleDescending`.
+    property string sortOrder: ["title", "titleDescending"].includes(controller.listOrder()) ? controller.listOrder() : "added"
+    /// The list says on which day each item was added. Not in the trash, where a day would
+    /// read as the day it was deleted.
+    readonly property bool groupedByDay: sortOrder === "added" && listScope !== "trash"
+    /// Today as `addedDay` writes it, kept current while the app stays open past midnight.
+    property string today: dayOf(Date.now())
     readonly property string errorMessage: controller.errorMessage
     readonly property bool busy: controller.busy || controller.detailBusy || controller.editorBusy || controller.saving
     readonly property var kindOptions: EntryTypes.options
-    readonly property var entries: parseRecords(controller.entryRecords)
+    readonly property var entries: parseRecords(controller.entryRecords).map(entry => {
+        entry.addedDay = entry.addedAt ? dayOf(entry.addedAt) : "";
+        return entry;
+    })
     readonly property var folders: parseRecords(controller.folderRecords)
     readonly property var selected: visibleEntries.find(entry => entry.id === selectedId) || null
     readonly property var detail: parseRecord(controller.detailJson)
@@ -64,8 +73,18 @@ QtObject {
                 sensitivity: "base",
                 numeric: true
             }) || left.id.localeCompare(right.id);
-            return sortDescending ? -result : result;
+            if (sortOrder === "added")
+                return ((right.addedAt || 0) - (left.addedAt || 0)) || result;
+            return sortOrder === "titleDescending" ? -result : result;
         });
+    }
+
+    readonly property Timer dayTimer: Timer {
+        interval: 60000
+        repeat: true
+        running: !store.controller.locked
+        triggeredOnStart: true
+        onTriggered: store.today = store.dayOf(Date.now())
     }
 
     readonly property Timer searchPoll: Timer {
@@ -102,6 +121,30 @@ QtObject {
         };
         walk("", 0);
         return rows;
+    }
+
+    function setSortOrder(order: string) {
+        sortOrder = order;
+        controller.setListOrder(order);
+    }
+
+    function dayOf(milliseconds: real): string {
+        return Qt.formatDate(new Date(milliseconds), "yyyy-MM-dd");
+    }
+
+    /// A day from `dayOf` as a heading: Today, Yesterday or the date.
+    function dayTitle(day: string): string {
+        const [year, month, date] = day.split("-").map(Number);
+        if (!date)
+            return KI18n.i18nc("@title:group items", "No date");
+        if (day === today)
+            return KI18n.i18nc("@title:group items added today", "Today");
+        const [thisYear, thisMonth, thisDate] = today.split("-").map(Number);
+        if (day === dayOf(new Date(thisYear, thisMonth - 1, thisDate - 1).getTime()))
+            return KI18n.i18nc("@title:group items added yesterday", "Yesterday");
+        const format = year === thisYear ? KI18n.i18nc("Qt date format of a day of this year, see QLocale::toString", "dddd, MMMM d") : KI18n.i18nc("Qt date format of a day of another year, see QLocale::toString", "MMMM d, yyyy");
+        const title = new Date(year, month - 1, date).toLocaleDateString(Qt.locale(), format);
+        return title.charAt(0).toLocaleUpperCase() + title.slice(1);
     }
 
     function canMoveFolder(id, parentId) {

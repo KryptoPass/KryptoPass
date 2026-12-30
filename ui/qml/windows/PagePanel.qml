@@ -15,6 +15,8 @@ PlasmaCore.Window {
     property var request: null
     // Without the keyboard it is only read.
     property bool takesKeyboard: true
+    // Going anywhere else means no, unless what was typed here is worth keeping.
+    property bool closesOnLeave: true
     // The height it would like, so the side does not change with its content.
     property real fullHeight: contentHeight
     property real contentHeight: mainItem?.implicitHeight ?? 0
@@ -111,14 +113,13 @@ PlasmaCore.Window {
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity: takesKeyboard ? LayerShell.Window.KeyboardInteractivityOnDemand : LayerShell.Window.KeyboardInteractivityNone
 
-    // Going anywhere else means no.
     onFocusedChanged: {
         if (!takesKeyboard)
             return;
         if (focused) {
             hadFocus = true;
             readyTimer.restart();
-        } else if (hadFocus) {
+        } else if (hadFocus && closesOnLeave) {
             Qt.callLater(leave, request?.id);
         }
     }
@@ -142,7 +143,7 @@ PlasmaCore.Window {
         id: focusTimer
         interval: 500
         onTriggered: {
-            if (root.visible && !root.hadFocus) {
+            if (root.visible && !root.hadFocus && root.closesOnLeave) {
                 console.warn("page panel dismissed: no keyboard focus");
                 root.dismissed();
             }

@@ -101,59 +101,33 @@ fn sentence(
             .unwrap_or_else(|| i18n!("a section")),
         IssueTarget::Item => i18n!("the item"),
     };
-    let limit = issue
-        .limit
-        .map(|limit| limit.to_string())
-        .unwrap_or_default();
-    let arguments = [subject, limit];
-    let text = match issue.code.as_str() {
-        "required" => ki18n!("%1 is missing.").args(&arguments).to_string(),
-        "too-long" => ki18n!("%1 is over the maximum length.")
-            .args(&arguments)
-            .to_string(),
-        "too-many" => ki18n!("%1 accepts at most %2 values.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-url" => ki18n!("Check %1: the web address is not valid.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-email" => ki18n!("%1 needs an email address, such as name@example.com.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-phone" => ki18n!("%1 needs a phone number.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-number" => ki18n!("%1 needs a number.").args(&arguments).to_string(),
-        "invalid-date" => ki18n!("%1 needs a date, such as 2027-03-31.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-totp" => ki18n!("%1 needs the setup key or an otpauth:// link.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-card-number" => ki18n!("%1 is not a valid card number. Check the digits.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-digits" => ki18n!("%1 does not have the right number of digits.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-choice" => ki18n!("%1 has an option that does not exist. Choose another one.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-characters" => ki18n!("%1 has characters that cannot be used.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-ssh-key" => ki18n!("%1 does not contain a valid SSH key.")
-            .args(&arguments)
-            .to_string(),
-        "invalid-wifi-password" => ki18n!("%1 does not contain a valid Wi-Fi password.")
-            .args(&arguments)
-            .to_string(),
-        "duplicate-field" | "duplicate-custom-id" => ki18n!("%1 appears more than once.")
-            .args(&arguments)
-            .to_string(),
-        _ => ki18n!("Check %1.").args(&arguments).to_string(),
+    // KI18n shows an error in the text when it gets more arguments than placeholders.
+    let message = match issue.code.as_str() {
+        "required" => ki18n!("%1 is missing."),
+        "too-long" => ki18n!("%1 is over the maximum length."),
+        "too-many" => {
+            let limit = issue
+                .limit
+                .map(|limit| limit.to_string())
+                .unwrap_or_default();
+            return capitalized(i18n!("%1 accepts at most %2 values.", subject, limit));
+        }
+        "invalid-url" => ki18n!("Check %1: the web address is not valid."),
+        "invalid-email" => ki18n!("%1 needs an email address, such as name@example.com."),
+        "invalid-phone" => ki18n!("%1 needs a phone number."),
+        "invalid-number" => ki18n!("%1 needs a number."),
+        "invalid-date" => ki18n!("%1 needs a date, such as 2027-03-31."),
+        "invalid-totp" => ki18n!("%1 needs the setup key or an otpauth:// link."),
+        "invalid-card-number" => ki18n!("%1 is not a valid card number. Check the digits."),
+        "invalid-digits" => ki18n!("%1 does not have the right number of digits."),
+        "invalid-choice" => ki18n!("%1 has an option that does not exist. Choose another one."),
+        "invalid-characters" => ki18n!("%1 has characters that cannot be used."),
+        "invalid-ssh-key" => ki18n!("%1 does not contain a valid SSH key."),
+        "invalid-wifi-password" => ki18n!("%1 does not contain a valid Wi-Fi password."),
+        "duplicate-field" | "duplicate-custom-id" => ki18n!("%1 appears more than once."),
+        _ => ki18n!("Check %1."),
     };
-    capitalized(text)
+    capitalized(message.arg(subject).to_string())
 }
 
 /// Upper-cases the first letter, for sentences that start with a lower-case subject.

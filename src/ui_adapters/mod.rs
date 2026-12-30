@@ -13,6 +13,7 @@ mod keyring_projection;
 pub mod krunner_settings;
 pub mod markdown_document;
 pub(crate) mod native_ffi;
+pub mod password_history_controller;
 pub mod peers_controller;
 pub mod search_controller;
 mod secret_qr;

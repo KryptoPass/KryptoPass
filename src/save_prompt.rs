@@ -49,6 +49,10 @@ pub fn ask(question: &SaveQuestion) -> Option<SaveAnswer> {
         buttons: vec![
             ("save".into(), save),
             (
+                "edit".into(),
+                i18nc!("@action:button a login before saving it", "Edit…"),
+            ),
+            (
                 "later".into(),
                 i18nc!("@action:button save a login", "Later"),
             ),
@@ -70,6 +74,7 @@ pub fn ask(question: &SaveQuestion) -> Option<SaveAnswer> {
     match notifier.ask(&notice) {
         Ok(answer) => match answer?.as_str() {
             "save" => Some(SaveAnswer::Save),
+            "edit" => Some(SaveAnswer::Edit),
             "never" => Some(SaveAnswer::Never),
             _ => Some(SaveAnswer::Later),
         },

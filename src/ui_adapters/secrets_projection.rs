@@ -208,6 +208,7 @@ pub(super) fn store_snapshot(
     opaque: Vec<OpaqueItem>,
     secret_keys: Option<&std::collections::HashSet<KeyFingerprint>>,
     identifiers: &std::collections::HashMap<SecretId, String>,
+    added: &std::collections::HashMap<SecretId, u64>,
 ) -> StoreSnapshot {
     let mut companions = std::collections::HashMap::new();
     for link in links {
@@ -250,6 +251,7 @@ pub(super) fn store_snapshot(
                 "relatedEntryId": companions.get(&item.id).map_or_else(String::new, |id| id.0.to_string()),
                 "kind": kind_of(state.template.as_str()),
                 "identifier": identifiers.get(&item.id),
+                "addedAt": added.get(&item.id),
                 "iconSource": crate::infrastructure::entry_icons::source_for(display_icon),
                 "icon": state.icon,
                 "revision": item.revision,
@@ -285,6 +287,7 @@ pub(super) fn store_snapshot(
             // "foreign": no recipient key is here. "pending": one is, but it is not open yet.
             "unreadableReason": if ours { "pending" } else { "foreign" },
             "relatedEntryId": "",
+            "addedAt": added.get(&item.id),
             "kind": "custom",
             "iconSource": "",
             "icon": null,

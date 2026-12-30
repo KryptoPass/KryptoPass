@@ -4,6 +4,14 @@ use super::*;
 use kryptopass_i18n::i18n;
 
 impl qobject::SecretsController {
+    pub fn list_order(&self) -> QString {
+        crate::ui_adapters::native_ffi::ffi::item_list_order()
+    }
+
+    pub fn set_list_order(&self, order: &QString) {
+        crate::ui_adapters::native_ffi::ffi::set_item_list_order(order);
+    }
+
     pub fn save_folder(
         mut self: Pin<&mut Self>,
         id: &QString,

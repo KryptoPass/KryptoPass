@@ -36,6 +36,7 @@ pub(crate) mod ffi {
         include!("native/sensitive_clipboard.h");
         include!("native/kde_contacts.h");
         include!("native/generator_settings.h");
+        include!("native/item_list_settings.h");
         include!("native/krunner_settings.h");
         include!("native/online_services.h");
         include!("native/entry_icons.h");
@@ -139,6 +140,10 @@ pub(crate) mod ffi {
         fn generator_profile(kind: &QString) -> QString;
         #[namespace = "kryptopass::desktop::native"]
         fn set_generator_profile(kind: &QString, id: &QString);
+        #[namespace = "kryptopass::desktop::native"]
+        fn item_list_order() -> QString;
+        #[namespace = "kryptopass::desktop::native"]
+        fn set_item_list_order(order: &QString);
 
         #[namespace = "kryptopass::desktop::native"]
         unsafe fn copy_sensitive(text: &QString, auto_clear_seconds: i32) -> bool;

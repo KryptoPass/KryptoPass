@@ -63,6 +63,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "src/ui_adapters/krunner_settings.rs",
             "src/ui_adapters/browsers_controller.rs",
             "src/ui_adapters/generator_controller.rs",
+            "src/ui_adapters/password_history_controller.rs",
             "src/ui_adapters/markdown_document.rs",
             "src/ui_adapters/secrets_controller.rs",
             "src/ui_adapters/search_controller.rs",

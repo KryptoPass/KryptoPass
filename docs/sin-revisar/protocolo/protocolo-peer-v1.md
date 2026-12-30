@@ -101,6 +101,9 @@ are fixed-width byte strings. Repeated entries must be unique where stated.
 | KeyTransferComplete | transfer_id: 16; OpenPGP fingerprint: 20 or 32 bytes. | Reserved control message. |
 | KeyTransferAbort | transfer_id: 16; defined non-zero AbortCode. | Reserved control message. |
 | SessionHello (19) | session_version = 1; device_id: 32 non-zero bytes; optional reconnect_port: 0..65535. | Control; only after local persisted trust. |
+| FillRequest (34) | request_id: 16 non-zero bytes; origin: 1–512 bytes; at least one of username, password and one_time_code; shown ≤ 1,024 bytes; ticket: empty or 16 non-zero bytes; expires_in_millis: 1–300,000. | Control; only in a linked browser session. The device refuses any origin that Desktop would not fill. |
+| FillResponse (35) | request_id: 16; outcome: 1 filled, 2 denied, 3 no accounts, 4 unavailable, 5 expired; username ≤ 1,024 bytes, password ≤ 16 KiB, one_time_code ≤ 16 bytes; ticket: 16. | Control. Values and ticket only with outcome 1, and only values that were asked for. |
+| FillCancel (36) | request_id: 16. | Control. The browser no longer waits; an answer that crossed with it is dropped. |
 | SessionPing (20) | Non-zero uint64 nonce. | Control; active-session keepalive request. |
 | SessionPong (21) | Non-zero uint64 nonce. | Control; exact echo of the outstanding ping. |
 | SessionClose (22) | reason in 1–6; 6 means the person removed the pairing, and the receiver forgets the sender. | Control; bounded authenticated close. |
@@ -118,6 +121,23 @@ Both endpoints must support it. Older endpoints may finish pairing but cannot
 retain an active session; this must not erase trust. Exact state, timeout,
 sequence, and lifecycle rules are in [dispositivos-y-sesion-autenticada-v1.md](../dispositivos-android/dispositivos-y-sesion-autenticada-v1.md).
 No synchronization or private-key-transfer handler is enabled.
+
+## Linked browser session
+
+A browser without a vault asks a device for the login of a page. It is not a
+trusted device. Its QR code carries `browser_invite` (field 8 of `PairingOffer`),
+which an app that does not know it refuses. The device keeps browsers apart from
+its trusted devices, so Sync never sees them.
+
+After Noise, both ends send `SessionHello` with `fill_version = 1`; the device then
+sends `RouteAnnouncement`, the room where the browser finds it next time. From there
+only Fill messages are valid: anything else ends the session.
+
+The person approves each login. The ticket of an answer lets the same page ask for
+the values it has not had yet, for two minutes, without asking the person again.
+Each value goes out once, and a new login ends the one before.
+
+Implemented by `kp-linked-browser`. Android does not have it yet.
 
 ## Pairing identity fields
 

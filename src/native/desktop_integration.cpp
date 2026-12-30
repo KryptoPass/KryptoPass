@@ -50,6 +50,7 @@ KActionCollection *actions()
         add("exportBackup", kli18nc("@action", "Export Backup…"), "document-save", {});
         add("restoreBackup", kli18nc("@action", "Restore Backup…"), "document-revert", {});
         add("moveEntry", kli18nc("@action", "Move to Another Folder…"), "folder-move", {});
+        add("showGeneratedPasswords", kli18nc("@action", "Generated Passwords"), "password-generate", {});
         add("showDevices", kli18nc("@action", "Devices"), "network-connect", {});
         add("showVault", kli18nc("@action", "Folders"), "folder", {});
         add("showKeys", kli18nc("@action", "Keys"), "view-certificate", {});

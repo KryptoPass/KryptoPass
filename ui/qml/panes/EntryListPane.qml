@@ -195,15 +195,35 @@ Controls.Pane {
                     Controls.ToolTip.text: text
                 }
                 Controls.ToolButton {
+                    id: sortButton
+                    readonly property string order: root.storeAdapter.sortOrder
                     visible: !root.keysMode
-                    checkable: true
-                    checked: root.storeAdapter.sortDescending
-                    text: checked ? KI18n.i18nc("@action:button sort order", "Z to A") : KI18n.i18nc("@action:button sort order", "A to Z")
-                    icon.name: checked ? "view-sort-descending" : "view-sort-ascending"
-                    Accessible.name: checked ? KI18n.i18n("Descending order") : KI18n.i18n("Ascending order")
-                    onToggled: root.storeAdapter.sortDescending = checked
-                    Controls.ToolTip.visible: hovered || visualFocus
-                    Controls.ToolTip.text: KI18n.i18nc("@info:tooltip", "Change sort order")
+                    text: KI18n.i18nc("@action:button", "Sort Items")
+                    display: Controls.AbstractButton.IconOnly
+                    icon.name: order === "title" ? "view-sort-ascending" : order === "titleDescending" ? "view-sort-descending" : "view-sort"
+                    down: pressed || sortMenu.visible
+                    Accessible.role: Accessible.ButtonMenu
+                    onClicked: sortMenu.popup(sortButton, 0, sortButton.height)
+                    Controls.ToolTip.visible: (hovered || visualFocus) && !sortMenu.visible
+                    Controls.ToolTip.text: text
+                    Controls.Menu {
+                        id: sortMenu
+                        RadioMenuItem {
+                            text: KI18n.i18nc("@item:inmenu sort order", "Last Added")
+                            checked: sortButton.order === "added"
+                            onTriggered: root.storeAdapter.setSortOrder("added")
+                        }
+                        RadioMenuItem {
+                            text: KI18n.i18nc("@item:inmenu sort order", "A to Z")
+                            checked: sortButton.order === "title"
+                            onTriggered: root.storeAdapter.setSortOrder("title")
+                        }
+                        RadioMenuItem {
+                            text: KI18n.i18nc("@item:inmenu sort order", "Z to A")
+                            checked: sortButton.order === "titleDescending"
+                            onTriggered: root.storeAdapter.setSortOrder("titleDescending")
+                        }
+                    }
                 }
             }
         }
@@ -281,6 +301,12 @@ Controls.Pane {
                     else
                         root.requestContextMenuAtItem(entries[index].id, entryList, entryList.width / 2, entryList.height / 2);
                     event.accepted = true;
+                }
+                section.property: !root.keysMode && root.storeAdapter.groupedByDay ? "addedDay" : ""
+                section.delegate: Kirigami.ListSectionHeader {
+                    required property string section
+                    width: entryList.width
+                    text: root.storeAdapter.dayTitle(section)
                 }
                 delegate: Loader {
                     id: rowLoader

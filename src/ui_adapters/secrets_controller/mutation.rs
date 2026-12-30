@@ -115,6 +115,7 @@ pub(super) fn snapshot_of(session: &VaultSession) -> Result<StoreSnapshot> {
         vault.opaque_items()?,
         secret_keys.as_ref(),
         &identifiers,
+        &vault.items_added()?,
     );
     snapshot.incomplete = incomplete;
     Ok(snapshot)

@@ -143,6 +143,22 @@ Plan de OpenPGP y núcleo compartido con Android en
     inline solo se extrajeron en `windows/devices/` (DevicesWindow 1534→1157);
     el singleton `Style` de tokens ya existe (`style/Style.qml`) con un primer
     token (`monospaceFamily`), a crecer según repitan valores propios de la app.
+11. **Revisión de la arquitectura de carpetas y del pipeline de Desktop**, la hace la persona.
+    No mover nada antes. Anotado el 2026-12-30 al leer la raíz del repo:
+    - `packaging/metadata.py` da la identidad y las rutas a `justfile`, `CMakeLists.txt`,
+      `build.rs`, `Messages.sh` y a los scripts de `tools/`, `packaging/` y `ui/tests/`, pero
+      está suelto junto a `capture_screenshot.py`. Además es circular: lee `Cargo.toml` y llama
+      a `cargo metadata`, y `build.rs` depende de él. `justfile` lanza Python cinco veces al
+      cargar.
+    - `native-deps/` es un solo `CMakeLists.txt` que busca las bibliotecas de KDE.
+    - Las pruebas están repartidas en `tests/`, `native-tests/` y `ui/tests/`.
+      `native-tests/` prueba iconos web, bloqueo de sesión y ejecuta las de QML; su proyecto de
+      CMake aún se llama `kryptopass_icon_tests`.
+    - `plasmoids/` es interfaz y está fuera de `ui/`.
+    - `doc/` (manual de KDE) y `docs/` conviven con nombres casi iguales.
+    - `justfile` (361 líneas) y `bacon.toml` (139) crecieron sin orden.
+    - Licencias: comprobar que `REUSE.toml` declara lo correcto para cada carpeta, sobre todo
+      `third_party/`, `.agents/skills/` y los iconos.
 
 ## P4. Lanzamiento
 

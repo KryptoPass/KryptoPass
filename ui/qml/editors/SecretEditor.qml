@@ -41,6 +41,8 @@ Controls.Pane {
     property string saveError: ""
     property string invalidField: ""
     property var pendingRelatedEntry: null
+    /// For the new item that is about to open.
+    property string pendingPassword: ""
     property bool opened: false
     property var pendingNavigation: null
     readonly property string title: entryId ? KI18n.i18nc("@title", "Edit Item") : KI18n.i18nc("@title", "New Item")
@@ -160,6 +162,16 @@ Controls.Pane {
         });
     }
 
+    /// A new item with a password that was generated before.
+    function openWithPassword(password: string) {
+        guardNavigation(function () {
+            editor.pendingPassword = password;
+            editor.openEntry(null);
+            if (!editor.waitingForEditor && !editor.opened)
+                editor.pendingPassword = "";
+        });
+    }
+
     function acceptEditorReady() {
         if (!waitingForEditor)
             return;
@@ -224,6 +236,9 @@ Controls.Pane {
         draftBaseline.capture(currentDraft());
         dirty = false;
         opened = true;
+        if (pendingPassword && !resultId)
+            fieldsHost.applyGeneratedPassword(pendingPassword);
+        pendingPassword = "";
         const flickable = editorScroll.contentItem as Flickable;
         if (flickable)
             flickable.contentY = 0;

@@ -185,6 +185,16 @@ pub mod qobject {
             choices: &QString,
         );
 
+        /// The login to correct before or after saving it, as JSON; `null` if none.
+        #[qinvokable]
+        #[cxx_name = "loginEdit"]
+        fn login_edit(self: &Self) -> QString;
+
+        /// An empty `password` leaves it as it was.
+        #[qinvokable]
+        #[cxx_name = "answerLoginEdit"]
+        fn answer_login_edit(self: &Self, id: &QString, user: &QString, password: &QString);
+
         /// What to say after another password was written, as JSON.
         #[qinvokable]
         #[cxx_name = "adjustedPassword"]
@@ -437,6 +447,15 @@ impl qobject::ShellController {
             account,
             &choices.to_string(),
         );
+    }
+
+    pub fn login_edit(&self) -> QString {
+        QString::from(crate::login_editor::draft_json().as_str())
+    }
+
+    pub fn answer_login_edit(&self, id: &QString, user: &QString, password: &QString) {
+        let password = Zeroizing::new(password.to_string());
+        crate::login_editor::answer(&id.to_string(), &user.to_string(), &password);
     }
 
     pub fn adjusted_password(&self) -> QString {

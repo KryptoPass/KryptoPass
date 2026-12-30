@@ -11,8 +11,8 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use kryptopass_bus::{
     Action, Answer, Config, CopyConfirmation, Device, FillChoice, FillNotice, FillQuestion, Host,
-    OwnProgram, PasswordAnswer, PasswordNotice, PasswordQuestion, SaveAnswer, SaveQuestion,
-    Service,
+    LoginDraft, LoginEdit, OwnProgram, PasswordAnswer, PasswordNotice, PasswordQuestion,
+    SaveAnswer, SaveQuestion, Service,
 };
 use zeroize::Zeroizing;
 
@@ -70,12 +70,24 @@ impl Host for UiHost {
         crate::save_prompt::close(before);
     }
 
+    fn edit_login(&self, draft: &LoginDraft) -> Option<LoginEdit> {
+        crate::login_editor::ask(draft)
+    }
+
+    fn close_edits(&self) {
+        crate::login_editor::close();
+    }
+
     fn save_failed(&self) {
         crate::save_prompt::tell_failed();
     }
 
     fn choose_password(&self, question: &PasswordQuestion) -> Option<PasswordAnswer> {
         crate::password_prompt::ask(question)
+    }
+
+    fn password_saved(&self, site: &str, user: &str) -> bool {
+        crate::password_prompt::saved(site, user)
     }
 
     fn password_notice(&self, notice: &PasswordNotice) {
@@ -220,6 +232,9 @@ pub fn set_locked(locked: bool) {
         .as_ref()
     {
         service.set_locked(locked);
+    }
+    if !locked {
+        crate::password_prompt::remind();
     }
 }
 

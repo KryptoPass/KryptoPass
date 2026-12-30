@@ -176,6 +176,7 @@ impl qobject::SecretsController {
             move || {
                 let mut session = open_session()?;
                 let vault = session.vault_mut();
+                let content = prepared.content.clone();
                 let icon = prepared.icon_update.and_then(|icon| match icon {
                     Some(EntryIcon::Theme { name }) => Some(IconChoice::Theme(name)),
                     Some(EntryIcon::Image { asset_id }) => staged_icon
@@ -216,6 +217,7 @@ impl qobject::SecretsController {
                     }
                 };
                 drop(session);
+                crate::password_history::note_saved(id, content);
                 let snapshot = snapshot_after_mutation();
                 Ok(MutationResult {
                     snapshot,
